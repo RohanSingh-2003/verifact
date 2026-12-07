@@ -9,6 +9,10 @@ class LLMError(RuntimeError):
 class LLMRateLimitError(LLMError):
     """Raised when the provider returns HTTP 429."""
 
+    def __init__(self, message: str = "", *, retry_after_seconds: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
+
 
 class LLMTimeoutError(LLMError):
     """Raised when the provider request times out."""

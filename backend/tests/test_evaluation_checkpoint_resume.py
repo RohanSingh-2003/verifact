@@ -1468,3 +1468,254 @@ async def test_resume_handles_legacy_missing_fields_and_formal_judge_exclusion(
         )
         assert resumed_formal.status == "completed"
         assert judge_called is False
+
+
+
+@pytest.mark.asyncio
+async def test_four_keys_cooldown_recovers_and_completes_without_duplicates(
+    mock_dataset: list[DatasetExample], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When all 4 keys enter temporary COOLDOWN, evaluator waits for cooldown expiry and retries the same question."""
+    from app.llm.base import LLMRateLimitError
+    from app.llm.key_pool import ProviderKeyPool
+
+    bundle = DatasetBundle(name="test_dataset", version="1.0", examples=mock_dataset[:2], created_at="2026-01-01")
+    monkeypatch.setattr("app.evaluation.evaluator.load_dataset", lambda *args, **kwargs: bundle)
+
+    pool = ProviderKeyPool(
+        provider="Groq",
+        keys=["k1", "k2", "k3", "k4"],
+        default_cooldown_seconds=0.05,
+    )
+    session_factory = _in_memory_session_factory()
+    attempts_by_q: dict[str, int] = {"q_0": 0, "q_1": 0}
+
+    async def detect_with_four_key_cooldown(ex: DatasetExample) -> DetectionResult:
+        attempts_by_q[ex.id] += 1
+        if ex.id == "q_1" and attempts_by_q["q_1"] == 1:
+            for slot in pool.get_slots():
+                await pool.report_rate_limit(slot, retry_after=0.05, reason="HTTP 429 burst")
+            try:
+                await pool.acquire_key()
+            except Exception as pool_exc:
+                raise LLMRateLimitError(
+                    "All keys cooling down",
+                    retry_after_seconds=getattr(pool_exc, "min_cooldown_remaining", 0.05),
+                ) from pool_exc
+        slot = await pool.acquire_key()
+        assert slot is not None
+        return _make_detection_result(ex.id)
+
+    with session_factory() as db:
+        run = await run_evaluation(
+            llm=MockLLMClient(),
+            db=db,
+            settings=Settings(llm_mode="mock", max_questions=2, cooldown_max_retries=2, cooldown_max_wait_seconds=1.0),
+            dataset="test_dataset",
+            detect_fn=detect_with_four_key_cooldown,
+            evaluate_web_evidence=False,
+            evaluate_multi_model=False,
+        )
+        run_id = run.id
+        assert run.status == "completed"
+        assert run.completed_examples == 2
+
+    assert attempts_by_q == {"q_0": 1, "q_1": 2}
+    with session_factory() as fresh_db:
+        rows = (
+            fresh_db.query(EvaluationResult)
+            .filter(EvaluationResult.evaluation_run_id == run_id)
+            .order_by(EvaluationResult.position)
+            .all()
+        )
+        assert [(r.position, r.question_id) for r in rows] == [(0, "q_0"), (1, "q_1")]
+
+
+@pytest.mark.asyncio
+async def test_cooldown_budget_exhausted_pauses_releases_ownership_and_resumes_exact_question(
+    mock_dataset: list[DatasetExample], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When all keys remain in cooldown past retry budget, coordinator pauses, releases lease, and resume retries the exact question."""
+    from app.evaluation.coordinator import EvaluationCoordinator
+    from app.llm.base import LLMRateLimitError
+
+    bundle = DatasetBundle(name="test_dataset", version="1.0", examples=mock_dataset[:2], created_at="2026-01-01")
+    monkeypatch.setattr("app.evaluation.evaluator.load_dataset", lambda *args, **kwargs: bundle)
+    monkeypatch.setattr("app.evaluation.coordinator.load_dataset", lambda *args, **kwargs: bundle)
+    monkeypatch.setattr("app.services.evaluation_service.refresh_evaluation_key_pools", AsyncMock(return_value={}))
+
+    session_factory = _in_memory_session_factory()
+    coordinator = EvaluationCoordinator(session_factory=session_factory, coordinator_id="coord-cd-budget")
+
+    q1_attempts = 0
+
+    async def always_rate_limited_q1(ex: DatasetExample) -> DetectionResult:
+        nonlocal q1_attempts
+        if ex.id == "q_1":
+            q1_attempts += 1
+            raise LLMRateLimitError("All 4 keys rate-limited", retry_after_seconds=0.02)
+        return _make_detection_result(ex.id)
+
+    settings = Settings(llm_mode="mock", max_questions=2, cooldown_max_retries=1, cooldown_max_wait_seconds=1.0)
+    with session_factory() as db:
+        run, _ = await coordinator.start_evaluation_job(
+            db=db,
+            llm=MockLLMClient(),
+            settings=settings,
+            dataset="test_dataset",
+            detect_fn=always_rate_limited_q1,
+            evaluate_web_evidence=False,
+            evaluate_multi_model=False,
+            background=False,
+        )
+        run_id = run.id
+
+    # Initial run + 1 cooldown retry = 2 attempts on q_1, then paused cleanly
+    assert q1_attempts == 2
+    with session_factory() as fresh_db:
+        paused = fresh_db.query(EvaluationRun).filter(EvaluationRun.id == run_id).one()
+        assert paused.status == "paused"
+        assert paused.completed_examples == 1
+        assert paused.worker_id is None
+        assert paused.worker_lease_at is None
+        assert "cooldown budget exhausted" in (paused.error_message or "").lower()
+        rows = fresh_db.query(EvaluationResult).filter(EvaluationResult.evaluation_run_id == run_id).all()
+        assert [(r.position, r.question_id) for r in rows] == [(0, "q_0")]
+
+    # Resume with recovered provider: retries exact unfinished q_1 without duplicating q_0
+    resumed_calls: list[str] = []
+
+    async def recovered_detect(ex: DatasetExample) -> DetectionResult:
+        resumed_calls.append(ex.id)
+        return _make_detection_result(ex.id)
+
+    with session_factory() as resume_db:
+        resumed = await coordinator.resume_evaluation(
+            db=resume_db,
+            run_id=run_id,
+            llm=MockLLMClient(),
+            settings=settings,
+            detect_fn=recovered_detect,
+            background=False,
+        )
+        assert resumed.status == "completed"
+        assert resumed.completed_examples == 2
+
+    assert resumed_calls == ["q_1"]
+    with session_factory() as fresh_db:
+        rows = (
+            fresh_db.query(EvaluationResult)
+            .filter(EvaluationResult.evaluation_run_id == run_id)
+            .order_by(EvaluationResult.position)
+            .all()
+        )
+        assert [(r.position, r.question_id) for r in rows] == [(0, "q_0"), (1, "q_1")]
+
+
+@pytest.mark.asyncio
+async def test_pause_and_shutdown_during_cooldown_wait_and_key_redaction(
+    mock_dataset: list[DatasetExample], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify pause request and shutdown cancellation both interrupt cooldown wait cleanly, and permanent exhaustion stays quota_exhausted."""
+    import asyncio
+    from app.evaluation.coordinator import EvaluationCoordinator
+    from app.llm.base import LLMRateLimitError
+    from app.services.evaluation_service import sanitize_evaluation_error
+
+    bundle = DatasetBundle(name="test_dataset", version="1.0", examples=mock_dataset[:2], created_at="2026-01-01")
+    monkeypatch.setattr("app.evaluation.evaluator.load_dataset", lambda *args, **kwargs: bundle)
+    monkeypatch.setattr("app.evaluation.coordinator.load_dataset", lambda *args, **kwargs: bundle)
+    monkeypatch.setattr("app.services.evaluation_service.refresh_evaluation_key_pools", AsyncMock(return_value={}))
+
+    # 1. Pause while waiting for cooldown
+    session_factory = _in_memory_session_factory()
+    coordinator_pause = EvaluationCoordinator(session_factory=session_factory, coordinator_id="coord-cd-pause")
+    waiting_on_q1 = asyncio.Event()
+
+    async def long_cooldown_on_q1(ex: DatasetExample) -> DetectionResult:
+        if ex.id == "q_1":
+            waiting_on_q1.set()
+            raise LLMRateLimitError("Cooldown with sk-1234567890abcdef12345678", retry_after_seconds=5.0)
+        return _make_detection_result(ex.id)
+
+    settings = Settings(llm_mode="mock", max_questions=2, cooldown_max_retries=2, cooldown_max_wait_seconds=10.0)
+    with session_factory() as db:
+        run_obj, task = await coordinator_pause.start_evaluation_job(
+            db=db,
+            llm=MockLLMClient(),
+            settings=settings,
+            dataset="test_dataset",
+            detect_fn=long_cooldown_on_q1,
+            evaluate_web_evidence=False,
+            evaluate_multi_model=False,
+            background=True,
+        )
+        pause_run_id = run_obj.id
+
+    await asyncio.wait_for(waiting_on_q1.wait(), timeout=5.0)
+    await asyncio.sleep(0.05)
+    with session_factory() as p_db:
+        coordinator_pause.request_pause(p_db, pause_run_id)
+    await asyncio.wait_for(task, timeout=5.0)
+
+    with session_factory() as check_db:
+        paused_run = check_db.query(EvaluationRun).filter(EvaluationRun.id == pause_run_id).one()
+        assert paused_run.status == "paused"
+        assert paused_run.completed_examples == 1
+        assert paused_run.worker_id is None
+        sanitized = sanitize_evaluation_error("Rate limit sk-1234567890abcdef12345678")
+        assert "sk-1234567890abcdef12345678" not in (sanitized or "")
+
+    # 2. Graceful shutdown while waiting for cooldown
+    coordinator_shutdown = EvaluationCoordinator(session_factory=session_factory, coordinator_id="coord-cd-shut")
+    waiting_shutdown = asyncio.Event()
+
+    async def shutdown_cooldown_q1(ex: DatasetExample) -> DetectionResult:
+        if ex.id == "q_1":
+            waiting_shutdown.set()
+            raise LLMRateLimitError("Cooldown", retry_after_seconds=5.0)
+        return _make_detection_result(ex.id)
+
+    with session_factory() as db:
+        shut_obj, _ = await coordinator_shutdown.start_evaluation_job(
+            db=db,
+            llm=MockLLMClient(),
+            settings=settings,
+            dataset="test_dataset",
+            detect_fn=shutdown_cooldown_q1,
+            evaluate_web_evidence=False,
+            evaluate_multi_model=False,
+            background=True,
+        )
+        shut_run_id = shut_obj.id
+
+    await asyncio.wait_for(waiting_shutdown.wait(), timeout=5.0)
+    await asyncio.sleep(0.05)
+    await coordinator_shutdown.shutdown(timeout_seconds=5.0)
+
+    with session_factory() as check_db:
+        shut_run = check_db.query(EvaluationRun).filter(EvaluationRun.id == shut_run_id).one()
+        assert shut_run.status == "paused"
+        assert shut_run.completed_examples == 1
+        assert shut_run.worker_id is None
+        assert shut_run.worker_lease_at is None
+
+    # 3. Permanent quota exhaustion still sets quota_exhausted
+    async def perm_exhaust(ex: DatasetExample) -> DetectionResult:
+        if ex.id == "q_1":
+            raise LLMQuotaExhaustedError("All keys permanently EXHAUSTED")
+        return _make_detection_result(ex.id)
+
+    with session_factory() as db:
+        with pytest.raises(LLMQuotaExhaustedError):
+            await run_evaluation(
+                llm=MockLLMClient(),
+                db=db,
+                settings=settings,
+                dataset="test_dataset",
+                detect_fn=perm_exhaust,
+                evaluate_web_evidence=False,
+                evaluate_multi_model=False,
+            )
+        perm_run = db.query(EvaluationRun).filter(EvaluationRun.status == "quota_exhausted").one()
+        assert perm_run.completed_examples == 1

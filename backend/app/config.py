@@ -230,6 +230,8 @@ class Settings(BaseSettings):
     verify_concurrency: int = Field(default=5, ge=1, le=20)
     llm_timeout_seconds: float = Field(default=60.0, ge=5.0, le=600.0)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
+    cooldown_max_retries: int = Field(default=3, ge=0, le=10)
+    cooldown_max_wait_seconds: float = Field(default=120.0, ge=0.05, le=600.0)
     llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     llm_max_output_tokens: int = Field(default=800, ge=64, le=4096)
     llm_answer_max_tokens: int = Field(default=350, ge=32, le=4096)

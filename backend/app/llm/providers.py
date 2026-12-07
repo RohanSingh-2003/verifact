@@ -229,7 +229,8 @@ class BaseOpenAICompatibleProviderClient(ModelClient):
                 if exc.has_active_cooldowns:
                     raise LLMRateLimitError(
                         f"{self.provider_name} rate-limited all configured keys. "
-                        f"Earliest key slot will be available in {exc.min_cooldown_remaining:.1f}s."
+                        f"Earliest key slot will be available in {exc.min_cooldown_remaining:.1f}s.",
+                        retry_after_seconds=exc.min_cooldown_remaining,
                     ) from exc
                 raise LLMQuotaExhaustedError(
                     f"All configured keys for {self.provider_name} are permanently EXHAUSTED."
@@ -577,7 +578,8 @@ class OllamaCloudClient(ModelClient):
                 if exc.has_active_cooldowns:
                     raise LLMRateLimitError(
                         f"Ollama Cloud rate-limited all configured keys. "
-                        f"Earliest key slot will be available in {exc.min_cooldown_remaining:.1f}s."
+                        f"Earliest key slot will be available in {exc.min_cooldown_remaining:.1f}s.",
+                        retry_after_seconds=exc.min_cooldown_remaining,
                     ) from exc
                 raise LLMQuotaExhaustedError(
                     "All configured keys for Ollama Cloud are permanently EXHAUSTED."

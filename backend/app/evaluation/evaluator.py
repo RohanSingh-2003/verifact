@@ -45,7 +45,7 @@ from app.evaluation.metrics import (
 )
 
 from app.evaluation.schemas import DatasetExample
-from app.llm.base import LLMClient, LLMError, LLMQuotaExhaustedError
+from app.llm.base import LLMClient, LLMError, LLMQuotaExhaustedError, LLMRateLimitError
 from app.llm.instrumented import InstrumentedLLMClient
 from app.llm.key_pool import AllKeysUnavailableError
 from app.llm.mock import MockLLMClient
@@ -733,30 +733,100 @@ async def run_evaluation(
                     )
 
             start_example_time = time.perf_counter()
+            max_cooldown_retries = max(0, int(getattr(settings, "cooldown_max_retries", 3)))
+            max_cooldown_wait = max(0.05, float(getattr(settings, "cooldown_max_wait_seconds", 120.0)))
+            detection: DetectionResult | None = None
+            paused_during_cooldown = False
 
-            try:
-                detection = await detect(example)
-            except (LLMQuotaExhaustedError, AllKeysUnavailableError) as exc:
-                logger.error(
-                    "evaluation aborted: provider quota/keys exhausted at question %s (index %d/%d): %s",
-                    example.id,
-                    index + 1,
-                    len(examples),
-                    exc,
-                )
-                run.status = "quota_exhausted"
-                run.completed_examples = len(completed_positions)
-                run.completed_at = utcnow()
-                if run.worker_id:
-                    run.worker_lease_at = utcnow()
-                db.flush()
-                db.commit()
-                raise
-            except (LLMError, ValueError) as exc:
-                exc_str = str(exc).lower()
-                if "permanently exhausted" in exc_str or "quota limit reached" in exc_str or "all configured api" in exc_str:
+            for cooldown_attempt in range(max_cooldown_retries + 1):
+                try:
+                    detection = await detect(example)
+                    break
+                except (LLMRateLimitError, AllKeysUnavailableError) as exc:
+                    is_cooldown = isinstance(exc, LLMRateLimitError) or getattr(
+                        exc, "has_active_cooldowns", False
+                    )
+                    if not is_cooldown:
+                        logger.error(
+                            "evaluation aborted: provider quota/keys exhausted at question %s (index %d/%d): %s",
+                            example.id,
+                            index + 1,
+                            len(examples),
+                            exc,
+                        )
+                        run.status = "quota_exhausted"
+                        run.completed_examples = len(completed_positions)
+                        run.completed_at = utcnow()
+                        if run.worker_id:
+                            run.worker_lease_at = utcnow()
+                        db.flush()
+                        db.commit()
+                        raise
+
+                    raw_wait = getattr(exc, "retry_after_seconds", None)
+                    if raw_wait is None:
+                        raw_wait = getattr(exc, "min_cooldown_remaining", None)
+                    if raw_wait is None and exc.__cause__ is not None:
+                        raw_wait = getattr(exc.__cause__, "min_cooldown_remaining", None)
+                    cooldown_wait = float(raw_wait) if raw_wait is not None else min(
+                        max_cooldown_wait, float(2**cooldown_attempt)
+                    )
+                    cooldown_wait = max(0.01, cooldown_wait)
+
+                    if cooldown_attempt >= max_cooldown_retries or cooldown_wait > max_cooldown_wait:
+                        logger.warning(
+                            "evaluation paused: temporary rate-limit cooldown budget exhausted at question %s (index %d/%d, wait=%.2fs)",
+                            example.id,
+                            index + 1,
+                            len(examples),
+                            cooldown_wait,
+                        )
+                        run.status = "paused"
+                        run.completed_examples = len(completed_positions)
+                        run.error_message = (
+                            f"Temporary API rate-limit cooldown budget exhausted at question {index + 1}/{len(examples)} "
+                            f"(id={example.id}). Preserved {len(completed_positions)} completed questions. Ready to resume."
+                        )
+                        if run.worker_id:
+                            run.worker_lease_at = utcnow()
+                        db.flush()
+                        db.commit()
+                        paused_during_cooldown = True
+                        break
+
+                    logger.warning(
+                        "All provider keys in temporary cooldown at question %s (index %d/%d); waiting %.2fs (retry %d/%d)",
+                        example.id,
+                        index + 1,
+                        len(examples),
+                        cooldown_wait,
+                        cooldown_attempt + 1,
+                        max_cooldown_retries,
+                    )
+                    deadline = time.monotonic() + cooldown_wait
+                    while True:
+                        if pause_requested is not None and pause_requested():
+                            run.status = "paused"
+                            run.completed_examples = len(completed_positions)
+                            run.error_message = (
+                                f"Evaluation paused while waiting for API rate-limit cooldown at question {index + 1}/{len(examples)}. "
+                                f"Preserved {len(completed_positions)} completed questions. Ready to resume."
+                            )
+                            if run.worker_id:
+                                run.worker_lease_at = utcnow()
+                            db.flush()
+                            db.commit()
+                            paused_during_cooldown = True
+                            break
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            break
+                        await asyncio.sleep(min(remaining, 0.25))
+                    if paused_during_cooldown:
+                        break
+                except LLMQuotaExhaustedError as exc:
                     logger.error(
-                        "evaluation aborted: provider exhaustion detected at question %s (index %d/%d): %s",
+                        "evaluation aborted: provider quota/keys exhausted at question %s (index %d/%d): %s",
                         example.id,
                         index + 1,
                         len(examples),
@@ -770,7 +840,31 @@ async def run_evaluation(
                     db.flush()
                     db.commit()
                     raise
-                logger.exception("evaluation example failed question_id=%s", example.id)
+                except (LLMError, ValueError) as exc:
+                    exc_str = str(exc).lower()
+                    if "permanently exhausted" in exc_str or "quota limit reached" in exc_str or "all configured api" in exc_str:
+                        logger.error(
+                            "evaluation aborted: provider exhaustion detected at question %s (index %d/%d): %s",
+                            example.id,
+                            index + 1,
+                            len(examples),
+                            exc,
+                        )
+                        run.status = "quota_exhausted"
+                        run.completed_examples = len(completed_positions)
+                        run.completed_at = utcnow()
+                        if run.worker_id:
+                            run.worker_lease_at = utcnow()
+                        db.flush()
+                        db.commit()
+                        raise
+                    logger.exception("evaluation example failed question_id=%s", example.id)
+                    detection = None
+                    break
+
+            if paused_during_cooldown:
+                break
+            if detection is None:
                 continue
 
             generated_text = detection.base_answer.text

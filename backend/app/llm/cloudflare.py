@@ -193,7 +193,8 @@ class CloudflareClient(ModelClient):
             except AllKeysUnavailableError as exc:
                 if exc.has_active_cooldowns:
                     raise LLMRateLimitError(
-                        f"{self.provider_name} all configured API tokens are cooling down: {exc}"
+                        f"{self.provider_name} all configured API tokens are cooling down: {exc}",
+                        retry_after_seconds=exc.min_cooldown_remaining,
                     ) from exc
                 raise LLMQuotaExhaustedError(
                     f"{self.provider_name} all configured API tokens are exhausted: {exc}"
