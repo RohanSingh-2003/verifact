@@ -29,6 +29,8 @@ from app.schemas.evaluation import (
 
     EvaluationResultOut,
 
+    EvaluationStatusOut,
+
     EvaluationSummary,
 
     MetricsOut,
@@ -235,13 +237,41 @@ def _extract_mm_field(item: Any, field_name: str, default: Any = None) -> Any:
 
 
 
+def _compute_progress_percent(completed_examples: int, total_examples: int) -> float:
+    if total_examples <= 0:
+        return 0.0
+    return round(min(100.0, max(0.0, (completed_examples / total_examples) * 100.0)), 2)
+
+
+def to_status(run: EvaluationRun, *, pause_requested: bool = False) -> EvaluationStatusOut:
+    metrics_available = (run.status == "completed") and bool(getattr(run, "metrics", None))
+    return EvaluationStatusOut(
+        evaluation_id=run.id,
+        name=run.name,
+        status=run.status,
+        pause_requested=pause_requested,
+        dataset_name=run.dataset_name,
+        dataset_version=run.dataset_version,
+        completed_examples=run.completed_examples,
+        total_examples=run.total_examples,
+        progress_percent=_compute_progress_percent(run.completed_examples, run.total_examples),
+        created_at=run.created_at,
+        completed_at=run.completed_at,
+        generator_model=run.generator_model,
+        verifier_model=run.verifier_model,
+        threshold=run.threshold,
+        llm_mode=run.llm_mode,
+        demo_data=run.llm_mode == "mock",
+        error_message=sanitize_evaluation_error(run.error_message),
+        metrics_available=metrics_available,
+    )
+
+
 def to_detail(run: EvaluationRun, include_question_results: bool = True) -> EvaluationDetail:
 
     primary = primary_metric(run)
 
-    if primary is None:
-
-        primary = EvaluationMetric(threshold=run.threshold)
+    metrics_available = (run.status == "completed") and (primary is not None)
 
     config = json.loads(run.config_json or "{}")
 
@@ -259,11 +289,19 @@ def to_detail(run: EvaluationRun, include_question_results: bool = True) -> Eval
 
             component_metrics_data = None
 
-    sweep = sorted(run.metrics, key=lambda item: item.threshold)
-
-    if not any(item.is_primary for item in sweep):
-
-        sweep = [primary, *sweep]
+    if metrics_available and primary is not None:
+        sweep = sorted(run.metrics, key=lambda item: item.threshold)
+        if not any(item.is_primary for item in sweep):
+            sweep = [primary, *sweep]
+        metrics_out: MetricsOut | None = _metrics_out(primary)
+        confusion_out: ConfusionMatrixOut | None = ConfusionMatrixOut(
+            tn=primary.tn, fp=primary.fp, fn=primary.fn, tp=primary.tp
+        )
+        sweep_out = [_metrics_out(item) for item in sweep]
+    else:
+        metrics_out = None
+        confusion_out = None
+        sweep_out = []
 
     return EvaluationDetail(
 
@@ -289,11 +327,13 @@ def to_detail(run: EvaluationRun, include_question_results: bool = True) -> Eval
 
         threshold=run.threshold,
 
-        best_threshold_by_f1=config.get("best_threshold_by_f1"),
+        best_threshold_by_f1=config.get("best_threshold_by_f1") if metrics_available else None,
 
         total_examples=run.total_examples,
 
         completed_examples=run.completed_examples,
+
+        progress_percent=_compute_progress_percent(run.completed_examples, run.total_examples),
 
         review_examples=run.review_examples,
 
@@ -307,11 +347,13 @@ def to_detail(run: EvaluationRun, include_question_results: bool = True) -> Eval
 
         config=config,
 
-        metrics=_metrics_out(primary),
+        metrics_available=metrics_available,
 
-        confusion_matrix=ConfusionMatrixOut(tn=primary.tn, fp=primary.fp, fn=primary.fn, tp=primary.tp),
+        metrics=metrics_out,
 
-        threshold_sweep=[_metrics_out(item) for item in sweep],
+        confusion_matrix=confusion_out,
+
+        threshold_sweep=sweep_out,
 
         category_metrics=[CategoryMetricOut.model_validate(item) for item in category_raw],
 

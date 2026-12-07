@@ -1,3 +1,5 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 import logging
 
@@ -28,8 +30,8 @@ def _configure_logging() -> None:
     )
 
 
-def create_app() -> FastAPI:
-    _configure_logging()
+@asynccontextmanager
+async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
     Path("data").mkdir(exist_ok=True)
     init_db()
     try:
@@ -42,6 +44,19 @@ def create_app() -> FastAPI:
                 logger.info("Recovered %d interrupted evaluation(s) on startup: %s", len(recovered), recovered)
     except Exception as exc:  # noqa: BLE001
         logger.warning("Could not execute evaluation startup recovery: %s", exc)
+    yield
+    try:
+        from app.evaluation.coordinator import get_coordinator
+
+        await get_coordinator().shutdown()
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Could not cleanly shut down evaluation coordinator: %s", exc)
+
+
+def create_app() -> FastAPI:
+    _configure_logging()
+    Path("data").mkdir(exist_ok=True)
+    init_db()
     logger.info(
         "starting VeriFact llm_provider=%s generator=%s verifier=%s gemini_verifier=%s tavily=%s",
         settings.llm_provider,
@@ -58,6 +73,7 @@ def create_app() -> FastAPI:
             "The core detector does not use external retrieval or fact databases."
         ),
         version="0.1.0",
+        lifespan=lifespan,
     )
     cors_origins = {
         settings.frontend_origin.rstrip("/"),

@@ -18,6 +18,7 @@ class EvaluationRunRequest(BaseModel):
     min_completed_verifiers: int | None = Field(default=None, ge=1, le=10)
     benchmark_mode: Literal["formal", "legacy"] = "formal"
     evaluate_judge: bool = False
+    background: bool = True
 
 
 class ConfusionMatrixOut(BaseModel):
@@ -122,6 +123,27 @@ class EvaluationSummary(BaseModel):
     error_message: str | None = None
 
 
+class EvaluationStatusOut(BaseModel):
+    evaluation_id: str
+    name: str
+    status: str
+    pause_requested: bool = False
+    dataset_name: str
+    dataset_version: str
+    completed_examples: int
+    total_examples: int
+    progress_percent: float = 0.0
+    created_at: datetime
+    completed_at: datetime | None = None
+    generator_model: str
+    verifier_model: str
+    threshold: float
+    llm_mode: str
+    demo_data: bool
+    error_message: str | None = None
+    metrics_available: bool = False
+
+
 class EvaluationDetail(BaseModel):
     evaluation_id: str
     name: str
@@ -137,15 +159,17 @@ class EvaluationDetail(BaseModel):
     best_threshold_by_f1: float | None
     total_examples: int
     completed_examples: int
+    progress_percent: float = 0.0
     review_examples: int
     llm_mode: str
     demo_data: bool
     created_at: datetime
     completed_at: datetime | None
     config: dict
-    metrics: MetricsOut
-    confusion_matrix: ConfusionMatrixOut
-    threshold_sweep: list[MetricsOut]
+    metrics_available: bool = False
+    metrics: MetricsOut | None = None
+    confusion_matrix: ConfusionMatrixOut | None = None
+    threshold_sweep: list[MetricsOut] = Field(default_factory=list)
     category_metrics: list[CategoryMetricOut]
     component_metrics: dict | None = None
     error_message: str | None = None

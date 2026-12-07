@@ -336,6 +336,24 @@ class EvaluationCoordinator:
 
         return run
 
+    def is_pause_requested(self, run_id: str) -> bool:
+        """Return True if an in-memory pause signal is pending for run_id."""
+        event = self._pause_events.get(run_id)
+        return bool(event and event.is_set())
+
+    async def shutdown(self, timeout_seconds: float = 10.0) -> None:
+        """Gracefully cancel and await all active background evaluation tasks."""
+        active = [task for task in self._active_tasks.values() if not task.done()]
+        if not active:
+            return
+        logger.info("Shutting down EvaluationCoordinator: cancelling %d active evaluation task(s)", len(active))
+        for task in active:
+            task.cancel()
+        try:
+            await asyncio.wait_for(asyncio.gather(*active, return_exceptions=True), timeout=timeout_seconds)
+        except TimeoutError:
+            logger.warning("Timed out waiting %.1fs for %d evaluation task(s) to shut down", timeout_seconds, len(active))
+
     def recover_interrupted_evaluations(
         self,
         db: Session,
@@ -508,7 +526,7 @@ class EvaluationCoordinator:
             except (SQLAlchemyError, RuntimeError) as release_exc:
                 logger.error("Failed to release evaluation '%s' ownership: %s", run_id, release_exc)
 
-    async def start_evaluation(
+    async def start_evaluation_job(
         self,
         *,
         db: Session,
@@ -532,41 +550,134 @@ class EvaluationCoordinator:
         detect_fn: Any | None = None,
         background: bool = False,
         existing_run_id: str | None = None,
-    ) -> EvaluationRun | asyncio.Task[Any]:
-        """Start a genuinely new evaluation run, refreshing quota and tracking worker ownership."""
-        from app.evaluation.evaluator import run_evaluation
+    ) -> tuple[EvaluationRun, EvaluationRun | asyncio.Task[Any]]:
+        """Validate, create/claim, and start an evaluation, returning (run, run_or_task)."""
+        from app.evaluation.evaluator import (
+            EvaluationConfigError,
+            estimate_evaluation_calls,
+            run_evaluation,
+        )
         from app.services.evaluation_service import refresh_evaluation_key_pools
 
-        # For a genuinely new evaluation, refresh quota across shared key pools
-        await refresh_evaluation_key_pools()
+        # Recover any orphaned/stale runs before checking active-evaluation conflicts
+        if existing_run_id is None:
+            self.recover_interrupted_evaluations(db)
 
         if existing_run_id:
             run = db.query(EvaluationRun).filter(EvaluationRun.id == existing_run_id).first()
             if not run:
                 raise EvaluationCoordinatorError(f"Evaluation '{existing_run_id}' not found.")
+            await refresh_evaluation_key_pools()
             self.claim_evaluation(db, run.id)
         else:
-            bundle = load_dataset(dataset, split=split)
+            if dataset.strip().lower() in {"pilot", "pilot.json"}:
+                raise EvaluationConfigError(
+                    "The legacy 40-question pilot dataset has been permanently removed. "
+                    "Use the formal benchmark 'hallucination_benchmark_frozen'."
+                )
+            effective_benchmark_mode = (
+                "formal" if "hallucination_benchmark" in dataset.lower() else benchmark_mode
+            )
+            if effective_benchmark_mode == "formal":
+                if split is None or not str(split).strip():
+                    effective_split: str | None = "test"
+                elif str(split).strip().lower() in {"all", "combined"}:
+                    raise EvaluationConfigError(
+                        "Formal benchmark evaluation requires strict split isolation ('dev' or 'test'). "
+                        "split='all' is disallowed to prevent test-set threshold contamination."
+                    )
+                elif str(split).strip().lower() not in {"dev", "test"}:
+                    raise EvaluationConfigError(
+                        f"Invalid split '{split}' for formal benchmark. Must be 'dev' or 'test'."
+                    )
+                else:
+                    effective_split = str(split).strip().lower()
+            else:
+                effective_split = split
+
+            bundle = load_dataset(dataset, split=effective_split)
+            if not bundle.examples:
+                raise EvaluationConfigError("Dataset cannot be empty.")
+
+            chosen_threshold = settings.threshold if threshold is None else threshold
             limit = max_questions if max_questions is not None else getattr(settings, "max_questions", None)
-            total = min(len(bundle.examples), limit) if limit is not None else len(bundle.examples)
+            examples = bundle.examples[:limit]
+            total = len(examples)
+            synonym_count = settings.synonym_count
+            antonym_count = settings.antonym_count
+            generator = generator_model or getattr(settings, "generator_model", "gemma4:26b")
+            verifier = verifier_model or getattr(settings, "verifier_model", "gemma4:26b")
+            run_web = evaluate_web_evidence if evaluate_web_evidence is not None else (detect_fn is None)
+            run_multi = evaluate_multi_model if evaluate_multi_model is not None else (detect_fn is None)
+            run_judge = False if effective_benchmark_mode == "formal" else bool(evaluate_judge)
+
+            if settings.llm_mode == "live":
+                if not settings.api_key_configured:
+                    raise EvaluationConfigError("Live evaluations require configured cloud LLM credentials.")
+                try:
+                    settings.require_model(generator)
+                    settings.require_model(verifier)
+                except ValueError as exc:
+                    raise EvaluationConfigError(str(exc)) from exc
+                estimate = estimate_evaluation_calls(
+                    questions=total,
+                    synonym_count=synonym_count,
+                    antonym_count=antonym_count,
+                    evaluate_web=run_web,
+                    evaluate_multi=run_multi,
+                )
+                if total > settings.live_unconfirmed_max_questions and not confirm_live_run:
+                    raise EvaluationConfigError(
+                        f"Live evaluation of {total} questions is estimated at {estimate['total_calls']} LLM calls. "
+                        "Set confirm_live_run=true to proceed, or lower max_questions."
+                    )
+
+            other_active = db.query(EvaluationRun).filter(EvaluationRun.status == "running").first()
+            if other_active is not None:
+                raise EvaluationConcurrencyError(
+                    f"Another evaluation ('{other_active.id}') is currently running. "
+                    "Pause or wait for it to finish before starting another."
+                )
+
+            await refresh_evaluation_key_pools()
+
+            full_config = {
+                "dataset": bundle.name,
+                "dataset_version": bundle.version,
+                "split": effective_split,
+                "benchmark_mode": effective_benchmark_mode,
+                "threshold": chosen_threshold,
+                "max_questions": limit,
+                "synonym_count": synonym_count,
+                "antonym_count": antonym_count,
+                "generator_model": generator,
+                "verifier_model": verifier,
+                "evaluate_web_evidence": run_web,
+                "evaluate_multi_model": run_multi,
+                "min_completed_verifiers": min_completed_verifiers,
+                "evaluate_judge": run_judge,
+            }
             run = EvaluationRun(
-                name=name or f"{bundle.name} @ {threshold or 0.5:.2f}",
+                name=name or f"{bundle.name} @ {chosen_threshold:.2f}",
                 dataset_name=bundle.name,
                 dataset_version=bundle.version,
-                generator_model=generator_model or getattr(settings, "generator_model", "gemma4:26b"),
-                verifier_model=verifier_model or getattr(settings, "verifier_model", "gemma4:26b"),
-                threshold=threshold or 0.5,
+                generator_model=generator,
+                verifier_model=verifier,
+                synonym_count=synonym_count,
+                antonym_count=antonym_count,
+                mutation_count=synonym_count + antonym_count,
+                threshold=chosen_threshold,
                 total_examples=total,
                 completed_examples=0,
                 status="pending",
                 llm_mode=settings.llm_mode,
-                config_json=json.dumps({"dataset": dataset, "split": split, "benchmark_mode": benchmark_mode}),
+                config_json=json.dumps(full_config),
             )
             db.add(run)
             db.commit()
             db.refresh(run)
 
-            self.claim_evaluation(db, run.id)
+            run = self.claim_evaluation(db, run.id)
 
         async def _eval_coro(worker_db: Session, pause_check: Callable[[], bool]) -> EvaluationRun:
             return await run_evaluation(
@@ -595,14 +706,66 @@ class EvaluationCoordinator:
                 pause_requested=pause_check,
             )
 
-        return await self._execute_with_heartbeat(
+        result = await self._execute_with_heartbeat(
             run_id=run.id,
             eval_coro_fn=_eval_coro,
             db=db,
             background=background,
         )
+        return run, result
 
-    async def resume_evaluation(
+    async def start_evaluation(
+        self,
+        *,
+        db: Session,
+        llm: Any,
+        settings: Any,
+        dataset: str = "hallucination_benchmark_frozen",
+        split: str | None = None,
+        threshold: float | None = None,
+        name: str | None = None,
+        max_questions: int | None = None,
+        confirm_live_run: bool = False,
+        generator_model: str | None = None,
+        verifier_model: str | None = None,
+        search_client: Any | None = None,
+        evaluate_web_evidence: bool | None = None,
+        evaluate_multi_model: bool | None = None,
+        min_completed_verifiers: int | None = None,
+        benchmark_mode: str = "legacy",
+        evaluate_judge: bool | None = None,
+        judge_client: Any | None = None,
+        detect_fn: Any | None = None,
+        background: bool = False,
+        existing_run_id: str | None = None,
+    ) -> EvaluationRun | asyncio.Task[Any]:
+        """Start a genuinely new evaluation run, refreshing quota and tracking worker ownership."""
+        _, result = await self.start_evaluation_job(
+            db=db,
+            llm=llm,
+            settings=settings,
+            dataset=dataset,
+            split=split,
+            threshold=threshold,
+            name=name,
+            max_questions=max_questions,
+            confirm_live_run=confirm_live_run,
+            generator_model=generator_model,
+            verifier_model=verifier_model,
+            search_client=search_client,
+            evaluate_web_evidence=evaluate_web_evidence,
+            evaluate_multi_model=evaluate_multi_model,
+            min_completed_verifiers=min_completed_verifiers,
+            benchmark_mode=benchmark_mode,
+            evaluate_judge=evaluate_judge,
+            judge_client=judge_client,
+            detect_fn=detect_fn,
+            background=background,
+            existing_run_id=existing_run_id,
+        )
+        return result
+
+    async def resume_evaluation_job(
         self,
         *,
         db: Session,
@@ -613,8 +776,8 @@ class EvaluationCoordinator:
         judge_client: Any | None = None,
         detect_fn: Any | None = None,
         background: bool = False,
-    ) -> EvaluationRun | asyncio.Task[Any]:
-        """Resume an existing paused or quota_exhausted evaluation without resetting quota."""
+    ) -> tuple[EvaluationRun, EvaluationRun | asyncio.Task[Any]]:
+        """Resume an existing paused or quota_exhausted evaluation, returning (run, run_or_task)."""
         run = db.query(EvaluationRun).filter(EvaluationRun.id == run_id).first()
         if not run:
             raise EvaluationCoordinatorError(f"Evaluation '{run_id}' not found.")
@@ -641,12 +804,38 @@ class EvaluationCoordinator:
                 pause_requested=pause_check,
             )
 
-        return await self._execute_with_heartbeat(
+        result = await self._execute_with_heartbeat(
             run_id=run_id,
             eval_coro_fn=_eval_coro,
             db=db,
             background=background,
         )
+        return run, result
+
+    async def resume_evaluation(
+        self,
+        *,
+        db: Session,
+        run_id: str,
+        llm: Any,
+        settings: Any,
+        search_client: Any | None = None,
+        judge_client: Any | None = None,
+        detect_fn: Any | None = None,
+        background: bool = False,
+    ) -> EvaluationRun | asyncio.Task[Any]:
+        """Resume an existing paused or quota_exhausted evaluation without resetting quota."""
+        _, result = await self.resume_evaluation_job(
+            db=db,
+            run_id=run_id,
+            llm=llm,
+            settings=settings,
+            search_client=search_client,
+            judge_client=judge_client,
+            detect_fn=detect_fn,
+            background=background,
+        )
+        return result
 
 
 _COORDINATOR_SINGLETON: EvaluationCoordinator | None = None
