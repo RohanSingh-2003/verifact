@@ -433,8 +433,10 @@ def test_openrouter_fallback_model_disabled_for_formal_evaluations():
     have fallback_model_name disabled (''), preventing silent model substitution.
     """
     settings = Settings(
+        _env_file=None,
         llm_mode="live",
         openrouter_api_key="or-test-key",
+        phi_model="microsoft/phi-4",
     )
 
     openrouter_client = get_model_client("openrouter", settings)
