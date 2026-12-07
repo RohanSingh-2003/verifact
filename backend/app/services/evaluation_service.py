@@ -2,13 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-
-
 import csv
-
 import io
-
 import json
+import re
 
 
 
@@ -40,6 +37,82 @@ from app.schemas.evaluation import (
 
 
 
+
+
+async def refresh_evaluation_key_pools(provider: str | None = None) -> dict[str, int]:
+    """Safely refresh quota-exhausted keys across shared provider key pools for new evaluations.
+
+    Preserves permanently REVOKED credentials and active burst cooldowns.
+    """
+    from app.llm.key_pool import refresh_shared_key_pools
+
+    return await refresh_shared_key_pools(provider)
+
+
+_REDACT_PATTERNS = [
+    (re.compile(r"(?:gsk|sk|tvly|live|test)[_-][A-Za-z0-9_\-]{16,}", re.IGNORECASE), "[REDACTED_API_KEY]"),
+    (re.compile(r"AIza[0-9A-Za-z-_]{35}"), "[REDACTED_API_KEY]"),
+    (re.compile(r"Bearer\s+[A-Za-z0-9_\-\.]{16,}", re.IGNORECASE), "Bearer [REDACTED_TOKEN]"),
+    (re.compile(r"[A-Za-z]:\\[^\s:;,]+\b"), "[REDACTED_PATH]"),
+    (re.compile(r"(?:/home|/Users|/var|/tmp)/[^\s:;,]+\b"), "[REDACTED_PATH]"),
+]
+
+
+def sanitize_evaluation_error(error_message: str | None) -> str | None:
+    """Sanitize evaluation error messages to prevent leakage of credentials, tracebacks, or system paths."""
+    if not error_message:
+        return None
+    msg = str(error_message).strip()
+    if not msg:
+        return None
+
+    if "Traceback (most recent call last):" in msg:
+        lines = msg.splitlines()
+        last_line = ""
+        for line in reversed(lines):
+            line_str = line.strip()
+            if line_str and not line_str.startswith("File "):
+                last_line = line_str
+                break
+        msg = f"Internal execution error: {last_line}" if last_line else "Internal execution error occurred."
+
+    for pattern, replacement in _REDACT_PATTERNS:
+        msg = pattern.sub(replacement, msg)
+
+    return msg
+
+
+def pause_evaluation(db: Session, evaluation_id: str) -> EvaluationRun:
+    """Signal an evaluation run to pause gracefully at the next question boundary."""
+    from app.evaluation.coordinator import get_coordinator
+
+    return get_coordinator().request_pause(db, evaluation_id)
+
+
+async def resume_evaluation(
+    *,
+    db: Session,
+    evaluation_id: str,
+    llm: Any,
+    settings: Any,
+    search_client: Any | None = None,
+    judge_client: Any | None = None,
+    detect_fn: Any | None = None,
+    background: bool = False,
+) -> Any:
+    """Resume a paused or quota_exhausted evaluation via the EvaluationCoordinator."""
+    from app.evaluation.coordinator import get_coordinator
+
+    return await get_coordinator().resume_evaluation(
+        db=db,
+        run_id=evaluation_id,
+        llm=llm,
+        settings=settings,
+        search_client=search_client,
+        judge_client=judge_client,
+        detect_fn=detect_fn,
+        background=background,
+    )
 
 
 def get_evaluation(db: Session, evaluation_id: str) -> EvaluationRun | None:
@@ -131,6 +204,8 @@ def to_summary(run: EvaluationRun) -> EvaluationSummary:
         f1=primary.f1 if primary else None,
 
         accuracy=primary.accuracy if primary else None,
+
+        error_message=sanitize_evaluation_error(run.error_message),
 
     )
 
@@ -241,6 +316,8 @@ def to_detail(run: EvaluationRun, include_question_results: bool = True) -> Eval
         category_metrics=[CategoryMetricOut.model_validate(item) for item in category_raw],
 
         component_metrics=component_metrics_data,
+
+        error_message=sanitize_evaluation_error(run.error_message),
 
         results=([
 

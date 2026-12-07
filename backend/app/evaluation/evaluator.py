@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 
 import logging
@@ -12,6 +13,7 @@ from collections.abc import Awaitable, Callable
 
 from typing import Any, Literal
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.config import Settings
@@ -43,11 +45,9 @@ from app.evaluation.metrics import (
 )
 
 from app.evaluation.schemas import DatasetExample
-
-from app.llm.base import LLMClient, LLMError
-
+from app.llm.base import LLMClient, LLMError, LLMQuotaExhaustedError
 from app.llm.instrumented import InstrumentedLLMClient
-
+from app.llm.key_pool import AllKeysUnavailableError
 from app.llm.mock import MockLLMClient
 
 from app.llm.prompts import (
@@ -160,6 +160,61 @@ def llm_for_evaluation(
 
     )
 
+
+def _parse_classification(val: str | None) -> Classification | None:
+    """Safely parse a classification string into the Classification enum."""
+    if not val:
+        return None
+    val_clean = str(val).strip()
+    try:
+        return Classification(val_clean)
+    except ValueError:
+        pass
+    try:
+        return Classification(val_clean.capitalize())
+    except ValueError:
+        pass
+    for member in Classification:
+        if member.value.lower() == val_clean.lower() or member.name.lower() == val_clean.lower():
+            return member
+    return None
+
+
+def _row_to_scored_dict(r: EvaluationResult) -> dict[str, Any]:
+    """Reconstruct a scored_rows dictionary entry from a persisted EvaluationResult record."""
+    actual_enum = None
+    if r.actual_label and str(r.actual_label).strip().lower() not in {
+        "needs review",
+        "needs_review",
+        "abstain",
+        "unreviewed",
+        "none",
+    }:
+        actual_enum = _parse_classification(r.actual_label)
+
+    metaqa_pred = _parse_classification(r.metaqa_prediction or r.predicted_label)
+    web_pred = _parse_classification(r.web_evidence_prediction)
+    multi_pred = _parse_classification(r.multi_model_prediction)
+    combined_pred = _parse_classification(r.combined_prediction)
+
+    return {
+        "actual": actual_enum,
+        "score": r.metaqa_score if r.metaqa_score is not None else r.hallucination_score,
+        "predicted": metaqa_pred,
+        "category": r.category,
+        "outcome": r.metaqa_outcome or r.outcome,
+        "web_score": r.web_evidence_score,
+        "web_pred": web_pred,
+        "web_outcome": r.web_evidence_outcome,
+        "multi_pred": multi_pred,
+        "multi_outcome": r.multi_model_outcome,
+        "combined_pred": combined_pred,
+        "combined_outcome": r.combined_outcome,
+        "ground_truth_source": r.ground_truth_source,
+        "judge_verdict": None,
+    }
+
+
 async def run_evaluation(
 
     *,
@@ -203,51 +258,146 @@ async def run_evaluation(
 
     judge_client: Any | None = None,
 
+    is_resume: bool = False,
+
+    existing_run_id: str | None = None,
+
+    pause_requested: Callable[[], bool] | None = None,
+
+    worker_id: str | None = None,
+
 ) -> EvaluationRun:
 
     """Run an automated benchmark evaluation measuring all components against the same generated answer."""
 
-    if dataset.strip().lower() in {"pilot", "pilot.json"}:
+    existing_run: EvaluationRun | None = None
+    stored_config: dict[str, Any] = {}
+    if existing_run_id:
+        is_resume = True
+        existing_run = db.query(EvaluationRun).filter(EvaluationRun.id == existing_run_id).first()
+        if existing_run is None:
+            raise EvaluationConfigError(f"EvaluationRun '{existing_run_id}' not found for resume.")
+        if existing_run.status == "completed":
+            logger.info("Evaluation %s is already completed. Skipping rerun.", existing_run.id)
+            return existing_run
+        if existing_run.config_json:
+            try:
+                stored_config = json.loads(existing_run.config_json)
+            except (json.JSONDecodeError, TypeError, ValueError):
+                stored_config = {}
+
+    effective_dataset = (
+        (existing_run.dataset_name if existing_run and existing_run.dataset_name else None)
+        or stored_config.get("dataset")
+        or dataset
+    )
+
+    if effective_dataset.strip().lower() in {"pilot", "pilot.json"}:
         raise EvaluationConfigError(
             "The legacy 40-question pilot dataset has been permanently removed. "
             "Use the formal benchmark 'hallucination_benchmark_frozen'."
         )
     # Determine effective benchmark mode
-    effective_benchmark_mode = "formal" if "hallucination_benchmark" in dataset.lower() else benchmark_mode
+    effective_benchmark_mode = (
+        stored_config.get("benchmark_mode")
+        or ("formal" if "hallucination_benchmark" in effective_dataset.lower() else benchmark_mode)
+    )
+
+    requested_split = split
+    if requested_split is None and "split" in stored_config:
+        requested_split = stored_config["split"]
 
     # Enforce strict split rules and isolation for formal benchmark evaluation
     if effective_benchmark_mode == "formal":
-        if split is None or not str(split).strip():
+        if requested_split is None or not str(requested_split).strip():
             effective_split = "test"  # Formal evaluation defaults to the frozen test split
-        elif str(split).strip().lower() in {"all", "combined"}:
+        elif str(requested_split).strip().lower() in {"all", "combined"}:
             raise EvaluationConfigError(
                 "Formal benchmark evaluation requires strict split isolation ('dev' or 'test'). "
                 "split='all' is disallowed to prevent test-set threshold contamination."
             )
-        elif str(split).strip().lower() not in {"dev", "test"}:
+        elif str(requested_split).strip().lower() not in {"dev", "test"}:
             raise EvaluationConfigError(
-                f"Invalid split '{split}' for formal benchmark. Must be 'dev' or 'test'."
+                f"Invalid split '{requested_split}' for formal benchmark. Must be 'dev' or 'test'."
             )
         else:
-            effective_split = str(split).strip().lower()
+            effective_split = str(requested_split).strip().lower()
     else:
-        effective_split = split
+        effective_split = requested_split
 
-    bundle = load_dataset(dataset, split=effective_split)
+    bundle = load_dataset(effective_dataset, split=effective_split)
 
     if not bundle.examples:
 
         raise EvaluationConfigError("Dataset cannot be empty.")
 
-    chosen_threshold = settings.threshold if threshold is None else threshold
+    # Refresh quota-exhausted keys across shared key pools for genuinely new evaluations.
+    # REVOKED credential failures and active rate-limit burst cooldowns are strictly preserved.
+    if not is_resume:
+        from app.llm.key_pool import refresh_shared_key_pools
 
-    limit = max_questions or settings.max_questions
+        await refresh_shared_key_pools()
+
+    if existing_run and existing_run.threshold is not None and threshold is None:
+        chosen_threshold = existing_run.threshold
+    elif "threshold" in stored_config and threshold is None:
+        chosen_threshold = float(stored_config["threshold"])
+    else:
+        chosen_threshold = settings.threshold if threshold is None else threshold
+
+    if max_questions is not None:
+        limit = max_questions
+    elif "max_questions" in stored_config and stored_config["max_questions"] is not None:
+        limit = int(stored_config["max_questions"])
+    else:
+        limit = settings.max_questions
 
     examples = bundle.examples[:limit]
 
-    generator = generator_model or getattr(settings, "generator_model", "gemma4:26b")
+    if existing_run:
+        if existing_run.dataset_name and existing_run.dataset_name != bundle.name:
+            raise EvaluationConfigError(
+                f"Dataset mismatch on resume: run was started with dataset '{existing_run.dataset_name}', "
+                f"but loaded dataset is '{bundle.name}'."
+            )
+        if "split" in stored_config and stored_config["split"] != effective_split:
+            raise EvaluationConfigError(
+                f"Split mismatch on resume: run was started with split '{stored_config['split']}', "
+                f"but resuming with '{effective_split}'."
+            )
+        if existing_run.total_examples and len(examples) != existing_run.total_examples:
+            raise EvaluationConfigError(
+                f"Dataset length mismatch on resume: run expected {existing_run.total_examples} examples, "
+                f"but dataset provides {len(examples)}."
+            )
 
-    verifier = verifier_model or getattr(settings, "verifier_model", "gemma4:26b")
+    if existing_run and existing_run.synonym_count is not None:
+        synonym_count = existing_run.synonym_count
+    elif "synonym_count" in stored_config:
+        synonym_count = int(stored_config["synonym_count"])
+    else:
+        synonym_count = settings.synonym_count
+
+    if existing_run and existing_run.antonym_count is not None:
+        antonym_count = existing_run.antonym_count
+    elif "antonym_count" in stored_config:
+        antonym_count = int(stored_config["antonym_count"])
+    else:
+        antonym_count = settings.antonym_count
+
+    if existing_run and existing_run.generator_model and generator_model is None:
+        generator = existing_run.generator_model
+    elif "generator_model" in stored_config and generator_model is None:
+        generator = stored_config["generator_model"]
+    else:
+        generator = generator_model or getattr(settings, "generator_model", "gemma4:26b")
+
+    if existing_run and existing_run.verifier_model and verifier_model is None:
+        verifier = existing_run.verifier_model
+    elif "verifier_model" in stored_config and verifier_model is None:
+        verifier = stored_config["verifier_model"]
+    else:
+        verifier = verifier_model or getattr(settings, "verifier_model", "gemma4:26b")
 
     # Determine component enablement:
 
@@ -255,9 +405,19 @@ async def run_evaluation(
 
     # In standard evaluation (detect_fn is None), default both to True.
 
-    run_web = evaluate_web_evidence if evaluate_web_evidence is not None else (detect_fn is None)
+    if evaluate_web_evidence is not None:
+        run_web = evaluate_web_evidence
+    elif "evaluate_web_evidence" in stored_config:
+        run_web = bool(stored_config["evaluate_web_evidence"])
+    else:
+        run_web = (detect_fn is None)
 
-    run_multi = evaluate_multi_model if evaluate_multi_model is not None else (detect_fn is None)
+    if evaluate_multi_model is not None:
+        run_multi = evaluate_multi_model
+    elif "evaluate_multi_model" in stored_config:
+        run_multi = bool(stored_config["evaluate_multi_model"])
+    else:
+        run_multi = (detect_fn is None)
 
     if settings.llm_mode == "live":
 
@@ -279,7 +439,7 @@ async def run_evaluation(
 
         questions=len(examples),
 
-        mutations=settings.synonym_count + settings.antonym_count,
+        mutations=synonym_count + antonym_count,
 
         evaluate_web=run_web,
 
@@ -357,9 +517,9 @@ async def run_evaluation(
 
         "verifier_model": verifier,
 
-        "synonym_count": settings.synonym_count,
+        "synonym_count": synonym_count,
 
-        "antonym_count": settings.antonym_count,
+        "antonym_count": antonym_count,
 
         "threshold": chosen_threshold,
 
@@ -370,6 +530,10 @@ async def run_evaluation(
         "evaluate_web_evidence": run_web,
 
         "evaluate_multi_model": run_multi,
+
+        "benchmark_mode": effective_benchmark_mode,
+
+        "split": effective_split,
 
         "estimated_llm_calls": estimate,
 
@@ -407,49 +571,82 @@ async def run_evaluation(
 
     }
 
-    run = EvaluationRun(
+    if existing_run:
+        run = existing_run
+        run.status = "running"
+        run.completed_at = None
+        if worker_id:
+            run.worker_id = worker_id
+            run.worker_lease_at = utcnow()
+        if not run.total_examples:
+            run.total_examples = len(examples)
+        db.flush()
+        db.commit()
+    else:
+        run = EvaluationRun(
+            name=name or f"{bundle.name} @ {chosen_threshold:.2f}",
+            dataset_name=bundle.name,
+            dataset_version=bundle.version,
+            generator_model=generator,
+            verifier_model=verifier,
+            synonym_count=synonym_count,
+            antonym_count=antonym_count,
+            mutation_count=synonym_count + antonym_count,
+            threshold=chosen_threshold,
+            total_examples=len(examples),
+            status="running",
+            llm_mode=settings.llm_mode,
+            config_json=json.dumps(config),
+            worker_id=worker_id,
+            worker_lease_at=utcnow() if worker_id else None,
+        )
+        db.add(run)
+        db.flush()
 
-        name=name or f"{bundle.name} @ {chosen_threshold:.2f}",
-
-        dataset_name=bundle.name,
-
-        dataset_version=bundle.version,
-
-        generator_model=generator,
-
-        verifier_model=verifier,
-
-        synonym_count=settings.synonym_count,
-
-        antonym_count=settings.antonym_count,
-
-        mutation_count=settings.synonym_count + settings.antonym_count,
-
-        threshold=chosen_threshold,
-
-        total_examples=len(examples),
-
-        status="running",
-
-        llm_mode=settings.llm_mode,
-
-        config_json=json.dumps(config),
-
+    existing_results = (
+        db.query(EvaluationResult)
+        .filter(EvaluationResult.evaluation_run_id == run.id)
+        .order_by(EvaluationResult.position)
+        .all()
     )
 
-    db.add(run)
+    completed_positions: dict[int, str] = {}
+    scored_rows_by_position: dict[int, dict[str, Any]] = {}
 
+    for res in existing_results:
+        if res.position is None or res.position < 0 or res.position >= len(examples):
+            raise EvaluationConfigError(
+                f"Persisted result has invalid position {res.position} (dataset length {len(examples)}) "
+                f"for evaluation {run.id}."
+            )
+        if res.position in completed_positions:
+            raise EvaluationConfigError(
+                f"Duplicate persisted result position {res.position} detected for evaluation {run.id}."
+            )
+        expected_ex = examples[res.position]
+        if res.question_id != expected_ex.id:
+            raise EvaluationConfigError(
+                f"Question identity mismatch at position {res.position} for evaluation {run.id}: "
+                f"database record has question_id='{res.question_id}', but dataset requires '{expected_ex.id}'."
+            )
+        completed_positions[res.position] = res.question_id
+        scored_rows_by_position[res.position] = _row_to_scored_dict(res)
+
+    run.completed_examples = len(completed_positions)
     db.flush()
+    db.commit()
 
     logger.info(
 
-        "evaluation started id=%s dataset=%s examples=%s web=%s multi=%s llm_mode=%s",
+        "evaluation started id=%s dataset=%s examples=%s (completed=%d) web=%s multi=%s llm_mode=%s",
 
         run.id,
 
         bundle.name,
 
         len(examples),
+
+        len(completed_positions),
 
         run_web,
 
@@ -473,26 +670,86 @@ async def run_evaluation(
 
             verifier_model=verifier,
 
+            synonym_count=synonym_count,
+
+            antonym_count=antonym_count,
+
         )
 
     detect = detect_fn or _detect
-
-    scored_rows: list[dict[str, Any]] = []
 
     try:
 
         for index, example in enumerate(examples):
 
+            if pause_requested is not None and pause_requested():
+                logger.info(
+                    "evaluation paused by request before question index=%d (id=%s)",
+                    index,
+                    run.id,
+                )
+                run.status = "paused"
+                run.completed_examples = len(completed_positions)
+                if run.worker_id:
+                    run.worker_lease_at = utcnow()
+                db.flush()
+                db.commit()
+                break
+
+            if index in completed_positions:
+                if completed_positions[index] == example.id:
+                    logger.info(
+                        "Skipping completed question id=%s position=%d (evaluation_id=%s)",
+                        example.id,
+                        index,
+                        run.id,
+                    )
+                    continue
+                else:
+                    raise EvaluationConfigError(
+                        f"Inconsistent question identity at position {index}: "
+                        f"persisted record has '{completed_positions[index]}', but current dataset has '{example.id}'."
+                    )
+
             start_example_time = time.perf_counter()
 
             try:
-
                 detection = await detect(example)
-
-            except (LLMError, ValueError):
-
+            except (LLMQuotaExhaustedError, AllKeysUnavailableError) as exc:
+                logger.error(
+                    "evaluation aborted: provider quota/keys exhausted at question %s (index %d/%d): %s",
+                    example.id,
+                    index + 1,
+                    len(examples),
+                    exc,
+                )
+                run.status = "quota_exhausted"
+                run.completed_examples = len(completed_positions)
+                run.completed_at = utcnow()
+                if run.worker_id:
+                    run.worker_lease_at = utcnow()
+                db.flush()
+                db.commit()
+                raise
+            except (LLMError, ValueError) as exc:
+                exc_str = str(exc).lower()
+                if "permanently exhausted" in exc_str or "quota limit reached" in exc_str or "all configured api" in exc_str:
+                    logger.error(
+                        "evaluation aborted: provider exhaustion detected at question %s (index %d/%d): %s",
+                        example.id,
+                        index + 1,
+                        len(examples),
+                        exc,
+                    )
+                    run.status = "quota_exhausted"
+                    run.completed_examples = len(completed_positions)
+                    run.completed_at = utcnow()
+                    if run.worker_id:
+                        run.worker_lease_at = utcnow()
+                    db.flush()
+                    db.commit()
+                    raise
                 logger.exception("evaluation example failed question_id=%s", example.id)
-
                 continue
 
             generated_text = detection.base_answer.text
@@ -1103,49 +1360,175 @@ async def run_evaluation(
 
             )
 
-            run.results.append(row)
-
-            scored_rows.append(
-
-                {
-
-                    "actual": actual_label,
-
-                    "score": metaqa_score,
-
-                    "predicted": metaqa_pred,
-
-                    "category": example.category,
-
-                    "outcome": metaqa_outcome,
-
-                    "web_score": web_score,
-
-                    "web_pred": web_pred,
-
-                    "web_outcome": web_outcome,
-
-                    "multi_pred": multi_pred,
-
-                    "multi_outcome": multi_outcome,
-
-                    "combined_pred": combined_pred,
-
-                    "combined_outcome": combined_outcome,
-
-                    "ground_truth_source": decision.source.value,
-
-                    "judge_verdict": judge_verdict,
-
-                }
-
+            # Idempotency check before adding result row
+            existing_for_q = (
+                db.query(EvaluationResult)
+                .filter(
+                    EvaluationResult.evaluation_run_id == run.id,
+                    (EvaluationResult.position == index) | (EvaluationResult.question_id == example.id),
+                )
+                .first()
             )
+            if existing_for_q is not None:
+                if existing_for_q.position == index and existing_for_q.question_id == example.id:
+                    logger.warning(
+                        "Duplicate result detected for question %s at position %d; using existing record",
+                        example.id,
+                        index,
+                    )
+                    completed_positions[index] = example.id
+                    scored_rows_by_position[index] = _row_to_scored_dict(existing_for_q)
+                    run.completed_examples = len(completed_positions)
+                    continue
+                else:
+                    raise EvaluationConfigError(
+                        f"Conflicting persisted result for question {example.id} at position {index}: "
+                        f"existing has position={existing_for_q.position}, question_id='{existing_for_q.question_id}'."
+                    )
 
-            db.flush()
-
-            if settings.llm_mode == "live":
-
+            try:
+                run.results.append(row)
+                db.flush()
                 db.commit()
+            except Exception as persist_exc:
+                db.rollback()
+                logger.error(
+                    "Failed to persist evaluation result for question %s at position %d: %s",
+                    example.id,
+                    index,
+                    persist_exc,
+                )
+                raise
+
+            # ONLY after successful database persistence and commit, advance in-memory tracking
+            completed_positions[index] = example.id
+            scored_rows_by_position[index] = {
+                "actual": actual_label,
+                "score": metaqa_score,
+                "predicted": metaqa_pred,
+                "category": example.category,
+                "outcome": metaqa_outcome,
+                "web_score": web_score,
+                "web_pred": web_pred,
+                "web_outcome": web_outcome,
+                "multi_pred": multi_pred,
+                "multi_outcome": multi_outcome,
+                "combined_pred": combined_pred,
+                "combined_outcome": combined_outcome,
+                "ground_truth_source": decision.source.value,
+                "judge_verdict": judge_verdict,
+            }
+            run.completed_examples = len(completed_positions)
+            if run.worker_id:
+                run.worker_lease_at = utcnow()
+
+            try:
+                db.flush()
+                db.commit()
+            except Exception as update_exc:
+                db.rollback()
+                logger.error(
+                    "Failed to commit run progress update for question %s at position %d: %s",
+                    example.id,
+                    index,
+                    update_exc,
+                )
+                raise
+
+            if pause_requested is not None and pause_requested():
+                logger.info(
+                    "evaluation paused by request after question index=%d (id=%s)",
+                    index,
+                    run.id,
+                )
+                run.status = "paused"
+                run.completed_examples = len(completed_positions)
+                if run.worker_id:
+                    run.worker_lease_at = utcnow()
+                db.flush()
+                db.commit()
+                break
+
+        if run.status == "paused":
+            logger.info(
+                "evaluation paused with %d/%d completed (id=%s)",
+                len(completed_positions),
+                len(examples),
+                run.id,
+            )
+            return run
+
+        # Exact Full-Dataset Metric Validation
+        expected_positions = set(range(len(examples)))
+        actual_positions = set(scored_rows_by_position.keys())
+
+        if actual_positions != expected_positions:
+            missing_positions = sorted(expected_positions - actual_positions)
+            unexpected_positions = sorted(actual_positions - expected_positions)
+            logger.warning(
+                "Evaluation incomplete or position mismatch (id=%s): %d completed of %d expected. "
+                "Missing positions: %s; Unexpected positions: %s",
+                run.id,
+                len(actual_positions),
+                len(examples),
+                missing_positions[:10],
+                unexpected_positions[:10],
+            )
+            if run.status != "quota_exhausted":
+                run.status = "failed"
+            if run.worker_id:
+                run.worker_lease_at = utcnow()
+            run.completed_examples = len(actual_positions)
+            run.completed_at = utcnow()
+            try:
+                db.flush()
+                db.commit()
+            except SQLAlchemyError:
+                db.rollback()
+            return run
+
+        # Verify each position maps to its expected question ID
+        for pos_idx, expected_ex in enumerate(examples):
+            if completed_positions.get(pos_idx) != expected_ex.id:
+                logger.error(
+                    "Position-question mapping corrupted at pos %d: expected '%s', got '%s'",
+                    pos_idx,
+                    expected_ex.id,
+                    completed_positions.get(pos_idx),
+                )
+                run.status = "failed"
+                run.completed_at = utcnow()
+                try:
+                    db.flush()
+                    db.commit()
+                except SQLAlchemyError:
+                    db.rollback()
+                return run
+
+        scored_rows = [
+            scored_rows_by_position[i]
+            for i in range(len(examples))
+        ]
+
+        if len(scored_rows) != len(examples):
+            logger.error(
+                "Scored rows count (%d) does not match expected examples count (%d)",
+                len(scored_rows),
+                len(examples),
+            )
+            run.status = "failed"
+            run.completed_at = utcnow()
+            try:
+                db.flush()
+                db.commit()
+            except SQLAlchemyError:
+                db.rollback()
+            return run
+
+        if existing_run_id and run.metrics:
+            for m in list(run.metrics):
+                db.delete(m)
+            db.flush()
 
         # ── Independent Metrics Computation for All Components ───────────────
 
@@ -1463,7 +1846,7 @@ async def run_evaluation(
         )
 
         db.flush()
-
+        db.commit()
         db.refresh(run)
 
         logger.info(
@@ -1484,16 +1867,40 @@ async def run_evaluation(
 
         return run
 
+    except asyncio.CancelledError:
+        logger.warning("evaluation cancelled by task runtime (id=%s)", run.id)
+        try:
+            db.rollback()
+            if run.status not in ("quota_exhausted", "paused"):
+                run.status = "paused"
+                run.error_message = (
+                    f"Evaluation interrupted by backend shutdown. "
+                    f"Preserved {len(completed_positions)} completed questions. Ready to resume."
+                )
+            run.completed_examples = len(completed_positions)
+            if run.worker_id:
+                run.worker_lease_at = utcnow()
+            db.flush()
+            db.commit()
+        except SQLAlchemyError as cancel_exc:
+            logger.warning("Could not persist cancellation paused status to evaluation run %s: %s", run.id, cancel_exc)
+            db.rollback()
+        raise
     except Exception:
-
-        run.status = "failed"
-
-        run.completed_at = utcnow()
-
-        db.flush()
-
+        try:
+            db.rollback()
+            persisted_run = db.get(EvaluationRun, run.id)
+            if persisted_run is not None:
+                if persisted_run.status not in ("quota_exhausted", "paused"):
+                    persisted_run.status = "failed"
+                persisted_run.completed_examples = len(completed_positions)
+                persisted_run.completed_at = utcnow()
+                db.flush()
+                db.commit()
+        except SQLAlchemyError as cleanup_exc:
+            logger.warning("Could not persist failure status to evaluation run %s: %s", run.id, cleanup_exc)
+            db.rollback()
         logger.exception("evaluation failed id=%s", run.id)
-
         raise
 
 def _metric_row(
