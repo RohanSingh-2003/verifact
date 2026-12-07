@@ -34,6 +34,10 @@ class LLMUnavailableError(LLMError):
     """Raised when the provider is temporarily unavailable (e.g. HTTP 503 / high demand)."""
 
 
+class LLMQuotaExhaustedError(LLMError):
+    """Raised when all configured API keys or credits for a provider are permanently exhausted."""
+
+
 class LLMClient(ABC):
     """Provider-agnostic language model client used by MetaQA."""
 

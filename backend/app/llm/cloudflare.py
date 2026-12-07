@@ -11,12 +11,14 @@ from app.llm.base import (
     LLMEmptyResponseError,
     LLMError,
     LLMMalformedResponseError,
+    LLMQuotaExhaustedError,
     LLMRateLimitError,
     LLMTimeoutError,
 )
 from app.llm.client import parse_json_object
+from app.llm.key_pool import AllKeysUnavailableError, ProviderKeyPool
 from app.llm.prompts import ANSWER_SYSTEM, ANSWER_USER
-from app.llm.providers import ModelClient
+from app.llm.providers import ModelClient, is_explicit_credential_rejection
 
 logger = logging.getLogger("verifact.llm.cloudflare")
 
@@ -27,24 +29,56 @@ class CloudflareClient(ModelClient):
     def __init__(
         self,
         *,
-        api_token: str,
-        account_id: str,
+        api_token: str = "",
+        account_id: str = "",
+        credentials: list[tuple[str, dict[str, Any]]] | None = None,
+        key_pool: ProviderKeyPool | None = None,
         model_name: str = "@cf/zai-org/glm-4.7-flash",
         base_url: str = "https://api.cloudflare.com/client/v4",
         timeout_seconds: float = 60.0,
         max_retries: int = 2,
     ) -> None:
-        self._api_token = (api_token or "").strip()
-        self.account_id = (account_id or "").strip()
+        self._raw_api_token = (api_token or "").strip()
+        self._account_id = (account_id or "").strip()
         self.model_name = (model_name or "@cf/zai-org/glm-4.7-flash").strip()
         self.base_url = (base_url or "https://api.cloudflare.com/client/v4").strip().rstrip("/")
         self.provider_name = "Cloudflare Workers AI"
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
+
+        if key_pool is not None:
+            self._key_pool = key_pool
+        elif credentials is not None and len(credentials) > 0:
+            self._key_pool = ProviderKeyPool(provider="Cloudflare", keys=credentials)
+        elif self._raw_api_token and self._account_id and not self._raw_api_token.startswith("replace-with-") and not self._account_id.startswith("replace-with-"):
+            self._key_pool = ProviderKeyPool(
+                provider="Cloudflare",
+                keys=[(self._raw_api_token, {"account_id": self._account_id})],
+            )
+        else:
+            self._key_pool = None
+
         self._client = httpx.AsyncClient(
             timeout=self.timeout_seconds,
             limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
         )
+
+    @property
+    def key_pool(self) -> ProviderKeyPool | None:
+        return self._key_pool
+
+    @property
+    def account_id(self) -> str:
+        if self._key_pool and self._key_pool.total_keys > 0:
+            slot = self._key_pool.get_slots()[0]
+            return str(slot.extra.get("account_id") or self._account_id)
+        return self._account_id
+
+    @property
+    def _api_token(self) -> str:
+        if self._key_pool and self._key_pool.total_keys > 0:
+            return self._key_pool.get_slots()[0].key
+        return self._raw_api_token
 
     async def aclose(self) -> None:
         await self._client.aclose()
@@ -52,12 +86,16 @@ class CloudflareClient(ModelClient):
     @property
     def endpoint_url(self) -> str:
         """Construct the REST API endpoint for the Cloudflare Workers AI model."""
+        return self._endpoint_url_for_account(self.account_id)
+
+    def _endpoint_url_for_account(self, account_id: str) -> str:
+        """Construct endpoint URL for a specific Cloudflare account ID."""
         clean_model = self.model_name.lstrip("/")
         if "/accounts/" in self.base_url:
             if self.base_url.endswith("/ai/run"):
                 return f"{self.base_url}/{clean_model}"
             return f"{self.base_url}/ai/run/{clean_model}"
-        return f"{self.base_url}/accounts/{self.account_id}/ai/run/{clean_model}"
+        return f"{self.base_url}/accounts/{account_id}/ai/run/{clean_model}"
 
     async def generate_answer(
         self,
@@ -121,10 +159,12 @@ class CloudflareClient(ModelClient):
         max_tokens: int | None,
         temperature: float,
     ) -> str:
-        if not self._api_token or self._api_token.startswith("replace-with-"):
-            raise LLMError("Cloudflare Workers AI API token is not configured.")
-        if not self.account_id or self.account_id.startswith("replace-with-"):
-            raise LLMError("Cloudflare Workers AI Account ID is not configured.")
+        if self._key_pool is None or self._key_pool.total_keys == 0:
+            if not self._raw_api_token or self._raw_api_token.startswith("replace-with-"):
+                raise LLMError("Cloudflare Workers AI API token is not configured.")
+            if not self._account_id or self._account_id.startswith("replace-with-"):
+                raise LLMError("Cloudflare Workers AI Account ID is not configured.")
+            raise LLMError("Cloudflare Workers AI is not configured.")
 
         payload: dict[str, Any] = {
             "messages": [
@@ -142,15 +182,36 @@ class CloudflareClient(ModelClient):
         if temperature is not None:
             payload["temperature"] = temperature
 
-        headers = {
-            "Authorization": f"Bearer {self._api_token}",
-            "Content-Type": "application/json",
-        }
-
-        url = self.endpoint_url
+        max_attempts = max(self.max_retries + 1, self._key_pool.total_keys * (self.max_retries + 1))
         last_error: Exception | None = None
+        slot_consecutive_5xx: dict[int, int] = {}
+        per_key_5xx_limit = max(1, self.max_retries)
 
-        for attempt in range(self.max_retries + 1):
+        for attempt in range(max_attempts):
+            try:
+                slot = await self._key_pool.acquire_key()
+            except AllKeysUnavailableError as exc:
+                if exc.has_active_cooldowns:
+                    raise LLMRateLimitError(
+                        f"{self.provider_name} all configured API tokens are cooling down: {exc}"
+                    ) from exc
+                raise LLMQuotaExhaustedError(
+                    f"{self.provider_name} all configured API tokens are exhausted: {exc}"
+                ) from exc
+
+            token = slot.key
+            account_id = str(slot.extra.get("account_id") or self.account_id)
+            if not token or token.startswith("replace-with-"):
+                raise LLMError("Cloudflare Workers AI API token is not configured.")
+            if not account_id or account_id.startswith("replace-with-"):
+                raise LLMError("Cloudflare Workers AI Account ID is not configured.")
+
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            }
+            url = self._endpoint_url_for_account(account_id)
+
             try:
                 response = await self._client.post(
                     url,
@@ -158,26 +219,141 @@ class CloudflareClient(ModelClient):
                     json=payload,
                 )
                 if response.status_code == 429:
+                    body_text = response.text.lower()
+                    is_quota = (
+                        "quota exceeded" in body_text
+                        or "insufficient_quota" in body_text
+                        or "daily limit" in body_text
+                        or "out of credits" in body_text
+                    )
+                    if is_quota:
+                        await self._key_pool.report_quota_exhausted(
+                            slot, reason="Daily quota limit reached"
+                        )
+                    else:
+                        retry_after_hdr = response.headers.get("retry-after")
+                        retry_after = (
+                            int(retry_after_hdr)
+                            if retry_after_hdr and retry_after_hdr.isdigit()
+                            else None
+                        )
+                        await self._key_pool.report_rate_limit(
+                            slot, retry_after=retry_after, reason="HTTP 429 rate limit"
+                        )
+
                     last_error = LLMRateLimitError(
                         f"{self.provider_name} rate-limited the request (HTTP 429)."
                     )
                     logger.warning(
-                        "%s rate limit (attempt %s/%s)",
+                        "%s rate limit (slot %d, attempt %s/%s)",
                         self.provider_name,
+                        slot.slot_index,
                         attempt + 1,
-                        self.max_retries + 1,
+                        max_attempts,
                     )
-                    if attempt >= self.max_retries:
+                    if self._key_pool.active_count > 0:
+                        logger.info(
+                            "[%s] Slot %d rate limited; rotating to next available token in pool.",
+                            self.provider_name,
+                            slot.slot_index,
+                        )
+                        continue
+
+                    if attempt >= max_attempts - 1:
                         raise last_error
-                    await asyncio.sleep(min(2**attempt, 15))
+                    wait_time = min(2**attempt, 15)
+                    await asyncio.sleep(wait_time)
+                    await self._key_pool.reactivate_slot(slot)
                     continue
+
+                if response.status_code == 402:
+                    await self._key_pool.report_quota_exhausted(
+                        slot, reason="HTTP 402 Payment Required", is_credential_failure=False
+                    )
+                    last_error = LLMQuotaExhaustedError(f"{self.provider_name} returned HTTP 402 Payment Required.")
+                    if self._key_pool.active_count > 0:
+                        logger.info(
+                            "[%s] Slot %d quota exhausted; rotating to next available token in pool.",
+                            self.provider_name,
+                            slot.slot_index,
+                        )
+                        continue
+                    raise last_error
+
+                if response.status_code == 401:
+                    await self._key_pool.report_quota_exhausted(
+                        slot, reason="HTTP 401 credentials rejected", is_credential_failure=True
+                    )
+                    last_error = LLMError(f"{self.provider_name} returned HTTP 401 Unauthorized.")
+                    if self._key_pool.active_count > 0:
+                        logger.info(
+                            "[%s] Slot %d credentials rejected (401); rotating to next available token in pool.",
+                            self.provider_name,
+                            slot.slot_index,
+                        )
+                        continue
+                    raise last_error
+
+                if response.status_code == 403:
+                    body_text = response.text
+                    is_cred_fail = is_explicit_credential_rejection(403, body_text)
+                    if is_cred_fail:
+                        await self._key_pool.report_quota_exhausted(
+                            slot, reason="HTTP 403 credentials rejected", is_credential_failure=True
+                        )
+                        logger.warning(
+                            "[%s] Slot %d credentials revoked/rejected (403).",
+                            self.provider_name,
+                            slot.slot_index,
+                        )
+                    else:
+                        await self._key_pool.report_rate_limit(
+                            slot, retry_after=10.0, reason="Cloudflare HTTP 403 model/policy restriction"
+                        )
+                        logger.warning(
+                            "[%s] Slot %d HTTP 403 forbidden (model permission or policy restriction): %s",
+                            self.provider_name,
+                            slot.slot_index,
+                            body_text[:200],
+                        )
+                    last_error = LLMError(f"{self.provider_name} returned HTTP 403: {body_text[:200]}")
+                    if self._key_pool.active_count > 0:
+                        logger.info(
+                            "[%s] Rotating to next available token after HTTP 403.",
+                            self.provider_name,
+                        )
+                        continue
+                    raise last_error
 
                 if response.status_code >= 500:
                     last_error = LLMError(f"{self.provider_name} returned HTTP {response.status_code}.")
-                    logger.error("%s server error HTTP %s", self.provider_name, response.status_code)
-                    if attempt >= self.max_retries:
+                    slot_consecutive_5xx[slot.slot_index] = slot_consecutive_5xx.get(slot.slot_index, 0) + 1
+                    logger.error(
+                        "%s server error HTTP %s on slot %d (slot attempt %d/%d, total attempt %d/%d)",
+                        self.provider_name,
+                        response.status_code,
+                        slot.slot_index,
+                        slot_consecutive_5xx[slot.slot_index],
+                        per_key_5xx_limit,
+                        attempt + 1,
+                        max_attempts,
+                    )
+                    if slot_consecutive_5xx[slot.slot_index] >= per_key_5xx_limit and self._key_pool.total_keys > 1:
+                        await self._key_pool.report_rate_limit(
+                            slot, retry_after=10.0, reason=f"Cloudflare HTTP {response.status_code} repeated server error"
+                        )
+                        if self._key_pool.active_count > 0:
+                            logger.info(
+                                "[%s] Slot %d hit per-key retry limit on 5xx; rotating to next available token.",
+                                self.provider_name,
+                                slot.slot_index,
+                            )
+                            continue
+                    if attempt >= max_attempts - 1:
                         raise last_error
-                    await asyncio.sleep(min(2**attempt, 15))
+                    wait_time = min(2 ** slot_consecutive_5xx[slot.slot_index], 10)
+                    await asyncio.sleep(wait_time)
+                    await self._key_pool.reactivate_slot(slot)
                     continue
 
                 if response.status_code >= 400:
@@ -196,32 +372,33 @@ class CloudflareClient(ModelClient):
                         f"{self.provider_name} returned non-JSON response."
                     ) from exc
 
+                await self._key_pool.report_success(slot)
                 return self._extract_response_text(data)
 
             except httpx.TimeoutException as exc:
                 last_error = LLMTimeoutError(f"{self.provider_name} request timed out.")
-                if attempt >= self.max_retries:
+                if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
-            except LLMRateLimitError:
+            except (LLMRateLimitError, LLMMalformedResponseError, LLMEmptyResponseError):
                 raise
             except LLMError as exc:
                 if "HTTP 4" in str(exc) and "HTTP 429" not in str(exc):
                     raise
                 last_error = exc
-                if attempt >= self.max_retries:
+                if attempt >= max_attempts - 1:
                     raise
                 await asyncio.sleep(min(2**attempt, 15))
             except httpx.ConnectError as exc:
                 last_error = LLMConnectionError(
                     f"Could not connect to {self.provider_name} at {url}."
                 )
-                if attempt >= self.max_retries:
+                if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
             except Exception as exc:
                 last_error = LLMError(f"{self.provider_name} request failed: {exc}")
-                if attempt >= self.max_retries:
+                if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
 

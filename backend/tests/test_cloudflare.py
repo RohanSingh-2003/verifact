@@ -143,6 +143,9 @@ async def test_cloudflare_api_error_handling() -> None:
         with pytest.raises(LLMRateLimitError):
             await client.complete_text(system_prompt="sys", user_prompt="usr")
 
+    if client.key_pool:
+        await client.key_pool.reset_pool()
+
     # 5d. Empty completion
     mock_empty = httpx.Response(
         200,

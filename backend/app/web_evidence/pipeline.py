@@ -37,9 +37,11 @@ def build_web_search_client(settings: Settings) -> WebSearchClient | None:
         return None
     if not settings.tavily_configured:
         return None
+    from app.llm.key_pool import get_shared_key_pool
     from app.web_search.tavily_client import TavilyClient
 
-    return TavilyClient(settings)
+    key_pool = get_shared_key_pool("Tavily", settings.tavily_keys)
+    return TavilyClient(settings, key_pool=key_pool)
 
 
 def _annotate_sources(
