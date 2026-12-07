@@ -419,6 +419,16 @@ async def run_evaluation(
     else:
         run_multi = (detect_fn is None)
 
+    if min_completed_verifiers is not None:
+        effective_min_completed_verifiers = min_completed_verifiers
+    elif "min_completed_verifiers" in stored_config and stored_config["min_completed_verifiers"] is not None:
+        try:
+            effective_min_completed_verifiers = int(stored_config["min_completed_verifiers"])
+        except (TypeError, ValueError):
+            effective_min_completed_verifiers = getattr(settings, "min_completed_verifiers", 2)
+    else:
+        effective_min_completed_verifiers = getattr(settings, "min_completed_verifiers", 2)
+
     if settings.llm_mode == "live":
 
         if not settings.api_key_configured:
@@ -461,14 +471,21 @@ async def run_evaluation(
 
     # Resolve judge client for independent ground truth evaluation
     # Gemini is strictly removed from the formal research evaluation pipeline.
+    if evaluate_judge is not None:
+        requested_evaluate_judge = bool(evaluate_judge)
+    elif "evaluate_judge" in stored_config and stored_config["evaluate_judge"] is not None:
+        requested_evaluate_judge = bool(stored_config["evaluate_judge"])
+    else:
+        requested_evaluate_judge = False
+
     if effective_benchmark_mode == "formal":
         run_judge = False
         effective_judge = None
-        if evaluate_judge:
+        if requested_evaluate_judge:
             logger.info("Gemini judge is disabled in formal benchmark evaluation (human adjudication and gold labels are the sole ground truth).")
     else:
         # In non-formal legacy/debug runs, only run judge if explicitly requested (never automatically enabled)
-        run_judge = bool(evaluate_judge)
+        run_judge = requested_evaluate_judge
         effective_judge = None
         if run_judge:
             from app.evaluation.gemini_judge import GeminiJudgeClient
@@ -530,6 +547,10 @@ async def run_evaluation(
         "evaluate_web_evidence": run_web,
 
         "evaluate_multi_model": run_multi,
+
+        "min_completed_verifiers": effective_min_completed_verifiers,
+
+        "evaluate_judge": run_judge,
 
         "benchmark_mode": effective_benchmark_mode,
 
@@ -940,7 +961,7 @@ async def run_evaluation(
 
                     )
 
-                    quorum = min_completed_verifiers or getattr(settings, "min_completed_verifiers", 2)
+                    quorum = effective_min_completed_verifiers
 
                     multi_summary = build_multi_model_summary(ai_verdicts, min_quorum=quorum)
 
@@ -1649,7 +1670,7 @@ async def run_evaluation(
 
                 "abstained_examples": multi_abstained,
 
-                "required_quorum": min_completed_verifiers or getattr(settings, "min_completed_verifiers", 2),
+                "required_quorum": effective_min_completed_verifiers,
 
                 "status": "enabled" if run_multi else "not_run",
 

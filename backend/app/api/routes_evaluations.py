@@ -51,6 +51,10 @@ router = APIRouter(tags=["evaluations"])
     response_model=EvaluationStatusOut | EvaluationDetail,
     status_code=status.HTTP_202_ACCEPTED,
     responses={
+        status.HTTP_200_OK: {
+            "model": EvaluationDetail,
+            "description": "Synchronous compatibility execution completed (when background=false).",
+        },
         status.HTTP_202_ACCEPTED: {
             "model": EvaluationStatusOut,
             "description": "Background evaluation accepted and started.",

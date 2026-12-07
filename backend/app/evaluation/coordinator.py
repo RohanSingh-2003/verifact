@@ -9,7 +9,7 @@ import os
 from typing import Any
 from uuid import uuid4
 
-from sqlalchemy import or_, update
+from sqlalchemy import exists, or_, select, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -179,6 +179,12 @@ class EvaluationCoordinator:
                     EvaluationRun.worker_id == self._coordinator_id,
                     stale_condition,
                 ),
+                ~exists(
+                    select(EvaluationRun.id).where(
+                        EvaluationRun.status == "running",
+                        EvaluationRun.id != run_id,
+                    )
+                ),
             )
             .values(
                 worker_id=self._coordinator_id,
@@ -196,6 +202,16 @@ class EvaluationCoordinator:
             run = db.query(EvaluationRun).filter(EvaluationRun.id == run_id).first()
             if not run:
                 raise EvaluationCoordinatorError(f"Evaluation '{run_id}' not found.")
+            other_active = (
+                db.query(EvaluationRun)
+                .filter(EvaluationRun.status == "running", EvaluationRun.id != run_id)
+                .first()
+            )
+            if other_active is not None:
+                raise EvaluationConcurrencyError(
+                    f"Another evaluation ('{other_active.id}') is currently running. "
+                    "Pause or wait for it to finish before starting or resuming another."
+                )
             run_lease = _as_utc(run.worker_lease_at)
             if (
                 run.status == "running"
@@ -677,7 +693,14 @@ class EvaluationCoordinator:
             db.commit()
             db.refresh(run)
 
-            run = self.claim_evaluation(db, run.id)
+            try:
+                run = self.claim_evaluation(db, run.id)
+            except EvaluationConcurrencyError:
+                unstarted = db.get(EvaluationRun, run.id)
+                if unstarted is not None and unstarted.status == "pending":
+                    db.delete(unstarted)
+                    db.commit()
+                raise
 
         async def _eval_coro(worker_db: Session, pause_check: Callable[[], bool]) -> EvaluationRun:
             return await run_evaluation(
@@ -785,8 +808,14 @@ class EvaluationCoordinator:
         # Strict state machine transition validation
         self.validate_transition(run.status, "running")
 
-        # Atomically claim worker ownership
-        self.claim_evaluation(db, run_id)
+        # Recover any other orphaned/stale runs before checking active-evaluation conflicts
+        for other in db.query(EvaluationRun).filter(EvaluationRun.status == "running", EvaluationRun.id != run_id).all():
+            if other.worker_id != self._coordinator_id:
+                self.recover_interrupted_evaluations(db)
+                break
+
+        # Atomically claim worker ownership (enforcing single active evaluation)
+        run = self.claim_evaluation(db, run_id)
 
         from app.evaluation.evaluator import run_evaluation
 

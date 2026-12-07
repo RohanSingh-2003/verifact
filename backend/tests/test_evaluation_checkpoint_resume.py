@@ -1307,3 +1307,164 @@ async def test_cancellation_and_subsequent_resume_without_duplicate_results(
         assert [(r.position, r.question_id) for r in results] == [(0, "q_0"), (1, "q_1"), (2, "q_2")]
 
 
+
+
+
+@pytest.mark.asyncio
+async def test_resume_restores_min_completed_verifiers_and_evaluate_judge(
+    mock_dataset: list[DatasetExample], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify min_completed_verifiers and evaluate_judge survive pause/resume in legacy mode, while formal mode still excludes judge."""
+    import json
+    from types import SimpleNamespace
+
+    bundle = DatasetBundle(name="test_dataset", version="1.0", examples=mock_dataset[:2], created_at="2026-01-01")
+    monkeypatch.setattr("app.evaluation.evaluator.load_dataset", lambda *args, **kwargs: bundle)
+
+    session_factory = _in_memory_session_factory()
+    judge_calls: list[str] = []
+
+    class StubJudge:
+        async def evaluate_answer(self, *, question: str, **_kwargs):
+            judge_calls.append(question)
+            return SimpleNamespace(
+                label="Reliable",
+                reasoning="ok",
+                reasoning_summary="ok",
+                supported_claims=[],
+                contradicted_claims=[],
+                unsupported_claims=[],
+                evidence_used=[],
+                confidence=0.9,
+                status="completed",
+                model="stub-judge",
+                latency_ms=1.0,
+                error=None,
+            )
+
+    pause_flag = False
+
+    async def detect_pause_after_0(ex: DatasetExample) -> DetectionResult:
+        nonlocal pause_flag
+        if ex.id == "q_0":
+            pause_flag = True
+        return _make_detection_result(ex.id)
+
+    with session_factory() as db:
+        run = await run_evaluation(
+            llm=MockLLMClient(),
+            db=db,
+            settings=Settings(llm_mode="mock", max_questions=2, min_completed_verifiers=1),
+            dataset="test_dataset",
+            benchmark_mode="legacy",
+            min_completed_verifiers=3,
+            evaluate_judge=True,
+            judge_client=StubJudge(),
+            detect_fn=detect_pause_after_0,
+            pause_requested=lambda: pause_flag,
+            evaluate_web_evidence=False,
+            evaluate_multi_model=False,
+        )
+        run_id = run.id
+        assert run.status == "paused"
+        assert len(judge_calls) == 1
+
+    # Resume with different Settings(min_completed_verifiers=1) and without passing min_completed_verifiers or evaluate_judge
+    async def _detect_async(ex: DatasetExample) -> DetectionResult:
+        return _make_detection_result(ex.id)
+
+    with session_factory() as resume_db:
+        resumed = await run_evaluation(
+            llm=MockLLMClient(),
+            db=resume_db,
+            settings=Settings(llm_mode="mock", max_questions=2, min_completed_verifiers=1),
+            existing_run_id=run_id,
+            judge_client=StubJudge(),
+            detect_fn=_detect_async,
+        )
+        assert resumed.status == "completed"
+        assert len(judge_calls) == 2
+        summary = json.loads(resumed.summary_metrics_json)
+        assert summary["multi_model"]["required_quorum"] == 3
+
+
+@pytest.mark.asyncio
+async def test_resume_handles_legacy_missing_fields_and_formal_judge_exclusion(
+    mock_dataset: list[DatasetExample], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify legacy/corrupt config_json resumes safely and formal mode still excludes Gemini judge."""
+    bundle = DatasetBundle(name="test_dataset", version="1.0", examples=mock_dataset[:1], created_at="2026-01-01")
+    monkeypatch.setattr("app.evaluation.evaluator.load_dataset", lambda *args, **kwargs: bundle)
+
+    session_factory = _in_memory_session_factory()
+
+    async def _detect_async(ex: DatasetExample) -> DetectionResult:
+        return _make_detection_result(ex.id)
+
+    # 1. Corrupt config_json resumes safely with defaults
+    with session_factory() as db:
+        corrupt_run = EvaluationRun(
+            id="run-corrupt-cfg",
+            name="Corrupt Config",
+            dataset_name="test_dataset",
+            dataset_version="1.0",
+            generator_model="gemma4:26b",
+            verifier_model="gemma4:26b",
+            threshold=0.5,
+            total_examples=1,
+            completed_examples=0,
+            status="paused",
+            llm_mode="mock",
+            config_json="{not-valid-json",
+        )
+        db.add(corrupt_run)
+        db.commit()
+
+    with session_factory() as db:
+        resumed = await run_evaluation(
+            llm=MockLLMClient(),
+            db=db,
+            settings=Settings(llm_mode="mock", max_questions=1),
+            existing_run_id="run-corrupt-cfg",
+            detect_fn=_detect_async,
+        )
+        assert resumed.status == "completed"
+
+    # 2. Formal mode ignores evaluate_judge=True in stored_config
+    judge_called = False
+
+    class SpyJudge:
+        async def evaluate_answer(self, *args, **kwargs):
+            nonlocal judge_called
+            judge_called = True
+            raise AssertionError("Judge must never run in formal mode")
+
+    with session_factory() as db:
+        formal_run = EvaluationRun(
+            id="run-formal-no-judge",
+            name="Formal No Judge",
+            dataset_name="test_dataset",
+            dataset_version="1.0",
+            generator_model="gemma4:26b",
+            verifier_model="gemma4:26b",
+            threshold=0.5,
+            total_examples=1,
+            completed_examples=0,
+            status="paused",
+            llm_mode="mock",
+            config_json='{"dataset": "test_dataset", "split": "test", "benchmark_mode": "formal", "evaluate_judge": true}',
+        )
+        db.add(formal_run)
+        db.commit()
+
+    with session_factory() as db:
+        resumed_formal = await run_evaluation(
+            llm=MockLLMClient(),
+            db=db,
+            settings=Settings(llm_mode="mock", max_questions=1),
+            existing_run_id="run-formal-no-judge",
+            judge_client=SpyJudge(),
+            detect_fn=_detect_async,
+        )
+        assert resumed_formal.status == "completed"
+        assert judge_called is False

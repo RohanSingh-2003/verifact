@@ -468,3 +468,167 @@ def test_phase3_restart_recovery_and_graceful_shutdown_via_api(tmp_path, monkeyp
             assert [r.position for r in rows] == [0, 1]
     finally:
         app.dependency_overrides.clear()
+
+
+
+async def test_phase3_genuine_concurrent_start_requests_enforce_single_winner(tmp_path, monkeypatch) -> None:
+    """Submit two truly overlapping POST /api/evaluations/run requests and verify atomic 202 vs 409 with zero orphans."""
+    import asyncio
+    import httpx
+    from app.database.models import EvaluationRun
+
+    session_factory, _coord = _setup_isolated_api(tmp_path, monkeypatch)
+    try:
+        both_arrived = asyncio.Event()
+        arrivals = 0
+
+        async def barrier_refresh(*_args, **_kwargs):
+            nonlocal arrivals
+            arrivals += 1
+            if arrivals >= 2:
+                both_arrived.set()
+            await asyncio.wait_for(both_arrived.wait(), timeout=5.0)
+            return {}
+
+        monkeypatch.setattr("app.services.evaluation_service.refresh_evaluation_key_pools", barrier_refresh)
+
+        async def slow_detect(*args, **kwargs):
+            await asyncio.sleep(0.2)
+            from app.metaqa.detector import BaseAnswer, DetectionResult
+            from app.metaqa.scoring import classify
+
+            return DetectionResult(
+                question=kwargs.get("question", "q"),
+                base_answer=BaseAnswer(text="ans", model="gemma4:26b"),
+                mutations=[],
+                hallucination_score=0.1,
+                threshold=0.5,
+                classification=classify(0.1, 0.5),
+                not_sure_rate=0.0,
+                generator_model="gemma4:26b",
+                verifier_model="gemma4:26b",
+            )
+
+        monkeypatch.setattr("app.evaluation.evaluator.run_detection", slow_detect)
+
+        payload = {
+            "dataset": "hallucination_benchmark_frozen",
+            "max_questions": 2,
+            "evaluate_web_evidence": False,
+            "evaluate_multi_model": False,
+        }
+
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app),
+            base_url="http://testserver",
+        ) as async_client:
+            resp1, resp2 = await asyncio.gather(
+                async_client.post("/api/evaluations/run", json=payload),
+                async_client.post("/api/evaluations/run", json=payload),
+            )
+
+        statuses = sorted([resp1.status_code, resp2.status_code])
+        assert statuses == [202, 409], f"Expected [202, 409], got {[resp1.status_code, resp2.status_code]}"
+
+        winner_resp = resp1 if resp1.status_code == 202 else resp2
+        winner_id = winner_resp.json()["evaluation_id"]
+
+        with session_factory() as check_db:
+            all_runs = check_db.query(EvaluationRun).all()
+            assert len(all_runs) == 1, f"Expected 1 EvaluationRun (no orphaned pending rows), found {len(all_runs)}"
+            assert all_runs[0].id == winner_id
+            assert all_runs[0].status == "running"
+            assert all_runs[0].worker_id is not None
+            assert all_runs[0].worker_lease_at is not None
+
+        await _coord.shutdown(timeout_seconds=5.0)
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_phase3_direct_lifespan_graceful_shutdown_preserves_checkpoint(tmp_path, monkeypatch) -> None:
+    """Exercise FastAPI lifespan shutdown mid-run and verify cancelled worker persists paused state & releases lease."""
+    import asyncio
+    import threading
+    from app.database.models import EvaluationResult, EvaluationRun
+
+    session_factory, _coord = _setup_isolated_api(tmp_path, monkeypatch)
+    try:
+        q1_entered = threading.Event()
+        q1_finished = False
+        call_num = 0
+
+        async def controlled_detect(*args, **kwargs):
+            nonlocal call_num, q1_finished
+            call_num += 1
+            if call_num == 1:
+                from app.metaqa.detector import BaseAnswer, DetectionResult
+                from app.metaqa.scoring import classify
+
+                return DetectionResult(
+                    question=kwargs.get("question", "q_0"),
+                    base_answer=BaseAnswer(text="ans", model="gemma4:26b"),
+                    mutations=[],
+                    hallucination_score=0.1,
+                    threshold=0.5,
+                    classification=classify(0.1, 0.5),
+                    not_sure_rate=0.0,
+                    generator_model="gemma4:26b",
+                    verifier_model="gemma4:26b",
+                )
+            q1_entered.set()
+            await asyncio.sleep(10.0)
+            q1_finished = True
+            raise AssertionError("Second question should have been cancelled during shutdown")
+
+        monkeypatch.setattr("app.evaluation.evaluator.run_detection", controlled_detect)
+
+        eval_id: str
+        with TestClient(app) as client:
+            resp = client.post(
+                "/api/evaluations/run",
+                json={
+                    "dataset": "hallucination_benchmark_frozen",
+                    "max_questions": 2,
+                    "evaluate_web_evidence": False,
+                    "evaluate_multi_model": False,
+                },
+            )
+            assert resp.status_code == 202
+            eval_id = resp.json()["evaluation_id"]
+            assert q1_entered.wait(timeout=5.0), "Background worker did not reach question 1 in time"
+
+        # Exiting TestClient triggers FastAPI lifespan shutdown -> coordinator.shutdown()
+        assert q1_finished is False
+
+        with session_factory() as fresh_db:
+            persisted = fresh_db.query(EvaluationRun).filter(EvaluationRun.id == eval_id).one()
+            assert persisted.status == "paused"
+            assert persisted.completed_examples == 1
+            assert persisted.worker_id is None
+            assert persisted.worker_lease_at is None
+            rows = (
+                fresh_db.query(EvaluationResult)
+                .filter(EvaluationResult.evaluation_run_id == eval_id)
+                .all()
+            )
+            assert len(rows) == 1
+            assert rows[0].position == 0
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_phase3_openapi_documents_200_and_202_for_evaluations_run() -> None:
+    """Verify OpenAPI schema documents both 200 (sync) and 202 (async) responses for POST /api/evaluations/run."""
+    schema = app.openapi()
+    post_op = schema["paths"]["/api/evaluations/run"]["post"]
+    responses = post_op["responses"]
+    assert "200" in responses
+    assert "202" in responses
+    assert "400" in responses
+    assert "403" in responses
+    assert "409" in responses
+    ref_200 = responses["200"]["content"]["application/json"]["schema"]["$ref"]
+    ref_202 = responses["202"]["content"]["application/json"]["schema"]["$ref"]
+    assert ref_200.endswith("/EvaluationDetail")
+    assert ref_202.endswith("/EvaluationStatusOut")
