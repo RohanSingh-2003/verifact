@@ -234,9 +234,10 @@ def evaluate_source_relevance(
         elif "AU" in claim_country_codes:
             if any(source_domain.endswith(sfx) for sfx in (".gov.in", ".gov.uk", ".gc.ca", ".go.jp")):
                 is_foreign_gov = True
-        elif "IN" in claim_country_codes:
-            if any(source_domain.endswith(sfx) for sfx in (".gov.au", ".gov.uk", ".gc.ca", ".go.jp")):
-                is_foreign_gov = True
+        elif "IN" in claim_country_codes and any(
+            source_domain.endswith(sfx) for sfx in (".gov.au", ".gov.uk", ".gc.ca", ".go.jp")
+        ):
+            is_foreign_gov = True
 
         if is_foreign_gov and (foreign_unrelated_terms or concept_ratio < 0.35):
             return False, 0.05, "Geographic / jurisdictional mismatch: foreign government source addressing unrelated topic", quality_rationale
