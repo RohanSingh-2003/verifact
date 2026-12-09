@@ -197,7 +197,12 @@ async def test_p1_4_live_multi_model_verifiers_record_traces_without_duplicate_c
         run = await run_evaluation(
             llm=MockLLMClient(),
             db=db,
-            settings=Settings(llm_mode="live", max_questions=1),
+            settings=Settings(
+                _env_file=None,
+                llm_mode="live",
+                openrouter_api_key="test-openrouter-key",
+                max_questions=1,
+            ),
             dataset="task8_ds",
             evaluate_web_evidence=False,
             evaluate_multi_model=True,
