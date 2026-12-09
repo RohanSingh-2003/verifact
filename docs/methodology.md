@@ -18,13 +18,13 @@ VeriFact implements **MetaQA**, a metamorphic testing methodology designed to ev
 Instead of directly asking if an answer is correct, MetaQA tests whether the model behaves coherently when the core claims of its answer are restated in meaning-preserving and meaning-reversing forms.
 
 - **MetaQA** refers to the theoretical metamorphic testing method (claim extraction, synonym/antonym mutations, independent verification, and deterministic score aggregation).
-- **VeriFact** is the software framework that implements this methodology into an interactive progressive web application, Ollama Cloud API engine (`https://ollama.com/api` with Gemma 4:26B), direct-answer Multi-Model Peer Review, and independent Web Evidence verification layer.
+- **VeriFact** is the software framework that implements this methodology into an interactive progressive web application, unified OpenRouter LLM engine (`https://openrouter.ai/api/v1` with Google Gemma 4 26B A4B IT), direct-answer Multi-Model Peer Review, and independent Web Evidence verification layer.
 
 ---
 
 ## 3. Base Answer Generation
 
-Given a factual user query, the generator model (`gemma4:26b` via the official Ollama Cloud API in live mode) produces a concise factual answer.
+Given a factual user query, the generator model (`google/gemma-4-26b-a4b-it` via OpenRouter in live mode) produces a concise factual answer.
 
 - Ground-truth references are **never** provided to the prompt.
 - In the interactive Detect pipeline, answer generation is decoupled from verification: the answer is stored and returned immediately to the frontend (`status: answer_ready`), allowing the user to read the AI's response while MetaQA, Multi-Model Peer Review, and Web Evidence proceed **in parallel** on the same run. Any branch may fail or encounter rate limits without blocking the others or hiding the generated answer.
@@ -63,8 +63,8 @@ Every candidate mutation is validated by strict heuristic filters before being a
 
 Each accepted mutation is submitted independently to the multi-model verifier pool:
 - **Multi-Model Verification Architecture**:
-  - **Generator**: Gemma 4:26B generates the base answer and creates all synonym and antonym mutations.
-  - **Mutation Verifier Pool**: Configured non-Gemma cloud models (`gemini`, `cloudflare`, `groq`, `openrouter`) verify each mutation concurrently via `multi_verifier.py`.
+  - **Generator**: Gemma 4 26B (`google/gemma-4-26b-a4b-it`) generates the base answer and creates all synonym and antonym mutations.
+  - **Mutation Verifier Pool**: Configured non-Gemma OpenRouter models (`glm`: `z-ai/glm-4.7-flash`, `qwen`: `qwen/qwen3.8-27b`, `openrouter`: `liquid/lfm-2.5-24b-a2b`, `phi`: `microsoft/phi-4`) verify each mutation concurrently via `multi_verifier.py`.
   - **Direct-Answer Peer Review**: Concurrently, peer models evaluate Gemma's original complete answer text with full contextual inputs (question, answer, claims, mutations, web snippets) via `independent_verifiers.py` to produce qualitative peer consensus and contradictory claim flags.
   - **Scoring Engine**: VeriFact's deterministic scoring engine evaluates mutation verdicts against programmatically derived expectations.
 - **Why Cross-Model Verification Exists**:
@@ -202,7 +202,14 @@ The UI displays the independent metrics side-by-side alongside a heuristic Combi
 
 ---
 
-## 10. Future Extensions (Planned Work)
+## 10. Benchmark Protocol & Methodology vs. Implementation Optimizations
+
+- **Benchmark Split Isolation & Ground Truth**: Formal research evaluation uses the canonical `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: `440` `dev` / `110` `test`; `v1.1` inactive). Suitability audit breakdown: **475** primary evaluation candidates, **38** separate temporal-stratum (`fast_changing`), **26** excluded, and **11** requiring review. Human-adjudicated ground truth (via offline blinded DOCX review) is the primary reference, with `dev`/`test` isolation enforced (no test-set tuning).
+- **Methodology vs. Engineering Optimizations**: MetaQA Eq. 5, $\theta = 0.5$, `YES`/`NO`/`NOT SURE` semantics, and metric independence are immutable scientific rules. Engineering features such as `GemmaGeneration` caching (`gemma_cache.py`), incremental checkpointing (`trace_checkpoint.py`), sequential 4-slot OpenRouter key rotation (`openrouter_pool.py`), and model/execution-path-specific output token budgets (`800`/`256`/`1200`) are operational optimizations that preserve identical scoring semantics without altering the underlying methodology.
+
+---
+
+## 11. Future Extensions (Planned Work)
 
 - Principled multi-signal statistical fusion models.
 - Browser extension for on-page text verification.

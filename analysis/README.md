@@ -50,8 +50,8 @@ curl -X POST http://127.0.0.1:8000/api/evaluations/run \
     "dataset": "hallucination_benchmark_frozen",
     "threshold": 0.5,
     "name": "Live Evaluation Run",
-    "generator_model": "gemma4:26b",
-    "verifier_model": "microsoft/phi-4-reasoning:free"
+    "generator_model": "google/gemma-4-26b-a4b-it",
+    "verifier_model": "microsoft/phi-4"
   }'
 ```
 

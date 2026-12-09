@@ -4,26 +4,11 @@
 
 This directory contains comprehensive technical architecture documents, reverse engineering reports, mathematical formulations, audit locks, and research specifications detailing the inner workings of the VeriFact system.
 
-For initial setup, quick-start commands, and runtime configuration, refer to the root [README.md](../README.md).
+For initial setup, quick-start commands, and runtime configuration, refer to the root [README.md](../README.md), [backend/README.md](../backend/README.md), [frontend/README.md](../frontend/README.md), and [backend/data/datasets/README.md](../backend/data/datasets/README.md).
 
 ---
 
-## 1. Master Technical Audit & Architecture Dossier
-
-These authoritative documents provide complete, line-by-line reverse engineering and architectural reconstruction of the VeriFact codebase:
-
-| Document | Purpose & Contents |
-| :--- | :--- |
-| **[COMPLETE_PROJECT_TECHNICAL_AUDIT.md](COMPLETE_PROJECT_TECHNICAL_AUDIT.md)** | Exhaustive 15-phase reverse engineering audit covering system architecture, dual verification pipelines, multi-model pool, algorithms, database schema, evaluation benchmarks, and test coverage. |
-| **[COMPLETE_SYSTEM_ARCHITECTURE.md](COMPLETE_SYSTEM_ARCHITECTURE.md)** | System architecture diagrams, component communication contracts, async threading models, reverse proxy setup, and data flow. |
-| **[END_TO_END_PIPELINES.md](END_TO_END_PIPELINES.md)** | Step-by-step Mermaid sequence diagrams, data schemas, and runtime execution traces for all 7 application pipelines. |
-| **[AI_MODELS_AND_ALGORITHMS.md](AI_MODELS_AND_ALGORITHMS.md)** | KaTeX mathematical proofs, worked numerical examples, and algorithm specifications for MetaQA Equation 5, Web Consistency, and Risk Fusion. |
-| **[API_AND_DATABASE_REFERENCE.md](API_AND_DATABASE_REFERENCE.md)** | Complete REST endpoint catalogue, SQLite relational schema, JSON serialization strategy, and Pydantic schemas. |
-| **[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)** | Rigorous code vs. documentation discrepancy matrix, test execution audit, honest limitations, and viva voce defense guide. |
-
----
-
-## 2. Core Product & Methodology Documentation
+## 1. Core Product & Methodology Documentation
 
 These documents describe the operational design, mathematical foundations, and system boundaries:
 

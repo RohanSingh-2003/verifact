@@ -11,22 +11,25 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 2. **External Factual Grounding (Web Evidence)**: Atomic claim extraction, multi-pass Tavily search, 6-tier domain authority ranking, and relevance filtering based on ClaimCheck (*ACL 2025*).
 3. **Direct-Answer Multi-Model Peer Review**: Concurrent review by independent models detecting contradictions.
 
-**Current Status**: Feature-complete, quality-audited, release freeze.
+**Current Status**: Unified OpenRouter backend (`v1.0-frozen` canonical benchmark, pending offline human DOCX adjudication).
 
 ---
 
 ## 2. Active Model Roles & Architecture Contract
 
-| Model Key | Display Name | Provider | Real Model Identifier | Role |
-|---|---|---|---|---|
-| `gemma` | **Gemma 4:26B** | Ollama Cloud | `gemma4:26b` | **Answer Generator**: Generates primary answers, produces mutations, extracts claims. **STRICTLY EXCLUDED FROM VERIFYING.** |
-| `phi` | **Phi-4 Reasoning** | OpenRouter (Microsoft) | `microsoft/phi-4-reasoning:free` | **Verifier**: MetaQA reasoning and direct-answer peer review. |
-| `glm` | **GLM-4.7-Flash** | Cloudflare Workers AI | `@cf/zai-org/glm-4.7-flash` | **Verifier**: High-speed semantic consistency and direct review. |
-| `qwen` | **Qwen-2.5-32B** | Groq (Alibaba / Groq) | `qwen-2.5-32b` | **Verifier**: Ultra-fast independent judgment and consensus analysis. |
-| `openrouter` | **Liquid LFM-2.5** | OpenRouter (Liquid AI) | `liquid/lfm-2.5-2.6b:free` | **Verifier**: Non-transformer hybrid architecture validation. |
-| *N/A* | **Tavily Search** | Tavily | API Client | **Grounding Engine**: External web retrieval across 6 authority tiers. |
+| Model Key | Display Name | Provider | Real Model Identifier | MetaQA / Indep. Tokens | Role |
+|---|---|---|---|---|---|
+| `gemma` | **Gemma 4:26B** | OpenRouter | `google/gemma-4-26b-a4b-it` | `350` ans / `300` mut | **Answer Generator**: Generates primary answers, mutations, claims. **STRICTLY EXCLUDED FROM VERIFYING.** |
+| `glm` | **GLM-4.7-Flash** | OpenRouter | `z-ai/glm-4.7-flash` | `800` / `800` | **Verifier**: High-speed semantic consistency and direct review. |
+| `qwen` | **Qwen 3.8 27B** | OpenRouter | `qwen/qwen3.8-27b` | `256` / `256` | **Verifier**: Independent judgment and consensus analysis. |
+| `openrouter` | **Liquid AI LFM2.5-24B-A2B** | OpenRouter | `liquid/lfm-2.5-24b-a2b` | `800` / `1200` | **Verifier**: Non-transformer hybrid architecture validation. |
+| `phi` | **Phi-4** | OpenRouter | `microsoft/phi-4` | `256` / `256` | **Verifier**: MetaQA reasoning, direct review, Web NLI. *(Codebase retirement notice: `2026-12-31`, not re-verified live.)* |
+| *N/A* | **Tavily Search** | Tavily | API Client | N/A | **Grounding Engine**: External web retrieval across 6 authority tiers. |
 
-*Note*: Google Gemini is legacy/inactive; it is disabled by default (`gemini_verifier_ready: False`) and not part of the active pool.
+### OpenRouter Key Pool & Deployment Rules
+- **4-Slot Sequential Pool** (`backend/app/llm/openrouter_pool.py`): `OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1`, `OPENROUTER_API_KEY_2`, `OPENROUTER_API_KEY_3` (sparse slots never compacted; forward-only SQLite persistence).
+- **Rotation Policy**: Rotates only on genuine insufficient-credit HTTP 402; never exhausts healthy slots on oversized-`max_tokens` 402, HTTP 429, network timeouts, or `empty_completion` HTTP 200.
+- **Single-Worker Requirement**: Always run Uvicorn with `--workers 1` in non-reload production because `SequentialOpenRouterKeyPool` uses an in-process `asyncio.Lock`.
 
 ---
 
@@ -48,37 +51,41 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 
 | If You Need to Work On... | Inspect These Files First |
 |---|---|
-| **API Endpoints & Routing** | `backend/app/api/routes_detect.py`, `routes_settings.py`, `routes_runs.py` |
-| **Model Registry & Clients** | `backend/app/llm/registry.py`, `providers.py`, `config.py` |
+| **API Endpoints & Routing** | `backend/app/api/routes_detect.py`, `routes_evaluations.py`, `routes_review.py`, `routes_runs.py` |
+| **Model Registry & Key Pool** | `backend/app/llm/registry.py`, `providers.py`, `openrouter_pool.py`, `config.py` |
+| **Evaluation, Cache & Checkpoints** | `backend/app/evaluation/coordinator.py`, `gemma_cache.py`, `trace_checkpoint.py` |
+| **Database & Immutability** | `backend/app/database/models.py`, `db.py`, `immutability.py` |
+| **Offline DOCX Review** | `backend/app/services/offline_review_docx.py`, `frontend/src/components/research/OfflineReviewPanel.tsx` |
 | **MetaQA Logic & Scoring** | `backend/app/metaqa/detector.py`, `mutation.py`, `scoring.py` |
-| **Web Evidence Pipeline** | `backend/app/web_evidence/pipeline.py`, `source_tiering.py`, `verifier.py` |
-| **Database Models** | `backend/app/database/models.py`, `db.py` |
-| **Frontend Detection UI** | `frontend/src/pages/DetectPage.tsx`, `components/detect/MethodOverview.tsx` |
-| **Frontend Theory & Math** | `frontend/src/pages/MetaQAPage.tsx`, `pages/WebAnalysisPage.tsx` |
-| **Frontend Settings & Theme**| `frontend/src/pages/SettingsPage.tsx`, `index.css`, `theme/ThemeProvider.tsx` |
-| **Frontend API Contracts** | `frontend/src/services/api.ts`, `frontend/src/types/index.ts` |
+| **Web Evidence Pipeline** | `backend/app/web_evidence/pipeline.py`, `authority.py`, `verifier.py` |
+| **Frontend Pages & Contracts** | `frontend/src/pages/DetectPage.tsx`, `EvaluationsPage.tsx`, `services/api.ts`, `types/index.ts` |
 
 ---
 
 ## 5. Standard Test & Build Commands
 
 ```bash
-# Backend unit & integration tests (Run inside backend/)
+# Backend unit & integration tests + Ruff (Run inside backend/)
 cd backend
 .\.venv\Scripts\pytest -q
+ruff check app/ tests/
 
 # Frontend tests, lint, and build (Run inside frontend/)
 cd frontend
-npm test               # Run Vitest (26 tests)
+npm test -- --run     # Run Vitest
 npm run lint           # Run Oxlint
 npm run build          # Compile TypeScript (tsc -b) & Vite bundle
 ```
 
-**Latest Verified QA Baseline**:
-- Backend: **491 passed, 2 skipped, 0 failures**.
-- Frontend: **26 passed, 0 failures**.
-- Linter: **0 errors**.
-- Build: **Passed in ~384ms**.
+**Latest Recorded QA Baseline (Last Verified Prior to Task 41 — not re-run in Tasks 41–43)**:
+- Backend: **781 passed, 2 skipped** (`pytest -q`), Ruff clean.
+- Frontend: **32 passed** across 6 files (`npm test -- --run`), build & lint clean.
+
+### Benchmark Status & Known Limitations
+- `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical; `v1.1` is inactive.
+- Suitability breakdown: **475** primary candidates, **38** separate temporal-stratum (`fast_changing`), **26** excluded, **11** needing review. Human annotation/adjudication is still pending.
+- FreshQA raw-text public redistribution licensing remains unverified (distinct from VeriFact's MIT code license).
+- Unresolved: `AnswerModelSelector.tsx` remains dead code; `microsoft/phi-4` has an in-codebase OpenRouter retirement notice of `2026-12-31`.
 
 ---
 

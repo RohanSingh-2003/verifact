@@ -47,14 +47,14 @@ class TestLegacySingleKeyCompatibility:
         assert s.cloudflare_configured is True
 
     def test_legacy_openrouter_single_key(self):
-        s = Settings(llm_mode="live", openrouter_api_key="sk-or-legacy")
+        s = Settings(_env_file=None, llm_mode="live", openrouter_api_key="sk-or-legacy")
         assert s.openrouter_keys == ["sk-or-legacy"]
         assert s.openrouter_api_key == "sk-or-legacy"
         assert s.openrouter_configured is True
         assert s.phi_configured is True
 
     def test_legacy_tavily_single_key(self):
-        s = Settings(llm_mode="live", tavily_api_key="tvly-legacy")
+        s = Settings(_env_file=None, llm_mode="live", tavily_api_key="tvly-legacy")
         assert s.tavily_keys == ["tvly-legacy"]
         assert s.tavily_api_key == "tvly-legacy"
         assert s.tavily_configured is True
@@ -63,50 +63,53 @@ class TestLegacySingleKeyCompatibility:
 class TestNumberedKeyConfiguration:
     def test_four_numbered_groq_keys(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
+            groq_api_key="gsk-primary",
             groq_api_key_1="gsk-1",
             groq_api_key_2="gsk-2",
             groq_api_key_3="gsk-3",
-            groq_api_key_4="gsk-4",
         )
-        assert s.groq_keys == ["gsk-1", "gsk-2", "gsk-3", "gsk-4"]
-        assert s.groq_api_key == "gsk-1"
+        assert s.groq_keys == ["gsk-primary", "gsk-1", "gsk-2", "gsk-3"]
+        assert s.groq_api_key == "gsk-primary"
         assert s.groq_configured is True
 
     def test_four_numbered_cloudflare_pairs(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
+            cloudflare_api_token="t0",
+            cloudflare_account_id="a0",
             cloudflare_api_token_1="t1",
             cloudflare_account_id_1="a1",
             cloudflare_api_token_2="t2",
             cloudflare_account_id_2="a2",
             cloudflare_api_token_3="t3",
             cloudflare_account_id_3="a3",
-            cloudflare_api_token_4="t4",
-            cloudflare_account_id_4="a4",
         )
         expected = [
+            ("t0", {"account_id": "a0"}),
             ("t1", {"account_id": "a1"}),
             ("t2", {"account_id": "a2"}),
             ("t3", {"account_id": "a3"}),
-            ("t4", {"account_id": "a4"}),
         ]
         assert s.cloudflare_credentials == expected
         assert s.cloudflare_keys == expected
-        assert s.cloudflare_api_token == "t1"
-        assert s.cloudflare_account_id == "a1"
+        assert s.cloudflare_api_token == "t0"
+        assert s.cloudflare_account_id == "a0"
         assert s.cloudflare_configured is True
 
 
 class TestEmptyOptionalSlots:
     def test_empty_optional_slots_allowed_groq(self):
-        """Slots 2 and 4 are empty; slot 3 is provided -> [k1, k3]."""
+        """Primary and slot 2 are empty; slots 1 and 3 are provided -> [k1, k3]."""
         s = Settings(
+            _env_file=None,
             llm_mode="live",
+            groq_api_key="",
             groq_api_key_1="gsk-1",
             groq_api_key_2="",
             groq_api_key_3="gsk-3",
-            groq_api_key_4="   ",
         )
         assert s.groq_keys == ["gsk-1", "gsk-3"]
         assert s.groq_configured is True
@@ -114,20 +117,21 @@ class TestEmptyOptionalSlots:
     def test_empty_all_slots_allowed(self):
         """All optional slots empty -> empty list."""
         s = Settings(
+            _env_file=None,
             llm_mode="mock",
             groq_api_key="",
             groq_api_key_1="",
             groq_api_key_2="",
             groq_api_key_3="",
-            groq_api_key_4="",
         )
         assert s.groq_keys == []
         # In mock mode, groq_configured remains True per design
         assert s.groq_configured is True
 
     def test_empty_optional_slots_cloudflare(self):
-        """Slots 2 and 4 empty; slot 1 and 3 configured."""
+        """Primary and slot 2 empty; slots 1 and 3 configured."""
         s = Settings(
+            _env_file=None,
             llm_mode="live",
             cloudflare_api_token_1="t1",
             cloudflare_account_id_1="a1",
@@ -143,31 +147,33 @@ class TestEmptyOptionalSlots:
 
 
 class TestPrecedenceAndDuplicateHandling:
-    def test_numbered_1_overrides_legacy_for_slot_1(self):
-        """When both GROQ_API_KEY and GROQ_API_KEY_1 are provided, _1 wins and legacy is superseded."""
+    def test_primary_and_numbered_1_both_kept_in_order(self):
+        """When both GROQ_API_KEY (primary) and GROQ_API_KEY_1 are provided, primary is slot 1 and _1 is slot 2."""
         s = Settings(
+            _env_file=None,
             llm_mode="live",
-            groq_api_key="gsk-legacy",
+            groq_api_key="gsk-primary",
             groq_api_key_1="gsk-numbered-1",
             groq_api_key_2="gsk-numbered-2",
         )
-        assert s.groq_keys == ["gsk-numbered-1", "gsk-numbered-2"]
-        assert s.groq_api_key == "gsk-numbered-1"
-        assert "gsk-legacy" not in s.groq_keys
+        assert s.groq_keys == ["gsk-primary", "gsk-numbered-1", "gsk-numbered-2"]
+        assert s.groq_api_key == "gsk-primary"
 
-    def test_legacy_used_when_numbered_1_is_empty(self):
-        """When numbered 1 is empty, legacy acts as Slot 1."""
+    def test_empty_primary_allows_numbered_slots(self):
+        """When primary is empty, numbered _1.._3 still load cleanly."""
         s = Settings(
+            _env_file=None,
             llm_mode="live",
-            groq_api_key="gsk-legacy",
-            groq_api_key_1="",
-            groq_api_key_2="gsk-numbered-2",
+            groq_api_key="",
+            groq_api_key_1="gsk-1",
+            groq_api_key_2="gsk-2",
         )
-        assert s.groq_keys == ["gsk-legacy", "gsk-numbered-2"]
-        assert s.groq_api_key == "gsk-legacy"
+        assert s.groq_keys == ["gsk-1", "gsk-2"]
+        assert s.groq_api_key == "gsk-1"
 
     def test_identical_legacy_and_numbered_1_not_duplicated(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
             groq_api_key="gsk-same",
             groq_api_key_1="gsk-same",
@@ -177,11 +183,12 @@ class TestPrecedenceAndDuplicateHandling:
 
     def test_duplicate_keys_in_slots_pruned(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
-            groq_api_key_1="gsk-1",
-            groq_api_key_2="gsk-1",  # duplicate
-            groq_api_key_3="gsk-3",
-            groq_api_key_4="gsk-3",  # duplicate
+            groq_api_key="gsk-1",
+            groq_api_key_1="gsk-1",  # duplicate
+            groq_api_key_2="gsk-3",
+            groq_api_key_3="gsk-3",  # duplicate
         )
         assert s.groq_keys == ["gsk-1", "gsk-3"]
 
@@ -232,8 +239,9 @@ class TestCloudflarePairValidation:
                 cloudflare_account_id_3="a3",
             )
 
-    def test_cloudflare_precedence_numbered_1_overrides_legacy(self):
+    def test_cloudflare_primary_and_numbered_1_both_kept(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
             cloudflare_api_token="leg-tok",
             cloudflare_account_id="leg-acc",
@@ -243,6 +251,7 @@ class TestCloudflarePairValidation:
             cloudflare_account_id_2="num-acc-2",
         )
         expected = [
+            ("leg-tok", {"account_id": "leg-acc"}),
             ("num-tok-1", {"account_id": "num-acc-1"}),
             ("num-tok-2", {"account_id": "num-acc-2"}),
         ]
@@ -252,6 +261,7 @@ class TestCloudflarePairValidation:
 class TestSharedOpenRouterConfiguration:
     def test_shared_openrouter_and_phi(self):
         s = Settings(
+            _env_file=None,
             llm_mode="live",
             openrouter_api_key_1="sk-or-1",
             openrouter_api_key_2="sk-or-2",

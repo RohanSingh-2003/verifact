@@ -4,7 +4,7 @@
 
 **VeriFact: Verify what AI says.**
 
-VeriFact is a research-informed hallucination detection and verification system that combines the **MetaQA** metamorphic testing methodology, direct-answer **Multi-Model Peer Review**, and an independent **Web Evidence** verification layer to identify **fact-conflicting hallucinations** in Large Language Model (LLM) outputs. Operating via cloud-hosted API providers—using **Gemma 4:26B** via the **Ollama Cloud API** (`https://ollama.com/api`) as the dedicated answer and mutation generator alongside a diverse pool of cloud verifiers (Google Gemini, Cloudflare Workers AI, Groq, OpenRouter)—VeriFact decouples answer generation from verification through an interactive progressive workflow: users view the AI-generated answer immediately, while the system concurrently evaluates semantic consistency, multi-model consensus, and external web evidence.
+VeriFact is a research-informed hallucination detection and verification system that combines the **MetaQA** metamorphic testing methodology, direct-answer **Multi-Model Peer Review**, and an independent **Web Evidence** verification layer to identify **fact-conflicting hallucinations** in Large Language Model (LLM) outputs. Operating via a unified OpenRouter API integration (`https://openrouter.ai/api/v1`)—using **Google Gemma 4 26B A4B IT** (`google/gemma-4-26b-a4b-it`) as the dedicated answer and mutation generator alongside four independent verifier models (`z-ai/glm-4.7-flash`, `qwen/qwen3.8-27b`, `liquid/lfm-2.5-24b-a2b`, and `microsoft/phi-4`)—VeriFact decouples answer generation from verification through an interactive progressive workflow: users view the AI-generated answer immediately, while the system concurrently evaluates semantic consistency, multi-model consensus, and external web evidence.
 
 ---
 
@@ -27,15 +27,15 @@ VeriFact solves this by executing three independent, concurrent verification bra
 ```text
 User Question
       ↓
-Ollama Cloud / Gemma 4:26B generates AI answer (answer_ready)
+OpenRouter / Gemma 4 26B generates AI answer (answer_ready)
       ↓
       ├───────────────────────────────┬───────────────────────────────┐
       ↓                               ↓                               ↓
 Branch 1: MetaQA               Branch 2: Peer Review          Branch 3: Web Evidence
       │                               │                               │
-      ├─ Gemma 4:26B:                 ├─ Multi-Model Verifier Pool:   ├─ Question classification
-      │  Synonym mutations            │  Gemini, Cloudflare,          ├─ Claim extraction
-      │  Antonym mutations            │  Groq, OpenRouter             ├─ Trusted-source routing
+      ├─ Gemma 4 26B:                 ├─ Multi-Model Verifier Pool:   ├─ Question classification
+      │  Synonym mutations            │  GLM-4.7-Flash, Qwen3.8-27B,  ├─ Claim extraction
+      │  Antonym mutations            │  Liquid LFM2.5, Phi-4         ├─ Trusted-source routing
       │                               │                               ├─ Tavily Search
       ├─ Multi-Model Verifier Pool:   ├─ Direct answer assessment     └─ Snippet verification
       │  Evaluates mutations          │  without seeing mutations        SUPPORTED / CONTRADICTED /
@@ -93,12 +93,13 @@ The multi-model configuration allows the candidate answer and its semantic mutat
 
 ---
 
-## 5. Cloud-API-Only Architecture & Gemma 4:26B Implementation
+## 5. Unified OpenRouter Architecture & Research Infrastructure
 
-- **100% Cloud-Only Inference**: VeriFact uses cloud HTTPS API endpoints for all model interactions. Gemma 4:26B is accessed via the official Ollama Cloud API (`https://ollama.com/api`); no local Ollama daemon or local GPU hardware is required.
-- **Reasoning Control (`think: false`)**: Large reasoning models spend substantial token budgets on internal chain-of-thought traces. VeriFact explicitly configures the Ollama Cloud `/api/chat` client with `think: false` to guarantee well-formed, deterministic JSON outputs within tight latency budgets.
-- **Progressive Detection Architecture**: VeriFact's progressive design returns the generated answer immediately upon completion (`answer_ready`), then runs MetaQA, Peer Review, and Web Evidence concurrently in background tasks while the frontend polls for progressive updates. A transient failure in one verification branch does not hide the generated answer or abort other branches.
-- **Mock Mode for Development & CI**: Full deterministic mock support (`MOCK_OLLAMA=true`, `MOCK_GEMINI=true`, `MOCK_TAVILY=true`, etc.) allows running the complete suite of backend unit tests and frontend workflows without live API keys or network latency.
+- **Unified Cloud Inference & 4-Slot Key Pool**: VeriFact routes all five LLM roles through `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`) backed by `SequentialOpenRouterKeyPool` (`OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1`..`_3`), using model- and execution-path-specific output token budgets (`350`/`300` for Gemma; `800`/`800` for GLM; `256`/`256` for Qwen and Phi-4; `800`/`1200` for Liquid) and requiring single-worker Uvicorn (`--workers 1`).
+- **Reasoning Control (`reasoning: {"exclude": true}`)**: Non-Phi-4 models suppress chain-of-thought output tokens via `reasoning: {"exclude": true}` to preserve structured JSON parsing within bounded token budgets.
+- **Research Checkpointing, Immutability & Offline Review**: Formal benchmark runs (`hallucination_benchmark_frozen.json`, `v1.0-frozen`) use `EvaluationCoordinator`, `GemmaGeneration` caching, `EvaluationQuestionCheckpoint`, append-only `EvaluationStageTrace`, SQLite immutability triggers, JSON archive exports, and blinded offline `.docx` human review (`OfflineReviewPanel`).
+- **Progressive Detection Architecture**: VeriFact's progressive design returns the generated answer immediately upon completion (`answer_ready`), then runs MetaQA, Peer Review, and Web Evidence concurrently in background tasks while the frontend polls for progressive updates.
+- **Mock Mode for Development & CI**: Deterministic mock mode (`LLM_MODE=mock`) allows running backend unit tests and frontend workflows offline without live API keys or network latency.
 
 ---
 

@@ -37,12 +37,12 @@ The VeriFact backend is a high-performance Python service built on **FastAPI**, 
 
 ## Core Capabilities & Architecture
 
-- **Decoupled Asynchronous Lifecycle**: The backend synchronously generates the candidate answer using Gemma 4:26B on Ollama Cloud, persists the run to SQLite with status `RUNNING`, and immediately delivers the answer text to the client. Verification pipelines run concurrently in the background via FastAPI `BackgroundTasks`.
+- **Decoupled Asynchronous Lifecycle**: The backend synchronously generates the candidate answer using Gemma 4 26B (`google/gemma-4-26b-a4b-it`) via OpenRouter, persists the run to SQLite with `status="answer_ready"` (`overall_status="running"`), and immediately delivers `DetectResponse` to the client. Verification pipelines run concurrently in the background via FastAPI `BackgroundTasks`.
 - **Parallel Independent Branches**: Background tasks execute two non-blocking engines in parallel:
   1. **MetaQA Metamorphic Testing**: Mutation generation + multi-model prompt-blind verification.
   2. **Web Evidence Grounding**: Claim extraction + domain classification + 2-pass Tavily search + NLI entailment.
-- **100% Cloud-Based Model Inference**: No local LLM weights, daemons, or GPU hardware are required. All inference routes over HTTPS to official provider APIs (Ollama Cloud, Hyperbolic, SiliconFlow, Groq, DeepInfra).
-- **Deterministic Mock Mode**: Setting `LLM_MODE=mock` substitutes all external HTTP requests with fast, deterministic fixtures, allowing the full 607-test test suite to execute in seconds without network access or live API credits.
+- **Unified OpenRouter Inference & Sequential Key Pool**: All five LLM roles (generator + four independent verifiers) route over HTTPS to `https://openrouter.ai/api/v1/chat/completions` through `OpenRouterClient` and `SequentialOpenRouterKeyPool` (4 forward-only contributor slots).
+- **Deterministic Mock Mode**: Setting `LLM_MODE=mock` substitutes all external HTTP requests with fast, deterministic fixtures, allowing the backend test suite (`781 passed, 2 skipped`, last verified prior to Task 41) to execute offline without network access or live API credits.
 
 ---
 
@@ -52,29 +52,33 @@ The VeriFact backend is a high-performance Python service built on **FastAPI**, 
 backend/
 ├── app/
 │   ├── api/                            # REST API route controllers
-│   │   ├── routes_detect.py            # POST /api/detect/stream
+│   │   ├── routes_detect.py            # POST /api/detect
 │   │   ├── routes_runs.py              # GET/DELETE /api/runs, GET /api/runs/{id}
-│   │   ├── routes_evaluations.py       # POST /api/evaluations/run, CSV export
+│   │   ├── routes_evaluations.py       # POST /api/evaluations/run, CSV & JSON export
 │   │   ├── routes_health.py            # GET /api/health
 │   │   ├── routes_settings.py          # GET /api/settings
-│   │   ├── routes_annotations.py       # Annotation CRUD routes
-│   │   └── routes_review.py            # Evaluation item review routes
+│   │   ├── routes_annotations.py       # Annotation CRUD & adjudication routes
+│   │   └── routes_review.py            # Evaluation item & offline DOCX review routes
 │   ├── database/                       # Relational persistence layer
 │   │   ├── db.py                       # SQLAlchemy engine & SessionLocal factory
-│   │   ├── models.py                   # Run, Mutation, Claim, Evidence, Evaluation models
+│   │   ├── models.py                   # Run, GemmaGeneration, Checkpoints, Traces, Evaluation models
+│   │   ├── immutability.py             # SQLite triggers protecting immutable research evidence
 │   │   ├── backup.py                   # Automated database snapshot utility
 │   │   └── restore.py                  # Database restore utility
 │   ├── evaluation/                     # Offline benchmarking engine
+│   │   ├── coordinator.py              # EvaluationCoordinator (checkpoint & resume)
 │   │   ├── evaluator.py                # Batch evaluation runner
+│   │   ├── gemma_cache.py              # GemmaGeneration cache lookup & reuse
+│   │   ├── trace_checkpoint.py         # Incremental stage traces & checkpoints
 │   │   ├── dataset_loader.py           # JSON/CSV dataset loader
 │   │   ├── ground_truth.py             # Reference answer comparison & aliasing
 │   │   └── metrics.py                  # P/R/F1, confusion matrix, threshold sweeps
 │   ├── llm/                            # Cloud LLM client adapters
 │   │   ├── base.py                     # BaseLLMClient abstract interface
-│   │   ├── registry.py                 # Multi-model registry & verifier pool
-│   │   ├── providers.py                # OllamaCloudClient, OpenAIAdapter, GroqClient, etc.
-│   │   ├── cloudflare.py               # Cloudflare Workers AI client
-│   │   ├── gemini.py                   # Legacy Gemini client adapter
+│   │   ├── registry.py                 # Multi-model registry, verifier pool & token-budget resolver
+│   │   ├── providers.py                # OpenRouterClient (unified OpenAI-compatible client)
+│   │   ├── openrouter_pool.py          # SequentialOpenRouterKeyPool (4-slot SQLite-persisted pool)
+│   │   ├── key_pool.py                 # ProviderKeyPool (generic multi-key helper)
 │   │   ├── prompts.py                  # Structured system & user prompt templates
 │   │   └── mock.py                     # Deterministic mock fixtures for testing
 │   ├── metaqa/                         # Engine A: MetaQA Metamorphic Testing
@@ -95,12 +99,12 @@ backend/
 │   │   ├── scoring.py                  # Web Consistency Score calculation
 │   │   └── types.py                    # Data classes & verdict enums
 │   ├── web_search/                     # External search client
-│   │   ├── tavily_client.py            # Tavily Search API client adapter
-│   │   └── rate_limiter.py             # Sliding-window rate limiter
+│   │   └── tavily_client.py            # Tavily Search API client adapter
 │   ├── services/                       # Application service layer
 │   │   ├── run_service.py              # Run lifecycle & background task coordinator
 │   │   ├── independent_verifiers.py    # Direct-answer peer review service
 │   │   ├── verification_summary.py     # Combined risk calculation & verdict fusion
+│   │   ├── offline_review_docx.py      # Blinded DOCX export, validation & import service
 │   │   └── evaluation_service.py       # Batch evaluation service
 │   ├── schemas/                        # Pydantic request & response schemas
 │   ├── middleware/                     # Error-handling & logging middleware
@@ -109,7 +113,7 @@ backend/
 ├── data/
 │   └── datasets/                       # Benchmark datasets (hallucination_benchmark_frozen.json)
 ├── scripts/                            # Maintenance and dataset preparation scripts
-├── tests/                              # Automated Pytest suite (607 tests)
+├── tests/                              # Automated Pytest suite (781 passed, 2 skipped prior to Task 41)
 ├── pyproject.toml                      # Backend dependencies and tool configurations
 ├── requirements.txt                    # Pinned Python package dependencies
 └── README.md                           # Backend developer guide (this file)
@@ -127,7 +131,7 @@ Implemented in `app/metaqa/`:
 2. **Generator Exclusion**:
    - Gemma is strictly excluded from verifying mutations.
 3. **Prompt-Blind Verification (`multi_verifier.py`)**:
-   - Mutations are passed blindly to the non-Gemma verifier pool (Microsoft Phi-4, GLM-4.7-Flash, Qwen-2.5-32B, Liquid LFM-2.5).
+   - Mutations are passed blindly to the non-Gemma verifier pool (`z-ai/glm-4.7-flash`, `qwen/qwen3.8-27b`, `liquid/lfm-2.5-24b-a2b`, `microsoft/phi-4`).
    - Verifiers receive only the mutated statement without the original question, context, or expected outcome.
    - Verifiers respond with `YES`, `NO`, or `NOT SURE`.
 4. **Equation 5 Penalty Scoring (`scoring.py`)**:
@@ -174,9 +178,9 @@ Implemented in `app/services/independent_verifiers.py`:
 ## API Endpoints Reference
 
 ### Detection & Generation (`/api/detect`)
-- **`POST /api/detect/stream`**:
-  - **Body**: `{"question": str, "model": "gemma4:26b"}`
-  - **Action**: Enforces Gemma 4:26B, generates base answer, inserts `Run` into SQLite with status `RUNNING`, enqueues background verification tasks, and returns the initial run object.
+- **`POST /api/detect`**:
+  - **Body**: `{"question": str, "answer_model": "gemma"}`
+  - **Action**: Enforces Gemma 4 26B (`google/gemma-4-26b-a4b-it`), generates base answer, inserts `Run` into SQLite, enqueues background verification tasks, and returns the initial run object.
 
 ### Run Lifecycle & State (`/api/runs`)
 - **`GET /api/runs/{id}`**:
@@ -195,6 +199,13 @@ Implemented in `app/services/independent_verifiers.py`:
   - **Action**: Returns evaluation metrics (Accuracy, Precision, Recall, F1, Confusion Matrix).
 - **`GET /api/evaluations/{id}/export`**:
   - **Action**: Generates and downloads a CSV export of evaluated question rows and scores.
+- **`GET /api/evaluations/{id}/export/json`**:
+  - **Action**: Downloads the complete research JSON archive including metadata, evaluation results, incremental checkpoints, and stage traces (with secret redaction).
+
+### Offline Human Review (`/api/review/offline`)
+- **`GET /api/review/offline/export/{evaluation_run_id}`**: Exports a blinded `.docx` review packet for Reviewer 1 or Reviewer 2.
+- **`POST /api/review/offline/validate`**: Validates an `OfflineDocxUploadRequest` JSON payload (`content_base64`, `filename`, `evaluation_run_id`, `expected_reviewer`, `expected_dataset_version`) against schema/blinding invariants without mutating state.
+- **`POST /api/review/offline/import`**: Atomically validates and imports an `OfflineDocxUploadRequest` payload into the research database for disagreement detection and adjudication.
 
 ### Health & Diagnostics (`/api/health`)
 - **`GET /api/health`**:
@@ -222,25 +233,30 @@ Implemented in `app/database/models.py`:
 - **`Claim`**: Extracted atomic claims referencing `Run.id` (`claim_text`, `verdict`, `confidence`).
 - **`Evidence`**: Retrieved web search snippets referencing `Claim.id` (`snippet`, `url`, `title`, `relevance_score`, `source_tier`).
 - **`EvaluationRun`, `EvaluationResult`, `EvaluationMetric`**: Tables storing offline benchmark evaluation runs and metrics.
+- **`GemmaGeneration`, `EvaluationQuestionCheckpoint`, `EvaluationStageTrace`**: Incremental research persistence tables with SQLite database-level immutability triggers (`app/database/immutability.py`) preventing silent overwrites or deletions of completed research evidence.
+- **`openrouter_contributor_state`, `openrouter_contributor_slots`, `openrouter_contributor_usage`**: Persisted state and usage accounting for the 4-slot sequential OpenRouter key pool.
 
 ---
 
 ## LLM Provider Integration & Model Registry
 
-Implemented in `app/llm/registry.py` and `app/llm/providers.py`:
+Implemented in `app/llm/registry.py`, `app/llm/providers.py`, and `app/llm/openrouter_pool.py`:
 
-### Fixed Generator & Mutator (Gemma 4:26B)
-- **Model**: `gemma4:26b`
-- **Client**: `OllamaCloudClient` (`https://ollama.com/api`)
-- **Parameters**: `think: false`, `temperature: 0.2`, `max_tokens: 350`
+### Fixed Generator & Mutator (Gemma 4 26B)
+- **Model**: `google/gemma-4-26b-a4b-it`
+- **Client**: `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`)
+- **Parameters**: `reasoning: {"exclude": true}`, `temperature: 0.0`, `llm_answer_max_tokens: 350`, `llm_mutation_max_tokens: 300`
 - **Role**: Designated permanent answer generator and mutation synthesiser.
 
-### Independent Verifier Pool
-- **Microsoft Phi-4 Reasoning**: Primary reasoning verifier (`microsoft/phi-4-reasoning` via Hyperbolic or OpenRouter).
-- **GLM-4.7-Flash**: High-speed verifier (`glm-4.7-flash` via Cloudflare Workers AI or SiliconFlow).
-- **Qwen-2.5-32B**: High-throughput reasoning verifier (`qwen-2.5-32b` via Groq Cloud).
-- **Liquid LFM-2.5**: Non-transformer architecture verifier (`liquid/lfm-2.5-1.2b` via DeepInfra).
-- **Gemini 3.8 Flash**: Disabled / legacy adapter (`routes_health.py` reports `ready: false`; aliased to Phi).
+### Independent Verifier Pool (OpenRouter)
+All four independent verifiers run through the unified `OpenRouterClient` with model- and execution-path-specific output token budgets (`metaqa` / `independent`):
+- **GLM-4.7-Flash**: `z-ai/glm-4.7-flash` (`800` / `800`, `reasoning: {"exclude": true}`)
+- **Qwen3.8-27B**: `qwen/qwen3.8-27b` (`256` / `256`, `reasoning: {"exclude": true}`)
+- **Liquid LFM2.5-24B-A2B**: `liquid/lfm-2.5-24b-a2b` (`800` / `1200`, `reasoning: {"exclude": true}`)
+- **Microsoft Phi-4**: `microsoft/phi-4` (`256` / `256`; OpenRouter retirement notice recorded in the current codebase: `2026-12-31`; not independently re-verified against live provider documentation)
+
+### Sequential 4-Slot OpenRouter Key Pool
+`SequentialOpenRouterKeyPool` manages four stable contributor slots (`OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1`, `OPENROUTER_API_KEY_2`, `OPENROUTER_API_KEY_3`) with forward-only SQLite persistence, automatic rotation on genuine insufficient-credit HTTP 402 (while never exhausting slots on oversized-`max_tokens` 402 or `empty_completion` HTTP 200 responses), and administrative reactivation via `admin_reactivate_slot()`.
 
 ### Deterministic Mock Adapter
 - When `LLM_MODE=mock`, `MockLLMClient` intercepts all calls and returns deterministic answers, mutations, and verdicts based on seeded hash keys.
@@ -257,38 +273,33 @@ ENVIRONMENT=development
 FRONTEND_ORIGIN=http://localhost:5173
 DATABASE_URL=sqlite:///./data/verifact.db
 LLM_MODE=live
+LLM_PROVIDER=openrouter
 
-# Gemma 4:26B Generator (Ollama Cloud)
-OLLAMA_CLOUD_BASE_URL=https://ollama.com/api
-OLLAMA_API_KEY=your_ollama_cloud_api_key
-OLLAMA_CLOUD_MODEL=gemma4:26b
+# Unified OpenRouter API & 4-Slot Sequential Contributor Pool
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+OPENROUTER_API_KEY=
+OPENROUTER_API_KEY_1=
+OPENROUTER_API_KEY_2=
+OPENROUTER_API_KEY_3=
 
-# Verifier 1: Microsoft Phi-4 Reasoning
-OPENROUTER_API_KEY=your_openrouter_api_key
-PHI_MODEL=microsoft/phi-4-reasoning:free
-
-# Verifier 2: GLM-4.7-Flash (Cloudflare)
-CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
-CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id
-CLOUDFLARE_MODEL=@cf/zai-org/glm-4.7-flash
-
-# Verifier 3: Qwen-2.5-32B (Groq)
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=qwen-2.5-32b
-
-# Verifier 4: Liquid LFM-2.5
-OPENROUTER_MODEL=liquid/lfm-2.5-2.6b:free
+# Fixed Generator & 4 Independent Verifiers
+GENERATOR_MODEL=google/gemma-4-26b-a4b-it
+CLOUDFLARE_MODEL=z-ai/glm-4.7-flash
+GROQ_MODEL=qwen/qwen3.8-27b
+OPENROUTER_MODEL=liquid/lfm-2.5-24b-a2b
+PHI_MODEL=microsoft/phi-4
 
 # Web Evidence (Tavily Search API)
 TAVILY_API_KEY=your_tavily_api_key
 WEB_EVIDENCE_ENABLED=true
 WEB_MAX_CLAIMS=3
 
-# MetaQA Parameters
+# MetaQA & Token Budget Parameters
 SYNONYM_COUNT=3
 ANTONYM_COUNT=3
 THRESHOLD=0.5
 LLM_TIMEOUT_SECONDS=60
+LLM_VERIFY_MAX_TOKENS=256
 ```
 
 ---
@@ -326,10 +337,16 @@ LLM_TIMEOUT_SECONDS=60
 
 ## Running the Backend Service
 
-Start the development server with Uvicorn:
+Start the development server with Uvicorn (single-worker required because `SequentialOpenRouterKeyPool` coordinates rotation with an in-process `asyncio.Lock`):
 
 ```bash
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+For non-reload / production execution, explicitly enforce a single worker:
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 - **Interactive Swagger Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
@@ -340,18 +357,18 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 ## Running Automated Tests
 
-VeriFact includes 607 unit and integration tests. Tests run offline against deterministic mock clients:
+VeriFact's backend test suite runs offline against deterministic mock clients (`781 passed, 2 skipped` in `pytest -q`, plus `ruff check app/ tests/`, last verified prior to Task 41):
 
 ```bash
 # Run the complete test suite
-pytest
+pytest -q
 
-# Run tests with verbose output
-pytest -v
+# Run linter
+ruff check app/ tests/
 
 # Run tests in a specific module
-pytest tests/test_metaqa_scoring.py
-pytest tests/test_web_evidence_relevance.py
+pytest tests/test_scoring.py
+pytest tests/test_web_evidence_relevance_regression.py
 ```
 
 ---
@@ -360,7 +377,7 @@ pytest tests/test_web_evidence_relevance.py
 
 | Issue / Error | Probable Cause | Resolution |
 | :--- | :--- | :--- |
-| **`503 Service Unavailable: Live LLM mode is not configured`** | `LLM_MODE=live` is set but `OLLAMA_API_KEY` is missing. | Provide your Ollama Cloud API key in `backend/.env` or set `LLM_MODE=mock`. |
+| **`503 Service Unavailable: Live LLM mode is not configured`** | `LLM_MODE=live` is set but all four `OPENROUTER_API_KEY*` slots are missing or exhausted. | Provide at least one valid OpenRouter API key in `backend/.env` or set `LLM_MODE=mock`. |
 | **`504 Gateway Timeout`** | Upstream cloud provider exceeded `LLM_TIMEOUT_SECONDS`. | Increase `LLM_TIMEOUT_SECONDS=90` in `backend/.env`. |
 | **Web Evidence displays `UNAVAILABLE`** | `TAVILY_API_KEY` is missing or invalid. | Obtain a free key from [tavily.com](https://tavily.com) and add it to `backend/.env`. |
 | **`OperationalError: database is locked`** | SQLite file is locked by a long write transaction. | Ensure WAL mode is active (`PRAGMA journal_mode=WAL;`). |

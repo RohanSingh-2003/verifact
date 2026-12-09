@@ -12,21 +12,23 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
 ┌─────────────────────────────────────────────────────────────┐
 │                 Frontend UI (React 19 + Vite)               │
 │                                                             │
-│   DetectPage        HistoryPage       MetaQAPage            │
-│   (Progressive UI)  (Run Traces)      (Methodology)         │
-│   WebAnalysisPage   SettingsPage                            │
-│   (Domain Routing)  (Configuration)                         │
+│   DetectPage        HistoryPage       EvaluationsPage       │
+│   (Progressive UI)  (Run Traces)      (Benchmarks & DOCX)   │
+│   MetaQAPage        WebAnalysisPage   SettingsPage          │
+│   (Methodology)     (Domain Routing)  (Configuration)       │
 └──────────────────────────────┬──────────────────────────────┘
                                │ HTTP REST / JSON (Vite proxy)
 ┌──────────────────────────────▼──────────────────────────────┐
 │                    FastAPI Backend Service                  │
+│                    (Uvicorn --workers 1)                    │
 │                                                             │
 │   Routing Layer (`app.api`):                                │
 │   ├── routes_detect.py        (POST /api/detect, async task)│
 │   ├── routes_runs.py          (GET /api/runs, GET /runs/{id}│
 │   ├── routes_health.py        (GET /api/health)             │
 │   ├── routes_settings.py      (Public configuration)        │
-│   └── routes_evaluations.py   (Offline evaluation API)      │
+│   ├── routes_evaluations.py   (Benchmarks, CSV & JSON export│
+│   └── routes_review.py        (Blinded & offline DOCX review│
 │                                                             │
 │   Core MetaQA Engine (`app.metaqa`):                        │
 │   ├── detector.py             (Orchestrator & stage timings)│
@@ -34,6 +36,11 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
 │   ├── multi_verifier.py       (Multi-model verifier pool)   │
 │   ├── verifier.py             (YES / NO / NOT SURE parser)  │
 │   └── scoring.py              (Deterministic scoring table) │
+│                                                             │
+│   Research Evaluation (`app.evaluation`):                   │
+│   ├── coordinator.py          (Checkpoint & resume runner)  │
+│   ├── gemma_cache.py          (GemmaGeneration cache reuse) │
+│   └── trace_checkpoint.py     (Stage traces & checkpoints)  │
 │                                                             │
 │   Web Evidence (`app.web_evidence`, `app.web_search`):      │
 │   ├── classifier / strategies / claims / search_query       │
@@ -44,24 +51,25 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
 │   ├── run_service.py          (Stage-by-stage DB updates)   │
 │   ├── independent_verifiers.py(Direct-Answer peer review)   │
 │   ├── verification_summary.py (Synthesis & combined risk)   │
+│   ├── offline_review_docx.py  (Blinded DOCX export/import)  │
+│   ├── immutability.py         (SQLite immutability triggers)│
 │   └── db.py                   (SQLAlchemy SQLite engine)    │
 │                                                             │
 │   LLM Abstraction Layer (`app.llm`):                        │
-│   ├── OllamaCloudClient       (Gemma 4:26B answer generator)│
-│   ├── GeminiAdapter           (Gemini 3.8 Flash verifier)   │
-│   ├── CloudflareClient        (GLM-4.7-Flash verifier)      │
-│   ├── GroqClient              (Qwen-2.5-32B verifier)       │
-│   ├── OpenRouterClient        (Liquid LFM-2.5 verifier)     │
+│   ├── OpenRouterClient        (Unified OpenAI-compat client)│
+│   ├── openrouter_pool.py      (SequentialOpenRouterKeyPool) │
+│   ├── key_pool.py             (ProviderKeyPool helper)      │
+│   ├── registry.py             (Model IDs & token budgets)   │
 │   └── MockLLMClient           (Deterministic test fixtures) │
 └──────────────────────────────┬──────────────────────────────┘
                                │
                ┌───────────────┼───────────────┐
                ▼               ▼               ▼
     ┌──────────────────┐ ┌───────────┐ ┌──────────────────┐
-    │ SQLite Database  │ │ Ollama    │ │ Cloud Verifier   │
-    │ data/verifact.db │ │ Cloud     │ │ Pool: Gemini,    │
-    │ - runs           │ │ Gemma     │ │ GLM, Qwen,       │
-    │ - mutations      │ │ 4:26b     │ │ OpenRouter       │
+    │ SQLite Database  │ │ OpenRouter│ │ OpenRouter       │
+    │ data/verifact.db │ │ Generator │ │ Verifier Pool:   │
+    │ - runs/mutations │ │ Gemma 4   │ │ GLM, Qwen,       │
+    │ - checkpoints    │ │ 26B A4B IT│ │ Liquid, Phi-4    │
     └──────────────────┘ └───────────┘ └──────────────────┘
 ```
 
@@ -75,6 +83,7 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
 - **Pages**:
   - `DetectPage` (`/`): Progressive detection dashboard. As soon as the base answer is generated by Gemma 4:26B, it renders. The client then polls `GET /api/runs/{id}` to display live mutation checks, independent peer verdicts (`IndependentVerdictsCard`), Web Evidence claims and sources, and the final Verification Summary.
   - `HistoryPage` (`/history`): Paginated run history with filtering, search capabilities, and audit traces.
+  - `EvaluationsPage` (`/evaluations`): Benchmark evaluation dashboard, JSON archive export (`GET /api/evaluations/{id}/export/json`), and blinded offline DOCX review (`components/research/OfflineReviewPanel.tsx`).
   - `MetaQAPage` (`/metaqa`): Interactive explanation of MetaQA metamorphic methodology, multi-model mutation verifiers, and scoring tables.
   - `WebAnalysisPage` (`/web-analysis`): Educational guide explaining question-type routing, authoritative domain categorization, and evidence consistency scoring.
   - `SettingsPage` (`/settings`): Inspection of active runtime configuration parameters and configured cloud providers.
@@ -112,7 +121,7 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
   - Enforces syntactic heuristics: rejects fragments, incomplete sentences, duplicate phrases, questions, and no-op copies.
   - Partial retry loop: only requests missing mutations across up to 4 rounds rather than throwing away valid ones.
 - **`multi_verifier.py`**:
-  - Concurrently verifies each mutation statement across the configured multi-model verifier pool (`Gemini`, `GLM-4.7`, `Qwen-2.5`, `Liquid/OpenRouter`).
+  - Concurrently verifies each mutation statement across the configured multi-model verifier pool (`GLM-4.7-Flash`, `Qwen3.8-27B`, `Liquid LFM2.5-24B-A2B`, `Microsoft Phi-4`) via OpenRouter.
   - Verifiers receive only the question, candidate answer, and the single mutated statement—never knowing whether the mutation is a synonym or antonym, nor the expected verdict.
 - **`verifier.py`**:
   - Parses verdicts: `YES`, `NO`, or `NOT SURE`. Robust fallback converts ambiguous outputs to `NOT SURE`.
@@ -127,23 +136,19 @@ The core **MetaQA** detection engine is **reference-free** (zero-resource): it e
 
 ## 4. LLM Abstraction Layer (`app.llm`)
 
-All LLM clients inherit from the abstract base class `LLMClient` (`complete_text` and `complete_json`):
+All five active LLM roles route through the unified OpenAI-compatible `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`) implementing `BaseLLMClient` / `LLMClient`:
 
-1. **`OllamaCloudClient`** (`app/llm/providers.py`):
-   - Interfaces directly with the official Ollama Cloud API (`https://ollama.com/api`).
-   - Forces `think: false` to disable hidden reasoning loops that exhaust token budgets.
-   - Dedicated role: Sole answer generator (Gemma 4:26B) and mutation generator.
-2. **Multi-Model Verifier Pool** (`app/llm/providers.py`):
-   - **`GeminiAdapter`**: Google Gemini Flash 3.8 via official Gemini SDK.
-   - **`CloudflareClient`**: GLM-4.7-Flash via Cloudflare Workers AI.
-   - **`GroqClient`**: Qwen-2.5-32B via Groq.
-   - **`OpenRouterClient`**: Liquid LFM-2.5 via OpenRouter.
-   - Dual roles:
-     - Internal mutation verification inside MetaQA (`app/metaqa/multi_verifier.py`).
-     - Concurrent direct-answer peer review (`app/services/independent_verifiers.py`).
-3. **`OpenAICompatibleClient`** (`app/llm/client.py`):
-   - Calls OpenAI-compatible chat completion endpoints (`/chat/completions`).
-   - Supports exponential backoff and retry handling.
+1. **Generator Role (`app/llm/registry.py`)**:
+   - **Google Gemma 4 26B A4B IT** (`google/gemma-4-26b-a4b-it`): Sole answer generator (`350` tokens), mutation generator (`300` tokens), and claim extractor, with `reasoning: {"exclude": true}`.
+2. **Multi-Model Verifier Pool (`app/llm/registry.py`)**:
+   - **GLM-4.7-Flash** (`z-ai/glm-4.7-flash`): `800` MetaQA / `800` Independent tokens (`reasoning: {"exclude": true}`).
+   - **Qwen3.8-27B** (`qwen/qwen3.8-27b`): `256` MetaQA / `256` Independent tokens (`reasoning: {"exclude": true}`).
+   - **Liquid LFM2.5-24B-A2B** (`liquid/lfm-2.5-24b-a2b`): `800` MetaQA / `1200` Independent tokens (`reasoning: {"exclude": true}`).
+   - **Microsoft Phi-4** (`microsoft/phi-4`): `256` MetaQA / `256` Independent tokens. *(OpenRouter retirement notice recorded in the current codebase: `2026-12-31`; not independently re-verified against live provider documentation.)*
+   - Dual roles: Internal mutation verification (`app/metaqa/multi_verifier.py`) and concurrent direct-answer peer review (`app/services/independent_verifiers.py`).
+3. **Sequential 4-Slot Key Pool (`app/llm/openrouter_pool.py`)**:
+   - `SequentialOpenRouterKeyPool` manages `OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1`, `OPENROUTER_API_KEY_2`, and `OPENROUTER_API_KEY_3` with forward-only SQLite persistence, rotating only on genuine insufficient-credit HTTP 402 (never on oversized-`max_tokens` 402, HTTP 429, timeouts, or `empty_completion` HTTP 200).
+   - Uses an in-process `asyncio.Lock`, requiring **single-worker Uvicorn (`--workers 1`)** in non-reload deployments.
 4. **`MockLLMClient`** (`app/llm/mock.py`):
    - Returns deterministic, fixture-based responses for tests and CI without external dependencies.
 
@@ -151,19 +156,20 @@ All LLM clients inherit from the abstract base class `LLMClient` (`complete_text
 
 Relying on a single model to both generate and verify factual claims exposes the verification pipeline to self-confirmation bias: models often confirm their own false premises. VeriFact resolves this by enforcing structural separation between answer generation and verification:
 
-- **Dedicated Generator**: Gemma 4:26B generates the base answer and candidate mutations.
-- **Multi-Model Verifier Pool**: Independent peer models (`Gemini 3.8 Flash`, `GLM-4.7-Flash`, `Qwen-2.5-32B`, `Liquid LFM-2.5`) evaluate each mutation concurrently without access to the generator's internal states.
+- **Dedicated Generator**: Gemma 4 26B (`google/gemma-4-26b-a4b-it`) generates the base answer and candidate mutations.
+- **Multi-Model Verifier Pool**: Independent peer models (`GLM-4.7-Flash`, `Qwen3.8-27B`, `Liquid LFM2.5-24B-A2B`, `Microsoft Phi-4`) evaluate each mutation concurrently without access to the generator's internal states.
 - **Direct-Answer Peer Review**: Independent peer models simultaneously examine the generator's full answer against extracted context, surfacing consensus, peer rationales, and contradictory claims.
 
 ---
 
-## 5. Persistence & Storage (`app.database`, `app.services`)
+## 5. Persistence, Checkpointing, Immutability & Offline Review
 
-- **Engine**: SQLite via SQLAlchemy ORM (default path `backend/data/verifact.db`).
-- **Models**:
-  - `Run`: Stores question, generated base answer, generator model, hallucination score, classification, stage timings, overall verification status, and synthesis summary.
-  - `MutationRecord`: Stores individual mutation statements, mutation type, verifier model, verdict, contribution, and rationale.
-  - `ExperimentRecord` & `ConditionRecord`: Retained as inert database ORM models to preserve database restore verification and backup integrity without requiring destructive schema migrations.
+- **Engine**: SQLite via SQLAlchemy ORM in WAL mode (default path `backend/data/verifact.db`).
+- **Interactive Run Models**: `Run` and `MutationRecord` (plus inert legacy `ExperimentRecord` & `ConditionRecord` models).
+- **Research Evaluation Persistence (`app.evaluation`, `app.database`)**:
+  - `EvaluationCoordinator` (`evaluation/coordinator.py`) orchestrates formal benchmark runs with `GemmaGeneration` caching (`evaluation/gemma_cache.py`), controlled `EvaluationQuestionCheckpoint` transitions, and append-only `EvaluationStageTrace` logs (`evaluation/trace_checkpoint.py`).
+  - `database/immutability.py` installs SQLite triggers protecting persisted `GemmaGeneration`, `EvaluationStageTrace`, and finalized `EvaluationResult` records from silent overwrites or deletions.
+  - `GET /api/evaluations/{id}/export/json` exports redacted research archives; `services/offline_review_docx.py` and `api/routes_review.py` provide blinded `.docx` export (`GET /api/review/offline/export/{evaluation_run_id}`), validation (`POST /api/review/offline/validate`), and atomic import (`POST /api/review/offline/import`).
 
 ---
 

@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, PrivateAttr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -10,20 +10,19 @@ _ROOT_DIR = _BACKEND_DIR.parent
 
 
 def _collect_provider_keys(
-    legacy_key: str,
+    primary_key: str,
     numbered_keys: list[str],
     *,
     provider: str = "",
 ) -> list[str]:
-    """Collect up to 4 keys with explicit precedence and deduplication.
+    """Collect up to 4 provider API keys across [PRIMARY, _1, _2, _3].
 
-    Precedence rules:
-    1. Slot 1 is numbered_keys[0] if set and non-placeholder; otherwise legacy_key.
-    2. Slots 2..4 are sourced from numbered_keys[1..3] in order.
-    3. If numbered_keys[0] is set, legacy_key is superseded (it is not pushed into slot 2).
-    4. Empty strings and placeholders ('replace-with-...') are filtered out.
-    5. Deduplication preserves the earliest slot and discards subsequent duplicates.
-    6. Returns at most 4 keys.
+    Precedence & invariants:
+    1. Slot 1 is PRIMARY when non-empty; empty PRIMARY does not block _1, _2, _3.
+    2. Slots 2..4 are sourced from _1, _2, _3 in order.
+    3. Blank strings and 'replace-with-*' placeholders (and 'ollama' for ollama) are skipped.
+    4. Deduplication preserves the earliest slot and discards subsequent duplicates.
+    5. Returns at most 4 keys.
     """
     def _clean(val: str) -> str:
         s = (val or "").strip()
@@ -33,24 +32,15 @@ def _collect_provider_keys(
             return ""
         return s
 
-    clean_legacy = _clean(legacy_key)
-    clean_numbered = [_clean(k) for k in numbered_keys[:4]]
-    while len(clean_numbered) < 4:
-        clean_numbered.append("")
-
-    # Slot 1: numbered 1 takes precedence; fallback to legacy
-    slot1 = clean_numbered[0] or clean_legacy
-
     candidates: list[str] = []
-    if slot1:
-        candidates.append(slot1)
+    clean_primary = _clean(primary_key)
+    if clean_primary:
+        candidates.append(clean_primary)
+    for k in numbered_keys[:3]:
+        cleaned = _clean(k)
+        if cleaned:
+            candidates.append(cleaned)
 
-    # Slots 2, 3, 4 from numbered 2, 3, 4
-    for k in clean_numbered[1:4]:
-        if k:
-            candidates.append(k)
-
-    # Deduplicate preserving order
     result: list[str] = []
     seen: set[str] = set()
     for k in candidates:
@@ -64,47 +54,32 @@ def _collect_provider_keys(
 
 
 def _collect_cloudflare_credentials(
-    legacy_token: str,
-    legacy_account_id: str,
+    primary_token: str,
+    primary_account_id: str,
     numbered_pairs: list[tuple[str, str]],
 ) -> list[tuple[str, dict[str, str]]]:
-    """Collect up to 4 Cloudflare credentials with explicit precedence and deduplication.
+    """Collect up to 4 Cloudflare credentials across [PRIMARY, _1, _2, _3].
 
-    Precedence rules:
-    1. Slot 1 is numbered_pairs[0] if both token and account_id are provided; otherwise legacy pair.
-    2. Slots 2..4 are sourced from numbered_pairs[1..3] in order.
-    3. If numbered_pairs[0] is set, legacy pair is superseded.
-    4. Deduplication preserves earliest slot and discards subsequent duplicates with identical (token, account_id).
-    5. Returns at most 4 credentials formatted as (token, {"account_id": account_id}).
+    Precedence & invariants:
+    1. Slot 1 is PRIMARY pair when both token and account_id are provided; empty PRIMARY does not block _1.._3.
+    2. Slots 2..4 are sourced from _1, _2, _3 pairs in order.
+    3. Deduplication preserves earliest slot and discards subsequent duplicates with identical (token, account_id).
+    4. Returns at most 4 credentials formatted as (token, {"account_id": account_id}).
     """
     def _clean(val: str) -> str:
         s = (val or "").strip()
         return "" if (not s or s.startswith("replace-with-")) else s
 
-    clean_legacy_t = _clean(legacy_token)
-    clean_legacy_a = _clean(legacy_account_id)
-
-    clean_numbered: list[tuple[str, str]] = []
-    for t, a in numbered_pairs[:4]:
-        clean_numbered.append((_clean(t), _clean(a)))
-    while len(clean_numbered) < 4:
-        clean_numbered.append(("", ""))
-
-    t1, a1 = clean_numbered[0]
-    if t1 and a1:
-        slot1 = (t1, a1)
-    elif clean_legacy_t and clean_legacy_a:
-        slot1 = (clean_legacy_t, clean_legacy_a)
-    else:
-        slot1 = ("", "")
-
     candidates: list[tuple[str, str]] = []
-    if slot1[0] and slot1[1]:
-        candidates.append(slot1)
+    clean_primary_t = _clean(primary_token)
+    clean_primary_a = _clean(primary_account_id)
+    if clean_primary_t and clean_primary_a:
+        candidates.append((clean_primary_t, clean_primary_a))
 
-    for t, a in clean_numbered[1:4]:
-        if t and a:
-            candidates.append((t, a))
+    for t, a in numbered_pairs[:3]:
+        ct, ca = _clean(t), _clean(a)
+        if ct and ca:
+            candidates.append((ct, ca))
 
     result: list[tuple[str, dict[str, str]]] = []
     seen: set[tuple[str, str]] = set()
@@ -144,11 +119,10 @@ class Settings(BaseSettings):
     ollama_api_key_1: str = ""
     ollama_api_key_2: str = ""
     ollama_api_key_3: str = ""
-    ollama_api_key_4: str = ""
     ollama_cloud_base_url: str = "https://ollama.com/api"
     ollama_cloud_model: str = "gemma4:26b"
 
-    # 2. Cloudflare Workers AI (GLM-4.7-Flash)
+    # 2. GLM-4.7-Flash (via OpenRouter)
     cloudflare_api_token: str = ""
     cloudflare_account_id: str = ""
     cloudflare_api_token_1: str = ""
@@ -157,71 +131,42 @@ class Settings(BaseSettings):
     cloudflare_account_id_2: str = ""
     cloudflare_api_token_3: str = ""
     cloudflare_account_id_3: str = ""
-    cloudflare_api_token_4: str = ""
-    cloudflare_account_id_4: str = ""
     cloudflare_base_url: str = "https://api.cloudflare.com/client/v4"
-    cloudflare_model: str = "@cf/zai-org/glm-4.7-flash"
+    cloudflare_model: str = "z-ai/glm-4.7-flash"
 
-    # 3. Groq API (Qwen)
+    # 3. Qwen 3.8 27B (via OpenRouter)
     groq_api_key: str = ""
     groq_api_key_1: str = ""
     groq_api_key_2: str = ""
     groq_api_key_3: str = ""
-    groq_api_key_4: str = ""
     groq_base_url: str = "https://api.groq.com/openai/v1"
-    groq_model: str = "qwen-2.5-32b"
+    groq_model: str = "qwen/qwen3.8-27b"
 
-    # 4. OpenRouter API
+    # 4. Unified OpenRouter API (4-contributor sequential pool)
     openrouter_api_key: str = ""
     openrouter_api_key_1: str = ""
     openrouter_api_key_2: str = ""
     openrouter_api_key_3: str = ""
-    openrouter_api_key_4: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    openrouter_model: str = "liquid/lfm-2.5-2.6b:free"
+    openrouter_model: str = "liquid/lfm-2.5-24b-a2b"
     openrouter_max_retries: int = Field(default=3, ge=0, le=10)
     openrouter_max_retry_wait: float = Field(default=30.0, ge=1.0, le=120.0)
     openrouter_total_retry_timeout: float = Field(default=60.0, ge=5.0, le=300.0)
     openrouter_initial_retry_wait: float = Field(default=1.0, ge=0.1, le=10.0)
     openrouter_timeout_seconds: float = Field(default=60.0, ge=5.0, le=300.0)
+    _stable_openrouter_slots: dict[int, str] = PrivateAttr(default_factory=dict)
 
-    # 5. Google Gemini API (Gemini Flash 3.8)
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.8-flash"
-    gemini_verifier_model: str = "gemini-3.8-flash"
-    gemini_verify_concurrency: int = Field(default=3, ge=1, le=10)
-    gemini_max_retries: int = Field(default=3, ge=0, le=10)
-    gemini_initial_retry_delay: float = Field(default=1.0, ge=0.1, le=10.0)
-    gemini_max_retry_delay: float = Field(default=10.0, ge=1.0, le=60.0)
-    gemini_total_retry_timeout: float = Field(default=30.0, ge=5.0, le=120.0)
-    gemini_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
-
-    # 5. Microsoft Phi-4 Reasoning (via OpenRouter)
-    phi_model: str = "microsoft/phi-4-reasoning:free"
+    # 5. Microsoft Phi-4 (via OpenRouter — scheduled retirement: 2026-12-31)
+    phi_model: str = "microsoft/phi-4"
 
     # Provider & model parameters
-    llm_provider: str = "cloud"
-    generator_model: str = "gemma4:26b"
-    verifier_model: str = "microsoft/phi-4-reasoning:free"
+    llm_provider: str = "openrouter"
+    generator_model: str = "google/gemma-4-26b-a4b-it"
+    verifier_model: str = "microsoft/phi-4"
     mutation_model: str = ""
 
     # Multi-Model Verification Quorum
     min_completed_verifiers: int = Field(default=2, ge=1, le=10)
-
-    # Ground Truth Research Judge (via OpenRouter OpenAI-compatible API — never in detection pool)
-    ground_truth_judge_enabled: bool = False
-    ground_truth_judge_model: str = ""
-    ground_truth_judge_timeout_seconds: float = Field(default=30.0, ge=5.0, le=120.0)
-    gemini_judge_model: str = ""
-    gemini_judge_timeout_seconds: float | None = None
-
-    @model_validator(mode="after")
-    def _sync_judge_settings(self) -> "Settings":
-        if not self.ground_truth_judge_model and self.gemini_judge_model:
-            self.ground_truth_judge_model = self.gemini_judge_model
-        if self.gemini_judge_timeout_seconds is not None:
-            self.ground_truth_judge_timeout_seconds = self.gemini_judge_timeout_seconds
-        return self
 
     synonym_count: int = Field(default=5, ge=1, le=20)
     antonym_count: int = Field(default=5, ge=1, le=20)
@@ -244,7 +189,6 @@ class Settings(BaseSettings):
     tavily_api_key_1: str = ""
     tavily_api_key_2: str = ""
     tavily_api_key_3: str = ""
-    tavily_api_key_4: str = ""
     tavily_base_url: str = "https://api.tavily.com"
     tavily_search_depth: Literal["basic", "advanced"] = "basic"
     tavily_timeout_seconds: float = Field(default=30.0, ge=5.0, le=120.0)
@@ -266,52 +210,6 @@ class Settings(BaseSettings):
     server_host: str = "127.0.0.1"
     server_port: int = Field(default=8000, ge=1, le=65535)
 
-    # Human Annotation Reviewer Tokens (pre-shared secrets for blinded review)
-    reviewer1_token: str = ""
-    reviewer2_token: str = ""
-    adjudicator_token: str = ""
-
-    @model_validator(mode="after")
-    def _validate_reviewer_tokens(self) -> "Settings":
-        r1 = self.reviewer1_token.strip()
-        r2 = self.reviewer2_token.strip()
-        adj = self.adjudicator_token.strip()
-        tokens = [r1, r2, adj]
-
-        any_provided = any(bool(t) for t in tokens)
-        all_provided = all(bool(t) for t in tokens)
-
-        if self.environment == "production" and not all_provided:
-            raise ValueError(
-                "Production environment requires REVIEWER1_TOKEN, REVIEWER2_TOKEN, "
-                "and ADJUDICATOR_TOKEN to be configured."
-            )
-
-        if any_provided and not all_provided:
-            raise ValueError(
-                "Incomplete reviewer token configuration: all three tokens (REVIEWER1_TOKEN, "
-                "REVIEWER2_TOKEN, ADJUDICATOR_TOKEN) must be provided together."
-            )
-
-        if all_provided:
-            for name, val in [
-                ("REVIEWER1_TOKEN", r1),
-                ("REVIEWER2_TOKEN", r2),
-                ("ADJUDICATOR_TOKEN", adj),
-            ]:
-                if val.startswith("replace-with-") or val.lower() in {"default", "secret", "password"}:
-                    raise ValueError(f"{name} must not be a placeholder or default value.")
-                if len(val) < 16:
-                    raise ValueError(f"{name} is too weak (minimum 16 characters required).")
-
-            if len(set(tokens)) != 3:
-                raise ValueError(
-                    "Duplicate reviewer tokens detected: REVIEWER1_TOKEN, REVIEWER2_TOKEN, "
-                    "and ADJUDICATOR_TOKEN must all be distinct."
-                )
-
-        return self
-
     @model_validator(mode="after")
     def _validate_and_sync_multi_keys(self) -> "Settings":
         # 1. Cloudflare incomplete pair validation
@@ -324,8 +222,8 @@ class Settings(BaseSettings):
                 "and CLOUDFLARE_ACCOUNT_ID must be provided together."
             )
 
-        # Check numbered pairs 1..4: both token and account ID must be provided together
-        for i in range(1, 5):
+        # Check numbered pairs 1..3: both token and account ID must be provided together
+        for i in range(1, 4):
             tok = getattr(self, f"cloudflare_api_token_{i}").strip()
             acc = getattr(self, f"cloudflare_account_id_{i}").strip()
             if bool(tok) != bool(acc):
@@ -335,69 +233,64 @@ class Settings(BaseSettings):
                     f"must be provided together."
                 )
 
-        # 2. Sync effective primary key to legacy attributes for backward compatibility
+        # 2. Capture stable OpenRouter slot map before legacy primary alias sync
+        raw_or = {
+            1: self.openrouter_api_key,
+            2: self.openrouter_api_key_1,
+            3: self.openrouter_api_key_2,
+            4: self.openrouter_api_key_3,
+        }
+        stable_map: dict[int, str] = {}
+        seen_or: set[str] = set()
+        for slot_num, raw_val in raw_or.items():
+            cleaned = (raw_val or "").strip()
+            if not cleaned or cleaned.startswith("replace-with-") or cleaned in seen_or:
+                continue
+            seen_or.add(cleaned)
+            stable_map[slot_num] = cleaned
+        self._stable_openrouter_slots = stable_map
+
+        # 3. Sync effective primary key to legacy attributes when primary is unset
         if self.ollama_keys:
             self.ollama_api_key = self.ollama_keys[0]
-            if not self.ollama_api_key_1:
-                self.ollama_api_key_1 = self.ollama_keys[0]
 
         if self.cloudflare_credentials:
             primary_token, primary_extra = self.cloudflare_credentials[0]
             self.cloudflare_api_token = primary_token
             self.cloudflare_account_id = primary_extra.get("account_id", "")
-            if not self.cloudflare_api_token_1:
-                self.cloudflare_api_token_1 = primary_token
-                self.cloudflare_account_id_1 = primary_extra.get("account_id", "")
 
         if self.groq_keys:
             self.groq_api_key = self.groq_keys[0]
-            if not self.groq_api_key_1:
-                self.groq_api_key_1 = self.groq_keys[0]
 
         if self.openrouter_keys:
             self.openrouter_api_key = self.openrouter_keys[0]
-            if not self.openrouter_api_key_1:
-                self.openrouter_api_key_1 = self.openrouter_keys[0]
 
         if self.tavily_keys:
             self.tavily_api_key = self.tavily_keys[0]
-            if not self.tavily_api_key_1:
-                self.tavily_api_key_1 = self.tavily_keys[0]
 
         return self
 
 
-    # API Rate Limiting
-    rate_limit_enabled: bool = True
-    rate_limit_detect_per_minute: int = Field(default=10, ge=1, le=1000)
-    rate_limit_batch_per_minute: int = Field(default=5, ge=1, le=1000)
-    rate_limit_default_per_minute: int = Field(default=120, ge=1, le=10000)
-    trusted_proxies: list[str] = Field(default_factory=list)
-
-    @field_validator("trusted_proxies", mode="before")
+    @field_validator("server_host", mode="before")
     @classmethod
-    def parse_trusted_proxies(cls, value: object) -> list[str]:
-        if isinstance(value, str):
-            stripped = value.strip()
-            if not stripped:
-                return []
-            if stripped.startswith("[") and stripped.endswith("]"):
-                import json
+    def _blank_server_host_default(cls, value: object) -> str:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return "127.0.0.1"
+        return str(value).strip()
 
-                try:
-                    parsed = json.loads(stripped)
-                    if isinstance(parsed, list):
-                        return [
-                            str(item).strip()
-                            for item in parsed
-                            if str(item).strip()
-                        ]
-                except json.JSONDecodeError:
-                    pass
-            return [part.strip() for part in stripped.split(",") if part.strip()]
-        if isinstance(value, (list, tuple, set)):
-            return [str(item).strip() for item in value if str(item).strip()]
-        return []
+    @field_validator("server_port", mode="before")
+    @classmethod
+    def _blank_server_port_default(cls, value: object) -> object:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return 8000
+        return value
+
+    @field_validator("min_completed_verifiers", mode="before")
+    @classmethod
+    def _blank_min_verifiers_default(cls, value: object) -> object:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return 2
+        return value
 
     @field_validator("frontend_origin")
     @classmethod
@@ -418,23 +311,18 @@ class Settings(BaseSettings):
             allowed.add(mid.lower())
             allowed.add(mdef.default_model_name.lower())
             allowed.add(mdef.display_name.lower())
+        allowed.add("gemma4:26b")
         return allowed
 
     @property
     def api_key_configured(self) -> bool:
         if self.llm_mode == "mock":
             return True
-        return (
-            self.ollama_cloud_configured
-            or self.cloudflare_configured
-            or self.groq_configured
-            or self.openrouter_configured
-            or self.gemini_configured
-        )
+        return self.openrouter_configured
 
     @property
     def effective_api_key(self) -> str:
-        return self.ollama_api_key.strip()
+        return self.openrouter_api_key.strip()
 
     @property
     def live_ready(self) -> bool:
@@ -449,7 +337,6 @@ class Settings(BaseSettings):
                 self.ollama_api_key_1,
                 self.ollama_api_key_2,
                 self.ollama_api_key_3,
-                self.ollama_api_key_4,
             ],
             provider="ollama",
         )
@@ -463,7 +350,6 @@ class Settings(BaseSettings):
                 (self.cloudflare_api_token_1, self.cloudflare_account_id_1),
                 (self.cloudflare_api_token_2, self.cloudflare_account_id_2),
                 (self.cloudflare_api_token_3, self.cloudflare_account_id_3),
-                (self.cloudflare_api_token_4, self.cloudflare_account_id_4),
             ],
         )
 
@@ -480,7 +366,6 @@ class Settings(BaseSettings):
                 self.groq_api_key_1,
                 self.groq_api_key_2,
                 self.groq_api_key_3,
-                self.groq_api_key_4,
             ],
             provider="groq",
         )
@@ -493,10 +378,14 @@ class Settings(BaseSettings):
                 self.openrouter_api_key_1,
                 self.openrouter_api_key_2,
                 self.openrouter_api_key_3,
-                self.openrouter_api_key_4,
             ],
             provider="openrouter",
         )
+
+    @property
+    def openrouter_slot_map(self) -> dict[int, str]:
+        """Return {stable_slot_number (1..4): key} preserving empty slots without renumbering."""
+        return dict(self._stable_openrouter_slots)
 
     @property
     def tavily_keys(self) -> list[str]:
@@ -506,7 +395,6 @@ class Settings(BaseSettings):
                 self.tavily_api_key_1,
                 self.tavily_api_key_2,
                 self.tavily_api_key_3,
-                self.tavily_api_key_4,
             ],
             provider="tavily",
         )
@@ -523,19 +411,6 @@ class Settings(BaseSettings):
         if not self.web_evidence_enabled:
             return False
         return self.tavily_configured
-
-    @property
-    def gemini_configured(self) -> bool:
-        """True when a Gemini API key is present for cross-model verification."""
-        key = self.gemini_api_key.strip()
-        return bool(key) and not key.startswith("replace-with-")
-
-    @property
-    def gemini_verifier_ready(self) -> bool:
-        """True when Gemini can serve as the MetaQA mutation verifier."""
-        if self.llm_mode == "mock":
-            return True
-        return self.gemini_configured
 
     @property
     def ollama_cloud_configured(self) -> bool:
@@ -585,13 +460,9 @@ class Settings(BaseSettings):
     @property
     def effective_verifier_model(self) -> str:
         """The model used for MetaQA mutation verification."""
-        if self.gemini_configured and self.gemini_verifier_model and "gemini" in self.gemini_verifier_model:
-            return self.gemini_verifier_model
-        if self.llm_mode == "mock" and self.gemini_verifier_model and self.gemini_verifier_model != "gemini-3.8-flash":
-            return self.gemini_verifier_model
-        if self.verifier_model and self.verifier_model not in {"gemini-3.8-flash", "microsoft/phi-4-reasoning:free"}:
+        if self.verifier_model and self.verifier_model != "microsoft/phi-4":
             return self.verifier_model
-        return self.phi_model or self.verifier_model or "microsoft/phi-4-reasoning:free"
+        return self.phi_model or self.verifier_model or "microsoft/phi-4"
 
     def require_model(self, model: str) -> str:
         if self.llm_mode == "mock":

@@ -141,7 +141,7 @@ describe('CollapsibleModelVerdicts', () => {
     render(<CollapsibleModelVerdicts verdicts={sampleVerdicts} mutationId="m-1" />)
 
     fireEvent.click(screen.getByRole('button', { name: /AI Verdicts/i }))
-    const openrouterButton = screen.getByRole('button', { name: /OpenRouter/i })
+    const openrouterButton = screen.getByRole('button', { name: /OpenRouter.*FAILED/i })
 
     fireEvent.click(openrouterButton)
     expect(screen.getByText(/API Error Explanation/i)).toBeDefined()
@@ -244,12 +244,12 @@ describe('MutationRow independent state integration', () => {
   it('renders FAILED — Temporarily unavailable badge when verdict is unavailable or high demand', () => {
     const unavailableVerdicts: ModelVerifierVerdictRecord[] = [
       {
-        modelId: 'gemini',
-        modelName: 'Gemini Flash 3.8',
-        model: 'gemini-3.8-flash',
-        provider: 'Google',
+        modelId: 'phi',
+        modelName: 'Phi-4 Reasoning',
+        model: 'microsoft/phi-4-reasoning:free',
+        provider: 'Microsoft',
         verdict: 'FAILED — Service unavailable',
-        error: "API Error: Google Gemini Flash 3.8 is temporarily unavailable due to high demand on Google's servers.",
+        error: 'API Error: Phi-4 Reasoning is temporarily unavailable due to high demand.',
         status: 'failed',
         contribution: null,
       },

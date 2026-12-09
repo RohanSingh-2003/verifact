@@ -17,16 +17,18 @@ def test_health() -> None:
     assert "web_evidence_ready" in body
     assert "web_evidence_enabled" in body
     assert "providers" in body
-    assert "ollama" in body["providers"]
-    assert "cloudflare" in body["providers"]
-    assert "groq" in body["providers"]
     assert "openrouter" in body["providers"]
-    assert "gemini" in body["providers"]
+    assert "gemma" in body["providers"]
+    assert "glm" in body["providers"]
+    assert "qwen" in body["providers"]
+    assert "liquid" in body["providers"]
+    assert "phi" in body["providers"]
+    assert "gemini" not in body["providers"]
     assert "openai_api_key" not in body
     assert "OLLAMA_API_KEY" not in response.text
     assert "TAVILY_API_KEY" not in response.text
     assert "tavily_api_key" not in body
     assert "gemini_api_key" not in body
     assert "GEMINI_API_KEY" not in response.text
-    assert "gemini_verifier_ready" in body
-    assert "gemini_verifier_model" in body
+    assert "gemini_verifier_ready" not in body
+    assert "gemini_verifier_model" not in body

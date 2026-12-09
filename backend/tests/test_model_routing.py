@@ -57,11 +57,11 @@ class SpyModelClient(ModelClient):
 def test_all_five_models_registered_with_correct_providers() -> None:
     """Ensure all five required models exist in MODEL_REGISTRY with intended providers."""
     expected = {
-        "gemma": ("Ollama Cloud", "gemma4:26b"),
-        "glm": ("Cloudflare Workers AI", "@cf/zai-org/glm-4.7-flash"),
-        "qwen": ("Alibaba / Groq", "qwen/qwen3.8-27b"),
-        "openrouter": ("Liquid (Liquid AI)", "liquid/lfm-2.5-2.6b:free"),
-        "phi": ("Microsoft", "microsoft/phi-4"),
+        "gemma": ("OpenRouter (Google)", "google/gemma-4-26b-a4b-it"),
+        "glm": ("OpenRouter (Z.ai)", "z-ai/glm-4.7-flash"),
+        "qwen": ("OpenRouter (Qwen)", "qwen/qwen3.8-27b"),
+        "openrouter": ("OpenRouter (Liquid AI)", "liquid/lfm-2.5-24b-a2b"),
+        "phi": ("OpenRouter (Microsoft; retires 2026-12-31)", "microsoft/phi-4"),
     }
     for mid, (expected_provider, expected_model) in expected.items():
         assert mid in MODEL_REGISTRY, f"Missing model {mid} in registry"
@@ -194,6 +194,7 @@ async def test_adapter_raises_for_unknown_model_no_gemma_fallback() -> None:
 async def test_adapter_raises_for_unconfigured_live_provider_no_fallback() -> None:
     """If a provider's API key is missing in live mode, raise LLMUnavailableError, never fallback."""
     settings = Settings(
+        _env_file=None,
         llm_mode="live",
         ollama_api_key="valid-ollama-key",
         # Explicitly empty / unconfigured keys for other providers:

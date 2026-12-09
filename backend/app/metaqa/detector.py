@@ -271,11 +271,7 @@ async def run_metaqa_analysis(
         )
     else:
         # Fallback to single verifier when verifier_models is not provided
-        verify_concurrency = (
-            settings.gemini_verify_concurrency
-            if verifier_llm is not None
-            else settings.verify_concurrency
-        )
+        verify_concurrency = settings.verify_concurrency
         scored = await verify_mutations(
             verifier_client,
             question=cleaned_question,

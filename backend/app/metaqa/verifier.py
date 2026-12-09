@@ -113,7 +113,7 @@ async def verify_mutation(
         )
         return VerifierResult(
             verdict=None,
-            rationale="Gemini returned an incomplete or invalid response.",
+            rationale="Verifier returned an incomplete or invalid response.",
             parse_failed=True,
             error="Malformed JSON",
         )

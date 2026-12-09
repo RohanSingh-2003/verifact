@@ -15,7 +15,7 @@ Verifies the 10 requirements:
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 import httpx
 import pytest
@@ -179,27 +179,6 @@ async def test_openrouter_client_mocked_http() -> None:
     with patch.object(client._client, "post", side_effect=_mock_post):
         ans = await client.generate_answer("What is quantum computing?")
         assert ans == "OpenRouter answer from Liquid AI"
-
-
-# 7. Gemini client works with mocked API
-@pytest.mark.asyncio
-async def test_gemini_client_mocked_api() -> None:
-    from app.llm.providers import GeminiClientAdapter
-
-    adapter = GeminiClientAdapter(api_key="AIza-mock-key", model_name="gemini-3.8-flash")
-    with patch.object(adapter._inner, "complete_text", new_callable=AsyncMock) as mock_text, \
-         patch.object(adapter._inner, "complete_json", new_callable=AsyncMock) as mock_json:
-        mock_text.return_value = "Water boils at 100 degrees Celsius."
-        mock_json.return_value = {"verdict": "YES", "rationale": "Accurate."}
-
-        ans = await adapter.generate_answer("What is the boiling point of water?")
-        assert ans == "Water boils at 100 degrees Celsius."
-
-        json_result = await adapter.complete_json(
-            system_prompt="verify",
-            user_prompt="claim",
-        )
-        assert json_result["verdict"] == "YES"
 
 
 # 8. Dynamic verifier selection excludes the selected Answer Model

@@ -36,8 +36,6 @@ class PublicSettings(BaseModel):
     effective_verifier_model: str = ""
     phi_verifier_model: str = ""
     phi_verifier_ready: bool = False
-    gemini_verifier_model: str = ""
-    gemini_verifier_ready: bool = False
     tavily_search_depth: str = "basic"
     web_max_claims: int = 3
     web_max_searches: int = 3
@@ -74,8 +72,6 @@ def read_settings(settings: Settings = Depends(settings_dep)) -> PublicSettings:
         effective_verifier_model=settings.effective_verifier_model,
         phi_verifier_model=settings.phi_model,
         phi_verifier_ready=settings.phi_verifier_ready,
-        gemini_verifier_model="",
-        gemini_verifier_ready=False,
         tavily_search_depth=settings.tavily_search_depth,
         web_max_claims=settings.web_max_claims,
         web_max_searches=settings.web_max_searches,

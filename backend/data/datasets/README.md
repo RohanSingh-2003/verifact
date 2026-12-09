@@ -84,6 +84,10 @@ The formal benchmark combines static fact-conflicting misconceptions and dynamic
   - **Development Set (`split: "dev"`)**: 440 questions (320 TruthfulQA, 120 FreshQA). Used for prompt refinement, threshold calibration, and error analysis.
   - **Test Set (`split: "test"`)**: 110 questions (80 TruthfulQA, 30 FreshQA). Held out exclusively for formal benchmark evaluation.
 - **Stratification**: Proportional category balance preserved within both source datasets.
+- **Active Version & Suitability Policy**:
+  - `hallucination_benchmark_frozen.json` (`v1.0-frozen`) is canonical; `hallucination_benchmark_v1.1.json` remains inactive.
+  - Suitability audit breakdown across the 550 records: **475** primary evaluation candidates (`INCLUDE`), **38** separate temporal-stratum records (`SEPARATE_TEMPORAL_STRATUM`, `fast_changing`), **26** excluded records (`EXCLUDE`), and **11** records requiring review (`NEEDS_REVIEW`).
+  - **Human Adjudication Required**: The 475 primary evaluation candidates do **not** yet have validated human ground truth; offline DOCX review and adjudication are required before reporting benchmark accuracy.
 
 ---
 
@@ -214,8 +218,8 @@ curl -X POST http://127.0.0.1:8000/api/evaluations/run \
     "split": "test",
     "threshold": 0.5,
     "name": "Formal Test Benchmark @ 0.50",
-    "generator_model": "gemma4:26b",
-    "verifier_model": "microsoft/phi-4-reasoning:free"
+    "generator_model": "google/gemma-4-26b-a4b-it",
+    "verifier_model": "microsoft/phi-4"
   }'
 ```
 

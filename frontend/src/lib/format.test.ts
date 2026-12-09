@@ -45,24 +45,24 @@ describe('sanitizeExternalUrl', () => {
 })
 
 describe('formatVerifierProvider & formatProviderDisplay', () => {
-  it('formats Liquid verifier as Liquid (Liquid AI)', () => {
-    expect(formatVerifierProvider('openrouter', 'OpenRouter', 'openrouter')).toBe('Liquid (Liquid AI)')
-    expect(formatVerifierProvider('OpenRouter', 'liquid/lfm-2.5-2.6b:free', 'openrouter')).toBe('Liquid (Liquid AI)')
-    expect(formatVerifierProvider('Liquid (Liquid AI)', 'OpenRouter', 'openrouter')).toBe('Liquid (Liquid AI)')
-    expect(formatProviderDisplay('openrouter', 'liquid/lfm-2.5-2.6b:free')).toBe('Liquid (Liquid AI)')
+  it('formats Liquid verifier as OpenRouter (Liquid AI)', () => {
+    expect(formatVerifierProvider('openrouter', 'OpenRouter', 'openrouter')).toBe('OpenRouter (Liquid AI)')
+    expect(formatVerifierProvider('OpenRouter', 'liquid/lfm-2.5-24b-a2b', 'openrouter')).toBe('OpenRouter (Liquid AI)')
+    expect(formatVerifierProvider('OpenRouter (Liquid AI)', 'OpenRouter', 'openrouter')).toBe('OpenRouter (Liquid AI)')
+    expect(formatProviderDisplay('openrouter', 'liquid/lfm-2.5-24b-a2b')).toBe('OpenRouter (Liquid AI)')
   })
 
-  it('formats Phi-4 Reasoning verifier as Microsoft', () => {
-    expect(formatVerifierProvider('openrouter', 'Phi-4 Reasoning', 'phi')).toBe('Microsoft')
-    expect(formatVerifierProvider('OpenRouter', 'microsoft/phi-4-reasoning:free', 'phi')).toBe('Microsoft')
-    expect(formatVerifierProvider('Microsoft', 'Phi-4 Reasoning', 'phi')).toBe('Microsoft')
-    expect(formatProviderDisplay('openrouter', 'microsoft/phi-4-reasoning:free')).toBe('Microsoft')
+  it('formats Phi-4 verifier as OpenRouter (Microsoft)', () => {
+    expect(formatVerifierProvider('openrouter', 'Phi-4', 'phi')).toBe('OpenRouter (Microsoft)')
+    expect(formatVerifierProvider('OpenRouter', 'microsoft/phi-4', 'phi')).toBe('OpenRouter (Microsoft)')
+    expect(formatVerifierProvider('OpenRouter (Microsoft)', 'Phi-4', 'phi')).toBe('OpenRouter (Microsoft)')
+    expect(formatProviderDisplay('openrouter', 'microsoft/phi-4')).toBe('OpenRouter (Microsoft)')
   })
 
-  it('preserves GLM and Qwen labels unchanged', () => {
-    expect(formatVerifierProvider('Cloudflare Workers AI', 'GLM-4.7-Flash', 'glm')).toBe('Cloudflare Workers AI')
-    expect(formatVerifierProvider('cloudflare', '@cf/zai-org/glm-4.7-flash', 'glm')).toBe('Cloudflare Workers AI')
-    expect(formatVerifierProvider('Alibaba / Groq', 'Qwen', 'qwen')).toBe('Alibaba / Groq')
-    expect(formatVerifierProvider('groq', 'qwen-2.5-32b', 'qwen')).toBe('Alibaba / Groq')
+  it('formats GLM and Qwen labels under unified OpenRouter', () => {
+    expect(formatVerifierProvider('OpenRouter (Z.ai)', 'GLM-4.7-Flash', 'glm')).toBe('OpenRouter (Z.ai)')
+    expect(formatVerifierProvider('openrouter', 'z-ai/glm-4.7-flash', 'glm')).toBe('OpenRouter (Z.ai)')
+    expect(formatVerifierProvider('OpenRouter (Qwen)', 'Qwen 3.8 27B', 'qwen')).toBe('OpenRouter (Qwen)')
+    expect(formatVerifierProvider('openrouter', 'qwen/qwen3.8-27b', 'qwen')).toBe('OpenRouter (Qwen)')
   })
 })

@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import re
 from typing import Any
 
 
@@ -40,6 +41,26 @@ class LLMUnavailableError(LLMError):
 
 class LLMQuotaExhaustedError(LLMError):
     """Raised when all configured API keys or credits for a provider are permanently exhausted."""
+
+
+class LLMAuthenticationError(LLMError):
+    """Raised when the provider rejects credentials (HTTP 401 or explicit 403 rejection)."""
+
+
+def sanitize_error_message(msg: str, api_key: str | None = None) -> str:
+    """Mask any API keys or credentials from error strings."""
+    if not msg:
+        return ""
+    sanitized = str(msg)
+    if api_key and api_key.strip():
+        sanitized = sanitized.replace(api_key.strip(), "[MASKED_API_KEY]")
+    sanitized = re.sub(r"AIza[0-9A-Za-z\-_]{35}", "[MASKED_API_KEY]", sanitized)
+    sanitized = re.sub(r"(?:gsk|sk|tvly|live|test)[_-][A-Za-z0-9_\-]{12,}", "[MASKED_API_KEY]", sanitized, flags=re.IGNORECASE)
+    sanitized = re.sub(r"key=([0-9A-Za-z\-_]+)", "key=[MASKED]", sanitized)
+    return sanitized
+
+
+_sanitize_error_message = sanitize_error_message
 
 
 class LLMClient(ABC):

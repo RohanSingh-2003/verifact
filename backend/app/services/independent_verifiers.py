@@ -1,21 +1,31 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
+from datetime import UTC, datetime
 import json
 import logging
+import time
 from typing import Any
 
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.database.models import Run
-from app.llm.base import LLMClient, LLMError, LLMRateLimitError, LLMTimeoutError, LLMUnavailableError
-from app.llm.gemini import _sanitize_error_message
+from app.llm.base import (
+    LLMClient,
+    LLMError,
+    LLMRateLimitError,
+    LLMTimeoutError,
+    LLMUnavailableError,
+    _sanitize_error_message,
+)
 from app.llm.mock import MockLLMClient
 from app.llm.registry import (
     MODEL_REGISTRY,
     get_model_client,
     is_model_configured,
+    resolve_verifier_max_tokens,
     validate_answer_model,
 )
 from app.schemas.detect import IndependentVerifierVerdict, MultiModelVerificationSummary
@@ -78,6 +88,61 @@ def _normalize_verdict_label(raw: str) -> tuple[str, bool]:
     return "FAILED", True
 
 
+def _record_live_verifier_trace(
+    trace_collector: list[dict[str, Any]] | None,
+    *,
+    model_id: str,
+    configured_model_name: str,
+    provider_display: str,
+    system_prompt: str,
+    user_prompt: str,
+    status: str,
+    latency_ms: float,
+    client: Any = None,
+    raw_response: Any = None,
+    parsed_verdict: str | None = None,
+    error: str | None = None,
+    max_tokens: int | None = None,
+) -> None:
+    """Append an LLM trace entry for a live independent verifier call."""
+    if trace_collector is None:
+        return
+    meta = getattr(client, "last_call_metadata", None) if client is not None else None
+    meta_dict = dict(meta) if isinstance(meta, dict) else None
+    resolved_model = (
+        meta_dict.get("configured_model_id")
+        if meta_dict and meta_dict.get("configured_model_id")
+        else configured_model_name
+    )
+    resolved_raw = (
+        meta_dict.get("raw_response_text")
+        if meta_dict and meta_dict.get("raw_response_text") is not None
+        else raw_response
+    )
+    trace_collector.append(
+        {
+            "timestamp": datetime.now(UTC).isoformat(),
+            "method": "complete_json",
+            "verifier_model_id": model_id,
+            "provider": (
+                meta_dict.get("provider")
+                if meta_dict and meta_dict.get("provider")
+                else provider_display
+            ),
+            "configured_model_id": resolved_model,
+            "system_prompt": system_prompt,
+            "user_prompt": user_prompt,
+            "max_tokens": max_tokens,
+            "status": status,
+            "parsed_verdict": parsed_verdict,
+            "latency_ms": round(latency_ms, 2),
+            "raw_response": resolved_raw,
+            "provider_metadata": meta_dict,
+            "error": error,
+        }
+    )
+
+
 async def evaluate_single_verifier(
     model_id: str,
     *,
@@ -88,6 +153,7 @@ async def evaluate_single_verifier(
     claims: list[str] | None = None,
     mutations: list[str] | None = None,
     web_evidence: str | None = None,
+    trace_collector: list[dict[str, Any]] | None = None,
 ) -> IndependentVerifierVerdict:
     """Execute an independent verification request for a single model in the verifier pool.
 
@@ -150,6 +216,7 @@ async def evaluate_single_verifier(
     )
 
     client: Any = None
+    started: float | None = None
     try:
         if test_llm is not None:
             payload = await test_llm.complete_json(
@@ -157,14 +224,41 @@ async def evaluate_single_verifier(
                 system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
                 user_prompt=user_prompt,
             )
+            latency_ms = 0.0
         else:
+            started = time.perf_counter()
             client = get_model_client(model_id, settings)
+            if hasattr(client, "last_call_metadata"):
+                client.last_call_metadata = None
+            resolved_model_name = str(getattr(client, "model_name", "") or mdef.default_model_name)
+            verifier_max_tokens = resolve_verifier_max_tokens(
+                resolved_model_name,
+                settings,
+                execution_path="independent",
+            )
             payload = await client.complete_json(
                 system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
                 user_prompt=user_prompt,
+                max_tokens=verifier_max_tokens,
             )
+            latency_ms = (time.perf_counter() - started) * 1000
 
         if not isinstance(payload, dict):
+            if test_llm is None:
+                _record_live_verifier_trace(
+                    trace_collector,
+                    model_id=model_id,
+                    configured_model_name=mdef.default_model_name,
+                    provider_display=provider_name,
+                    system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                    user_prompt=user_prompt,
+                    status="failed",
+                    latency_ms=latency_ms,
+                    client=client,
+                    raw_response=repr(payload),
+                    parsed_verdict="FAILED",
+                    error="Invalid response payload type (expected JSON object)",
+                )
             return IndependentVerifierVerdict(
                 model_id=model_id,
                 model_name=model_name,
@@ -200,6 +294,21 @@ async def evaluate_single_verifier(
         normalized_verdict, parse_failed = _normalize_verdict_label(raw_verdict)
 
         if parse_failed:
+            if test_llm is None:
+                _record_live_verifier_trace(
+                    trace_collector,
+                    model_id=model_id,
+                    configured_model_name=mdef.default_model_name,
+                    provider_display=provider_name,
+                    system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                    user_prompt=user_prompt,
+                    status="failed",
+                    latency_ms=latency_ms,
+                    client=client,
+                    raw_response=json.dumps(payload, ensure_ascii=False),
+                    parsed_verdict="FAILED",
+                    error=f"Unsupported verdict: {raw_verdict!r}",
+                )
             return IndependentVerifierVerdict(
                 model_id=model_id,
                 model_name=model_name,
@@ -211,6 +320,22 @@ async def evaluate_single_verifier(
                 confidence=None,
                 error=f"Unsupported verdict: {raw_verdict!r}",
                 status="failed",
+            )
+
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="completed",
+                latency_ms=latency_ms,
+                client=client,
+                raw_response=json.dumps(payload, ensure_ascii=False),
+                parsed_verdict=normalized_verdict,
+                error=None,
             )
 
         return IndependentVerifierVerdict(
@@ -228,6 +353,20 @@ async def evaluate_single_verifier(
     except LLMRateLimitError as exc:
         sanitized = _sanitize_error_message(str(exc))
         logger.warning("Independent verifier %s rate limited: %s", model_id, sanitized)
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="failed",
+                latency_ms=((time.perf_counter() - started) * 1000) if started is not None else 0.0,
+                client=client,
+                parsed_verdict="FAILED — Rate limit exceeded",
+                error=f"API Error: {sanitized}",
+            )
         return IndependentVerifierVerdict(
             model_id=model_id,
             model_name=model_name,
@@ -243,6 +382,20 @@ async def evaluate_single_verifier(
     except LLMUnavailableError as exc:
         sanitized = _sanitize_error_message(str(exc))
         logger.warning("Independent verifier %s temporarily unavailable: %s", model_id, sanitized)
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="failed",
+                latency_ms=((time.perf_counter() - started) * 1000) if started is not None else 0.0,
+                client=client,
+                parsed_verdict="FAILED — Service unavailable",
+                error=f"API Error: {sanitized}",
+            )
         return IndependentVerifierVerdict(
             model_id=model_id,
             model_name=model_name,
@@ -258,6 +411,20 @@ async def evaluate_single_verifier(
     except LLMTimeoutError as exc:
         sanitized = _sanitize_error_message(str(exc))
         logger.warning("Independent verifier %s timed out: %s", model_id, sanitized)
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="failed",
+                latency_ms=((time.perf_counter() - started) * 1000) if started is not None else 0.0,
+                client=client,
+                parsed_verdict="FAILED — Request timed out",
+                error=f"API Error: {sanitized}",
+            )
         return IndependentVerifierVerdict(
             model_id=model_id,
             model_name=model_name,
@@ -277,6 +444,20 @@ async def evaluate_single_verifier(
         is_unavail = "unavailable" in lower_str or "high demand" in lower_str or "503" in lower_str
         verdict_str = "FAILED — Rate limit exceeded" if is_rl else ("FAILED — Service unavailable" if is_unavail else "FAILED")
         logger.warning("Independent verifier %s failed with LLMError (is_rl=%s, is_unavail=%s): %s", model_id, is_rl, is_unavail, sanitized)
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="failed",
+                latency_ms=((time.perf_counter() - started) * 1000) if started is not None else 0.0,
+                client=client,
+                parsed_verdict=verdict_str,
+                error=f"API Error: {sanitized}",
+            )
         return IndependentVerifierVerdict(
             model_id=model_id,
             model_name=model_name,
@@ -296,6 +477,20 @@ async def evaluate_single_verifier(
         is_unavail = "unavailable" in lower_str or "high demand" in lower_str or "503" in lower_str
         verdict_str = "FAILED — Rate limit exceeded" if is_rl else ("FAILED — Service unavailable" if is_unavail else "FAILED")
         logger.exception("Independent verifier %s unexpected failure (is_rl=%s, is_unavail=%s)", model_id, is_rl, is_unavail)
+        if test_llm is None:
+            _record_live_verifier_trace(
+                trace_collector,
+                model_id=model_id,
+                configured_model_name=mdef.default_model_name,
+                provider_display=provider_name,
+                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                user_prompt=user_prompt,
+                status="failed",
+                latency_ms=((time.perf_counter() - started) * 1000) if started is not None else 0.0,
+                client=client,
+                parsed_verdict=verdict_str,
+                error=f"API Error: {sanitized}",
+            )
         return IndependentVerifierVerdict(
             model_id=model_id,
             model_name=model_name,
@@ -328,6 +523,8 @@ async def evaluate_all_independent_verifiers(
     claims: list[str] | None = None,
     mutations: list[str] | None = None,
     web_evidence: str | None = None,
+    trace_collector: list[dict[str, Any]] | None = None,
+    on_verifier_complete: Callable[[IndependentVerifierVerdict, list[dict[str, Any]]], None] | None = None,
 ) -> list[IndependentVerifierVerdict]:
     """Dynamically evaluate Gemma's answer using ALL OTHER models in MODEL_REGISTRY.
 
@@ -345,8 +542,10 @@ async def evaluate_all_independent_verifiers(
         verifier_model_ids,
     )
 
-    tasks = [
-        evaluate_single_verifier(
+    async def _run_and_notify(mid: str) -> IndependentVerifierVerdict:
+        local_traces: list[dict[str, Any]] = []
+        use_traces = trace_collector is not None or on_verifier_complete is not None
+        verdict = await evaluate_single_verifier(
             mid,
             question=question,
             answer=answer,
@@ -355,9 +554,15 @@ async def evaluate_all_independent_verifiers(
             claims=claims,
             mutations=mutations,
             web_evidence=web_evidence,
+            trace_collector=local_traces if use_traces else None,
         )
-        for mid in verifier_model_ids
-    ]
+        if trace_collector is not None and local_traces:
+            trace_collector.extend(local_traces)
+        if on_verifier_complete is not None:
+            on_verifier_complete(verdict, local_traces)
+        return verdict
+
+    tasks = [_run_and_notify(mid) for mid in verifier_model_ids]
 
     outcomes = await asyncio.gather(*tasks, return_exceptions=True)
     verdicts: list[IndependentVerifierVerdict] = []

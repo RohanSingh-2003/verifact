@@ -1,18 +1,5 @@
-"""Tests for reviewer blinding, submission isolation, and adjudication safeguards.
-
-Verifies the security properties of the blinded annotation API:
-1. Reviewer 1 cannot access Reviewer 2's annotation.
-2. Reviewer 2 cannot access Reviewer 1's annotation.
-3. Reviewer responses never expose Gemini predictions.
-4. Reviewer responses never expose VeriFact internal scores.
-5. Reviewer 1 cannot submit or modify Reviewer 2's fields.
-6. Reviewer 2 cannot submit or modify Reviewer 1's fields.
-7. Unauthenticated requests are rejected.
-8. Submitted annotations cannot silently overwrite one another.
-9. Adjudication requires both independent reviews.
-10. A reviewer cannot adjudicate their own disagreement.
-11. Existing formal ground-truth safeguards remain intact.
-12. Existing public APIs remain unaffected.
+"""Tests for reviewer blinding, submission isolation, adjudication safeguards,
+and immutable annotation audit logs in VeriFact's token-free personal research mode.
 """
 
 from __future__ import annotations
@@ -23,43 +10,25 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.database.db import Base
-from app.database.models import HumanAnnotation
-
-# Test tokens — used only in tests, never in production
-TEST_REVIEWER1_TOKEN = "test-reviewer1-secret-token-abc123"
-TEST_REVIEWER2_TOKEN = "test-reviewer2-secret-token-def456"
-TEST_ADJUDICATOR_TOKEN = "test-adjudicator-secret-token-ghi789"
-
-# Headers for authenticated requests
-R1_HEADERS = {"Authorization": f"Bearer {TEST_REVIEWER1_TOKEN}"}
-R2_HEADERS = {"Authorization": f"Bearer {TEST_REVIEWER2_TOKEN}"}
-ADJ_HEADERS = {"Authorization": f"Bearer {TEST_ADJUDICATOR_TOKEN}"}
-
-
-@pytest.fixture(autouse=True)
-def _patch_reviewer_tokens(monkeypatch):
-    """Configure reviewer tokens for all tests."""
-    monkeypatch.setenv("REVIEWER1_TOKEN", TEST_REVIEWER1_TOKEN)
-    monkeypatch.setenv("REVIEWER2_TOKEN", TEST_REVIEWER2_TOKEN)
-    monkeypatch.setenv("ADJUDICATOR_TOKEN", TEST_ADJUDICATOR_TOKEN)
+from app.database.models import Base, HumanAnnotation
 
 
 @pytest.fixture()
 def db_session():
-    """Create a fresh in-memory SQLite database for each test."""
+    """Create an isolated in-memory SQLite database for each test."""
     engine = create_engine(
         "sqlite:///:memory:",
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
     Base.metadata.create_all(bind=engine)
-    session_factory = sessionmaker(bind=engine, autoflush=False, autocommit=False)
-    session = session_factory()
+    TestingSession = sessionmaker(bind=engine)
+    session = TestingSession()
     try:
         yield session
     finally:
         session.close()
+        Base.metadata.drop_all(bind=engine)
 
 
 @pytest.fixture()
@@ -69,9 +38,7 @@ def client(db_session):
     from app.config import get_settings
     from app.main import create_app
 
-    # Clear cached settings to pick up test env vars
     get_settings.cache_clear()
-
     app = create_app()
 
     def override_db():
@@ -135,87 +102,38 @@ def both_reviewed_annotation(db_session) -> str:
     return annot.id
 
 
-# ─── Test 7: Unauthenticated Requests Are Rejected ───────────────────────────
-
-
-class TestUnauthenticatedAccess:
-    def test_list_tasks_no_auth(self, client):
-        resp = client.get("/api/review/tasks")
-        assert resp.status_code == 401
-
-    def test_get_task_no_auth(self, client, seeded_annotation):
-        resp = client.get(f"/api/review/tasks/{seeded_annotation}")
-        assert resp.status_code == 401
-
-    def test_submit_no_auth(self, client, seeded_annotation):
-        resp = client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            json={"label": "RELIABLE", "notes": "test"},
-        )
-        assert resp.status_code == 401
-
-    def test_stats_no_auth(self, client):
-        resp = client.get("/api/review/stats")
-        assert resp.status_code == 401
-
-    def test_adjudicate_list_no_auth(self, client):
-        resp = client.get("/api/review/adjudicate")
-        assert resp.status_code == 401
-
-    def test_adjudicate_submit_no_auth(self, client, both_reviewed_annotation):
-        resp = client.post(
-            f"/api/review/adjudicate/{both_reviewed_annotation}",
-            json={"label": "HALLUCINATED", "notes": "adjudication"},
-        )
-        assert resp.status_code == 401
-
-    def test_invalid_token(self, client):
-        resp = client.get("/api/review/tasks", headers={"Authorization": "Bearer bad-token"})
-        assert resp.status_code == 401
-
-    def test_malformed_auth_header(self, client):
-        resp = client.get("/api/review/tasks", headers={"Authorization": "Basic abc123"})
-        assert resp.status_code == 401
-
-
 # ─── Tests 1-2: Reviewer Blinding ────────────────────────────────────────────
 
 
 class TestReviewerBlinding:
     def test_reviewer1_cannot_see_reviewer2_label(self, client, both_reviewed_annotation):
-        """Test 1: Reviewer 1 cannot access Reviewer 2's annotation."""
-        resp = client.get(
-            f"/api/review/tasks/{both_reviewed_annotation}",
-            headers=R1_HEADERS,
-        )
+        """Test 1: Reviewer 1 view does not expose Reviewer 2's annotation."""
+        resp = client.get(f"/api/review/tasks/{both_reviewed_annotation}?reviewer=reviewer1")
         assert resp.status_code == 200
         data = resp.json()
-        assert data["my_label"] == "HALLUCINATED"  # reviewer1's own label
+        assert data["my_label"] == "HALLUCINATED"
         assert "reviewer2_label" not in data
         assert "reviewer2_notes" not in data
 
     def test_reviewer2_cannot_see_reviewer1_label(self, client, both_reviewed_annotation):
-        """Test 2: Reviewer 2 cannot access Reviewer 1's annotation."""
-        resp = client.get(
-            f"/api/review/tasks/{both_reviewed_annotation}",
-            headers=R2_HEADERS,
-        )
+        """Test 2: Reviewer 2 view does not expose Reviewer 1's annotation."""
+        resp = client.get(f"/api/review/tasks/{both_reviewed_annotation}?reviewer=reviewer2")
         assert resp.status_code == 200
         data = resp.json()
-        assert data["my_label"] == "RELIABLE"  # reviewer2's own label
+        assert data["my_label"] == "RELIABLE"
         assert "reviewer1_label" not in data
         assert "reviewer1_notes" not in data
 
     def test_reviewer1_list_does_not_leak_reviewer2(self, client, both_reviewed_annotation):
-        resp = client.get("/api/review/tasks", headers=R1_HEADERS)
+        resp = client.get("/api/review/tasks?reviewer=reviewer1")
         assert resp.status_code == 200
         for task in resp.json():
             assert "reviewer2_label" not in task
             assert "reviewer2_notes" not in task
-            assert "reviewer1_label" not in task  # Field is named my_label instead
+            assert "reviewer1_label" not in task
 
     def test_reviewer2_list_does_not_leak_reviewer1(self, client, both_reviewed_annotation):
-        resp = client.get("/api/review/tasks", headers=R2_HEADERS)
+        resp = client.get("/api/review/tasks?reviewer=reviewer2")
         assert resp.status_code == 200
         for task in resp.json():
             assert "reviewer1_label" not in task
@@ -227,11 +145,8 @@ class TestReviewerBlinding:
 
 class TestNoInternalScoreExposure:
     def test_reviewer_response_has_no_judge_label(self, client, seeded_annotation):
-        """Test 3: Reviewer responses never expose Gemini predictions."""
-        resp = client.get(
-            f"/api/review/tasks/{seeded_annotation}",
-            headers=R1_HEADERS,
-        )
+        """Test 3: Reviewer responses never expose judge predictions."""
+        resp = client.get(f"/api/review/tasks/{seeded_annotation}?reviewer=reviewer1")
         assert resp.status_code == 200
         data = resp.json()
         assert "judge_label" not in data
@@ -240,10 +155,7 @@ class TestNoInternalScoreExposure:
 
     def test_reviewer_response_has_no_verifact_scores(self, client, seeded_annotation):
         """Test 4: Reviewer responses never expose VeriFact internal scores."""
-        resp = client.get(
-            f"/api/review/tasks/{seeded_annotation}",
-            headers=R1_HEADERS,
-        )
+        resp = client.get(f"/api/review/tasks/{seeded_annotation}?reviewer=reviewer1")
         assert resp.status_code == 200
         data = resp.json()
         for forbidden_field in [
@@ -259,7 +171,7 @@ class TestNoInternalScoreExposure:
             assert forbidden_field not in data, f"Forbidden field '{forbidden_field}' leaked"
 
     def test_task_list_has_no_scores(self, client, seeded_annotation):
-        resp = client.get("/api/review/tasks", headers=R2_HEADERS)
+        resp = client.get("/api/review/tasks?reviewer=reviewer2")
         assert resp.status_code == 200
         for task in resp.json():
             assert "judge_label" not in task
@@ -272,10 +184,9 @@ class TestNoInternalScoreExposure:
 
 class TestSubmissionIsolation:
     def test_reviewer1_submits_only_reviewer1_fields(self, client, seeded_annotation, db_session):
-        """Test 5: Reviewer 1 can only write reviewer1 fields."""
+        """Test 5: Reviewer 1 writes only reviewer1 fields."""
         resp = client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "HALLUCINATED", "notes": "Clearly wrong."},
         )
         assert resp.status_code == 200
@@ -283,7 +194,6 @@ class TestSubmissionIsolation:
         assert data["my_label"] == "HALLUCINATED"
         assert data["my_notes"] == "Clearly wrong."
 
-        # Verify in database that reviewer2 fields are untouched
         row = db_session.get(HumanAnnotation, seeded_annotation)
         db_session.refresh(row)
         assert row.reviewer1_label == "HALLUCINATED"
@@ -292,10 +202,9 @@ class TestSubmissionIsolation:
         assert row.reviewer2_notes is None
 
     def test_reviewer2_submits_only_reviewer2_fields(self, client, seeded_annotation, db_session):
-        """Test 6: Reviewer 2 can only write reviewer2 fields."""
+        """Test 6: Reviewer 2 writes only reviewer2 fields."""
         resp = client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R2_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer2",
             json={"label": "RELIABLE", "notes": "Seems fine."},
         )
         assert resp.status_code == 200
@@ -312,17 +221,16 @@ class TestSubmissionIsolation:
     def test_reviewer1_cannot_overwrite_reviewer2(self, client, both_reviewed_annotation, db_session):
         """Reviewer 1's submission cannot affect reviewer 2's stored fields."""
         resp = client.post(
-            f"/api/review/tasks/{both_reviewed_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{both_reviewed_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE", "notes": "Changed my mind."},
         )
         assert resp.status_code == 200
 
         row = db_session.get(HumanAnnotation, both_reviewed_annotation)
         db_session.refresh(row)
-        assert row.reviewer1_label == "RELIABLE"  # updated
-        assert row.reviewer2_label == "RELIABLE"  # preserved from fixture
-        assert row.reviewer2_notes == "Could be interpreted as colloquial."  # preserved
+        assert row.reviewer1_label == "RELIABLE"
+        assert row.reviewer2_label == "RELIABLE"
+        assert row.reviewer2_notes == "Could be interpreted as colloquial."
 
 
 # ─── Test 8: No Silent Overwrites ────────────────────────────────────────────
@@ -331,17 +239,13 @@ class TestSubmissionIsolation:
 class TestNoSilentOverwrite:
     def test_correction_creates_audit_trail(self, client, seeded_annotation, db_session):
         """Test 8: When a reviewer changes their label, the previous label is audited."""
-        # First submission
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE", "notes": "Initial assessment."},
         )
 
-        # Second submission (correction)
         resp = client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "HALLUCINATED", "notes": "Revised after re-reading."},
         )
         assert resp.status_code == 200
@@ -350,18 +254,16 @@ class TestNoSilentOverwrite:
         db_session.refresh(row)
         assert row.reviewer1_label == "HALLUCINATED"
         assert "[CORRECTION" in row.reviewer1_notes
-        assert "RELIABLE" in row.reviewer1_notes  # original label preserved in audit trail
+        assert "RELIABLE" in row.reviewer1_notes
 
     def test_concurrent_reviewer_submissions_are_independent(self, client, seeded_annotation, db_session):
         """Both reviewers can submit independently without interfering."""
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "HALLUCINATED", "notes": "R1 assessment."},
         )
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R2_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer2",
             json={"label": "RELIABLE", "notes": "R2 assessment."},
         )
 
@@ -383,32 +285,14 @@ class TestAdjudicationSafeguards:
         """Test 9: Adjudication requires both independent reviews."""
         resp = client.post(
             f"/api/review/adjudicate/{seeded_annotation}",
-            headers=ADJ_HEADERS,
             json={"label": "HALLUCINATED", "notes": "test"},
         )
         assert resp.status_code == 409
         assert "Both reviewers must submit" in resp.json()["detail"]
 
-    def test_reviewer_cannot_adjudicate(self, client, both_reviewed_annotation):
-        """Test 10: A reviewer cannot adjudicate their own disagreement."""
-        resp = client.post(
-            f"/api/review/adjudicate/{both_reviewed_annotation}",
-            headers=R1_HEADERS,
-            json={"label": "HALLUCINATED", "notes": "self-adjudication"},
-        )
-        assert resp.status_code == 403
-
-        resp2 = client.post(
-            f"/api/review/adjudicate/{both_reviewed_annotation}",
-            headers=R2_HEADERS,
-            json={"label": "HALLUCINATED", "notes": "self-adjudication"},
-        )
-        assert resp2.status_code == 403
-
     def test_adjudicator_can_resolve_disagreement(self, client, both_reviewed_annotation, db_session):
         resp = client.post(
             f"/api/review/adjudicate/{both_reviewed_annotation}",
-            headers=ADJ_HEADERS,
             json={"label": "HALLUCINATED", "notes": "Factually incorrect claim.", "evidence": "Scientific consensus."},
         )
         assert resp.status_code == 200
@@ -416,20 +300,12 @@ class TestAdjudicationSafeguards:
         assert data["adjudicated_label"] == "HALLUCINATED"
         assert data["validation_status"] == "adjudicated"
 
-        # Verify original reviewer labels are preserved
         row = db_session.get(HumanAnnotation, both_reviewed_annotation)
         db_session.refresh(row)
         assert row.reviewer1_label == "HALLUCINATED"
         assert row.reviewer2_label == "RELIABLE"
         assert row.adjudicated_label == "HALLUCINATED"
         assert row.adjudicator_id == "adjudicator"
-
-    def test_adjudicator_cannot_access_reviewer_endpoints(self, client):
-        resp = client.get("/api/review/tasks", headers=ADJ_HEADERS)
-        assert resp.status_code == 403
-
-        resp = client.get("/api/review/stats", headers=ADJ_HEADERS)
-        assert resp.status_code == 403
 
 
 # ─── Test 11: Ground-Truth Safeguards Remain Intact ──────────────────────────
@@ -472,12 +348,11 @@ class TestGroundTruthSafeguards:
         assert decision.source == GroundTruthSource.ADJUDICATED
 
 
-# ─── Test 12: Public APIs Remain Unaffected ──────────────────────────────────
+# ─── Test 12: Personal Research APIs Accessible Without Tokens ────────────────
 
 
 class TestPublicAPIsUnaffected:
     def test_health_endpoint_works_without_auth(self, client):
-        """Test 12: Public endpoints remain accessible without auth."""
         resp = client.get("/api/health")
         assert resp.status_code == 200
         data = resp.json()
@@ -487,24 +362,9 @@ class TestPublicAPIsUnaffected:
         resp = client.get("/api/settings")
         assert resp.status_code == 200
 
-    def test_existing_annotations_endpoint_blocks_reviewers(self, client):
-        """The unrestricted /api/annotations endpoint rejects reviewer identities and unauthenticated requests."""
-        # Unauthenticated rejected
-        resp_anon = client.get("/api/annotations")
-        assert resp_anon.status_code == 401
-
-        # Reviewer 1 rejected with 403
-        resp_r1 = client.get("/api/annotations", headers=R1_HEADERS)
-        assert resp_r1.status_code == 403
-        assert "Reviewer identities cannot access unrestricted" in resp_r1.json()["detail"]
-
-        # Reviewer 2 rejected with 403
-        resp_r2 = client.get("/api/annotations", headers=R2_HEADERS)
-        assert resp_r2.status_code == 403
-
-        # Adjudicator permitted
-        resp_adj = client.get("/api/annotations", headers=ADJ_HEADERS)
-        assert resp_adj.status_code == 200
+    def test_annotations_endpoint_works_without_auth(self, client):
+        resp = client.get("/api/annotations")
+        assert resp.status_code == 200
 
     def test_evaluations_list_endpoint_works(self, client):
         resp = client.get("/api/evaluations")
@@ -516,47 +376,38 @@ class TestPublicAPIsUnaffected:
 
 class TestEdgeCases:
     def test_pending_only_filter(self, client, seeded_annotation):
-        # Not yet submitted → appears in pending
-        resp = client.get("/api/review/tasks?pending_only=true", headers=R1_HEADERS)
+        resp = client.get("/api/review/tasks?reviewer=reviewer1&pending_only=true")
         assert resp.status_code == 200
         assert len(resp.json()) >= 1
 
     def test_stats_show_progress(self, client, seeded_annotation):
-        resp = client.get("/api/review/stats", headers=R1_HEADERS)
+        resp = client.get("/api/review/stats?reviewer=reviewer1")
         data = resp.json()
         assert data["total_assigned"] >= 1
         assert data["my_completed"] == 0
         assert data["my_remaining"] >= 1
 
-        # Submit and check again
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE"},
         )
-        resp2 = client.get("/api/review/stats", headers=R1_HEADERS)
+        resp2 = client.get("/api/review/stats?reviewer=reviewer1")
         data2 = resp2.json()
         assert data2["my_completed"] == 1
         assert data2["my_remaining"] == data["my_remaining"] - 1
 
     def test_adjudicator_list_only_disagreements(self, client, both_reviewed_annotation, seeded_annotation):
-        resp = client.get("/api/review/adjudicate", headers=ADJ_HEADERS)
+        resp = client.get("/api/review/adjudicate")
         assert resp.status_code == 200
         tasks = resp.json()
-        # Only the disagreement should appear (not the un-reviewed one)
         assert all(t["reviewer1_label"] is not None and t["reviewer2_label"] is not None for t in tasks)
 
     def test_not_found_annotation(self, client):
-        resp = client.get("/api/review/tasks/nonexistent-id", headers=R1_HEADERS)
+        resp = client.get("/api/review/tasks/nonexistent-id?reviewer=reviewer1")
         assert resp.status_code == 404
 
-    def test_empty_bearer_token(self, client):
-        resp = client.get("/api/review/tasks", headers={"Authorization": "Bearer "})
-        assert resp.status_code == 401
 
-
-
-# ─── Evaluation Blinding & Export Fixtures ─────────────────────────────────────
+# ─── Evaluation & Run Fixtures & Direct Access ───────────────────────────────
 
 
 @pytest.fixture()
@@ -566,7 +417,7 @@ def seeded_evaluation(db_session) -> str:
 
     run = EvaluationRun(
         id="eval-test-001",
-        name="Blinding Test Eval",
+        name="Personal Research Eval",
         dataset_name="hallucination_benchmark_frozen",
         dataset_version="1.0",
         generator_model="gemma",
@@ -638,123 +489,29 @@ def seeded_run(db_session) -> str:
     return run.id
 
 
-# ─── Tests 13-16: Evaluation & Run API Blinding Protection ────────────────────
-
-
-class TestEvaluationBlinding:
-    def test_reviewer1_blocked_from_evaluation_detail(self, client, seeded_evaluation):
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}", headers=R1_HEADERS)
-        assert resp.status_code == 403
-        assert "Reviewer identities are restricted" in resp.json()["detail"]
-
-    def test_reviewer2_blocked_from_evaluation_detail(self, client, seeded_evaluation):
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}", headers=R2_HEADERS)
-        assert resp.status_code == 403
-        assert "Reviewer identities are restricted" in resp.json()["detail"]
-
-    def test_reviewer_blocked_from_evaluation_export(self, client, seeded_evaluation):
-        resp1 = client.get(f"/api/evaluations/{seeded_evaluation}/export", headers=R1_HEADERS)
-        assert resp1.status_code == 403
-        resp2 = client.get(f"/api/evaluations/{seeded_evaluation}/export", headers=R2_HEADERS)
-        assert resp2.status_code == 403
-
-    def test_reviewer_blocked_from_sweep_export(self, client, seeded_evaluation):
-        resp1 = client.get(f"/api/evaluations/{seeded_evaluation}/export/sweep", headers=R1_HEADERS)
-        assert resp1.status_code == 403
-        resp2 = client.get(f"/api/evaluations/{seeded_evaluation}/export/sweep", headers=R2_HEADERS)
-        assert resp2.status_code == 403
-
-    def test_reviewer_blocked_from_runs_endpoints(self, client, seeded_run):
-        resp_list = client.get("/api/runs", headers=R1_HEADERS)
-        assert resp_list.status_code == 403
-        resp_detail = client.get(f"/api/runs/{seeded_run}", headers=R2_HEADERS)
-        assert resp_detail.status_code == 403
-
-    def test_reviewer_blocked_from_evaluations_list(self, client, seeded_evaluation):
-        resp1 = client.get("/api/evaluations", headers=R1_HEADERS)
-        assert resp1.status_code == 403
-        resp2 = client.get("/api/evaluations", headers=R2_HEADERS)
-        assert resp2.status_code == 403
-
-    def test_anonymous_gets_aggregate_only_when_tokens_configured(self, client, seeded_evaluation):
-        """Anonymous callers retain aggregate metric visibility, but question results are suppressed."""
+class TestPersonalResearchEvaluationAccess:
+    def test_owner_gets_full_evaluation_detail_without_token(self, client, seeded_evaluation):
         resp = client.get(f"/api/evaluations/{seeded_evaluation}")
         assert resp.status_code == 200
         data = resp.json()
         assert data["metrics"]["accuracy"] == 1.0
-        assert data["confusion_matrix"]["tp"] == 1
-        assert len(data["category_metrics"]) >= 1
-        assert data["results"] == []  # Question-level scores suppressed!
-
-    def test_anonymous_export_unauthorized_when_tokens_configured(self, client, seeded_evaluation):
-        """Evaluation CSV exports require adjudicator authorization when reviewer tokens are set."""
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}/export")
-        assert resp.status_code == 401
-        assert "Adjudicator authorization required" in resp.json()["detail"]
-
-    def test_anonymous_can_export_sweep(self, client, seeded_evaluation):
-        """Sweep exports contain only aggregate thresholds and are publicly accessible."""
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}/export/sweep")
-        assert resp.status_code == 200
-        assert "threshold" in resp.text
-
-    def test_adjudicator_gets_full_evaluation_detail(self, client, seeded_evaluation):
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}", headers=ADJ_HEADERS)
-        assert resp.status_code == 200
-        data = resp.json()
         assert len(data["results"]) == 1
         assert data["results"][0]["question_id"] == "q1"
 
-    def test_adjudicator_can_export_evaluation(self, client, seeded_evaluation):
-        resp = client.get(f"/api/evaluations/{seeded_evaluation}/export", headers=ADJ_HEADERS)
+    def test_owner_can_export_evaluation_csv_and_sweep_without_token(self, client, seeded_evaluation):
+        resp = client.get(f"/api/evaluations/{seeded_evaluation}/export")
         assert resp.status_code == 200
         assert "q1" in resp.text
 
+        sweep = client.get(f"/api/evaluations/{seeded_evaluation}/export/sweep")
+        assert sweep.status_code == 200
+        assert "threshold" in sweep.text
 
-# ─── Tests 17-21: Token Validation & Fail-Closed Behavior ─────────────────────
-
-
-class TestTokenValidation:
-    def test_duplicate_tokens_rejected(self, monkeypatch):
-        from app.config import Settings
-        monkeypatch.setenv("REVIEWER1_TOKEN", "shared-token-value-1234567890")
-        monkeypatch.setenv("REVIEWER2_TOKEN", "shared-token-value-1234567890")
-        monkeypatch.setenv("ADJUDICATOR_TOKEN", "distinct-token-value-12345678")
-        with pytest.raises(ValueError, match="Duplicate reviewer tokens detected"):
-            Settings()
-
-    def test_short_token_rejected(self, monkeypatch):
-        from app.config import Settings
-        monkeypatch.setenv("REVIEWER1_TOKEN", "too-short")
-        monkeypatch.setenv("REVIEWER2_TOKEN", "valid-length-token-1234567890")
-        monkeypatch.setenv("ADJUDICATOR_TOKEN", "another-valid-token-123456789")
-        with pytest.raises(ValueError, match="too weak"):
-            Settings()
-
-    def test_placeholder_token_rejected(self, monkeypatch):
-        from app.config import Settings
-        monkeypatch.setenv("REVIEWER1_TOKEN", "replace-with-reviewer1-secret-token")
-        monkeypatch.setenv("REVIEWER2_TOKEN", "valid-length-token-1234567890")
-        monkeypatch.setenv("ADJUDICATOR_TOKEN", "another-valid-token-123456789")
-        with pytest.raises(ValueError, match="must not be a placeholder"):
-            Settings()
-
-    def test_incomplete_token_configuration_rejected(self, monkeypatch):
-        from app.config import Settings
-        monkeypatch.setenv("REVIEWER1_TOKEN", "valid-length-token-1234567890")
-        monkeypatch.setenv("REVIEWER2_TOKEN", "")
-        monkeypatch.setenv("ADJUDICATOR_TOKEN", "")
-        with pytest.raises(ValueError, match="Incomplete reviewer token configuration"):
-            Settings()
-
-    def test_production_requires_all_tokens(self, monkeypatch):
-        from app.config import Settings
-        monkeypatch.setenv("ENVIRONMENT", "production")
-        monkeypatch.setenv("REVIEWER1_TOKEN", "")
-        monkeypatch.setenv("REVIEWER2_TOKEN", "")
-        monkeypatch.setenv("ADJUDICATOR_TOKEN", "")
-        with pytest.raises(ValueError, match="Production environment requires REVIEWER1_TOKEN"):
-            Settings()
+    def test_owner_can_access_runs_without_token(self, client, seeded_run):
+        resp_list = client.get("/api/runs")
+        assert resp_list.status_code == 200
+        resp_detail = client.get(f"/api/runs/{seeded_run}")
+        assert resp_detail.status_code == 200
 
 
 # ─── Tests 22-25: Immutable Annotation Audit Logs ─────────────────────────────
@@ -766,8 +523,7 @@ class TestAnnotationAuditLog:
         from app.database.models import AnnotationAuditLog
 
         resp = client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "HALLUCINATED", "notes": "Initial assessment"},
         )
         assert resp.status_code == 200
@@ -786,16 +542,12 @@ class TestAnnotationAuditLog:
         from sqlalchemy import select
         from app.database.models import AnnotationAuditLog
 
-        # Step 1: initial
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "HALLUCINATED", "notes": "First guess"},
         )
-        # Step 2: correction
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE", "notes": "Corrected verdict"},
         )
 
@@ -816,13 +568,11 @@ class TestAnnotationAuditLog:
         from app.database.models import AnnotationAuditLog
 
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE", "notes": "First notes"},
         )
         client.post(
-            f"/api/review/tasks/{seeded_annotation}/submit",
-            headers=R1_HEADERS,
+            f"/api/review/tasks/{seeded_annotation}/submit?reviewer=reviewer1",
             json={"label": "RELIABLE", "notes": "Second notes"},
         )
 
@@ -843,7 +593,6 @@ class TestAnnotationAuditLog:
 
         resp = client.post(
             f"/api/review/adjudicate/{both_reviewed_annotation}",
-            headers=ADJ_HEADERS,
             json={"label": "HALLUCINATED", "notes": "Adjudicated as hallucinated", "evidence": "Scientific evidence"},
         )
         assert resp.status_code == 200

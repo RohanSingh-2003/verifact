@@ -21,7 +21,6 @@ from app.config import Settings
 from app.evaluation.ground_truth import resolve_ground_truth
 from app.evaluation.schemas import DatasetExample
 from app.llm.base import LLMError
-from app.llm.gemini import GeminiClient, GeminiVerifierError
 from app.llm.mock import (
     DELIBERATE_HALLUCINATED_AUSTRALIA_ANSWER,
     DEFAULT_MUTATIONS,
@@ -209,15 +208,11 @@ def test_07_other_hardcoded_factual_fixtures_audited() -> None:
 @pytest.mark.asyncio
 async def test_08_live_provider_mode_does_not_use_mock_answers() -> None:
     """Live provider clients must not fall back to or contain mock answers."""
-    # Live Gemini client raises on missing key and never returns mock data
-    with pytest.raises(GeminiVerifierError, match="GEMINI_API_KEY is not configured"):
-        GeminiClient(api_key="")
-
     # Settings requiring live mode with no key cannot run live evaluations
     live_settings = Settings(
+        _env_file=None,
         llm_mode="live",
         openai_api_key="",
-        gemini_api_key="",
         openrouter_api_key="",
         ollama_api_key="",
         cloudflare_api_token="",

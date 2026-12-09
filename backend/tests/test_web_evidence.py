@@ -199,7 +199,7 @@ async def test_pipeline_search_failure_does_not_fake_supported() -> None:
 
 
 def test_build_client_unavailable_without_key() -> None:
-    settings = Settings(llm_mode="live", tavily_api_key="", web_evidence_enabled=True)
+    settings = Settings(_env_file=None, llm_mode="live", tavily_api_key="", web_evidence_enabled=True)
     assert build_web_search_client(settings) is None
     assert unavailable_result("missing key").status is WebEvidenceStatus.UNAVAILABLE
 

@@ -2,19 +2,12 @@ import logging
 
 
 
-from typing import Annotated
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import JSONResponse, Response
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.api.deps import db_dep, get_llm_client, settings_dep
-from app.api.reviewer_auth import (
-    ReviewerRole,
-    _get_reviewer_tokens,
-    get_optional_reviewer_role,
-    require_non_reviewer,
-)
 from app.config import Settings
 from app.evaluation.coordinator import (
     EvaluationConcurrencyError,
@@ -34,6 +27,7 @@ from app.schemas.evaluation import (
 )
 from app.services.evaluation_service import (
     export_csv,
+    export_json_archive,
     export_threshold_sweep_csv,
     get_evaluation,
     list_evaluations,
@@ -76,7 +70,6 @@ async def create_evaluation(
     settings: Settings = Depends(settings_dep),
     llm: LLMClient = Depends(get_llm_client),
     coordinator: EvaluationCoordinator = Depends(get_coordinator),
-    _non_reviewer: None = Depends(require_non_reviewer),
 ) -> JSONResponse | EvaluationDetail:
     try:
         run, _ = await coordinator.start_evaluation_job(
@@ -148,7 +141,6 @@ def pause_evaluation_endpoint(
     evaluation_id: str,
     db: Session = Depends(db_dep),
     coordinator: EvaluationCoordinator = Depends(get_coordinator),
-    _non_reviewer: None = Depends(require_non_reviewer),
 ) -> EvaluationStatusOut:
     try:
         run = coordinator.request_pause(db, evaluation_id)
@@ -170,7 +162,6 @@ async def resume_evaluation_endpoint(
     settings: Settings = Depends(settings_dep),
     llm: LLMClient = Depends(get_llm_client),
     coordinator: EvaluationCoordinator = Depends(get_coordinator),
-    _non_reviewer: None = Depends(require_non_reviewer),
 ) -> EvaluationStatusOut:
     try:
         run, _ = await coordinator.resume_evaluation_job(
@@ -194,7 +185,6 @@ def read_evaluation_status(
     evaluation_id: str,
     db: Session = Depends(db_dep),
     coordinator: EvaluationCoordinator = Depends(get_coordinator),
-    _non_reviewer: None = Depends(require_non_reviewer),
 ) -> EvaluationStatusOut:
     run = get_evaluation(db, evaluation_id)
     if run is None:
@@ -207,7 +197,7 @@ def read_evaluation_status(
 
 @router.get("/api/evaluations", response_model=EvaluationListResponse)
 
-def read_evaluations(db: Session = Depends(db_dep), _non_reviewer: None = Depends(require_non_reviewer)) -> EvaluationListResponse:
+def read_evaluations(db: Session = Depends(db_dep)) -> EvaluationListResponse:
 
     return list_evaluations(db)
 
@@ -218,21 +208,12 @@ def read_evaluations(db: Session = Depends(db_dep), _non_reviewer: None = Depend
 @router.get("/api/evaluations/{evaluation_id}", response_model=EvaluationDetail)
 def read_evaluation(
     evaluation_id: str,
-    authorization: Annotated[str | None, Header()] = None,
     db: Session = Depends(db_dep),
 ) -> EvaluationDetail:
-    role = get_optional_reviewer_role(authorization)
-    if role in (ReviewerRole.REVIEWER1, ReviewerRole.REVIEWER2):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Reviewer identities are restricted from accessing unblinded evaluation results and detector scores.",
-        )
     run = get_evaluation(db, evaluation_id)
     if run is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation not found.")
-    token_map = _get_reviewer_tokens()
-    include_results = (role == ReviewerRole.ADJUDICATOR) or (not token_map)
-    return to_detail(run, include_question_results=include_results)
+    return to_detail(run, include_question_results=True)
 
 
 
@@ -241,22 +222,8 @@ def read_evaluation(
 @router.get("/api/evaluations/{evaluation_id}/export")
 def export_evaluation(
     evaluation_id: str,
-    authorization: Annotated[str | None, Header()] = None,
     db: Session = Depends(db_dep),
 ) -> Response:
-    role = get_optional_reviewer_role(authorization)
-    if role in (ReviewerRole.REVIEWER1, ReviewerRole.REVIEWER2):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Reviewer identities are restricted from accessing evaluation exports.",
-        )
-    token_map = _get_reviewer_tokens()
-    if token_map and role != ReviewerRole.ADJUDICATOR:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Adjudicator authorization required to export unblinded evaluation results.",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
     run = get_evaluation(db, evaluation_id)
     if run is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation not found.")
@@ -275,14 +242,26 @@ def export_evaluation(
     )
 
 
-
+@router.get("/api/evaluations/{evaluation_id}/export/json")
+def export_evaluation_json(
+    evaluation_id: str,
+    db: Session = Depends(db_dep),
+) -> JSONResponse:
+    run = get_evaluation(db, evaluation_id)
+    if run is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evaluation not found.")
+    archive = export_json_archive(db, run)
+    filename = f"verifact-evaluation-{run.dataset_name}-{evaluation_id[:8]}-archive.json"
+    return JSONResponse(
+        content=archive,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @router.get("/api/evaluations/{evaluation_id}/export/sweep")
 def export_evaluation_sweep(
     evaluation_id: str,
     db: Session = Depends(db_dep),
-    _non_reviewer: None = Depends(require_non_reviewer),
 ) -> Response:
 
     run = get_evaluation(db, evaluation_id)

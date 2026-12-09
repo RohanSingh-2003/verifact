@@ -6,12 +6,14 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 import logging
 import random
+import re
 import time
 from typing import Any
 
 import httpx
 
 from app.llm.base import (
+    LLMAuthenticationError,
     LLMClient,
     LLMConnectionError,
     LLMEmptyResponseError,
@@ -22,12 +24,69 @@ from app.llm.base import (
     LLMRateLimitError,
     LLMTimeoutError,
     LLMUnavailableError,
+    _sanitize_error_message,
 )
 from app.llm.client import parse_json_object
-from app.llm.key_pool import AllKeysUnavailableError, ProviderKeyPool
+from app.llm.key_pool import AllKeysUnavailableError, KeySlot, ProviderKeyPool
+from app.llm.openrouter_pool import (
+    ContributorSlotStatus,
+    SequentialOpenRouterKeyPool,
+    get_sequential_openrouter_pool,
+)
 from app.llm.prompts import ANSWER_SYSTEM, ANSWER_USER
 
 logger = logging.getLogger("verifact.llm.providers")
+
+
+_ERROR_REDACT_PATTERNS = (
+    (re.compile(r"(?:gsk|sk|tvly|live|test)[_-][A-Za-z0-9_\-]{12,}", re.IGNORECASE), "[REDACTED_KEY]"),
+    (re.compile(r"AIza[0-9A-Za-z-_]{35}"), "[REDACTED_KEY]"),
+    (re.compile(r"Bearer\s+[A-Za-z0-9_\-\.]{12,}", re.IGNORECASE), "Bearer [REDACTED_TOKEN]"),
+    (
+        re.compile(r"(?i)\b(api[_-]?key|token|secret|password)\s*([:=])\s*[^\s,;\"'&]+"),
+        r"\1\2[REDACTED]",
+    ),
+    (re.compile(r"[A-Za-z]:\\[^\s:;,]+\b"), "[REDACTED_PATH]"),
+    (re.compile(r"(?:/home|/Users|/var|/tmp)/[^\s:;,]+\b"), "[REDACTED_PATH]"),
+)
+
+
+def _format_provider_error_detail(response: httpx.Response) -> str:
+    """Extract a sanitized error excerpt and correlation/request ID from an HTTP error response."""
+    raw_text = ""
+    try:
+        payload = response.json()
+        if isinstance(payload, dict):
+            err = payload.get("error")
+            if isinstance(err, dict):
+                raw_text = str(err.get("message") or err.get("error") or err)
+            elif err is not None:
+                raw_text = str(err)
+            elif payload.get("message") is not None:
+                raw_text = str(payload.get("message"))
+    except Exception:  # noqa: BLE001 - Fall back to plain response text when body is not JSON
+        raw_text = ""
+
+    if not raw_text:
+        raw_text = (response.text or "").strip()
+
+    for pattern, replacement in _ERROR_REDACT_PATTERNS:
+        raw_text = pattern.sub(replacement, raw_text)
+    excerpt = " ".join(raw_text.split())[:200]
+
+    req_id = None
+    for header_name in ("x-request-id", "request-id", "cf-ray", "x-correlation-id"):
+        val = response.headers.get(header_name)
+        if val:
+            req_id = val.strip()[:64]
+            break
+
+    parts: list[str] = []
+    if excerpt:
+        parts.append(excerpt)
+    if req_id:
+        parts.append(f"request_id={req_id}")
+    return f" ({'; '.join(parts)})" if parts else ""
 
 
 def is_explicit_credential_rejection(status_code: int, body_text: str) -> bool:
@@ -401,6 +460,20 @@ class BaseOpenAICompatibleProviderClient(ModelClient):
                     raise LLMEmptyResponseError(f"{self.provider_name} returned an empty completion.")
 
                 await self._key_pool.report_success(slot)
+                usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+                self.last_call_metadata = {
+                    "provider": self.provider_name,
+                    "configured_model_id": self.model_name,
+                    "provider_reported_model": data.get("model"),
+                    "model_digest": data.get("system_fingerprint"),
+                    "prompt_eval_count": usage.get("prompt_tokens"),
+                    "eval_count": usage.get("completion_tokens"),
+                    "provider_timing": None,
+                    "request_options": {"temperature": temperature, "max_tokens": max_tokens},
+                    "attempt_number": attempt + 1,
+                    "raw_response_text": content,
+                    "raw_response_json": data,
+                }
                 return content.strip()
 
             except httpx.TimeoutException as exc:
@@ -408,7 +481,7 @@ class BaseOpenAICompatibleProviderClient(ModelClient):
                 if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
-            except (LLMRateLimitError, LLMEmptyResponseError):
+            except (LLMRateLimitError, LLMEmptyResponseError, LLMModelNotFoundError, LLMAuthenticationError, LLMQuotaExhaustedError):
                 raise
             except LLMError as exc:
                 if "HTTP 4" in str(exc) and "HTTP 429" not in str(exc):
@@ -452,6 +525,7 @@ class OllamaCloudClient(ModelClient):
         if "localhost" in clean_url or "127.0.0.1" in clean_url:
             raise ValueError("OllamaCloudClient must NOT connect to localhost. Use official Ollama Cloud API.")
         self.base_url = clean_url
+        self.provider_name = "ollama_cloud"
         self.model_name = model_name
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
@@ -593,13 +667,28 @@ class OllamaCloudClient(ModelClient):
             try:
                 response = await self._client.post(endpoint, headers=headers, json=payload)
                 if response.status_code == 429:
-                    await self._key_pool.report_rate_limit(slot, reason="Ollama Cloud HTTP 429")
-                    last_error = LLMRateLimitError("Ollama Cloud rate-limited the request (HTTP 429).")
+                    detail_suffix = _format_provider_error_detail(response)
+                    retry_after_hdr = response.headers.get("retry-after")
+                    retry_after: float | None = None
+                    if retry_after_hdr:
+                        try:
+                            retry_after = max(0.5, float(retry_after_hdr))
+                        except ValueError:
+                            retry_after = None
+                    await self._key_pool.report_rate_limit(
+                        slot, retry_after=retry_after, reason=f"Ollama Cloud HTTP 429{detail_suffix}"
+                    )
+                    last_error = LLMRateLimitError(
+                        f"Ollama Cloud rate-limited the request (HTTP 429){detail_suffix}.",
+                        retry_after_seconds=retry_after,
+                    )
                     logger.warning(
-                        "Ollama Cloud rate limit (slot %d, attempt %d/%d)",
+                        "Ollama Cloud rate limit (model=%s, slot=%d, attempt=%d/%d)%s",
+                        self.model_name,
                         slot.slot_index,
                         attempt + 1,
                         max_attempts,
+                        detail_suffix,
                     )
                     if self._key_pool.active_count > 0:
                         logger.info("[Ollama Cloud] Slot %d rate limited; rotating to next available key.", slot.slot_index)
@@ -610,20 +699,38 @@ class OllamaCloudClient(ModelClient):
                     continue
 
                 if response.status_code == 402:
+                    detail_suffix = _format_provider_error_detail(response)
                     await self._key_pool.report_quota_exhausted(
-                        slot, reason="Ollama Cloud HTTP 402", is_credential_failure=False
+                        slot, reason=f"Ollama Cloud HTTP 402{detail_suffix}", is_credential_failure=False
                     )
-                    last_error = LLMQuotaExhaustedError("Ollama Cloud returned HTTP 402 Payment Required.")
+                    last_error = LLMQuotaExhaustedError(
+                        f"Ollama Cloud returned HTTP 402 Payment Required{detail_suffix}."
+                    )
+                    logger.warning(
+                        "[Ollama Cloud] HTTP 402 Payment Required (model=%s, slot=%d)%s",
+                        self.model_name,
+                        slot.slot_index,
+                        detail_suffix,
+                    )
                     if self._key_pool.active_count > 0:
                         logger.info("[Ollama Cloud] Slot %d quota exhausted; rotating to next available key.", slot.slot_index)
                         continue
                     raise last_error
 
                 if response.status_code == 401:
+                    detail_suffix = _format_provider_error_detail(response)
                     await self._key_pool.report_quota_exhausted(
-                        slot, reason="Ollama Cloud HTTP 401", is_credential_failure=True
+                        slot, reason=f"Ollama Cloud HTTP 401{detail_suffix}", is_credential_failure=True
                     )
-                    last_error = LLMError("Ollama Cloud authentication failed (HTTP 401).")
+                    last_error = LLMAuthenticationError(
+                        f"Ollama Cloud authentication failed (HTTP 401){detail_suffix}."
+                    )
+                    logger.warning(
+                        "[Ollama Cloud] HTTP 401 auth rejected (model=%s, slot=%d)%s",
+                        self.model_name,
+                        slot.slot_index,
+                        detail_suffix,
+                    )
                     if self._key_pool.active_count > 0:
                         logger.info("[Ollama Cloud] Slot %d auth rejected (401); rotating to next available key.", slot.slot_index)
                         continue
@@ -631,38 +738,60 @@ class OllamaCloudClient(ModelClient):
 
                 if response.status_code == 403:
                     body_text = response.text
+                    detail_suffix = _format_provider_error_detail(response)
                     is_cred_fail = is_explicit_credential_rejection(403, body_text)
                     if is_cred_fail:
                         await self._key_pool.report_quota_exhausted(
-                            slot, reason="Ollama Cloud HTTP 403 credentials rejected", is_credential_failure=True
+                            slot, reason=f"Ollama Cloud HTTP 403 credentials rejected{detail_suffix}", is_credential_failure=True
                         )
-                        logger.warning("[Ollama Cloud] Slot %d credentials revoked/rejected (403).", slot.slot_index)
+                        logger.warning("[Ollama Cloud] Slot %d credentials revoked/rejected (403)%s.", slot.slot_index, detail_suffix)
+                        last_error = LLMAuthenticationError(
+                            f"Ollama Cloud rejected credentials (HTTP 403){detail_suffix}."
+                        )
                     else:
                         await self._key_pool.report_rate_limit(
-                            slot, retry_after=10.0, reason="Ollama Cloud HTTP 403 model/policy restriction"
+                            slot, retry_after=10.0, reason=f"Ollama Cloud HTTP 403 model/policy restriction{detail_suffix}"
                         )
                         logger.warning(
-                            "[Ollama Cloud] Slot %d HTTP 403 forbidden (model permission or policy restriction): %s",
+                            "[Ollama Cloud] Slot %d HTTP 403 forbidden (model=%s):%s",
                             slot.slot_index,
-                            body_text[:200],
+                            self.model_name,
+                            detail_suffix,
                         )
-                    last_error = LLMError(f"Ollama Cloud returned HTTP 403: {body_text[:200]}")
+                        last_error = LLMError(f"Ollama Cloud returned HTTP 403{detail_suffix}.")
                     if self._key_pool.active_count > 0:
                         logger.info("[Ollama Cloud] Rotating to next available key after HTTP 403.")
                         continue
                     raise last_error
 
+                if response.status_code == 404:
+                    detail_suffix = _format_provider_error_detail(response)
+                    logger.error(
+                        "[Ollama Cloud] Model not found HTTP 404 (model=%s, slot=%d)%s",
+                        self.model_name,
+                        slot.slot_index,
+                        detail_suffix,
+                    )
+                    raise LLMModelNotFoundError(
+                        f"Ollama Cloud model '{self.model_name}' not found (HTTP 404){detail_suffix}."
+                    )
+
                 if response.status_code >= 500:
-                    last_error = LLMError(f"Ollama Cloud returned HTTP {response.status_code}.")
+                    detail_suffix = _format_provider_error_detail(response)
+                    last_error = LLMUnavailableError(
+                        f"Ollama Cloud service error (HTTP {response.status_code}){detail_suffix}."
+                    )
                     slot_consecutive_5xx[slot.slot_index] = slot_consecutive_5xx.get(slot.slot_index, 0) + 1
                     logger.error(
-                        "[Ollama Cloud] Server error HTTP %s on slot %d (slot attempt %d/%d, total attempt %d/%d)",
+                        "[Ollama Cloud] Server error HTTP %s (model=%s, slot=%d, slot_attempt=%d/%d, total_attempt=%d/%d)%s",
                         response.status_code,
+                        self.model_name,
                         slot.slot_index,
                         slot_consecutive_5xx[slot.slot_index],
                         per_key_5xx_limit,
                         attempt + 1,
                         max_attempts,
+                        detail_suffix,
                     )
                     if slot_consecutive_5xx[slot.slot_index] >= per_key_5xx_limit and self._key_pool.total_keys > 1:
                         await self._key_pool.report_rate_limit(
@@ -680,8 +809,15 @@ class OllamaCloudClient(ModelClient):
                     continue
 
                 if response.status_code >= 400:
-                    logger.error("Ollama Cloud HTTP %s: %s", response.status_code, response.text[:400])
-                    raise LLMError(f"Ollama Cloud returned HTTP {response.status_code}.")
+                    detail_suffix = _format_provider_error_detail(response)
+                    logger.error(
+                        "[Ollama Cloud] Client error HTTP %s (model=%s, slot=%d)%s",
+                        response.status_code,
+                        self.model_name,
+                        slot.slot_index,
+                        detail_suffix,
+                    )
+                    raise LLMError(f"Ollama Cloud returned HTTP {response.status_code}{detail_suffix}.")
 
                 data = response.json()
                 message = data.get("message") or {}
@@ -690,6 +826,28 @@ class OllamaCloudClient(ModelClient):
                     raise LLMEmptyResponseError("Ollama Cloud returned an empty completion.")
 
                 await self._key_pool.report_success(slot)
+                self.last_call_metadata = {
+                    "provider": "ollama_cloud",
+                    "configured_model_id": self.model_name,
+                    "provider_reported_model": data.get("model"),
+                    "model_digest": data.get("digest"),
+                    "prompt_eval_count": data.get("prompt_eval_count"),
+                    "eval_count": data.get("eval_count"),
+                    "provider_timing": {
+                        "total_duration": data.get("total_duration"),
+                        "load_duration": data.get("load_duration"),
+                        "prompt_eval_duration": data.get("prompt_eval_duration"),
+                        "eval_duration": data.get("eval_duration"),
+                    },
+                    "request_options": {
+                        **dict(payload.get("options") or {}),
+                        "think": payload.get("think"),
+                        "format": payload.get("format"),
+                    },
+                    "attempt_number": attempt + 1,
+                    "raw_response_text": content,
+                    "raw_response_json": data,
+                }
                 return content.strip()
 
             except httpx.TimeoutException as exc:
@@ -697,7 +855,7 @@ class OllamaCloudClient(ModelClient):
                 if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
-            except (LLMRateLimitError, LLMEmptyResponseError):
+            except (LLMRateLimitError, LLMEmptyResponseError, LLMModelNotFoundError, LLMAuthenticationError, LLMQuotaExhaustedError):
                 raise
             except LLMError as exc:
                 if "HTTP 4" in str(exc) and "HTTP 429" not in str(exc):
@@ -746,8 +904,86 @@ class GroqClient(BaseOpenAICompatibleProviderClient):
         )
 
 
+def _extract_openrouter_error(response: httpx.Response) -> tuple[str | None, str]:
+    """Return sanitized (error_code, message) from an OpenRouter HTTP error response."""
+    code: str | None = None
+    message = ""
+    try:
+        body = response.json()
+        if isinstance(body, dict):
+            err = body.get("error")
+            if isinstance(err, dict):
+                raw_code = err.get("code")
+                code = str(raw_code).strip() if raw_code is not None else None
+                message = str(err.get("message") or "")
+            elif isinstance(err, str):
+                message = err
+            if not message and body.get("message"):
+                message = str(body["message"])
+    except Exception:  # noqa: BLE001 - Non-JSON upstream error body
+        message = response.text[:300] if response.text else ""
+    if not message and response.text:
+        message = response.text[:300]
+    return code, _sanitize_error_message(message).strip()
+
+
+DEFAULT_OPENROUTER_MAX_TOKENS = 800
+MAX_OPENROUTER_OUTPUT_TOKENS_CAP = 16384
+_OPENROUTER_TOKEN_AFFORD_RE = re.compile(
+    r"requested\s+up\s+to\s+(\d+)\s+tokens,\s+but\s+can\s+only\s+afford\s+(\d+)",
+    re.IGNORECASE,
+)
+
+
+def _is_oversized_max_tokens_402(message: str, requested_max_tokens: int) -> bool:
+    """Return True when HTTP 402 was caused by an oversized token reservation rather than an empty balance."""
+    lower_msg = (message or "").lower()
+    if "fewer max_tokens" not in lower_msg:
+        return False
+    m = _OPENROUTER_TOKEN_AFFORD_RE.search(message or "")
+    if not m:
+        return False
+    upstream_requested = int(m.group(1))
+    affordable = int(m.group(2))
+    return upstream_requested > requested_max_tokens and affordable >= requested_max_tokens
+
+
+def _is_confirmed_openrouter_balance_exhaustion(status_code: int, code: str | None, message: str) -> bool:
+    """Distinguish confirmed account balance/credit exhaustion from ambiguous payment errors."""
+    lower_msg = message.lower()
+    lower_code = (code or "").lower()
+    confirmed_codes = {"insufficient_credits", "insufficient_balance", "quota_exceeded", "payment_required"}
+    confirmed_phrases = (
+        "insufficient credits",
+        "not enough credits",
+        "more credits",
+        "can only afford",
+        "balance exhausted",
+        "credit limit",
+        "out of credits",
+        "insufficient balance",
+        "requires more credits",
+        "payment required",
+    )
+    if lower_code in confirmed_codes:
+        return True
+    if any(phrase in lower_msg for phrase in confirmed_phrases):
+        return True
+    if status_code == 402 and not lower_msg:
+        return False
+    return False
+
+
+def _strip_reasoning_tags(text: str) -> str:
+    """Strip inline <think>...</think> blocks without ever promoting reasoning to answer."""
+    if "<think>" not in text:
+        return text.strip()
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    return cleaned.strip()
+
+
 class OpenRouterClient(BaseOpenAICompatibleProviderClient):
-    """OpenRouter API client for free-tier verifier models."""
+    """Unified OpenRouter Chat Completions client for all VeriFact LLM roles."""
 
     def __init__(
         self,
@@ -755,38 +991,46 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
         base_url: str = "https://openrouter.ai/api/v1",
         api_key: str = "",
         keys: list[str] | None = None,
-        key_pool: ProviderKeyPool | None = None,
-        model_name: str = "liquid/lfm-2.5-2.6b:free",
+        key_pool: ProviderKeyPool | SequentialOpenRouterKeyPool | None = None,
+        model_name: str = "liquid/lfm-2.5-24b-a2b",
+        model_role: str = "openrouter",
         fallback_model_name: str | None = None,
         timeout_seconds: float = 60.0,
         max_retries: int = 3,
         initial_retry_wait: float = 1.0,
         max_retry_wait: float = 30.0,
         total_retry_timeout: float = 60.0,
+        use_sequential_pool: bool = False,
     ) -> None:
         clean_model = (model_name or "").strip()
         if not clean_model:
-            raise ValueError(
-                "OpenRouter model cannot be empty. Specify an exact free model ID such as 'liquid/lfm-2.5-2.6b:free'."
-            )
+            raise ValueError("OpenRouter model cannot be empty. Specify an exact model ID.")
         if clean_model in {"openrouter/auto", "auto"}:
             raise ValueError(
-                "Automatic model routing ('openrouter/auto') is forbidden to prevent unintended paid model usage. Specify an exact free model ID such as 'liquid/lfm-2.5-2.6b:free'."
+                "Automatic model routing ('openrouter/auto') is forbidden. Specify an exact model ID."
             )
+        resolved_pool: ProviderKeyPool | SequentialOpenRouterKeyPool | None = key_pool
+        if resolved_pool is None and use_sequential_pool:
+            raw_keys = list(keys) if keys else ([api_key] if api_key and api_key.strip() else [])
+            if raw_keys:
+                resolved_pool = get_sequential_openrouter_pool(raw_keys)
+
         super().__init__(
             base_url=base_url,
             api_key=api_key,
-            keys=keys,
-            key_pool=key_pool,
+            keys=keys if resolved_pool is None else None,
+            key_pool=resolved_pool,  # type: ignore[arg-type]
             model_name=clean_model,
             provider_name="OpenRouter",
             timeout_seconds=timeout_seconds,
             max_retries=max_retries,
         )
+        self.model_role = model_role
         self.fallback_model_name = (fallback_model_name or "").strip() or None
         self.initial_retry_wait = max(0.01, initial_retry_wait)
         self.max_retry_wait = max(0.1, max_retry_wait)
         self.total_retry_timeout = max(1.0, total_retry_timeout)
+        self.last_call_metadata: dict[str, Any] | None = None
 
     @staticmethod
     def _parse_retry_after(value: str | None) -> float | None:
@@ -824,6 +1068,33 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
             temperature=temperature,
         )
 
+    async def _record_pool_usage(
+        self,
+        slot: KeySlot,
+        *,
+        outcome: str,
+        provider_request_id: str | None = None,
+        prompt_tokens: int | None = None,
+        completion_tokens: int | None = None,
+        cost_usd: float | None = None,
+        error_code: str | None = None,
+    ) -> None:
+        pool = self._key_pool
+        if isinstance(pool, SequentialOpenRouterKeyPool):
+            await pool.record_usage(
+                slot,
+                model_role=self.model_role,
+                model_id=self.model_name,
+                outcome=outcome,
+                provider_request_id=provider_request_id,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                cost_usd=cost_usd,
+                error_code=error_code,
+            )
+        elif pool is not None and outcome == "completed":
+            await pool.report_success(slot)
+
     async def _chat_with_backoff(
         self,
         *,
@@ -836,24 +1107,37 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
         if self._key_pool is None or self._key_pool.total_keys == 0:
             raise LLMError(f"{self.provider_name} API key is not configured.")
 
-        current_model = self.model_name
-        tried_fallback = False
+        effective_max_tokens = DEFAULT_OPENROUTER_MAX_TOKENS if max_tokens is None else max_tokens
+        if (
+            isinstance(effective_max_tokens, bool)
+            or not isinstance(effective_max_tokens, int)
+            or effective_max_tokens < 1
+            or effective_max_tokens > MAX_OPENROUTER_OUTPUT_TOKENS_CAP
+        ):
+            raise LLMError(
+                f"Invalid OpenRouter max_tokens budget ({effective_max_tokens!r}). "
+                f"Must be an integer between 1 and {MAX_OPENROUTER_OUTPUT_TOKENS_CAP}."
+            )
 
+        self.last_call_metadata = None
+        current_model = self.model_name
         payload: dict[str, Any] = {
             "model": current_model,
             "temperature": temperature,
+            "max_tokens": effective_max_tokens,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         }
-        if max_tokens is not None:
-            payload["max_tokens"] = max_tokens
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if current_model != "microsoft/phi-4":
+            payload["reasoning"] = {"exclude": True}
 
         start_time = time.monotonic()
         last_error: Exception | None = None
+        is_seq = isinstance(self._key_pool, SequentialOpenRouterKeyPool)
         max_attempts = max(self.max_retries + 1, self._key_pool.total_keys * (self.max_retries + 1))
         slot_consecutive_5xx: dict[int, int] = {}
         per_key_5xx_limit = max(1, self.max_retries)
@@ -862,13 +1146,8 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
             elapsed = time.monotonic() - start_time
             remaining_total = self.total_retry_timeout - elapsed
             if attempt > 0 and remaining_total <= 0:
-                logger.error(
-                    "OpenRouter retry total timeout exceeded: attempts=%d, elapsed=%.2fs",
-                    attempt,
-                    elapsed,
-                )
                 raise LLMRateLimitError(
-                    f"OpenRouter rate-limited the request (HTTP 429). Total retry timeout exceeded after {attempt} attempts ({elapsed:.1f}s elapsed)."
+                    f"OpenRouter retry timeout exceeded after {attempt} attempts ({elapsed:.1f}s elapsed)."
                 )
 
             try:
@@ -880,7 +1159,7 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                         f"Earliest key slot will be available in {exc.min_cooldown_remaining:.1f}s."
                     ) from exc
                 raise LLMQuotaExhaustedError(
-                    "All configured keys for OpenRouter are permanently EXHAUSTED."
+                    "All configured contributor keys for OpenRouter are exhausted or unavailable."
                 ) from exc
 
             headers = {
@@ -889,6 +1168,7 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                 "HTTP-Referer": "https://verifact.local",
                 "X-Title": "VeriFact",
             }
+            req_started = time.perf_counter()
 
             try:
                 response = await self._client.post(
@@ -896,189 +1176,287 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     headers=headers,
                     json=payload,
                 )
+                req_id = response.headers.get("x-request-id") or response.headers.get("cf-ray")
 
                 if response.status_code == 429:
-                    body_text = response.text.lower()
-                    is_daily = "free-models-per-day" in body_text or "openrouter_free_tier_daily" in body_text
-                    if is_daily:
-                        await self._key_pool.report_quota_exhausted(
-                            slot, reason="OpenRouter free tier daily limit reached"
-                        )
-                    else:
-                        retry_after_hdr = response.headers.get("retry-after")
-                        rl_reset_hdr = response.headers.get("x-ratelimit-reset") or response.headers.get("ratelimit-reset")
-                        retry_after_val = self._parse_retry_after(retry_after_hdr)
-
-                        if retry_after_val is None and rl_reset_hdr:
-                            try:
-                                val = float(str(rl_reset_hdr).strip())
-                                if val > 1_000_000_000:
-                                    diff = val - time.time()
-                                    if diff > 0:
-                                        retry_after_val = diff
-                                elif val >= 0:
-                                    retry_after_val = val
-                            except (ValueError, TypeError):
-                                pass
-
-                        wait_time = max(retry_after_val or 1.0, 0.01)
-                        await self._key_pool.report_rate_limit(
-                            slot, retry_after=wait_time, reason="OpenRouter HTTP 429"
-                        )
-
-                    # If another key is active, rotate to next key preserving exact model!
-                    if self._key_pool.active_count > 0:
-                        logger.info(
-                            "OpenRouter rate limit on slot %d; rotating to next available key with exact model '%s'.",
-                            slot.slot_index,
-                            self.model_name,
-                        )
-                        continue
-
-                    # If all keys in pool are exhausted, consider model fallback only if configured and permitted
-                    if self.fallback_model_name and not tried_fallback and self.fallback_model_name != current_model and is_daily:
-                        logger.warning(
-                            "OpenRouter all keys exhausted for '%s'. Falling back to '%s'.",
-                            current_model,
-                            self.fallback_model_name,
-                        )
-                        current_model = self.fallback_model_name
-                        payload["model"] = current_model
-                        tried_fallback = True
-                        continue
-
+                    _, err_msg = _extract_openrouter_error(response)
+                    retry_after_val = self._parse_retry_after(response.headers.get("retry-after"))
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="rate_limited",
+                        provider_request_id=req_id,
+                        error_code="HTTP_429",
+                    )
+                    if not is_seq:
+                        body_lower = (response.text or "").lower()
+                        if "free-models-per-day" in body_lower or "openrouter_free_tier_daily" in body_lower:
+                            await self._key_pool.report_quota_exhausted(  # type: ignore[union-attr]
+                                slot, reason="OpenRouter free tier daily limit reached"
+                            )
+                        else:
+                            wait_rl = max(retry_after_val or self.initial_retry_wait, 0.01)
+                            await self._key_pool.report_rate_limit(  # type: ignore[union-attr]
+                                slot, retry_after=wait_rl, reason="OpenRouter HTTP 429"
+                            )
+                        if self._key_pool.active_count > 0:  # type: ignore[union-attr]
+                            continue
                     last_error = LLMRateLimitError(
-                        f"OpenRouter rate-limited the request (HTTP 429). Retries exhausted after {attempt + 1} attempts."
+                        f"OpenRouter rate-limited the request (HTTP 429). Retries exhausted after {attempt + 1} attempts: {err_msg or 'rate limit'}",
+                        retry_after_seconds=retry_after_val,
                     )
                     if attempt >= max_attempts - 1:
                         raise last_error
-
-                    if retry_after_val is not None:
-                        wait_time = min(retry_after_val, self.max_retry_wait)
-                    else:
-                        base_backoff = self.initial_retry_wait * (2**attempt)
-                        jitter = random.uniform(0.05, 0.25)
-                        wait_time = min(base_backoff + jitter, self.max_retry_wait)
-                    wait_time = min(wait_time, remaining_total)
+                    wait_time = (
+                        min(retry_after_val, self.max_retry_wait)
+                        if retry_after_val is not None
+                        else min(self.initial_retry_wait * (2**attempt) + random.uniform(0.05, 0.2), self.max_retry_wait)
+                    )
+                    wait_time = min(wait_time, max(0.01, self.total_retry_timeout - (time.monotonic() - start_time)))
                     if wait_time > 0:
                         await asyncio.sleep(wait_time)
-                        await self._key_pool.reactivate_slot(slot)
+                        if not is_seq:
+                            await self._key_pool.reactivate_slot(slot)  # type: ignore[union-attr]
                     continue
 
-                if response.status_code == 401:
-                    await self._key_pool.report_quota_exhausted(
-                        slot, reason="OpenRouter HTTP 401 Unauthorized", is_credential_failure=True
+                if response.status_code == 402:
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="payment_required",
+                        provider_request_id=req_id,
+                        error_code=err_code or "HTTP_402",
                     )
-                    last_error = LLMError("OpenRouter authentication failed (HTTP 401). Check OPENROUTER_API_KEY.")
-                    if self._key_pool.active_count > 0:
-                        logger.info("OpenRouter slot %d auth rejected (401); rotating to next available key.", slot.slot_index)
-                        continue
+                    if _is_oversized_max_tokens_402(err_msg, effective_max_tokens):
+                        raise LLMError(
+                            f"OpenRouter request rejected due to token budget (HTTP 402) on slot {slot.slot_index}: {err_msg}"
+                        )
+                    confirmed = _is_confirmed_openrouter_balance_exhaustion(402, err_code, err_msg)
+                    if not confirmed:
+                        raise LLMQuotaExhaustedError(
+                            f"Ambiguous OpenRouter HTTP 402 response on slot {slot.slot_index}: {err_msg or 'no detail'}."
+                        )
+                    reason = f"Confirmed insufficient credits (HTTP 402): {err_msg}"
+                    last_error = LLMQuotaExhaustedError(f"OpenRouter contributor {slot.slot_index} exhausted: {err_msg}")
+                    if is_seq:
+                        next_slot = await self._key_pool.advance_slot(  # type: ignore[union-attr]
+                            slot, new_status=ContributorSlotStatus.EXHAUSTED, reason=reason
+                        )
+                        if next_slot is not None:
+                            continue
+                    else:
+                        await self._key_pool.report_quota_exhausted(slot, reason=reason, is_credential_failure=False)  # type: ignore[union-attr]
+                        if self._key_pool.active_count > 0:  # type: ignore[union-attr]
+                            continue
                     raise last_error
 
-                if response.status_code == 402:
-                    await self._key_pool.report_quota_exhausted(
-                        slot, reason="OpenRouter HTTP 402 Payment Required", is_credential_failure=False
+                if response.status_code == 401:
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="auth_failed",
+                        provider_request_id=req_id,
+                        error_code=err_code or "HTTP_401",
                     )
-                    last_error = LLMQuotaExhaustedError("OpenRouter free-tier credit limit reached or model requires payment (HTTP 402).")
-                    if self._key_pool.active_count > 0:
-                        logger.info("OpenRouter slot %d out of credits (402); rotating to next available key.", slot.slot_index)
-                        continue
+                    reason = f"Invalid or revoked OpenRouter key (HTTP 401): {err_msg}"
+                    last_error = LLMAuthenticationError(f"OpenRouter authentication failed (HTTP 401): {err_msg}")
+                    if is_seq:
+                        next_slot = await self._key_pool.advance_slot(  # type: ignore[union-attr]
+                            slot, new_status=ContributorSlotStatus.DISABLED, reason=reason
+                        )
+                        if next_slot is not None:
+                            continue
+                    else:
+                        await self._key_pool.report_quota_exhausted(slot, reason=reason, is_credential_failure=True)  # type: ignore[union-attr]
+                        if self._key_pool.active_count > 0:  # type: ignore[union-attr]
+                            continue
                     raise last_error
 
                 if response.status_code == 403:
-                    body_text = response.text
-                    is_cred_fail = is_explicit_credential_rejection(403, body_text)
-                    if is_cred_fail:
-                        await self._key_pool.report_quota_exhausted(
-                            slot, reason="OpenRouter HTTP 403 credentials rejected", is_credential_failure=True
-                        )
-                        logger.warning("OpenRouter slot %d credentials revoked/rejected (403).", slot.slot_index)
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="forbidden",
+                        provider_request_id=req_id,
+                        error_code=err_code or "HTTP_403",
+                    )
+                    unusable_cred = is_explicit_credential_rejection(403, err_msg) or any(
+                        tok in err_msg.lower() for tok in ("key", "revoked", "disabled", "suspended", "unauthorized")
+                    )
+                    reason = f"OpenRouter HTTP 403: {err_msg}"
+                    last_error = LLMAuthenticationError(reason) if unusable_cred else LLMError(reason)
+                    if is_seq:
+                        if unusable_cred:
+                            next_slot = await self._key_pool.advance_slot(  # type: ignore[union-attr]
+                                slot, new_status=ContributorSlotStatus.NEEDS_ATTENTION, reason=reason
+                            )
+                            if next_slot is not None:
+                                continue
+                        raise last_error
                     else:
-                        await self._key_pool.report_rate_limit(
-                            slot, retry_after=10.0, reason="OpenRouter HTTP 403 model/policy restriction"
-                        )
-                        logger.warning(
-                            "OpenRouter slot %d HTTP 403 forbidden (model permission or policy restriction): %s",
-                            slot.slot_index,
-                            body_text[:200],
-                        )
-                    last_error = LLMError(f"OpenRouter returned HTTP 403: {body_text[:200]}")
-                    if self._key_pool.active_count > 0:
-                        logger.info("OpenRouter rotating to next available key after HTTP 403.")
-                        continue
-                    raise last_error
+                        if unusable_cred:
+                            await self._key_pool.report_quota_exhausted(slot, reason=reason, is_credential_failure=True)  # type: ignore[union-attr]
+                        else:
+                            await self._key_pool.report_rate_limit(slot, retry_after=10.0, reason=reason)  # type: ignore[union-attr]
+                        if self._key_pool.active_count > 0:  # type: ignore[union-attr]
+                            continue
+                        raise last_error
 
                 if response.status_code == 404:
-                    if self.fallback_model_name and not tried_fallback and self.fallback_model_name != current_model:
-                        logger.warning(
-                            "OpenRouter model '%s' not found (HTTP 404). Falling back to '%s'.",
-                            current_model,
-                            self.fallback_model_name,
-                        )
-                        current_model = self.fallback_model_name
-                        payload["model"] = current_model
-                        tried_fallback = True
-                        continue
-                    logger.error("OpenRouter HTTP 404 Not Found: %s", response.text[:300])
-                    raise LLMError(f"OpenRouter model '{current_model}' not found or unavailable (HTTP 404).")
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="model_not_found",
+                        provider_request_id=req_id,
+                        error_code=err_code or "HTTP_404",
+                    )
+                    raise LLMModelNotFoundError(
+                        f"OpenRouter model '{current_model}' not found or unavailable (HTTP 404): {err_msg}"
+                    )
 
                 if response.status_code >= 500:
-                    last_error = LLMError(f"{self.provider_name} returned HTTP {response.status_code}.")
-                    slot_consecutive_5xx[slot.slot_index] = slot_consecutive_5xx.get(slot.slot_index, 0) + 1
-                    logger.error(
-                        "OpenRouter server error HTTP %d on slot %d (slot attempt %d/%d, total attempt %d/%d)",
-                        response.status_code,
-                        slot.slot_index,
-                        slot_consecutive_5xx[slot.slot_index],
-                        per_key_5xx_limit,
-                        attempt + 1,
-                        max_attempts,
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="server_error",
+                        provider_request_id=req_id,
+                        error_code=err_code or f"HTTP_{response.status_code}",
                     )
-                    if slot_consecutive_5xx[slot.slot_index] >= per_key_5xx_limit and self._key_pool.total_keys > 1:
-                        await self._key_pool.report_rate_limit(
-                            slot, retry_after=10.0, reason=f"OpenRouter HTTP {response.status_code} repeated server error"
-                        )
-                        if self._key_pool.active_count > 0:
-                            logger.info(
-                                "OpenRouter slot %d hit per-key retry limit on 5xx; rotating to next available key.",
-                                slot.slot_index,
+                    last_error = LLMUnavailableError(
+                        f"OpenRouter server error (HTTP {response.status_code}): {err_msg}"
+                    )
+                    if not is_seq and self._key_pool.total_keys > 1:
+                        slot_consecutive_5xx[slot.slot_index] = slot_consecutive_5xx.get(slot.slot_index, 0) + 1
+                        if slot_consecutive_5xx[slot.slot_index] >= per_key_5xx_limit:
+                            await self._key_pool.report_rate_limit(  # type: ignore[union-attr]
+                                slot, retry_after=10.0, reason=f"OpenRouter HTTP {response.status_code}"
                             )
-                            continue
+                            if self._key_pool.active_count > 0:  # type: ignore[union-attr]
+                                continue
                     if attempt >= max_attempts - 1:
                         raise last_error
-                    elapsed = time.monotonic() - start_time
-                    remaining_total = self.total_retry_timeout - elapsed
-                    wait_time = min(
-                        self.initial_retry_wait * (2 ** slot_consecutive_5xx[slot.slot_index]),
-                        10.0,
-                        max(0.0, remaining_total),
-                    )
-                    if wait_time <= 0:
-                        raise last_error
+                    wait_time = min(self.initial_retry_wait * (2**attempt), 10.0)
                     await asyncio.sleep(wait_time)
                     continue
 
                 if response.status_code >= 400:
-                    logger.error("%s HTTP %d: %s", self.provider_name, response.status_code, response.text[:400])
-                    raise LLMError(f"{self.provider_name} returned HTTP {response.status_code}.")
+                    err_code, err_msg = _extract_openrouter_error(response)
+                    if _is_confirmed_openrouter_balance_exhaustion(response.status_code, err_code, err_msg):
+                        await self._record_pool_usage(
+                            slot,
+                            outcome="balance_exhausted",
+                            provider_request_id=req_id,
+                            error_code=err_code or f"HTTP_{response.status_code}",
+                        )
+                        reason = f"Confirmed insufficient credits (HTTP {response.status_code}): {err_msg}"
+                        last_error = LLMQuotaExhaustedError(reason)
+                        if is_seq:
+                            next_slot = await self._key_pool.advance_slot(  # type: ignore[union-attr]
+                                slot, new_status=ContributorSlotStatus.EXHAUSTED, reason=reason
+                            )
+                            if next_slot is not None:
+                                continue
+                        raise last_error
+                    raise LLMError(f"OpenRouter returned HTTP {response.status_code}: {err_msg}")
 
-                data = response.json()
-                choices = data.get("choices") or []
+                try:
+                    data = response.json()
+                except Exception as exc:
+                    raise LLMMalformedResponseError("OpenRouter returned malformed non-JSON HTTP 200 body.") from exc
+                if not isinstance(data, dict):
+                    raise LLMMalformedResponseError("OpenRouter returned unexpected non-object JSON response.")
+
+                usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+                prompt_tokens = usage.get("prompt_tokens")
+                completion_tokens = usage.get("completion_tokens")
+                raw_cost = usage.get("cost") if usage.get("cost") is not None else usage.get("total_cost")
+                cost_usd = float(raw_cost) if isinstance(raw_cost, (int, float)) else None
+                provider_req_id = data.get("id") or req_id
+                latency_ms = (time.perf_counter() - req_started) * 1000
+
+                raw_choices = data.get("choices")
+                choices = raw_choices if isinstance(raw_choices, list) else []
+                first_choice = choices[0] if choices and isinstance(choices[0], dict) else {}
+                finish_reason = first_choice.get("finish_reason")
+                raw_message = first_choice.get("message") if first_choice else None
+                message = raw_message if isinstance(raw_message, dict) else {}
+                raw_content = message.get("content")
+                has_reasoning_payload = bool(
+                    message.get("reasoning") or message.get("reasoning_content") or message.get("reasoning_details")
+                )
+
+                cleaned_content = _strip_reasoning_tags(raw_content) if isinstance(raw_content, str) else ""
+
+                self.last_call_metadata = {
+                    "provider": "openrouter",
+                    "configured_model_id": self.model_name,
+                    "provider_reported_model": data.get("model"),
+                    "model_digest": data.get("system_fingerprint"),
+                    "provider_request_id": provider_req_id,
+                    "contributor_slot": slot.slot_index,
+                    "prompt_eval_count": prompt_tokens,
+                    "eval_count": completion_tokens,
+                    "cost_usd": cost_usd,
+                    "finish_reason": finish_reason,
+                    "reasoning_only": has_reasoning_payload and not cleaned_content,
+                    "provider_timing": {"latency_ms": round(latency_ms, 2)},
+                    "request_options": {
+                        "temperature": temperature,
+                        "max_tokens": effective_max_tokens,
+                        "json_mode": json_mode,
+                    },
+                    "attempt_number": attempt + 1,
+                    "raw_response_text": cleaned_content,
+                    "raw_response_json": data,
+                }
+
+                empty_reason: str | None = None
                 if not choices:
-                    raise LLMEmptyResponseError("OpenRouter returned no completion choices.")
-                content = choices[0].get("message", {}).get("content")
-                if not isinstance(content, str) or not content.strip():
-                    raise LLMEmptyResponseError("OpenRouter returned an empty completion.")
+                    empty_reason = "OpenRouter returned no completion choices."
+                elif not isinstance(raw_message, dict) or not raw_message:
+                    empty_reason = "OpenRouter returned a choice with no message object."
+                elif not isinstance(raw_content, str):
+                    detail_parts = []
+                    if finish_reason:
+                        detail_parts.append(f"finish_reason={finish_reason}")
+                    if has_reasoning_payload:
+                        detail_parts.append("reasoning_only=true")
+                    suffix = f" ({', '.join(detail_parts)})" if detail_parts else ""
+                    empty_reason = f"OpenRouter returned an empty completion{suffix}."
+                elif not cleaned_content:
+                    detail_parts = []
+                    if finish_reason:
+                        detail_parts.append(f"finish_reason={finish_reason}")
+                    suffix = f" ({', '.join(detail_parts)})" if detail_parts else ""
+                    empty_reason = f"OpenRouter returned an empty completion after stripping reasoning{suffix}."
 
-                await self._key_pool.report_success(slot)
-                return content.strip()
+                if empty_reason is not None:
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="empty_completion",
+                        provider_request_id=str(provider_req_id) if provider_req_id else None,
+                        prompt_tokens=int(prompt_tokens) if isinstance(prompt_tokens, int) else None,
+                        completion_tokens=int(completion_tokens) if isinstance(completion_tokens, int) else None,
+                        cost_usd=cost_usd,
+                        error_code=f"FINISH_{str(finish_reason).upper()}" if finish_reason else "EMPTY_COMPLETION",
+                    )
+                    raise LLMEmptyResponseError(empty_reason)
+
+                await self._record_pool_usage(
+                    slot,
+                    outcome="completed",
+                    provider_request_id=str(provider_req_id) if provider_req_id else None,
+                    prompt_tokens=int(prompt_tokens) if isinstance(prompt_tokens, int) else None,
+                    completion_tokens=int(completion_tokens) if isinstance(completion_tokens, int) else None,
+                    cost_usd=cost_usd,
+                )
+                return cleaned_content
 
             except httpx.TimeoutException as exc:
                 last_error = LLMTimeoutError("OpenRouter request timed out.")
                 if attempt >= max_attempts - 1:
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
-            except (LLMRateLimitError, LLMEmptyResponseError):
+            except (LLMRateLimitError, LLMEmptyResponseError, LLMModelNotFoundError, LLMAuthenticationError, LLMQuotaExhaustedError):
                 raise
             except LLMError as exc:
                 if "HTTP 4" in str(exc) and "HTTP 429" not in str(exc):
@@ -1093,84 +1471,12 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     raise last_error from exc
                 await asyncio.sleep(min(2**attempt, 15))
             except Exception as exc:
-                last_error = LLMError(f"OpenRouter request failed: {exc}")
+                last_error = LLMError(f"OpenRouter request failed: {_sanitize_error_message(str(exc))}")
                 if attempt >= max_attempts - 1:
                     raise last_error from exc
-                await asyncio.sleep(min(2**attempt, 15))
+                await asyncio.sleep(min(2**attempt, 10))
 
         raise last_error or LLMError("OpenRouter request failed.")
-
-
-class GeminiClientAdapter(ModelClient):
-    """Google Gemini API client adapter for both answer generation and verification."""
-
-    def __init__(
-        self,
-        *,
-        api_key: str,
-        model_name: str = "gemini-3.8-flash",
-        timeout_seconds: float = 10.0,
-        max_retries: int = 3,
-        initial_retry_delay: float = 1.0,
-        max_retry_delay: float = 10.0,
-        total_retry_timeout: float = 30.0,
-    ) -> None:
-        from app.llm.gemini import GeminiClient
-
-        self._inner = GeminiClient(
-            api_key=api_key,
-            default_model=model_name,
-            timeout_seconds=timeout_seconds,
-            max_retries=max_retries,
-            initial_retry_delay=initial_retry_delay,
-            max_retry_delay=max_retry_delay,
-            total_retry_timeout=total_retry_timeout,
-        )
-        self.model_name = model_name
-
-    async def generate_answer(
-        self,
-        question: str,
-        *,
-        max_tokens: int | None = None,
-        temperature: float = 0.0,
-    ) -> str:
-        return await self.complete_text(
-            system_prompt=ANSWER_SYSTEM,
-            user_prompt=ANSWER_USER.format(question=question),
-            max_tokens=max_tokens,
-            temperature=temperature,
-        )
-
-    async def complete_text(
-        self,
-        *,
-        system_prompt: str,
-        user_prompt: str,
-        max_tokens: int | None = None,
-        temperature: float = 0.0,
-    ) -> str:
-        return await self._inner.complete_text(
-            model=self.model_name,
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            max_tokens=max_tokens,
-        )
-
-    async def complete_json(
-        self,
-        *,
-        system_prompt: str,
-        user_prompt: str,
-        max_tokens: int | None = None,
-        temperature: float = 0.0,
-    ) -> dict[str, Any]:
-        return await self._inner.complete_json(
-            model=self.model_name,
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            max_tokens=max_tokens,
-        )
 
 
 class MockModelClient(ModelClient):
@@ -1273,6 +1579,17 @@ class ModelClientLLMAdapter(LLMClient):
             inner_name = getattr(inner, "model_name", None)
             if inner_name:
                 self._clients[str(inner_name)] = inner
+
+    @property
+    def provider_name(self) -> str:
+        """Expose canonical provider label so cache keys and persisted Gemma rows match."""
+        if self._inner is not None:
+            inner_provider = getattr(self._inner, "provider_name", None)
+            if inner_provider:
+                return str(inner_provider)
+        if self._settings is not None:
+            return str(getattr(self._settings, "llm_provider", "ollama_cloud"))
+        return "ollama_cloud"
 
     def _get_client_for_model(self, model: str | None) -> Any:
         """Resolve and return the appropriate ModelClient for the requested model."""

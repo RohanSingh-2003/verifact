@@ -7,10 +7,20 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.api.deps import db_dep, get_gemini_verifier_client, get_llm_client, settings_dep
+from app.api.deps import db_dep, get_llm_client, settings_dep
 from app.config import Settings, get_settings
 from app.database.db import SessionLocal
-from app.llm.base import LLMClient, LLMError, LLMTimeoutError
+from app.llm.base import (
+    LLMAuthenticationError,
+    LLMClient,
+    LLMConnectionError,
+    LLMError,
+    LLMModelNotFoundError,
+    LLMQuotaExhaustedError,
+    LLMRateLimitError,
+    LLMTimeoutError,
+    LLMUnavailableError,
+)
 from app.llm.mock import MockLLMClient
 from app.llm.providers import ModelClientLLMAdapter
 from app.metaqa.detector import BaseAnswer, generate_answer, run_metaqa_analysis
@@ -50,18 +60,6 @@ def _new_verifier_for_pool(
     """
     from app.llm.registry import MODEL_REGISTRY, get_model_client, is_model_configured
 
-    if selected_answer_model != "gemini" and settings.gemini_configured:
-        from app.llm.gemini import GeminiClient
-        client = GeminiClient(
-            api_key=settings.gemini_api_key,
-            default_model=settings.gemini_verifier_model,
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-            temperature=settings.llm_temperature,
-        )
-        return client, settings.gemini_verifier_model
-
-    # If Gemini is the answer model, or not configured, pick another configured candidate
     # Gemma is the answer generator and is never used as an independent verifier
     for candidate_id in ("phi", "glm", "qwen", "openrouter"):
         if candidate_id == selected_answer_model or candidate_id == "gemma":
@@ -72,20 +70,6 @@ def _new_verifier_for_pool(
             return ModelClientLLMAdapter(model_client, settings=settings), mdef.default_model_name
 
     return None, ""
-
-
-def _new_gemini_verifier(settings: Settings) -> LLMClient | None:
-    """Fresh Gemini verifier client for background MetaQA verification."""
-    if settings.gemini_configured:
-        from app.llm.gemini import GeminiClient
-        return GeminiClient(
-            api_key=settings.gemini_api_key,
-            default_model=settings.gemini_verifier_model,
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-            temperature=settings.llm_temperature,
-        )
-    return None
 
 
 async def _continue_metaqa_analysis(
@@ -447,7 +431,6 @@ async def detect(
     db: Session = Depends(db_dep),
     settings: Settings = Depends(settings_dep),
     llm: LLMClient = Depends(get_llm_client),
-    verifier_llm: LLMClient | None = Depends(get_gemini_verifier_client),
 ) -> DetectResponse:
     question = payload.cleaned_question
     if not question:
@@ -523,9 +506,7 @@ async def detect(
 
         # Schedule MetaQA, Web Evidence, and Independent AI Verification independently and concurrently.
         # Dynamic verifier pool automatically excludes the selected answer model.
-        if is_test_mock and isinstance(llm, MockLLMClient):
-            from app.llm.gemini import MockGeminiClient
-            verifier_llm = MockGeminiClient(inner=llm)
+        verifier_llm: LLMClient | None = llm if (is_test_mock and isinstance(llm, MockLLMClient)) else None
 
         async def _run_parallel_verification() -> None:
             outcomes = await asyncio.gather(
@@ -589,6 +570,42 @@ async def detect(
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="The language model timed out. Try again.",
+        ) from exc
+    except LLMQuotaExhaustedError as exc:
+        logger.exception("Detection quota/billing failure during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Ollama Cloud billing or quota limit reached (HTTP 402). Check your Ollama Cloud credits or API key quota and try again.",
+        ) from exc
+    except LLMAuthenticationError as exc:
+        logger.exception("Detection authentication failure during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="LLM provider authentication failed (HTTP 401/403). Verify your configured API key in backend/.env.",
+        ) from exc
+    except LLMModelNotFoundError as exc:
+        logger.exception("Detection model-not-found failure during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Configured generator model was not found on the provider (HTTP 404). Verify OLLAMA_CLOUD_MODEL.",
+        ) from exc
+    except LLMRateLimitError as exc:
+        logger.exception("Detection rate-limit failure during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="LLM provider rate limit exceeded (HTTP 429). Please wait a moment and try again.",
+        ) from exc
+    except LLMConnectionError as exc:
+        logger.exception("Detection connection failure during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Unable to connect to the LLM provider. Check network connectivity and provider base URL.",
+        ) from exc
+    except LLMUnavailableError as exc:
+        logger.exception("Detection upstream unavailable during answer generation")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="LLM provider is temporarily unavailable (HTTP 5xx). Please try again shortly.",
         ) from exc
     except LLMError as exc:
         logger.exception("Detection LLM failure during answer generation")

@@ -367,8 +367,6 @@ export interface AppSettings {
   mutationModel: string
   effectiveMutationModel: string
   effectiveVerifierModel: string
-  geminiVerifierModel: string
-  geminiVerifierReady: boolean
   phiVerifierModel?: string
   phiVerifierReady?: boolean
   tavilySearchDepth: string
@@ -388,9 +386,6 @@ export interface SystemHealth {
   verifier_model?: string
   web_evidence_ready?: boolean
   web_evidence_enabled?: boolean
-  gemini_verifier_enabled?: boolean
-  gemini_verifier_ready?: boolean
-  gemini_verifier_model?: string
   database_connected?: boolean
 }
 
@@ -471,6 +466,62 @@ export interface EvaluationSummary {
   completed_examples: number
   created_at: string
   f1: number | null
+}
+
+export type AnnotationLabel = 'RELIABLE' | 'HALLUCINATED' | 'NEEDS_REVIEW'
+
+export interface OfflineValidationPreviewItem {
+  question_id: string
+  status: string
+  judgment: string | null
+  notes: string
+  message: string
+}
+
+export interface OfflineReviewValidationOut {
+  valid: boolean
+  can_import: boolean
+  schema_version: string | null
+  reviewer_role: string | null
+  dataset_name: string | null
+  dataset_version: string | null
+  evaluation_run_id: string | null
+  exported_question_count: number
+  parsed_entry_count: number
+  valid_count: number
+  missing_count: number
+  invalid_count: number
+  duplicate_in_file_count: number
+  unknown_question_count: number
+  already_submitted_count: number
+  errors: string[]
+  preview_items: OfflineValidationPreviewItem[]
+}
+
+export interface OfflineReviewImportOut {
+  imported_count: number
+  remaining_disagreements: number
+  reviewer_role: string
+  evaluation_run_id: string
+  dataset_version: string | null
+  filename: string
+  validation: OfflineReviewValidationOut
+}
+
+export interface AdjudicationTaskOut {
+  annotation_id: string
+  question_id: string
+  question: string
+  generated_answer: string
+  reference_answer: string
+  reviewer1_label: string | null
+  reviewer1_notes: string | null
+  reviewer2_label: string | null
+  reviewer2_notes: string | null
+  adjudicated_label: string | null
+  adjudication_notes: string | null
+  adjudication_evidence: string | null
+  validation_status: string
 }
 
 export const ANALYSIS_STAGE_LABEL: Record<

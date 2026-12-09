@@ -22,7 +22,7 @@ def test_default_model_is_gemma() -> None:
     assert data["answer_model"] is not None
     assert data["answer_model"]["id"] == "gemma"
     assert data["answer_model"]["name"] == "Gemma 4:26B"
-    assert data["answer_model"]["provider"] == "Ollama Cloud"
+    assert data["answer_model"]["provider"] == "OpenRouter (Google)"
 
 
 # 2. Selecting Gemma
@@ -46,7 +46,7 @@ def test_other_answer_model_does_not_override_gemma() -> None:
         data = resp.json()
         assert data["answer_model"]["id"] == "gemma"
         assert data["answer_model"]["name"] == "Gemma 4:26B"
-        assert data["answer_model"]["provider"] == "Ollama Cloud"
+        assert data["answer_model"]["provider"] == "OpenRouter (Google)"
         verifier_ids = [v["id"] for v in data["verifiers"]]
         assert "gemma" not in verifier_ids
         assert other_model in verifier_ids

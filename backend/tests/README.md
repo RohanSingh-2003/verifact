@@ -2,7 +2,7 @@
 
 > **Comprehensive Architecture, Execution Guide, and Mocking Strategy for Backend Automated Tests**
 
-This directory contains the automated test suite for the VeriFact backend. It comprises **607 unit, regression, integration, and property-based tests** covering API routes, database persistence, metamorphic mutation validation, deterministic scoring formulas, model provider adapters, and web evidence verification.
+This directory contains the automated test suite for the VeriFact backend (`781 passed, 2 skipped` in `pytest -q`, last verified prior to Task 41) covering API routes, database persistence, immutability triggers, metamorphic mutation validation, deterministic scoring formulas, OpenRouter key-pool rotation, offline DOCX review, and web evidence verification.
 
 ---
 
@@ -33,7 +33,7 @@ This directory contains the automated test suite for the VeriFact backend. It co
 ## Test Suite Overview
 
 - **Test Framework**: `pytest` (`^8.1.1`) with `pytest-asyncio`.
-- **Total Tests**: **607 unit and integration tests** collected across 40 test files.
+- **Total Tests**: **781 passed, 2 skipped** (`pytest -q`, last verified prior to Task 41).
 - **Execution Speed**: ~10–15 seconds for the complete suite (under `LLM_MODE=mock`).
 - **Dependencies**: Uses an in-memory SQLite database (`sqlite:///:memory:`) and deterministic mocked LLM clients by default.
 
@@ -55,8 +55,8 @@ cd backend
 
 ### Basic Execution
 ```bash
-# Run all 607 tests
-pytest
+# Run the complete backend test suite
+pytest -q
 
 # Run with verbose output showing individual test names
 pytest -v
@@ -93,7 +93,7 @@ pytest --cov=app --cov-report=term-missing
 ### Deterministic Mock Clients
 VeriFact enforces **100% offline test execution** to ensure tests run fast, reliably, and without consuming paid cloud API credits:
 - When running tests, `conftest.py` sets `LLM_MODE=mock`.
-- Calls to `OllamaCloudClient`, `OpenAIAdapter`, `GroqClient`, or `CloudflareWorkersAIClient` are intercepted by `MockLLMClient` (`backend/app/llm/mock.py`).
+- Calls to `OpenRouterClient` (and legacy provider adapters) are intercepted by `MockLLMClient` (`backend/app/llm/mock.py`).
 - Responses are generated deterministically using hashed seeds based on the input text, ensuring that identical questions always return identical answers, claims, and mutations.
 
 ### Zero External Network Calls
@@ -112,7 +112,7 @@ VeriFact enforces **100% offline test execution** to ensure tests run fast, reli
 ### 1. MetaQA Metamorphic Testing Core
 - `test_mutations.py`: Validates parsing of base answers into factual claims; checks generation of 3 synonym and 3 antonym mutations; enforces 5–35 word length bounds.
 - `test_detector.py`: Tests the `MetaQADetector` orchestration engine, ensuring generator exclusion and verifier pooling.
-- `test_verifier.py` & `test_reviewer_blinding.py`: Verifies prompt blindness (verifiers receive only mutated statements without question or expected verdict context).
+- `test_verifier.py` & `test_reviewer_blinding.py`: Verifies verifier prompt isolation and offline human reviewer blinding (reviewers cannot see each other's annotations or final adjudicated labels prior to adjudication).
 - `test_scoring.py`: Tests Equation 5 penalty calculations (Synonym YES=0.0/NO=1.0, Antonym NO=0.0/YES=1.0, NOT SURE=0.5).
 - `test_fixed_gemma_multi_model.py`: Asserts that Gemma 4:26B is fixed as the generator and excluded from verifying its own mutations.
 
@@ -120,16 +120,16 @@ VeriFact enforces **100% offline test execution** to ensure tests run fast, reli
 - `test_web_evidence.py`: End-to-end testing of claim extraction, 2-pass search routing, and NLI claim entailment.
 - `test_web_evidence_relevance_regression.py`: Tests topical token overlap filtering against known positive and negative snippet pairs ($\ge 0.20$ threshold).
 - `test_web_evidence_scoring.py`: Validates calculation of the Web Consistency Score and categorical verdicts (`SUPPORTED`, `CONTRADICTED`, `INSUFFICIENT`).
-- `test_rate_limiter.py`: Tests sliding-window rate limiting on search API requests.
+- `test_offline_review_docx.py`: Validates offline DOCX reviewer export, schema validation, blinded import, and adjudication workflows.
 
 ### 3. LLM Providers & Model Routing
 - `test_model_routing.py`: Validates dynamic model lookup from `MODEL_REGISTRY`.
-- `test_ollama_provider.py`: Tests `OllamaCloudClient` request payload construction, auth headers, and `think: false` suppression.
-- `test_cloudflare.py`, `test_openrouter_provider.py`, `test_gemini_provider.py`: Tests provider-specific serialization, timeouts, and error handling.
+- `test_task23_openrouter_migration.py`, `test_task25_stable_slots.py`, `test_provider_key_pool.py`: Tests unified `OpenRouterClient` request construction, sequential 4-slot contributor rotation, and model/path-specific token budgets (`test_task33_model_token_budgets.py`, `test_task35_targeted_liquid_budget.py`).
+- `test_openrouter_provider.py`, `test_cloudflare.py`, `test_ollama_provider.py`: Tests provider-specific serialization, timeouts, and error handling.
 - `test_multi_model_quorum.py`: Validates synthesis of consensus verdicts (`Consensus: Correct`, `Disagreement Detected`).
 
 ### 4. API Endpoints & Run Lifecycle
-- `test_detect.py` & `test_ai_detect_flow.py`: Tests `POST /api/detect/stream` request validation, immediate answer delivery, and background dispatch.
+- `test_detect.py` & `test_ai_detect_flow.py`: Tests `POST /api/detect` request validation, immediate answer delivery, and background dispatch.
 - `test_parallel_pipeline.py`: Tests concurrent execution of MetaQA, Web Evidence, and Peer Review via `asyncio.gather`.
 - `test_verification_summary.py` & `test_history_combined_risk.py`: Tests calculation of Combined Hallucination Risk ($0.5 \times \text{MetaQA} + 0.5 \times (1.0 - \text{WebScore})$).
 - `test_health.py`: Validates `GET /api/health` status reporting.

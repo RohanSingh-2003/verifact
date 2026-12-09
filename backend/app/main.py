@@ -15,7 +15,7 @@ from app.api.routes_runs import router as runs_router
 from app.api.routes_settings import router as settings_router
 from app.config import get_settings
 from app.database.db import init_db
-from app.middleware.rate_limit import RateLimitMiddleware, RateLimiter
+from app.evaluation.coordinator import get_coordinator  # noqa: F401
 
 settings = get_settings()
 logger = logging.getLogger("verifact")
@@ -58,11 +58,10 @@ def create_app() -> FastAPI:
     Path("data").mkdir(exist_ok=True)
     init_db()
     logger.info(
-        "starting VeriFact llm_provider=%s generator=%s verifier=%s gemini_verifier=%s tavily=%s",
+        "starting VeriFact llm_provider=%s generator=%s verifier=%s tavily=%s",
         settings.llm_provider,
         settings.generator_model,
         settings.effective_verifier_model,
-        settings.gemini_verifier_ready,
         settings.web_evidence_ready,
     )
 
@@ -82,9 +81,6 @@ def create_app() -> FastAPI:
         "http://localhost:5174",
         "http://127.0.0.1:5174",
     }
-    limiter = RateLimiter()
-    application.state.rate_limiter = limiter
-    application.add_middleware(RateLimitMiddleware, limiter=limiter)
     application.add_middleware(
         CORSMiddleware,
         allow_origins=list(cors_origins),

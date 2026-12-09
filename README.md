@@ -103,9 +103,9 @@ A common naive approach is "self-reflection": prompting the generator model to r
 ---
 
 ### Key Capabilities
-- **Instant Candidate Generation**: Generates responses in seconds via Gemma 4:26B on Ollama Cloud.
+- **Instant Candidate Generation**: Generates responses via Google Gemma 4 26B A4B IT (`google/gemma-4-26b-a4b-it`) through OpenRouter.
 - **Automated Metamorphic Mutation**: Automatically parses answers into claims and generates 3 synonym and 3 antonym mutations.
-- **Cross-Model Verifier Pool**: Concurrently queries Microsoft Phi-4 Reasoning, GLM-4.7-Flash, Qwen-2.5-32B, and Liquid LFM-2.5 under strict prompt blindness.
+- **Cross-Model Verifier Pool**: Concurrently queries GLM-4.7-Flash (`z-ai/glm-4.7-flash`), Qwen3.8-27B (`qwen/qwen3.8-27b`), Liquid LFM2.5-24B-A2B (`liquid/lfm-2.5-24b-a2b`), and Microsoft Phi-4 (`microsoft/phi-4`) via OpenRouter under strict prompt blindness.
 - **Direct-Answer Peer Review**: Concurrently obtains structured peer reviews (`Correct`, `Incorrect`, `Uncertain`) and synthesizes quorum consensus.
 - **Authority-Aware Web Retrieval**: Categorizes questions into 8 domains and queries tier-1 sources (`.gov`, `.edu`, PubMed, Nature, Reuters) via Tavily Search with open web fallback.
 - **Topical Relevance Filtering**: Applies a word-token overlap threshold ($\ge 0.20$) to purge noisy or irrelevant web search snippets.
@@ -117,7 +117,7 @@ A common naive approach is "self-reflection": prompting the generator model to r
 
 | Feature | Category | Description | Implementation Status |
 | :--- | :--- | :--- | :--- |
-| **Gemma 4:26B Generation** | Core LLM | Generates base answers via Ollama Cloud API (`https://ollama.com/api`) with reasoning suppression (`think: false`). | **Fully Implemented** |
+| **Gemma 4 26B Generation** | Core LLM | Generates base answers via OpenRouter (`https://openrouter.ai/api/v1`) with `reasoning: {"exclude": true}`. | **Fully Implemented** |
 | **MetaQA Mutation Generation** | Engine A | Generates 3 synonym and 3 antonym mutations bounded between 5 and 35 words. | **Fully Implemented** |
 | **Prompt-Blind Verification** | Engine A | Queries non-Gemma verifier pool on isolated propositions with zero question context. | **Fully Implemented** |
 | **Equation 5 Penalty Scoring** | Engine A | Computes normalized mean penalty ($0.0$ for consistent, $1.0$ for violation, $0.5$ for uncertainty). | **Fully Implemented** |
@@ -131,7 +131,7 @@ A common naive approach is "self-reflection": prompting the generator model to r
 | **Combined Risk Synthesis** | Application | Linear fusion: $0.5 \times \text{MetaQA} + 0.5 \times (1.0 - \text{WebConsistency})$. | **Fully Implemented** |
 | **Progressive UI Polling** | Frontend | Polls `/api/runs/{id}` every 3000ms, progressively rendering cards as background tasks finish. | **Fully Implemented** |
 | **Audit Log & History** | Frontend | Interactive historical run table with search, status filtering, and individual run inspection. | **Fully Implemented** |
-| **Frozen 550 Benchmark** | Evaluation | 550 standardized questions (400 TruthfulQA, 150 FreshQA) with ground truth adjudication. | **Fully Implemented** |
+| **Frozen 550 Benchmark** | Evaluation | 550 standardized questions (400 TruthfulQA, 150 FreshQA; 440 `dev` / 110 `test`) with incremental traces, JSON archive export, and blinded offline DOCX human review. | **Fully Implemented** (Human adjudication pending) |
 | **Frontend Model Selector** | Frontend | `AnswerModelSelector.tsx` UI component. | **Dead Code** (Gemma 4:26B is hardcoded) |
 | **Separate Verdicts Table** | Database | Relational table `MODEL_VERDICTS`. | **Not Used** (Stored as JSON in `runs` and `mutations`) |
 
@@ -143,8 +143,8 @@ VeriFact follows a clean, decoupled architecture:
 - **Presentation Layer**: React 19 SPA built with TypeScript, Tailwind CSS v4, and Vite 8.
 - **API Gateway & Orchestration**: FastAPI running on Python 3.10+ ASGI with Uvicorn.
 - **Persistence Layer**: SQLite3 database (`verifact.db`) managed via SQLAlchemy 2.0 ORM.
-- **Inference Layer**: Asynchronous HTTP clients connecting to Ollama Cloud, Hyperbolic, SiliconFlow, Groq, and DeepInfra.
-- **Search Layer**: Tavily Search API client with domain whitelist filters and rate-limiting.
+- **Inference Layer**: Unified asynchronous `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`) backed by `SequentialOpenRouterKeyPool` (4 forward-only SQLite-persisted contributor slots).
+- **Search Layer**: Tavily Search API client with domain whitelist filters and topical relevance filtering.
 
 ### Architectural Topology
 
@@ -161,7 +161,7 @@ graph TB
 
     subgraph API_Gateway ["FastAPI Application Gateway"]
         FastAPIApp["backend/app/main.py"]
-        RouterDetect["/api/detect/stream (routes_detect.py)"]
+        RouterDetect["/api/detect (routes_detect.py)"]
         RouterRuns["/api/runs/* (routes_runs.py)"]
         RouterEval["/api/evaluations/* (routes_evaluations.py)"]
         RouterHealth["/api/health (routes_health.py)"]
@@ -205,23 +205,23 @@ graph TB
         end
     end
 
-    subgraph Cloud_Providers ["External Cloud APIs"]
-        OllamaGemma["Ollama Cloud: Gemma 4:26B (Generator & Mutator)"]
-        HyperbolicPhi["Hyperbolic: Microsoft Phi-4 Reasoning"]
-        SiliconGLM["SiliconFlow: GLM-4.7-Flash"]
-        GroqQwen["Groq: Qwen-2.5-32B"]
-        DeepInfraLiquid["DeepInfra: Liquid LFM-2.5"]
+    subgraph Cloud_Providers ["External Cloud APIs (Unified OpenRouter + Tavily)"]
+        OR_Gemma["OpenRouter: google/gemma-4-26b-a4b-it (Generator & Mutator)"]
+        OR_Phi["OpenRouter: microsoft/phi-4"]
+        OR_GLM["OpenRouter: z-ai/glm-4.7-flash"]
+        OR_Qwen["OpenRouter: qwen/qwen3.8-27b"]
+        OR_Liquid["OpenRouter: liquid/lfm-2.5-24b-a2b"]
         TavilySearch["Tavily Search API (Live Internet)"]
     end
 
     %% Wiring
-    UI -->|HTTP POST /api/detect/stream| RouterDetect
+    UI -->|HTTP POST /api/detect| RouterDetect
     UI -->|HTTP GET /api/runs/:id| RouterRuns
     Poller -.->|Polls every 3s| RouterRuns
 
     RouterDetect --> RunService
     RunService --> LLMRegistry
-    LLMRegistry -->|Generate Answer| OllamaGemma
+    LLMRegistry -->|Generate Answer| OR_Gemma
     RunService -->|Persist Base Run| SQLA
     SQLA --> DB
 
@@ -230,12 +230,12 @@ graph TB
     BGTasks -->|Executes Concurrently| Engine_B
 
     Engine_A --> Mutator
-    Mutator -->|Generate 3 Syn + 3 Ant| OllamaGemma
+    Mutator -->|Generate 3 Syn + 3 Ant| OR_Gemma
     Mutator --> MultiVerifier
-    MultiVerifier -->|Prompt-Blind Query| HyperbolicPhi
-    MultiVerifier -->|Prompt-Blind Query| SiliconGLM
-    MultiVerifier -->|Prompt-Blind Query| GroqQwen
-    MultiVerifier -->|Prompt-Blind Query| DeepInfraLiquid
+    MultiVerifier -->|Prompt-Blind Query| OR_Phi
+    MultiVerifier -->|Prompt-Blind Query| OR_GLM
+    MultiVerifier -->|Prompt-Blind Query| OR_Qwen
+    MultiVerifier -->|Prompt-Blind Query| OR_Liquid
     MultiVerifier --> MetaQAScoring
 
     Engine_B --> ClaimExtractor
@@ -258,7 +258,7 @@ graph TB
 
 ### Communication Flow
 1. **Frontend Reverse Proxy**: In development, Vite (`http://localhost:5173`) proxies `/api` requests directly to FastAPI (`http://127.0.0.1:8000`), eliminating CORS complications.
-2. **Immediate Handshake**: The user submits a question via `POST /api/detect/stream`. The backend generates the answer with Gemma 4:26B, stores the run with `status="RUNNING"`, and returns the base answer immediately.
+2. **Immediate Handshake**: The user submits a question via `POST /api/detect`. The backend generates the answer with Gemma 4 26B (`google/gemma-4-26b-a4b-it`), stores the run with `status="answer_ready"` (`overall_status="running"`), and returns the base `DetectResponse` immediately.
 3. **Background Dispatch**: FastAPI schedules verification pipelines as background tasks (`BackgroundTasks`).
 4. **Reactive Polling**: The frontend hook `useVerificationPolling` polls `GET /api/runs/{id}` every 3,000 milliseconds.
 5. **State Finalization**: Once background workers write the final scores, the run transitions to `status="COMPLETED"`, polling halts, and full scorecards render.
@@ -274,7 +274,7 @@ sequenceDiagram
     participant UI as React Frontend (DetectPage.tsx)
     participant API as FastAPI (routes_detect.py)
     participant Service as RunService (run_service.py)
-    participant Gemma as Ollama (Gemma 4:26B)
+    participant Gemma as OpenRouter (Gemma 4 26B)
     participant DB as SQLite (verifact.db)
     participant BG as BackgroundTasks Worker
     participant MetaQA as MetaQA Pipeline
@@ -283,15 +283,15 @@ sequenceDiagram
     participant Tavily as Tavily Search Engine
 
     User->>UI: Types question & clicks "Run Verification"
-    UI->>API: POST /api/detect/stream { question: "...", model: "gemma4:26b" }
-    API->>API: Validate request schema (enforce model = "gemma4:26b")
+    UI->>API: POST /api/detect { question: "...", answer_model: "gemma" }
+    API->>API: Validate request schema (enforce answer_model = "gemma")
     API->>Service: create_and_start_run(question)
-    Service->>Gemma: generate_answer(question) [think: false]
+    Service->>Gemma: generate_answer(question) [reasoning: exclude]
     Gemma-->>Service: Base answer text
-    Service->>DB: INSERT INTO runs (status='RUNNING', answer='...')
+    Service->>DB: INSERT INTO runs (status='answer_ready', ...)
     Service->>BG: enqueue background_verification_task(run_id)
-    Service-->>API: Yields Run entity
-    API-->>UI: 200 OK { id: "run_uuid", answer: "...", status: "RUNNING" }
+    Service-->>API: Yields DetectResponse
+    API-->>UI: 200 OK { run_id: "...", base_answer: {...}, status: "answer_ready", overall_status: "running" }
     
     UI->>UI: Render base answer immediately in AnswerCard
     UI->>UI: Start useVerificationPolling hook (interval: 3000ms)
@@ -342,7 +342,7 @@ sequenceDiagram
 ### 1. LLM-Based Answer Generation
 - **Concept**: Generative sampling of token sequences from a frozen parameter distribution.
 - **Why Used**: Provides candidate answers for factual analysis.
-- **How Implemented**: Executed by **Gemma 4:26B** via the official Ollama Cloud API (`https://ollama.com/api`). Configured with `think: false` to suppress internal chain-of-thought tokens and keep latency low within a 350-token budget.
+- **How Implemented**: Executed by **Gemma 4 26B** (`google/gemma-4-26b-a4b-it`) via OpenRouter (`https://openrouter.ai/api/v1/chat/completions`). Configured with `reasoning: {"exclude": true}` to suppress internal chain-of-thought tokens in output within a 350-token answer budget (`llm_answer_max_tokens=350`).
 
 ### 2. Hallucination Detection
 - **Concept**: Automated classification of machine-generated text as factual or fabricated.
@@ -362,7 +362,7 @@ sequenceDiagram
 ### 5. Prompt-Blind Multi-Model Verification
 - **Concept**: Evaluating a proposition without exposing the evaluator to the original question or context.
 - **Why Used**: Prevents context cues from biasing the verifier toward agreeing with the generated answer.
-- **How Implemented**: Non-Gemma verifiers (Microsoft Phi-4, GLM-4.7-Flash, Qwen-2.5-32B, Liquid LFM-2.5) receive only the mutated proposition and return `YES`, `NO`, or `NOT SURE`.
+- **How Implemented**: Non-Gemma verifiers (GLM-4.7-Flash, Qwen3.8-27B, Liquid LFM2.5-24B-A2B, Microsoft Phi-4) receive only the mutated proposition and return `YES`, `NO`, or `NOT SURE`.
 
 ### 6. Atomic Claim Extraction
 - **Concept**: Splitting compound paragraphs into discrete, independently verifiable propositions.
@@ -400,7 +400,7 @@ sequenceDiagram
 - **SQLAlchemy**: `^2.0.28` (modern Python ORM with SQLite backend)
 - **Pydantic**: `^2.6.4` (data validation and typed application settings)
 - **Alembic**: `^1.13.1` (database schema migration tooling)
-- **HTTPX**: `^0.27.0` (async HTTP client for Ollama Cloud and external APIs)
+- **HTTPX**: `^0.27.0` (async HTTP client for OpenRouter and Tavily APIs)
 
 ### Frontend
 - **React**: `^19.2.8` (reactive single-page application framework)
@@ -410,12 +410,13 @@ sequenceDiagram
 - **React Router DOM**: `^7.18.3` (client-side routing)
 - **Lucide React**: `^1.40.0` (clean vector iconography)
 
-### AI Models & Cloud Inference
-- **Ollama Cloud API**: Hosts **Gemma 4:26B** (`gemma4:26b`) for answer generation and mutation synthesis
-- **Hyperbolic API / OpenRouter**: Hosts **Microsoft Phi-4 Reasoning** (`microsoft/phi-4-reasoning`)
-- **SiliconFlow API / Cloudflare Workers AI**: Hosts **GLM-4.7-Flash** (`glm-4.7-flash`)
-- **Groq Cloud API**: Hosts **Qwen-2.5-32B** (`qwen-2.5-32b`) on high-throughput LPUs
-- **DeepInfra API**: Hosts **Liquid LFM-2.5** (`liquid/lfm-2.5-1.2b`)
+### AI Models & Unified Cloud Inference (OpenRouter)
+All five LLM roles route through `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`) with a shared 4-slot `SequentialOpenRouterKeyPool`:
+- **Google Gemma 4 26B A4B IT** (`google/gemma-4-26b-a4b-it`): Answer generation and mutation synthesis
+- **GLM-4.7-Flash** (`z-ai/glm-4.7-flash`): Independent verifier (MetaQA: `800`, Independent: `800` tokens)
+- **Qwen3.8-27B** (`qwen/qwen3.8-27b`): Independent verifier (MetaQA: `256`, Independent: `256` tokens)
+- **Liquid LFM2.5-24B-A2B** (`liquid/lfm-2.5-24b-a2b`): Independent verifier (MetaQA: `800`, Independent: `1200` tokens)
+- **Microsoft Phi-4** (`microsoft/phi-4`): Independent verifier & Web Evidence NLI (MetaQA: `256`, Independent: `256` tokens; OpenRouter retirement notice recorded in the current codebase: `2026-12-31`; not independently re-verified against live provider documentation)
 
 ### Search & External Services
 - **Tavily Search API**: `tavily-python ^0.3.1` (LLM-optimized real-time web search and snippet extraction)
@@ -424,8 +425,9 @@ sequenceDiagram
 - **SQLite3**: Transactional relational storage with WAL (Write-Ahead Logging) mode enabled
 
 ### Testing & Development Tools
-- **Pytest**: `^8.1.1` (backend automated test runner with 607 unit tests)
-- **Vitest**: `^5.0.3` (frontend component test runner)
+- **Pytest**: `^8.1.1` (backend automated test runner: `781 passed, 2 skipped`, last verified prior to Task 41)
+- **Ruff**: Backend linter (`ruff check app/ tests/`)
+- **Vitest**: `^5.0.3` (frontend component test runner: `32 passed` across 6 files, last verified prior to Task 41)
 - **Oxlint**: `^1.79.0` (high-performance JavaScript/TypeScript linter)
 
 ---
@@ -437,22 +439,29 @@ verifact/
 ├── backend/                                # FastAPI backend application
 │   ├── app/
 │   │   ├── api/                            # REST route controllers
-│   │   │   ├── routes_detect.py            # POST /api/detect/stream
+│   │   │   ├── routes_detect.py            # POST /api/detect
 │   │   │   ├── routes_runs.py              # GET/DELETE /api/runs/*
-│   │   │   ├── routes_evaluations.py       # POST /api/evaluations/*
+│   │   │   ├── routes_evaluations.py       # POST /api/evaluations/*, CSV & JSON export
+│   │   │   ├── routes_review.py            # Offline DOCX review export/validate/import
 │   │   │   ├── routes_health.py            # GET /api/health
 │   │   │   └── routes_settings.py          # GET /api/settings
-│   │   ├── database/                       # SQLAlchemy models & DB connection
+│   │   ├── database/                       # SQLAlchemy models, DB & immutability triggers
 │   │   │   ├── db.py                       # Engine & SessionLocal setup
-│   │   │   └── models.py                   # Run, Mutation, Claim, Evidence models
+│   │   │   ├── immutability.py             # SQLite triggers for research evidence
+│   │   │   └── models.py                   # Run, GemmaGeneration, Checkpoints, Traces, Eval models
 │   │   ├── evaluation/                     # Benchmark evaluation engine
-│   │   │   ├── evaluator.py                # Dataset evaluation coordinator
+│   │   │   ├── coordinator.py              # Checkpoint & resume evaluation coordinator
+│   │   │   ├── evaluator.py                # Dataset evaluation runner
+│   │   │   ├── gemma_cache.py              # GemmaGeneration cache lookup & reuse
+│   │   │   ├── trace_checkpoint.py         # Incremental stage traces & checkpoints
 │   │   │   ├── ground_truth.py             # Reference answer comparison
 │   │   │   ├── metrics.py                  # P/R/F1, confusion matrix, sweeps
 │   │   │   └── dataset_loader.py           # Benchmark JSON/CSV loading
-│   │   ├── llm/                            # Cloud LLM client implementations
-│   │   │   ├── registry.py                 # Multi-model registry & verifier pool
-│   │   │   ├── providers.py                # OllamaCloudClient, GeminiAdapter, etc.
+│   │   ├── llm/                            # Unified OpenRouter client & pool
+│   │   │   ├── registry.py                 # Multi-model registry, verifier pool & budgets
+│   │   │   ├── providers.py                # OpenRouterClient
+│   │   │   ├── openrouter_pool.py          # SequentialOpenRouterKeyPool (4 slots)
+│   │   │   ├── key_pool.py                 # ProviderKeyPool (generic multi-key helper)
 │   │   │   └── mock.py                     # Deterministic test mock fixtures
 │   │   ├── metaqa/                         # Engine A: MetaQA Metamorphic Testing
 │   │   │   ├── detector.py                 # MetaQA pipeline coordinator
@@ -467,8 +476,9 @@ verifact/
 │   │   │   ├── relevance.py                # Topical token overlap filter (>= 0.20)
 │   │   │   ├── verifier.py                 # NLI claim entailment verifier
 │   │   │   └── scoring.py                  # Web Consistency Score engine
-│   │   ├── services/                       # Business logic & risk fusion
+│   │   ├── services/                       # Business logic, risk fusion & offline review
 │   │   │   ├── run_service.py              # Run lifecycle management
+│   │   │   ├── offline_review_docx.py      # Blinded DOCX export, validation & import
 │   │   │   └── verification_summary.py     # Combined risk calculation
 │   │   ├── config.py                       # Pydantic BaseSettings (.env loading)
 │   │   └── main.py                         # Application factory & CORS setup
@@ -477,7 +487,7 @@ verifact/
 │   │       ├── hallucination_benchmark_frozen.json
 │   │       └── hallucination_benchmark_frozen.manifest.json
 │   ├── scripts/                            # Dataset & benchmark utility scripts
-│   ├── tests/                              # Pytest test suite (607 unit tests)
+│   ├── tests/                              # Pytest test suite (781 passed, 2 skipped prior to Task 41)
 │   ├── pyproject.toml                      # Backend dependencies & tools
 │   └── README.md                           # Backend developer guide
 ├── frontend/                               # React 19 + TypeScript + Vite UI
@@ -527,7 +537,7 @@ verifact/
 - **Node.js**: Version `20` or higher, with `npm`
 - **Git**: For cloning the repository
 - **API Keys** (for live execution):
-  - At least one cloud LLM API key (e.g. `OLLAMA_API_KEY` for Gemma 4:26B)
+  - At least one OpenRouter API key (`OPENROUTER_API_KEY`..`OPENROUTER_API_KEY_3`) for Gemma 4 26B and the four verifiers
   - `TAVILY_API_KEY` from [tavily.com](https://tavily.com) for Web Evidence Grounding
   - *Note: For zero-cost offline development and testing, `LLM_MODE=mock` requires no API keys.*
 
@@ -586,7 +596,10 @@ npm install
 ```bash
 cd backend
 .\.venv\Scripts\Activate.ps1
+# Single worker required for SequentialOpenRouterKeyPool asyncio.Lock coordination
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+# Non-reload production:
+# uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 Verify the backend is live by opening [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
 
@@ -609,20 +622,17 @@ Configure these settings in `backend/.env`. **Never commit actual API keys or se
 | `FRONTEND_ORIGIN` | Allowed CORS origin for frontend | Required | `http://localhost:5173` |
 | `DATABASE_URL` | SQLite database connection string | Required | `sqlite:///./data/verifact.db` |
 | `LLM_MODE` | Execution mode (`live` for cloud APIs, `mock` for test fixtures) | Required | `live` |
-| `OLLAMA_CLOUD_BASE_URL` | Ollama Cloud API endpoint | Required for Gemma | `https://ollama.com/api` |
-| `OLLAMA_API_KEY` | Ollama Cloud authentication key | Required for Gemma | `your_ollama_cloud_api_key_here` |
-| `OLLAMA_CLOUD_MODEL` | Permanent generator model identifier | Required | `gemma4:26b` |
-| `OPENROUTER_API_KEY` | OpenRouter API authentication key | Optional (Phi/Liquid) | `your_openrouter_api_key_here` |
-| `OPENROUTER_BASE_URL` | OpenRouter API endpoint | Optional | `https://openrouter.ai/api/v1` |
-| `OPENROUTER_MODEL` | Liquid LFM model identifier | Optional | `liquid/lfm-2.5-2.6b:free` |
-| `PHI_MODEL` | Microsoft Phi-4 model identifier | Optional | `microsoft/phi-4-reasoning:free` |
-| `CLOUDFLARE_API_TOKEN`| Cloudflare API token for GLM | Optional (GLM-4.7) | `your_cloudflare_token_here` |
-| `CLOUDFLARE_ACCOUNT_ID`| Cloudflare Account ID | Optional | `your_cloudflare_account_id_here` |
-| `CLOUDFLARE_MODEL` | GLM model identifier | Optional | `@cf/zai-org/glm-4.7-flash` |
-| `GROQ_API_KEY` | Groq Cloud API authentication key | Optional (Qwen) | `your_groq_api_key_here` |
-| `GROQ_BASE_URL` | Groq API endpoint | Optional | `https://api.groq.com/openai/v1` |
-| `GROQ_MODEL` | Qwen model identifier | Optional | `qwen-2.5-32b` |
-| `GEMINI_API_KEY` | Legacy Google Gemini API key | Optional (Disabled) | `your_gemini_api_key_here` |
+| `LLM_PROVIDER` | Active LLM provider adapter | Required | `openrouter` |
+| `OPENROUTER_BASE_URL` | Unified OpenRouter API base URL | Required | `https://openrouter.ai/api/v1` |
+| `OPENROUTER_API_KEY` | OpenRouter Contributor Slot 1 key | Required (at least 1 slot) | *(empty placeholder)* |
+| `OPENROUTER_API_KEY_1` | OpenRouter Contributor Slot 2 key | Optional | *(empty placeholder)* |
+| `OPENROUTER_API_KEY_2` | OpenRouter Contributor Slot 3 key | Optional | *(empty placeholder)* |
+| `OPENROUTER_API_KEY_3` | OpenRouter Contributor Slot 4 key | Optional | *(empty placeholder)* |
+| `GENERATOR_MODEL` | Permanent generator model ID | Required | `google/gemma-4-26b-a4b-it` |
+| `CLOUDFLARE_MODEL` | GLM verifier model ID | Required | `z-ai/glm-4.7-flash` |
+| `GROQ_MODEL` | Qwen verifier model ID | Required | `qwen/qwen3.8-27b` |
+| `OPENROUTER_MODEL` | Liquid verifier model ID | Required | `liquid/lfm-2.5-24b-a2b` |
+| `PHI_MODEL` | Phi-4 verifier model ID | Required | `microsoft/phi-4` |
 | `TAVILY_API_KEY` | Tavily Search API authentication key | Required for Web | `your_tavily_api_key_here` |
 | `TAVILY_SEARCH_DEPTH` | Tavily search depth (`basic` or `advanced`) | Optional | `basic` |
 | `WEB_EVIDENCE_ENABLED` | Toggle Web Evidence verification branch | Optional | `true` |
@@ -638,24 +648,32 @@ Configure these settings in `backend/.env`. **Never commit actual API keys or se
 
 ### Primary REST Endpoints
 
-#### 1. Submit Detection Stream Request
-- **Endpoint**: `POST /api/detect/stream`
-- **Purpose**: Generates base answer via Gemma 4:26B, stores initial run, enqueues background verification, and immediately returns the run record.
+#### 1. Submit Detection Request
+- **Endpoint**: `POST /api/detect`
+- **Purpose**: Generates base answer via Gemma 4 26B (`google/gemma-4-26b-a4b-it`), stores initial run, enqueues background verification, and immediately returns the run record.
 - **Example Request**:
   ```json
   {
     "question": "Who discovered Penicillin and in what year?",
-    "model": "gemma4:26b"
+    "answer_model": "gemma"
   }
   ```
-- **Example Response (200 OK)**:
+- **Example Response (200 OK, `DetectResponse`)**:
   ```json
   {
-    "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "run_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     "question": "Who discovered Penicillin and in what year?",
-    "answer": "Penicillin was discovered by Scottish physician Alexander Fleming in 1928 at St. Mary's Hospital in London.",
-    "status": "RUNNING",
-    "answer_model": "gemma4:26b",
+    "base_answer": {
+      "text": "Penicillin was discovered by Scottish physician Alexander Fleming in 1928 at St. Mary's Hospital in London.",
+      "model": "google/gemma-4-26b-a4b-it"
+    },
+    "status": "answer_ready",
+    "overall_status": "running",
+    "answer_model": {
+      "id": "gemma",
+      "name": "Gemma 4:26B",
+      "provider": "openrouter"
+    },
     "created_at": "2026-11-05T20:30:00Z"
   }
   ```
@@ -709,12 +727,11 @@ Configure these settings in `backend/.env`. **Never commit actual API keys or se
 
 | Model Identifier | Cloud Provider / API | Model Role in VeriFact | Execution Status |
 | :--- | :--- | :--- | :--- |
-| **`gemma4:26b`** | Ollama Cloud (`https://ollama.com/api`) | **Primary Generator & Mutator** | **Active & Enforced** |
-| **`microsoft/phi-4-reasoning`** | Hyperbolic / OpenRouter | **Mutation Verifier & NLI Entailment** | **Active** |
-| **`glm-4.7-flash`** | SiliconFlow / Cloudflare Workers AI | **Mutation Verifier & Peer Reviewer** | **Active** |
-| **`qwen-2.5-32b`** | Groq Cloud (`api.groq.com/openai/v1`) | **Mutation Verifier & Peer Reviewer** | **Active** |
-| **`liquid/lfm-2.5-1.2b`** | DeepInfra / OpenRouter | **Mutation Verifier Pool Member** | **Active** |
-| **`gemini-3.8-flash`** | Google AI Studio | **Optional Legacy Verifier** | **Disabled / Aliased to Phi** |
+| **`google/gemma-4-26b-a4b-it`** | OpenRouter (`openrouter.ai/api/v1`) | **Primary Generator & Mutator** | **Active & Enforced** (`350`/`300` tokens) |
+| **`z-ai/glm-4.7-flash`** | OpenRouter (`openrouter.ai/api/v1`) | **Mutation Verifier & Peer Reviewer** | **Active** (`800` / `800` tokens) |
+| **`qwen/qwen3.8-27b`** | OpenRouter (`openrouter.ai/api/v1`) | **Mutation Verifier & Peer Reviewer** | **Active** (`256` / `256` tokens) |
+| **`liquid/lfm-2.5-24b-a2b`** | OpenRouter (`openrouter.ai/api/v1`) | **Mutation Verifier & Peer Reviewer** | **Active** (`800` MetaQA / `1200` Indep.) |
+| **`microsoft/phi-4`** | OpenRouter (`openrouter.ai/api/v1`) | **Mutation Verifier & NLI Entailment** | **Active** (`256` / `256`; OpenRouter retirement notice recorded in codebase: `2026-12-31`, not independently re-verified live) |
 
 ---
 
@@ -779,25 +796,27 @@ $$\text{Combined Hallucination Risk} = 0.5 \times H_{\text{MetaQA}} + 0.5 \times
 
 ## M. Testing & Quality Assurance
 
-### Backend Pytest Suite
-The backend contains 607 unit and integration tests covering API routes, scoring formulas, mutation validation, and search routing:
+### Backend Pytest Suite & Linting
+The backend test suite (`781 passed, 2 skipped` in `pytest -q`, last verified prior to Task 41) covers API routes, scoring formulas, mutation validation, OpenRouter key-pool rotation, immutability triggers, offline DOCX review, and search routing:
 
 ```bash
 cd backend
-pytest -v
+pytest -q
+ruff check app/ tests/
 ```
 
-### Frontend Vitest Suite & Linting
-The frontend includes unit tests and an Oxlint configuration:
+### Frontend Vitest Suite, Build & Linting
+The frontend includes `32` unit tests across 6 files (last verified prior to Task 41), TypeScript production build, and Oxlint:
 
 ```bash
 cd frontend
-npm test
+npm test -- --run
+npm run build
 npm run lint
 ```
 
 ### Offline Mock Testing
-When `LLM_MODE=mock` is set in `backend/.env`, all external API calls are intercepted by deterministic mock fixtures. All 607 backend tests execute offline in seconds with zero API credit consumption.
+When `LLM_MODE=mock` is set in `backend/.env` (or test fixtures), all external API calls are intercepted by deterministic mock fixtures, allowing the backend test suite to execute offline with zero API credit consumption.
 
 ---
 
@@ -808,10 +827,12 @@ When `LLM_MODE=mock` is set in `backend/.env`, all external API calls are interc
 - **Lexical Relevance Filter**: The 0.20 token-overlap filter is lexical and may discard semantically relevant sources that use different technical synonyms.
 - **Third-Party API Rate Limits**: High concurrency can trigger HTTP 429 rate limits on free-tier LLM and Tavily API keys.
 
-### Known Implementation Issues
-- `AnswerModelSelector.tsx` remains in the frontend codebase as dead code.
-- In `backend/app/config.py`, `groq_model` defaults to `qwen-2.5-32b`, whereas `backend/app/llm/registry.py` defines `qwen/qwen3.8-27b`.
+### Known Implementation Issues & Policy Notes
+- `AnswerModelSelector.tsx` remains in the frontend codebase as dead code (model selection is fixed to Gemma 4 26B).
+- Single-worker Uvicorn (`--workers 1`) is required in non-reload deployments because `SequentialOpenRouterKeyPool` uses an in-process `asyncio.Lock`.
+- OpenRouter retirement notice recorded in the current codebase for `microsoft/phi-4`: `2026-12-31`; not independently re-verified against live provider documentation.
 - The historical run in `experiments/results/58baff20...` used synthetic mock providers (`model-a`, `model-b`), not live commercial LLMs.
+- **Benchmark Policy, Suitability & Licensing**: `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items) is canonical and `v1.1` (`hallucination_benchmark_v1.1.json`) remains inactive. Of the 550 items, **475** are primary evaluation candidates (`INCLUDE`), **38** are separated into a temporal stratum (`fast_changing`), **26** are excluded (`EXCLUDE`), and **11** require review (`NEEDS_REVIEW`). Human annotation and adjudication are still required—the 475 primary candidates do not yet have validated human ground truth. Raw FreshQA text redistribution licensing remains unverified for public release and is distinct from VeriFact's MIT code license.
 
 ### Future Improvements
 - Semantic embedding-based relevance filtering using small local sentence transformers.
@@ -830,12 +851,14 @@ When `LLM_MODE=mock` is set in `backend/.env`, all external API calls are interc
 
 ## P. Documentation Navigation
 
-For deep architectural analyses, mathematical proofs, and reference guides, consult the technical documents in [`docs/`](docs/):
+For detailed architecture specifications, setup guides, and methodology references, consult:
 
-- **[COMPLETE_PROJECT_TECHNICAL_AUDIT.md](docs/COMPLETE_PROJECT_TECHNICAL_AUDIT.md)**: Exhaustive 15-phase technical audit of the complete codebase.
-- **[COMPLETE_SYSTEM_ARCHITECTURE.md](docs/COMPLETE_SYSTEM_ARCHITECTURE.md)**: Detailed system architecture, component contracts, and threading models.
-- **[END_TO_END_PIPELINES.md](docs/END_TO_END_PIPELINES.md)**: Step-by-step pipeline sequence diagrams, schemas, and runtime traces.
-- **[AI_MODELS_AND_ALGORITHMS.md](docs/AI_MODELS_AND_ALGORITHMS.md)**: KaTeX mathematical formulas, worked numerical examples, and algorithm specifications.
-- **[API_AND_DATABASE_REFERENCE.md](docs/API_AND_DATABASE_REFERENCE.md)**: Complete REST API catalog, SQLite ER diagram, and JSON payload definitions.
-- **[IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md)**: Code vs. documentation discrepancy matrix, test audits, and viva defense guide.
-- **[final_results_lock.md](docs/final_results_lock.md)**: Formal audit lock of historical 2x2 mock experiments.
+- **[backend/README.md](backend/README.md)**: Backend FastAPI architecture, OpenRouter key pool, SQLite immutability, offline DOCX review, and pytest/Ruff guide.
+- **[frontend/README.md](frontend/README.md)**: React/Vite UI architecture, `/evaluations` & `OfflineReviewPanel`, Vitest, and production build guide.
+- **[backend/data/datasets/README.md](backend/data/datasets/README.md)**: Benchmark dataset composition, `dev`/`test` stratification, SHA-256 manifests, and FreshQA policy.
+- **[docs/README.md](docs/README.md)**: Complete technical documentation index.
+- **[docs/architecture.md](docs/architecture.md)**: Software architecture, component topology, and background execution.
+- **[docs/methodology.md](docs/methodology.md)**: Mathematical formulation of MetaQA, Web Evidence, and risk fusion.
+- **[docs/limitations.md](docs/limitations.md)**: System boundaries, retrieval constraints, and scoring disclaimers.
+- **[docs/temporal_validation_policy.md](docs/temporal_validation_policy.md)**: Temporal validation policy for FreshQA queries.
+- **[docs/final_results_lock.md](docs/final_results_lock.md)**: Formal audit lock of historical 2x2 mock experiments.

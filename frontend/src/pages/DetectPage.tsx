@@ -33,7 +33,6 @@ function ActiveProviderStatus({
 }: {
   provider: string | null
   model: string | null
-  geminiVerifierModel?: string | null
 }) {
   const displayModel = formatModelDisplay(model) ?? model ?? 'Gemma 4:26B'
   const displayProvider = formatProviderDisplay(provider, model ?? undefined) || 'Ollama Cloud'
@@ -196,19 +195,12 @@ export function DetectPage() {
   const [fetching, setFetching] = useState(Boolean(runId))
   const [provider, setProvider] = useState<string | null>(null)
   const [healthGenerator, setHealthGenerator] = useState<string | null>(null)
-  const [geminiVerifierModel, setGeminiVerifierModel] = useState<string | null>(null)
 
   useEffect(() => {
     void getHealth()
       .then((h) => {
         setProvider(h.llm_provider ?? null)
         setHealthGenerator(h.generator_model ?? null)
-        setGeminiVerifierModel(
-          h.gemini_verifier_model ||
-            (h.gemini_verifier_ready ? (h.gemini_verifier_model ?? null) : null) ||
-            h.verifier_model ||
-            null,
-        )
       })
       .catch(() => {})
   }, [])
@@ -384,7 +376,7 @@ export function DetectPage() {
         <p className="mt-1 text-sm text-ink-secondary">
           VeriFact checks AI-generated answers using MetaQA and relevant web evidence.
         </p>
-        <ActiveProviderStatus provider={provider} model={activeModel} geminiVerifierModel={geminiVerifierModel} />
+        <ActiveProviderStatus provider={provider} model={activeModel} />
       </header>
 
       <MethodOverview />

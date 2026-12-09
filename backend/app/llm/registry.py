@@ -2,17 +2,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import logging
-from typing import Any
+from typing import Any, Literal
 
 from app.config import Settings
-from app.llm.cloudflare import CloudflareClient
-from app.llm.key_pool import get_shared_key_pool
+from app.llm.openrouter_pool import get_sequential_openrouter_pool
 from app.llm.providers import (
-    GeminiClientAdapter,
-    GroqClient,
     MockModelClient,
     ModelClient,
-    OllamaCloudClient,
     OpenRouterClient,
 )
 
@@ -34,46 +30,85 @@ MODEL_REGISTRY: dict[str, AnswerModelDefinition] = {
     "gemma": AnswerModelDefinition(
         id="gemma",
         display_name="Gemma 4:26B",
-        provider="ollama",
-        provider_display="Ollama Cloud",
-        default_model_name="gemma4:26b",
-        env_key_name="OLLAMA_API_KEY",
+        provider="openrouter",
+        provider_display="OpenRouter (Google)",
+        default_model_name="google/gemma-4-26b-a4b-it",
+        env_key_name="OPENROUTER_API_KEY",
     ),
     "glm": AnswerModelDefinition(
         id="glm",
         display_name="GLM-4.7-Flash",
-        provider="cloudflare",
-        provider_display="Cloudflare Workers AI",
-        default_model_name="@cf/zai-org/glm-4.7-flash",
-        env_key_name="CLOUDFLARE_API_TOKEN",
+        provider="openrouter",
+        provider_display="OpenRouter (Z.ai)",
+        default_model_name="z-ai/glm-4.7-flash",
+        env_key_name="OPENROUTER_API_KEY",
     ),
     "qwen": AnswerModelDefinition(
         id="qwen",
-        display_name="Qwen",
-        provider="groq",
-        provider_display="Alibaba / Groq",
+        display_name="Qwen 3.8 27B",
+        provider="openrouter",
+        provider_display="OpenRouter (Qwen)",
         default_model_name="qwen/qwen3.8-27b",
-        env_key_name="GROQ_API_KEY",
+        env_key_name="OPENROUTER_API_KEY",
     ),
     "openrouter": AnswerModelDefinition(
         id="openrouter",
-        display_name="OpenRouter",
+        display_name="Liquid AI LFM2.5-24B-A2B",
         provider="openrouter",
-        provider_display="Liquid (Liquid AI)",
-        default_model_name="liquid/lfm-2.5-2.6b:free",
+        provider_display="OpenRouter (Liquid AI)",
+        default_model_name="liquid/lfm-2.5-24b-a2b",
         env_key_name="OPENROUTER_API_KEY",
     ),
     "phi": AnswerModelDefinition(
         id="phi",
-        display_name="Phi-4 Reasoning",
+        display_name="Phi-4",
         provider="openrouter",
-        provider_display="Microsoft",
+        provider_display="OpenRouter (Microsoft; retires 2026-12-31)",
         default_model_name="microsoft/phi-4",
         env_key_name="OPENROUTER_API_KEY",
     ),
 }
 
 DEFAULT_MODEL_ID = "gemma"
+
+VERIFIER_MAX_TOKENS_BY_MODEL: dict[str, int] = {
+    "z-ai/glm-4.7-flash": 800,
+    "qwen/qwen3.8-27b": 256,
+    "liquid/lfm-2.5-24b-a2b": 800,
+    "microsoft/phi-4": 256,
+}
+
+VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH: dict[tuple[str, str], int] = {
+    ("liquid/lfm-2.5-24b-a2b", "independent"): 1200,
+}
+
+
+def resolve_verifier_max_tokens(
+    model_name: str,
+    settings: Settings,
+    *,
+    execution_path: Literal["metaqa", "independent"] = "metaqa",
+) -> int:
+    """Resolve explicit model- and execution-path-specific output-token budget."""
+    normalized = (model_name or "").strip().lower()
+    normalized_path = (execution_path or "metaqa").strip().lower()
+    if (normalized, normalized_path) in VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH:
+        budget = VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH[(normalized, normalized_path)]
+        source = "model_and_path_specific"
+    elif normalized in VERIFIER_MAX_TOKENS_BY_MODEL:
+        budget = VERIFIER_MAX_TOKENS_BY_MODEL[normalized]
+        source = "model_specific"
+    else:
+        budget = int(settings.llm_verify_max_tokens)
+        source = "global_fallback"
+    logger.info(
+        "Resolved verifier token budget model_id=%s execution_path=%s max_tokens=%d source=%s",
+        normalized or "<unknown>",
+        normalized_path,
+        budget,
+        source,
+    )
+    return budget
 
 
 def resolve_model_id(identifier: str) -> str:
@@ -88,8 +123,6 @@ def resolve_model_id(identifier: str) -> str:
         if cleaned in {
             mdef.display_name.lower(),
             mdef.default_model_name.lower(),
-            mdef.provider.lower(),
-            mdef.provider_display.lower(),
         }:
             return mid
 
@@ -103,8 +136,6 @@ def resolve_model_id(identifier: str) -> str:
     if "openrouter" in cleaned or "liquid" in cleaned:
         return "openrouter"
     if "phi" in cleaned or "microsoft" in cleaned:
-        return "phi"
-    if "gemini" in cleaned:
         return "phi"
 
     return ""
@@ -125,45 +156,21 @@ def validate_answer_model(raw_model: str | None) -> str:
 
 
 def is_model_configured(model_id: str, settings: Settings) -> bool:
-    """Return whether the cloud provider for this model has credentials configured."""
+    """Return whether the unified OpenRouter provider has contributor credentials configured."""
     if settings.llm_mode == "mock":
         return True
 
     mid = resolve_model_id(model_id)
-    if mid == "gemma":
-        if getattr(settings, "ollama_keys", None):
-            return True
-        key = getattr(settings, "ollama_api_key", "").strip()
-        return bool(key) and not key.startswith("replace-with-") and key != "ollama"
-    if mid == "glm":
-        if getattr(settings, "cloudflare_credentials", None):
-            return True
-        token = getattr(settings, "cloudflare_api_token", "").strip()
-        account_id = getattr(settings, "cloudflare_account_id", "").strip()
-        return (
-            bool(token)
-            and not token.startswith("replace-with-")
-            and bool(account_id)
-            and not account_id.startswith("replace-with-")
-        )
-    if mid == "qwen":
-        if getattr(settings, "groq_keys", None):
-            return True
-        key = getattr(settings, "groq_api_key", "").strip()
-        return bool(key) and not key.startswith("replace-with-")
-    if mid in {"openrouter", "phi"}:
-        if getattr(settings, "openrouter_keys", None):
-            return True
-        key = getattr(settings, "openrouter_api_key", "").strip()
-        return bool(key) and not key.startswith("replace-with-")
-    if mid == "gemini":
-        key = getattr(settings, "gemini_api_key", "").strip()
-        return bool(key) and not key.startswith("replace-with-")
-    return False
+    if mid not in MODEL_REGISTRY:
+        return False
+    if getattr(settings, "openrouter_keys", None):
+        return True
+    key = getattr(settings, "openrouter_api_key", "").strip()
+    return bool(key) and not key.startswith("replace-with-")
 
 
 def get_model_client(model_id: str, settings: Settings) -> ModelClient:
-    """Instantiate the appropriate ModelClient for the given model ID."""
+    """Instantiate a unified OpenRouterClient for the given model ID."""
     canonical_id = validate_answer_model(model_id)
     mdef = MODEL_REGISTRY[canonical_id]
 
@@ -175,82 +182,30 @@ def get_model_client(model_id: str, settings: Settings) -> ModelClient:
             scenario=settings.mock_scenario,
         )
 
-    if canonical_id == "gemma":
-        key_pool = get_shared_key_pool("ollama", settings.ollama_keys)
-        return OllamaCloudClient(
-            base_url=getattr(settings, "ollama_cloud_base_url", "https://ollama.com/api"),
-            key_pool=key_pool,
-            model_name=getattr(settings, "ollama_cloud_model", mdef.default_model_name),
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-        )
+    model_name_map = {
+        "gemma": (getattr(settings, "generator_model", "") or "").strip() or mdef.default_model_name,
+        "glm": (getattr(settings, "cloudflare_model", "") or "").strip() or mdef.default_model_name,
+        "qwen": (getattr(settings, "groq_model", "") or "").strip() or mdef.default_model_name,
+        "openrouter": (getattr(settings, "openrouter_model", "") or "").strip() or mdef.default_model_name,
+        "phi": (getattr(settings, "phi_model", "") or "").strip() or mdef.default_model_name,
+    }
+    resolved_model_name = model_name_map.get(canonical_id, mdef.default_model_name)
+    if resolved_model_name in {"gemma4:26b", "gemma4:31b"}:
+        resolved_model_name = mdef.default_model_name
 
-    if canonical_id == "glm":
-        key_pool = get_shared_key_pool("cloudflare", settings.cloudflare_credentials)
-        return CloudflareClient(
-            base_url=getattr(settings, "cloudflare_base_url", "https://api.cloudflare.com/client/v4"),
-            key_pool=key_pool,
-            model_name=getattr(settings, "cloudflare_model", mdef.default_model_name),
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-        )
-
-    if canonical_id == "qwen":
-        key_pool = get_shared_key_pool("groq", settings.groq_keys)
-        return GroqClient(
-            base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
-            key_pool=key_pool,
-            model_name=getattr(settings, "groq_model", mdef.default_model_name),
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-        )
-
-    if canonical_id == "openrouter":
-        openrouter_model = (getattr(settings, "openrouter_model", "") or "").strip() or mdef.default_model_name
-        key_pool = get_shared_key_pool("openrouter", settings.openrouter_keys)
-        # Ensure formal evaluations never silently substitute models upon failure
-        fallback_model = "liquid/lfm-2.5-24b-a2b" if getattr(settings, "allow_model_fallback", False) else ""
-        return OpenRouterClient(
-            base_url=getattr(settings, "openrouter_base_url", "https://openrouter.ai/api/v1"),
-            key_pool=key_pool,
-            model_name=openrouter_model,
-            fallback_model_name=fallback_model,
-            timeout_seconds=getattr(settings, "openrouter_timeout_seconds", settings.llm_timeout_seconds),
-            max_retries=getattr(settings, "openrouter_max_retries", settings.llm_max_retries),
-            initial_retry_wait=getattr(settings, "openrouter_initial_retry_wait", 1.0),
-            max_retry_wait=getattr(settings, "openrouter_max_retry_wait", 30.0),
-            total_retry_timeout=getattr(settings, "openrouter_total_retry_timeout", 60.0),
-        )
-
-    if canonical_id == "phi":
-        phi_model = (getattr(settings, "phi_model", "") or "").strip() or mdef.default_model_name
-        key_pool = get_shared_key_pool("openrouter", settings.openrouter_keys)
-        # Ensure formal evaluations never silently substitute models upon failure
-        fallback_model = "microsoft/phi-4" if getattr(settings, "allow_model_fallback", False) else ""
-        return OpenRouterClient(
-            base_url=getattr(settings, "openrouter_base_url", "https://openrouter.ai/api/v1"),
-            key_pool=key_pool,
-            model_name=phi_model,
-            fallback_model_name=fallback_model,
-            timeout_seconds=getattr(settings, "openrouter_timeout_seconds", settings.llm_timeout_seconds),
-            max_retries=getattr(settings, "openrouter_max_retries", settings.llm_max_retries),
-            initial_retry_wait=getattr(settings, "openrouter_initial_retry_wait", 1.0),
-            max_retry_wait=getattr(settings, "openrouter_max_retry_wait", 30.0),
-            total_retry_timeout=getattr(settings, "openrouter_total_retry_timeout", 60.0),
-        )
-
-    if canonical_id == "gemini":
-        return GeminiClientAdapter(
-            api_key=getattr(settings, "gemini_api_key", ""),
-            model_name=getattr(settings, "gemini_model", "gemini-3.8-flash"),
-            timeout_seconds=getattr(settings, "gemini_timeout_seconds", 10.0),
-            max_retries=getattr(settings, "gemini_max_retries", 3),
-            initial_retry_delay=getattr(settings, "gemini_initial_retry_delay", 1.0),
-            max_retry_delay=getattr(settings, "gemini_max_retry_delay", 10.0),
-            total_retry_timeout=getattr(settings, "gemini_total_retry_timeout", 30.0),
-        )
-
-    raise ValueError(f"No client implementation for model '{canonical_id}'.")
+    key_pool = get_sequential_openrouter_pool(settings.openrouter_slot_map)
+    return OpenRouterClient(
+        base_url=getattr(settings, "openrouter_base_url", "https://openrouter.ai/api/v1"),
+        key_pool=key_pool,
+        keys=settings.openrouter_keys if key_pool is None else None,
+        model_name=resolved_model_name,
+        model_role=canonical_id,
+        timeout_seconds=getattr(settings, "openrouter_timeout_seconds", settings.llm_timeout_seconds),
+        max_retries=getattr(settings, "openrouter_max_retries", settings.llm_max_retries),
+        initial_retry_wait=getattr(settings, "openrouter_initial_retry_wait", 1.0),
+        max_retry_wait=getattr(settings, "openrouter_max_retry_wait", 30.0),
+        total_retry_timeout=getattr(settings, "openrouter_total_retry_timeout", 60.0),
+    )
 
 
 def get_verifier_pool(selected_answer_model_id: str, settings: Settings) -> list[dict[str, Any]]:

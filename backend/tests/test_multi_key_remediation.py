@@ -441,7 +441,7 @@ def test_openrouter_fallback_model_disabled_for_formal_evaluations():
 
     openrouter_client = get_model_client("openrouter", settings)
     assert isinstance(openrouter_client, OpenRouterClient)
-    assert openrouter_client.model_name == "liquid/lfm-2.5-2.6b:free"
+    assert openrouter_client.model_name == "liquid/lfm-2.5-24b-a2b"
     # MUST be disabled (empty or None) to prevent fallback
     assert not openrouter_client.fallback_model_name
 

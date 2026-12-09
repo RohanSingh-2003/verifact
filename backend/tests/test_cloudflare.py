@@ -214,7 +214,7 @@ def test_glm_included_as_verifier_when_another_model_selected() -> None:
         cloudflare_api_token="token",
         cloudflare_account_id="account",
     )
-    for other_model in ("gemini", "gemma", "qwen", "openrouter"):
+    for other_model in ("phi", "gemma", "qwen", "openrouter"):
         verifiers = get_verifier_pool(other_model, settings)
         verifier_ids = [v["id"] for v in verifiers]
         assert "glm" in verifier_ids, f"GLM was missing from verifiers when {other_model} was selected"

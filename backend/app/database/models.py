@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.db import Base
@@ -299,6 +299,9 @@ class EvaluationResult(Base):
     combined_outcome: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
     component_details_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    raw_traces_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    gemma_generation_id: Mapped[str | None] = mapped_column(String(36), nullable=True, default=None)
+    cache_hit: Mapped[bool | None] = mapped_column(Boolean, nullable=True, default=None)
     latency_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
 
@@ -399,4 +402,169 @@ class AnnotationAuditLog(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     annotation: Mapped[HumanAnnotation] = relationship(back_populates="audit_logs")
+
+
+class GemmaGeneration(Base):
+    """Immutable first-class Gemma answer generation & cache record."""
+
+    __tablename__ = "gemma_generations"
+    __table_args__ = (
+        UniqueConstraint("cache_key", "trial_key", name="uq_gemma_gen_cache_trial"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    cache_key: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    trial_key: Mapped[str] = mapped_column(String(64), nullable=False, default="canonical")
+    question_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    dataset_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    dataset_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    dataset_sha256: Mapped[str] = mapped_column(String(64), nullable=False, default="")
+    provider: Mapped[str] = mapped_column(String(64), nullable=False)
+    configured_model_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    provider_reported_model: Mapped[str | None] = mapped_column(String(128), nullable=True, default=None)
+    model_digest: Mapped[str | None] = mapped_column(String(128), nullable=True, default=None)
+    system_prompt: Mapped[str] = mapped_column(Text, nullable=False)
+    user_prompt: Mapped[str] = mapped_column(Text, nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    prompt_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    generation_params_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    raw_response: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    cleaned_answer: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="completed")
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    evaluation_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True, default=None)
+    attempt_number: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    latency_ms: Mapped[float | None] = mapped_column(Float, nullable=True, default=None)
+    prompt_eval_count: Mapped[int | None] = mapped_column(Integer, nullable=True, default=None)
+    eval_count: Mapped[int | None] = mapped_column(Integer, nullable=True, default=None)
+    provider_timing_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    raw_provider_response_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    source_generation_id: Mapped[str | None] = mapped_column(String(36), nullable=True, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class EvaluationQuestionCheckpoint(Base):
+    """Durable per-question stage checkpoint exclusively for research benchmark evaluations."""
+
+    __tablename__ = "evaluation_question_checkpoints"
+    __table_args__ = (
+        UniqueConstraint("evaluation_run_id", "question_id", name="uq_eval_q_checkpoint_run_question"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    evaluation_run_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("evaluation_runs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    question_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    position: Mapped[int] = mapped_column(Integer, nullable=False)
+    dataset_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    dataset_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    dataset_sha256: Mapped[str] = mapped_column(String(64), nullable=False, default="")
+    generator_model: Mapped[str] = mapped_column(String(128), nullable=False)
+    verifier_model: Mapped[str] = mapped_column(String(128), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="in_progress")
+    last_completed_stage: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    failed_stage: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    gemma_generation_id: Mapped[str | None] = mapped_column(String(36), nullable=True, default=None)
+    metaqa_mutations_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    metaqa_verifications_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    web_evidence_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    multi_model_verdicts_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    final_score_json: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    evaluation_result_id: Mapped[str | None] = mapped_column(String(36), nullable=True, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class EvaluationStageTrace(Base):
+    """Idempotent per-stage/per-verifier trace record for research benchmark evaluations."""
+
+    __tablename__ = "evaluation_stage_traces"
+    __table_args__ = (
+        UniqueConstraint(
+            "evaluation_run_id",
+            "question_id",
+            "stage",
+            "trace_key",
+            name="uq_eval_stage_trace_identity",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    evaluation_run_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("evaluation_runs.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    question_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    stage: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    trace_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="completed")
+    model_id: Mapped[str | None] = mapped_column(String(128), nullable=True, default=None)
+    provider: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    payload_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ResearchImmutabilityOverride(Base):
+    """Audited administrative override table for controlled immutability maintenance."""
+
+    __tablename__ = "research_immutability_overrides"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    operator: Mapped[str] = mapped_column(String(128), nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class OpenRouterContributorState(Base):
+    """Singleton state tracking the active sequential OpenRouter contributor slot (1..4)."""
+
+    __tablename__ = "openrouter_contributor_state"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, default=1)
+    active_slot: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class OpenRouterContributorSlot(Base):
+    """Persistent status and usage metadata for each of the 4 OpenRouter contributor slots (no raw keys)."""
+
+    __tablename__ = "openrouter_contributor_slots"
+
+    slot_number: Mapped[int] = mapped_column(Integer, primary_key=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="ACTIVE")
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    status_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
+    total_requests: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_prompt_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_completion_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_cost_usd: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+
+
+class OpenRouterContributorUsage(Base):
+    """Per-request attribution log by OpenRouter contributor slot (no raw secrets)."""
+
+    __tablename__ = "openrouter_contributor_usage"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    slot_number: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
+    model_role: Mapped[str] = mapped_column(String(64), nullable=False, default="unknown")
+    model_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    provider_request_id: Mapped[str | None] = mapped_column(String(128), nullable=True, default=None)
+    prompt_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True, default=None)
+    completion_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True, default=None)
+    cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True, default=None)
+    outcome: Mapped[str] = mapped_column(String(32), nullable=False, default="completed")
+    error_code: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 

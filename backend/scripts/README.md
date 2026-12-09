@@ -103,8 +103,7 @@ python -m scripts.check_api
 
 ### `live_smoke.py`
 Executes live, real-world queries against configured cloud providers to verify that API keys, quotas, and endpoints are active:
-- Tests Gemma 4:26B on Ollama Cloud.
-- Tests Microsoft Phi-4, GLM-4.7, Qwen-2.5, and Liquid LFM on their respective cloud APIs.
+- Tests Gemma 4 26B (`google/gemma-4-26b-a4b-it`) and the four independent verifiers (`z-ai/glm-4.7-flash`, `qwen/qwen3.8-27b`, `liquid/lfm-2.5-24b-a2b`, `microsoft/phi-4`) via the unified OpenRouter provider.
 - Tests Tavily Search API retrieval.
 
 > [!CAUTION]

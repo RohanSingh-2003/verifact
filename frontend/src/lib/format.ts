@@ -72,33 +72,34 @@ export function verdictDescription(verdict: Verdict) {
 
 export function formatModelDisplay(model: string | null | undefined): string | null {
   if (!model) return null
+  const lower = model.toLowerCase()
+  if (lower === 'google/gemma-4-26b-a4b-it') return 'Gemma 4:26B'
+  if (lower === 'z-ai/glm-4.7-flash') return 'GLM-4.7-Flash'
+  if (lower === 'qwen/qwen3.8-27b') return 'Qwen 3.8 27B'
+  if (lower === 'liquid/lfm-2.5-24b-a2b') return 'Liquid AI LFM2.5-24B-A2B'
+  if (lower === 'microsoft/phi-4') return 'Phi-4'
   const gemmaMatch = model.match(/^gemma4:(.+)$/i)
   if (gemmaMatch) return `Gemma 4:${gemmaMatch[1].toUpperCase()}`
   const gemma3Match = model.match(/^gemma3:(.+)$/i)
   if (gemma3Match) return `Gemma 3:${gemma3Match[1].toUpperCase()}`
-  const geminiMatch = model.match(/^gemini-(\d+(?:\.\d+)?)-([a-z0-9_-]+)$/i)
-  if (geminiMatch) {
-    const capitalizedType = geminiMatch[2].charAt(0).toUpperCase() + geminiMatch[2].slice(1)
-    return `Gemini ${geminiMatch[1]} ${capitalizedType}`
-  }
-  if (model.toLowerCase().includes('phi-4') || model.toLowerCase().includes('phi')) {
-    return 'Phi-4 Reasoning'
+  if (lower.includes('phi-4') || lower.includes('phi')) {
+    return 'Phi-4'
   }
   return model
 }
 
 export function formatProviderDisplay(provider: string | null | undefined, model?: string): string {
   const normModel = (model || '').toLowerCase()
-  if (normModel.includes('microsoft') || normModel.includes('phi')) return 'Microsoft'
-  if (normModel.includes('liquid') || normModel.includes('lfm')) return 'Liquid (Liquid AI)'
-  if (normModel.includes('gemini')) return 'Google'
-  if (provider === 'Microsoft' || provider === 'Liquid (Liquid AI)') return provider
+  if (normModel.includes('google/gemma')) return 'OpenRouter (Google)'
+  if (normModel.includes('z-ai/glm') || normModel.includes('glm-4.7')) return 'OpenRouter (Z.ai)'
+  if (normModel.includes('qwen')) return 'OpenRouter (Qwen)'
+  if (normModel.includes('liquid') || normModel.includes('lfm')) return 'OpenRouter (Liquid AI)'
+  if (normModel.includes('microsoft') || normModel.includes('phi')) return 'OpenRouter (Microsoft)'
   if (!provider) return ''
+  if (provider === 'openrouter') return 'OpenRouter'
   if (provider === 'ollama') return 'Ollama Cloud'
   if (provider === 'cloudflare') return 'Cloudflare Workers AI'
   if (provider === 'groq') return 'Alibaba / Groq'
-  if (provider === 'openrouter') return 'OpenRouter'
-  if (provider === 'gemini') return 'Google'
   if (provider === 'openai_compatible') return 'OpenAI Compatible'
   return provider.charAt(0).toUpperCase() + provider.slice(1)
 }
@@ -108,30 +109,29 @@ export function formatVerifierProvider(
   modelName?: string,
   modelId?: string,
 ): string {
-  if (provider === 'Microsoft' || provider === 'Liquid (Liquid AI)') {
+  if (provider && provider.startsWith('OpenRouter (')) {
     return provider
   }
 
   const candidate = `${modelId || ''} ${modelName || ''} ${provider || ''}`.toLowerCase()
   if (candidate.includes('microsoft') || candidate.includes('phi')) {
-    return 'Microsoft'
+    return 'OpenRouter (Microsoft)'
   }
   if (
     candidate.includes('liquid') ||
     candidate.includes('lfm') ||
-    modelId?.toLowerCase() === 'openrouter' ||
-    modelName?.toLowerCase() === 'openrouter'
+    modelId?.toLowerCase() === 'openrouter'
   ) {
-    return 'Liquid (Liquid AI)'
+    return 'OpenRouter (Liquid AI)'
   }
-  if (candidate.includes('cloudflare') || candidate.includes('glm')) {
-    return 'Cloudflare Workers AI'
+  if (candidate.includes('z-ai') || candidate.includes('glm')) {
+    return 'OpenRouter (Z.ai)'
   }
-  if (candidate.includes('groq') || candidate.includes('qwen') || candidate.includes('alibaba')) {
-    return 'Alibaba / Groq'
+  if (candidate.includes('qwen') || candidate.includes('alibaba')) {
+    return 'OpenRouter (Qwen)'
   }
-  if (candidate.includes('ollama') || candidate.includes('gemma')) {
-    return 'Ollama Cloud'
+  if (candidate.includes('gemma')) {
+    return 'OpenRouter (Google)'
   }
 
   return formatProviderDisplay(provider, modelName)

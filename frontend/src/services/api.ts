@@ -1,10 +1,14 @@
 import type {
+  AdjudicationTaskOut,
   AnalysisResult,
   AnalysisStage,
+  AnnotationLabel,
   AppSettings,
   EvaluationDetail,
   EvaluationSummary,
   HistoryRun,
+  OfflineReviewImportOut,
+  OfflineReviewValidationOut,
   RunStatus,
   SystemHealth,
   AnswerModelOption,
@@ -172,23 +176,131 @@ export async function getEvaluation(id: string): Promise<EvaluationDetail> {
   return (await response.json()) as EvaluationDetail
 }
 
-async function downloadCsv(path: string, filename: string): Promise<void> {
-  const response = await apiFetch(path)
+function resolveDownloadFilename(response: Response, fallbackFilename: string): string {
+  const disposition = response.headers?.get?.('Content-Disposition') ?? ''
+  const match = /filename\*?=(?:UTF-8'')?"?([^";\n]+)"?/i.exec(disposition)
+  if (match && match[1]) {
+    const candidate = match[1].trim().replace(/[/\\]/g, '_')
+    if (candidate) return candidate
+  }
+  return fallbackFilename
+}
+
+async function downloadFile(
+  path: string,
+  fallbackFilename: string,
+  init?: RequestInit,
+): Promise<string> {
+  const response = await apiFetch(path, init)
+  const filename = resolveDownloadFilename(response, fallbackFilename)
   const blob = await response.blob()
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
   link.download = filename
-  link.click()
-  URL.revokeObjectURL(url)
+  document.body.appendChild(link)
+  try {
+    link.click()
+  } finally {
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+  return filename
 }
 
 export async function exportEvaluationCsv(id: string): Promise<void> {
-  await downloadCsv(`/api/evaluations/${id}/export`, `verifact-evaluation-${id.slice(0, 8)}.csv`)
+  await downloadFile(`/api/evaluations/${encodeURIComponent(id)}/export`, `verifact-evaluation-${id.slice(0, 8)}.csv`)
+}
+
+export async function exportEvaluationJson(
+  id: string,
+  datasetName?: string,
+  authToken?: string,
+): Promise<string> {
+  const safeDataset = datasetName ? `${datasetName.replace(/[^a-zA-Z0-9._-]+/g, '_')}-` : ''
+  const fallbackFilename = `verifact-evaluation-${safeDataset}${id.slice(0, 8)}-archive.json`
+  const token = authToken?.trim()
+  const init: RequestInit | undefined = token
+    ? { headers: { Authorization: `Bearer ${token}` } }
+    : undefined
+  return downloadFile(
+    `/api/evaluations/${encodeURIComponent(id)}/export/json`,
+    fallbackFilename,
+    init,
+  )
 }
 
 export async function exportEvaluationSweepCsv(id: string): Promise<void> {
-  await downloadCsv(`/api/evaluations/${id}/export/sweep`, `verifact-evaluation-sweep-${id.slice(0, 8)}.csv`)
+  await downloadFile(
+    `/api/evaluations/${encodeURIComponent(id)}/export/sweep`,
+    `verifact-evaluation-sweep-${id.slice(0, 8)}.csv`,
+  )
+}
+
+export async function exportOfflineReviewDocx(
+  evaluationRunId: string,
+  reviewer: 'reviewer1' | 'reviewer2',
+  datasetName?: string,
+): Promise<string> {
+  const safeDataset = datasetName ? `${datasetName.replace(/[^a-zA-Z0-9._-]+/g, '_')}_` : ''
+  const fallbackFilename = `verifact_${safeDataset}${evaluationRunId.slice(0, 8)}_${reviewer}.docx`
+  return downloadFile(
+    `/api/review/offline/export/${encodeURIComponent(evaluationRunId)}?reviewer=${reviewer}`,
+    fallbackFilename,
+  )
+}
+
+export interface OfflineDocxUploadPayload {
+  evaluation_run_id: string
+  expected_reviewer: 'reviewer1' | 'reviewer2'
+  expected_dataset_version?: string
+  filename: string
+  content_base64: string
+}
+
+export async function validateOfflineReviewDocx(
+  payload: OfflineDocxUploadPayload,
+): Promise<OfflineReviewValidationOut> {
+  const response = await apiFetch('/api/review/offline/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return (await response.json()) as OfflineReviewValidationOut
+}
+
+export async function importOfflineReviewDocx(
+  payload: OfflineDocxUploadPayload,
+): Promise<OfflineReviewImportOut> {
+  const response = await apiFetch('/api/review/offline/import', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return (await response.json()) as OfflineReviewImportOut
+}
+
+export async function getAdjudicationTasks(
+  evaluationRunId?: string,
+  pendingOnly = true,
+): Promise<AdjudicationTaskOut[]> {
+  const params = new URLSearchParams()
+  if (evaluationRunId) params.set('evaluation_run_id', evaluationRunId)
+  params.set('pending_only', String(pendingOnly))
+  const response = await apiFetch(`/api/review/adjudicate?${params.toString()}`)
+  return (await response.json()) as AdjudicationTaskOut[]
+}
+
+export async function submitAdjudication(
+  annotationId: string,
+  payload: { label: AnnotationLabel; notes: string; evidence: string },
+): Promise<AdjudicationTaskOut> {
+  const response = await apiFetch(`/api/review/adjudicate/${encodeURIComponent(annotationId)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  return (await response.json()) as AdjudicationTaskOut
 }
 
 export async function getHealth(): Promise<SystemHealth> {
@@ -216,8 +328,6 @@ export async function getSettings(): Promise<AppSettings> {
     mutation_model?: string
     effective_mutation_model?: string
     effective_verifier_model?: string
-    gemini_verifier_model?: string
-    gemini_verifier_ready?: boolean
     phi_verifier_model?: string
     phi_verifier_ready?: boolean
     tavily_search_depth?: string
@@ -254,8 +364,6 @@ export async function getSettings(): Promise<AppSettings> {
     mutationModel: payload.mutation_model ?? '',
     effectiveMutationModel: payload.effective_mutation_model || payload.generator_model,
     effectiveVerifierModel: payload.effective_verifier_model || payload.verifier_model,
-    geminiVerifierModel: payload.gemini_verifier_model ?? '',
-    geminiVerifierReady: payload.gemini_verifier_ready ?? false,
     phiVerifierModel: payload.phi_verifier_model ?? '',
     phiVerifierReady: payload.phi_verifier_ready ?? false,
     tavilySearchDepth: payload.tavily_search_depth ?? 'basic',

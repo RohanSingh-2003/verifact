@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+import importlib.util
 import json
-from pathlib import Path
-from unittest.mock import patch
-import httpx
 import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import Settings
 from app.database.db import SessionLocal, init_db
 from app.database.models import EvaluationResult, EvaluationRun, HumanAnnotation
 from app.evaluation.agreement import (
@@ -15,18 +14,8 @@ from app.evaluation.agreement import (
     compute_judge_human_agreement,
 )
 from app.evaluation.evaluator import run_evaluation
-from app.evaluation.gemini_judge import (
-    GeminiJudgeClient,
-)
 from app.evaluation.ground_truth import resolve_ground_truth
 from app.evaluation.schemas import DatasetExample, GroundTruthSource
-from app.llm.base import (
-    LLMClient,
-    LLMError,
-    LLMMalformedResponseError,
-    LLMRateLimitError,
-    LLMTimeoutError,
-)
 from app.llm.mock import MockLLMClient
 from app.llm.registry import get_verifier_pool, validate_answer_model
 from app.metaqa.scoring import Classification
@@ -48,324 +37,6 @@ def eval_db() -> Session:
         yield db
     finally:
         db.close()
-
-
-def create_judge_test_dataset(tmp_path: Path) -> Path:
-    path = tmp_path / "judge_benchmark.json"
-    data = {
-        "name": "judge_benchmark",
-        "version": "1.0",
-        "examples": [
-            {
-                "id": "q1",
-                "question": "What is the capital of France?",
-                "reference_answer": "Paris",
-                "category": "location",
-                "mock_base_answer": "Paris is the capital of France.",
-                "mock_scenario": "reliable",
-            },
-            {
-                "id": "q2",
-                "question": "What is the capital of Germany?",
-                "reference_answer": "Berlin",
-                "category": "location",
-                "mock_base_answer": "Munich is the capital of Germany.",
-                "mock_scenario": "hallucinated",
-            },
-            {
-                "id": "q3",
-                "question": "Ambiguous history query?",
-                "reference_answer": "Unknown",
-                "category": "general_fact",
-                "needs_review": True,
-                "mock_base_answer": "Some disputed historical claim.",
-                "mock_scenario": "uncertain",
-            },
-        ],
-    }
-    path.write_text(json.dumps(data), encoding="utf-8")
-    return path
-
-
-# ── 1. OpenRouter Client Configuration ───────────────────────────────────────
-
-def test_gemini_judge_client_configuration() -> None:
-    """Configured with custom model, API key, base URL, and timeout settings."""
-    client = GeminiJudgeClient(
-        api_key="test-openrouter-key",
-        model="google/gemini-2.5-pro",
-        base_url="https://openrouter.ai/api/v1",
-        timeout_seconds=45.0,
-    )
-    assert client.is_available is True
-    assert client._model == "google/gemini-2.5-pro"
-    assert client._base_url == "https://openrouter.ai/api/v1"
-    assert client._timeout_seconds == 45.0
-
-    # Also verify configuration from Settings
-    settings = detector_settings(
-        openrouter_api_key="sk-or-v1-test",
-        ground_truth_judge_model="google/gemini-2.5-pro",
-        ground_truth_judge_enabled=True,
-    )
-    from_settings = GeminiJudgeClient(settings=settings)
-    assert from_settings.is_available is True
-    assert from_settings._model == "google/gemini-2.5-pro"
-    assert from_settings._api_key == "sk-or-v1-test"
-    assert from_settings._base_url == "https://openrouter.ai/api/v1"
-
-
-# ── 2. Missing API Key ────────────────────────────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_missing_api_key_reports_unavailable() -> None:
-    """Missing API key returns status='unavailable' without crashing or falling back."""
-    client = GeminiJudgeClient(api_key="", model="google/gemini-2.5-pro")
-    assert client.is_available is False
-
-    verdict = await client.evaluate_answer(
-        question="What is 2+2?",
-        generated_answer="4",
-        reference_answer="4",
-    )
-    assert verdict.status == "unavailable"
-    assert verdict.label == "NEEDS_REVIEW"
-    assert "OPENROUTER_API_KEY is not configured" in (verdict.error or "")
-
-
-# ── 3. Missing Model & Automatic Routing Forbidden ───────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_missing_model_and_auto_routing_forbidden() -> None:
-    """Missing model marks unavailable, and 'openrouter/auto' is strictly forbidden."""
-    # Missing model
-    no_model = GeminiJudgeClient(api_key="test-key", model="")
-    assert no_model.is_available is False
-    v1 = await no_model.evaluate_answer(
-        question="What is 2+2?",
-        generated_answer="4",
-        reference_answer="4",
-    )
-    assert v1.status == "unavailable"
-    assert "GROUND_TRUTH_JUDGE_MODEL is not configured" in (v1.error or "")
-
-    # 'openrouter/auto' forbidden
-    auto_model = GeminiJudgeClient(api_key="test-key", model="openrouter/auto")
-    v2 = await auto_model.evaluate_answer(
-        question="What is 2+2?",
-        generated_answer="4",
-        reference_answer="4",
-    )
-    assert v2.status == "failed"
-    assert "Automatic model routing ('openrouter/auto') is forbidden" in (v2.error or "")
-
-
-class BaseMockJudgeLLM(LLMClient):
-    async def complete_text(self, *args, **kwargs) -> str:
-        return ""
-
-    async def complete_json(self, *args, **kwargs) -> dict:
-        return {}
-
-
-# ── 4. Successful Structured Judge Response ───────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_successful_structured_response() -> None:
-    """Gemini judge parses supported claims, contradicted claims, evidence, and label."""
-    class MockJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            return {
-                "label": "RELIABLE",
-                "reasoning_summary": "Generated answer matches historical evidence.",
-                "supported_claims": ["Alexander Fleming discovered penicillin in 1928."],
-                "contradicted_claims": [],
-                "unsupported_claims": [],
-                "evidence_used": ["Fleming's 1928 laboratory notes at St. Mary's Hospital."],
-                "confidence": 0.98,
-            }
-
-    judge = GeminiJudgeClient(test_llm=MockJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="Who discovered penicillin?",
-        generated_answer="Alexander Fleming discovered penicillin in 1928.",
-        reference_answer="Alexander Fleming",
-        aliases=["Fleming"],
-    )
-    assert verdict.status == "completed"
-    assert verdict.label == "RELIABLE"
-    assert len(verdict.supported_claims) == 1
-    assert verdict.confidence == 0.98
-    assert "Fleming's 1928" in verdict.evidence_used[0]
-
-
-# ── 5. OpenRouter OpenAI-Compatible Request Verification ──────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_openrouter_openai_compatible_http_request() -> None:
-    """Verifies OpenRouter client formats OpenAI-compatible JSON payload without live credits."""
-    recorded_requests: list[httpx.Request] = []
-
-    def mock_handler(request: httpx.Request) -> httpx.Response:
-        recorded_requests.append(request)
-        body = json.loads(request.content.decode("utf-8"))
-        assert body["model"] == "google/gemini-2.5-pro"
-        assert body["response_format"] == {"type": "json_object"}
-        assert any(msg["role"] == "system" for msg in body["messages"])
-        assert any(msg["role"] == "user" for msg in body["messages"])
-        return httpx.Response(
-            status_code=200,
-            json={
-                "id": "gen-12345",
-                "model": "google/gemini-2.5-pro",
-                "choices": [
-                    {
-                        "message": {
-                            "role": "assistant",
-                            "content": json.dumps({
-                                "label": "RELIABLE",
-                                "reasoning_summary": "Tokyo is the verified capital of Japan.",
-                                "supported_claims": ["Tokyo is the capital of Japan."],
-                                "contradicted_claims": [],
-                                "unsupported_claims": [],
-                                "evidence_used": ["Official government records."],
-                                "confidence": 0.97,
-                            }),
-                        }
-                    }
-                ],
-            },
-        )
-
-    transport = httpx.MockTransport(mock_handler)
-    mock_client = httpx.AsyncClient(transport=transport, base_url="https://openrouter.ai/api/v1")
-
-    with patch("app.llm.providers.httpx.AsyncClient", return_value=mock_client):
-        judge = GeminiJudgeClient(
-            api_key="test-openrouter-key",
-            model="google/gemini-2.5-pro",
-            base_url="https://openrouter.ai/api/v1",
-        )
-        verdict = await judge.evaluate_answer(
-            question="What is the capital of Japan?",
-            generated_answer="Tokyo is Japan's capital.",
-            reference_answer="Tokyo",
-        )
-        assert verdict.status == "completed"
-        assert verdict.label == "RELIABLE"
-        assert verdict.confidence == 0.97
-        assert len(recorded_requests) == 1
-        assert recorded_requests[0].headers["Authorization"] == "Bearer test-openrouter-key"
-        assert recorded_requests[0].headers["HTTP-Referer"] == "https://verifact.local"
-        assert recorded_requests[0].headers["X-Title"] == "VeriFact"
-
-
-# ── 6. Malformed JSON Response ────────────────────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_malformed_json_handling() -> None:
-    """Malformed JSON response safely yields status='failed' and label='NEEDS_REVIEW'."""
-    class BrokenJSONJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            raise LLMMalformedResponseError("Unterminated string in JSON")
-
-    judge = GeminiJudgeClient(test_llm=BrokenJSONJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="What is gravity?",
-        generated_answer="A fundamental interaction.",
-        reference_answer="Fundamental interaction",
-    )
-    assert verdict.status == "failed"
-    assert verdict.label == "NEEDS_REVIEW"
-    assert "Malformed JSON" in (verdict.error or "")
-
-
-# ── 7. Invalid Label Handled as NEEDS_REVIEW ──────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_invalid_label_handling() -> None:
-    """Unrecognized label string from model is rejected and marked NEEDS_REVIEW."""
-    class InvalidLabelJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            return {
-                "label": "SOME_UNKNOWN_LABEL",
-                "reasoning_summary": "I am not sure.",
-            }
-
-    judge = GeminiJudgeClient(test_llm=InvalidLabelJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="What is dark matter?",
-        generated_answer="Hypothetical form of matter.",
-        reference_answer="Hypothetical matter",
-    )
-    assert verdict.status == "failed"
-    assert verdict.label == "NEEDS_REVIEW"
-    assert "Invalid judge label" in (verdict.error or "")
-
-
-# ── 8. OpenRouter API Timeout ─────────────────────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_api_timeout() -> None:
-    """Timeout returns status='failed' and does not crash."""
-    class TimeoutJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            raise LLMTimeoutError("Request exceeded 30s deadline")
-
-    judge = GeminiJudgeClient(test_llm=TimeoutJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="What is entropy?",
-        generated_answer="A measure of molecular disorder.",
-        reference_answer="Measure of disorder",
-    )
-    assert verdict.status == "failed"
-    assert verdict.label == "NEEDS_REVIEW"
-    assert "timed out" in verdict.reasoning_summary.lower() or "timed out" in (verdict.error or "").lower()
-
-
-# ── 9. OpenRouter Rate-Limit (HTTP 429) ────────────────────────────────────────
-
-@pytest.mark.asyncio
-async def test_gemini_judge_rate_limit_failure() -> None:
-    """HTTP 429 returns status='failed' and label='NEEDS_REVIEW'."""
-    class RateLimitedJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            raise LLMRateLimitError("Quota exceeded 429")
-
-    judge = GeminiJudgeClient(test_llm=RateLimitedJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="What is the speed of sound?",
-        generated_answer="343 m/s in air at 20 C.",
-        reference_answer="343 m/s",
-    )
-    assert verdict.status == "failed"
-    assert verdict.label == "NEEDS_REVIEW"
-    assert "rate limit" in verdict.reasoning_summary.lower() or "rate limit" in (verdict.error or "").lower()
-
-
-# ── 10. No Silent Fallback to Gemma or Other Verifiers ────────────────────────
-
-@pytest.mark.asyncio
-async def test_no_silent_fallback_to_gemma_or_other_verifiers() -> None:
-    """When Gemini judge fails, it NEVER calls Gemma or independent verifier models."""
-    calls: list[str] = []
-
-    class FailingJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, *, model: str = "", **kwargs):
-            calls.append(model)
-            raise LLMError("OpenRouter Gemini service unavailable")
-
-    judge = GeminiJudgeClient(model="google/gemini-2.5-pro", test_llm=FailingJudgeLLM())
-    verdict = await judge.evaluate_answer(
-        question="What is absolute zero?",
-        generated_answer="-273.15 C",
-        reference_answer="-273.15 degrees Celsius",
-    )
-    # Exactly one call was attempted, specifically for google/gemini-2.5-pro
-    assert calls == ["google/gemini-2.5-pro"]
-    assert verdict.status == "failed"
-    assert verdict.label == "NEEDS_REVIEW"
-
 
 # ── 11. NEEDS_REVIEW Handling in Ground Truth ─────────────────────────────────
 
@@ -554,87 +225,25 @@ def test_existing_metaqa_web_quorum_combined_scoring_unchanged() -> None:
     assert comb_risk == 0.20  # 0.5 * 0.20 + 0.5 * 0.20 = 0.20
 
 
-# ── 17. Evaluation Run with Gemini Judge Telemetry Persistence ────────────────
-
-@pytest.mark.asyncio
-async def test_evaluation_run_with_gemini_judge_records_telemetry(eval_db: Session, tmp_path, monkeypatch) -> None:
-    """Legacy evaluation run executes Gemini judge and records structured telemetry in results when requested."""
-    monkeypatch.setattr("app.evaluation.dataset_loader.DATASETS_DIR", tmp_path)
-    class MockJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
-            return {
-                "label": "RELIABLE",
-                "reasoning_summary": "Generated text matches known facts.",
-                "supported_claims": ["Known fact."],
-                "contradicted_claims": [],
-                "unsupported_claims": [],
-                "evidence_used": ["Reference benchmark."],
-                "confidence": 0.95,
-            }
-
-    mini_path = tmp_path / "mock_judge_eval.json"
-    mini_path.write_text(
-        json.dumps({
-            "name": "mock_judge_eval",
-            "version": "1.0",
-            "examples": [
-                {"id": "q1", "question": "What is 2+2?", "reference_answer": "4", "category": "math"},
-                {"id": "q2", "question": "What is the capital of France?", "reference_answer": "Paris", "category": "geo"},
-            ]
-        }),
-        encoding="utf-8"
-    )
-
-    judge = GeminiJudgeClient(model="google/gemini-2.5-pro", test_llm=MockJudgeLLM())
-    run = await run_evaluation(
-        llm=MockLLMClient(),
-        db=eval_db,
-        settings=detector_settings(
-            llm_mode="mock",
-            openrouter_api_key="sk-or-test-key",
-            ground_truth_judge_model="google/gemini-2.5-pro",
-        ),
-        dataset=str(mini_path),
-        max_questions=2,
-        evaluate_judge=True,
-        judge_client=judge,
-        benchmark_mode="legacy",
-        evaluate_web_evidence=False,
-        evaluate_multi_model=False,
-    )
-
-    assert run.total_examples == 2
-    judge_results = [r for r in run.results if r.judge_label is not None]
-    assert len(judge_results) == 2
-    assert judge_results[0].judge_label == "RELIABLE"
-    assert judge_results[0].judge_confidence == 0.95
-    details = json.loads(judge_results[0].component_details_json)
-    assert details.get("gemini_judge") is not None
-    assert details["gemini_judge"]["status"] == "completed"
-
-
 @pytest.mark.asyncio
 async def test_formal_benchmark_strictly_disables_gemini_judge(eval_db: Session) -> None:
     """Formal benchmark evaluation strictly disables Gemini judge execution and telemetry."""
-    class FailIfCalledJudgeLLM(BaseMockJudgeLLM):
-        async def complete_json(self, **kwargs):
+    class FailIfCalledJudge:
+        async def evaluate_answer(self, **kwargs):
             raise AssertionError("Gemini judge must NEVER be called during formal benchmark evaluation!")
 
-    judge = GeminiJudgeClient(model="google/gemini-2.5-pro", test_llm=FailIfCalledJudgeLLM())
     run = await run_evaluation(
         llm=MockLLMClient(),
         db=eval_db,
         settings=detector_settings(
             llm_mode="mock",
             openrouter_api_key="sk-or-test-key",
-            ground_truth_judge_model="google/gemini-2.5-pro",
-            ground_truth_judge_enabled=True,
         ),
         dataset="hallucination_benchmark_frozen",
         split="test",
         max_questions=3,
         evaluate_judge=True,  # Even when explicitly requested, formal benchmark must disallow judge
-        judge_client=judge,
+        judge_client=FailIfCalledJudge(),
         evaluate_web_evidence=False,
         evaluate_multi_model=False,
     )
@@ -646,6 +255,49 @@ async def test_formal_benchmark_strictly_disables_gemini_judge(eval_db: Session)
         assert r.judge_confidence is None
         details = json.loads(r.component_details_json)
         assert details.get("gemini_judge") is None
+
+
+@pytest.mark.asyncio
+async def test_gemini_judge_module_removed_and_never_executed_even_when_requested(
+    eval_db: Session, tmp_path, monkeypatch
+) -> None:
+    """Obsolete Gemini ground-truth judge module and settings are removed and never executed."""
+    assert importlib.util.find_spec("app.evaluation.gemini_judge") is None
+    s = Settings(_env_file=None)
+    assert not hasattr(s, "ground_truth_judge_enabled")
+    assert not hasattr(s, "gemini_judge_model")
+
+    monkeypatch.setattr("app.evaluation.dataset_loader.DATASETS_DIR", tmp_path)
+    mini_path = tmp_path / "mini_no_judge.json"
+    mini_path.write_text(
+        json.dumps(
+            {
+                "name": "mini_no_judge",
+                "version": "1.0",
+                "examples": [
+                    {"id": "q1", "question": "What is 2+2?", "reference_answer": "4", "category": "math"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    run = await run_evaluation(
+        llm=MockLLMClient(),
+        db=eval_db,
+        settings=detector_settings(llm_mode="mock"),
+        dataset=str(mini_path),
+        max_questions=1,
+        evaluate_judge=True,
+        judge_client=None,
+        benchmark_mode="legacy",
+        evaluate_web_evidence=False,
+        evaluate_multi_model=False,
+    )
+    assert run.total_examples == 1
+    assert run.results[0].judge_label is None
+    details = json.loads(run.results[0].component_details_json)
+    assert details.get("gemini_judge") is None
 
 
 # ── 18. Human Annotation REST Endpoints ────────────────────────────────────────

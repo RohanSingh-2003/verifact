@@ -25,28 +25,6 @@ def get_llm_client() -> LLMClient:
     return ModelClientLLMAdapter(client, settings=settings)
 
 
-@lru_cache
-def get_gemini_verifier_client() -> LLMClient | None:
-    """Create the Gemini verifier client for cross-model MetaQA verification.
-
-    Returns None if Gemini is not configured (no API key).
-    """
-    settings = get_settings()
-    if settings.llm_mode == "mock":
-        from app.llm.gemini import MockGeminiClient
-        return MockGeminiClient(scenario=settings.mock_scenario)
-    if settings.gemini_configured:
-        from app.llm.gemini import GeminiClient
-        return GeminiClient(
-            api_key=settings.gemini_api_key,
-            default_model=settings.gemini_verifier_model,
-            timeout_seconds=settings.llm_timeout_seconds,
-            max_retries=settings.llm_max_retries,
-            temperature=settings.llm_temperature,
-        )
-    return None
-
-
 def settings_dep() -> Settings:
     return get_settings()
 

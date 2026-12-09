@@ -1,31 +1,57 @@
 """Reviewer-blinded annotation API endpoints.
 
-These endpoints enforce strict blinding and submission isolation for the
-human annotation workflow. Each reviewer sees only their own annotations
-and can only submit/update their own fields. Neither reviewer can see
-the other's labels, Gemini judge predictions, or VeriFact internal scores.
+These endpoints enforce submission isolation for the human annotation workflow.
+Each reviewer sees only their own annotations and can only submit/update
+their own fields. Neither reviewer sees the other's labels or internal scores.
 
-Authentication is handled via Bearer tokens mapped to reviewer roles.
+Designed for personal research use with offline document review and local
+owner import/adjudication (no online reviewer token authentication).
 """
 
 from __future__ import annotations
 
-import logging
 from datetime import UTC, datetime
+from enum import Enum
+import logging
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import db_dep
-from app.api.reviewer_auth import (
-    ReviewerRole,
-    require_adjudicator,
-    require_reviewer,
-)
-from app.database.models import AnnotationAuditLog, HumanAnnotation
+from app.database.models import AnnotationAuditLog, EvaluationResult, EvaluationRun, HumanAnnotation
 from app.schemas.annotation import AnnotationLabel
+from app.services.offline_review_docx import (
+    DOCX_MIME_TYPE,
+    OfflineQuestionItem,
+    build_offline_review_docx,
+    decode_docx_base64,
+    extract_blinded_evidence_context,
+    import_offline_review_docx,
+    validate_offline_review_docx,
+)
+
+
+class ReviewerRole(str, Enum):
+    """Reviewer roles for blinded annotation & adjudication workflows."""
+
+    REVIEWER1 = "reviewer1"
+    REVIEWER2 = "reviewer2"
+    ADJUDICATOR = "adjudicator"
+
+
+def _resolve_reviewer_role(
+    reviewer: ReviewerRole = Query(default=ReviewerRole.REVIEWER1),
+) -> ReviewerRole:
+    if reviewer not in (ReviewerRole.REVIEWER1, ReviewerRole.REVIEWER2):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="reviewer must be 'reviewer1' or 'reviewer2'.",
+        )
+    return reviewer
 
 logger = logging.getLogger("verifact.api.blinded_annotations")
 
@@ -167,7 +193,7 @@ def _to_adjudication_task(row: HumanAnnotation) -> AdjudicationTaskOut:
 
 @router.get("/tasks", response_model=list[BlindedTaskOut])
 def list_reviewer_tasks(
-    role: ReviewerRole = Depends(require_reviewer),
+    role: ReviewerRole = Depends(_resolve_reviewer_role),
     evaluation_run_id: str | None = Query(default=None),
     pending_only: bool = Query(default=False),
     limit: int = Query(default=100, ge=1, le=500),
@@ -192,7 +218,7 @@ def list_reviewer_tasks(
 @router.get("/tasks/{annotation_id}", response_model=BlindedTaskOut)
 def get_reviewer_task(
     annotation_id: str,
-    role: ReviewerRole = Depends(require_reviewer),
+    role: ReviewerRole = Depends(_resolve_reviewer_role),
     db: Session = Depends(db_dep),
 ) -> BlindedTaskOut:
     """Get a single annotation task, blinded for the authenticated reviewer."""
@@ -206,7 +232,7 @@ def get_reviewer_task(
 def submit_reviewer_annotation(
     annotation_id: str,
     payload: ReviewerSubmission,
-    role: ReviewerRole = Depends(require_reviewer),
+    role: ReviewerRole = Depends(_resolve_reviewer_role),
     db: Session = Depends(db_dep),
 ) -> BlindedTaskOut:
     """Submit or update the authenticated reviewer's annotation for a task.
@@ -299,7 +325,7 @@ def submit_reviewer_annotation(
 
 @router.get("/stats", response_model=BlindedStatsOut)
 def get_reviewer_stats(
-    role: ReviewerRole = Depends(require_reviewer),
+    role: ReviewerRole = Depends(_resolve_reviewer_role),
     evaluation_run_id: str | None = Query(default=None),
     db: Session = Depends(db_dep),
 ) -> BlindedStatsOut:
@@ -328,7 +354,6 @@ def get_reviewer_stats(
 
 @router.get("/adjudicate", response_model=list[AdjudicationTaskOut])
 def list_adjudication_tasks(
-    role: ReviewerRole = Depends(require_adjudicator),
     evaluation_run_id: str | None = Query(default=None),
     pending_only: bool = Query(default=True),
     limit: int = Query(default=100, ge=1, le=500),
@@ -357,14 +382,12 @@ def list_adjudication_tasks(
 def submit_adjudication(
     annotation_id: str,
     payload: AdjudicationSubmission,
-    role: ReviewerRole = Depends(require_adjudicator),
     db: Session = Depends(db_dep),
 ) -> AdjudicationTaskOut:
     """Submit an adjudication decision for a disagreement.
 
     Enforces:
     - Both reviewers must have already submitted.
-    - The adjudicator identity is distinct from both reviewers (enforced by token).
     - Original reviewer labels are preserved.
     """
     row = db.get(HumanAnnotation, annotation_id)
@@ -390,7 +413,7 @@ def submit_adjudication(
     audit_entry = AnnotationAuditLog(
         annotation_id=row.id,
         question_id=row.question_id,
-        actor_role=role.value,
+        actor_role="adjudicator",
         action=action,
         previous_label=previous_label,
         new_label=payload.label,
@@ -402,4 +425,204 @@ def submit_adjudication(
     db.commit()
     db.refresh(row)
     return _to_adjudication_task(row)
+
+
+# ─── Offline DOCX Review Export / Validate / Import ─────────────────────────
+
+
+class OfflineDocxUploadRequest(BaseModel):
+    evaluation_run_id: str
+    expected_reviewer: Literal["reviewer1", "reviewer2"]
+    expected_dataset_version: str | None = None
+    filename: str = "offline_review.docx"
+    content_base64: str
+
+
+class OfflineValidationPreviewItemOut(BaseModel):
+    question_id: str
+    status: str
+    judgment: str | None = None
+    notes: str = ""
+    message: str = ""
+
+
+class OfflineReviewValidationOut(BaseModel):
+    valid: bool
+    can_import: bool
+    schema_version: str | None = None
+    reviewer_role: str | None = None
+    dataset_name: str | None = None
+    dataset_version: str | None = None
+    evaluation_run_id: str | None = None
+    exported_question_count: int
+    parsed_entry_count: int
+    valid_count: int
+    missing_count: int
+    invalid_count: int
+    duplicate_in_file_count: int
+    unknown_question_count: int
+    already_submitted_count: int
+    errors: list[str] = Field(default_factory=list)
+    preview_items: list[OfflineValidationPreviewItemOut] = Field(default_factory=list)
+
+
+class OfflineReviewImportOut(BaseModel):
+    imported_count: int
+    remaining_disagreements: int
+    reviewer_role: str
+    evaluation_run_id: str
+    dataset_version: str | None = None
+    filename: str
+    validation: OfflineReviewValidationOut
+
+
+def _to_validation_out(res) -> OfflineReviewValidationOut:
+    return OfflineReviewValidationOut(
+        valid=res.valid,
+        can_import=res.can_import,
+        schema_version=res.schema_version,
+        reviewer_role=res.reviewer_role,
+        dataset_name=res.dataset_name,
+        dataset_version=res.dataset_version,
+        evaluation_run_id=res.evaluation_run_id,
+        exported_question_count=res.exported_question_count,
+        parsed_entry_count=res.parsed_entry_count,
+        valid_count=res.valid_count,
+        missing_count=res.missing_count,
+        invalid_count=res.invalid_count,
+        duplicate_in_file_count=res.duplicate_in_file_count,
+        unknown_question_count=res.unknown_question_count,
+        already_submitted_count=res.already_submitted_count,
+        errors=res.errors,
+        preview_items=[
+            OfflineValidationPreviewItemOut(
+                question_id=p.question_id,
+                status=p.status,
+                judgment=p.judgment,
+                notes=p.notes,
+                message=p.message,
+            )
+            for p in res.preview_items
+        ],
+    )
+
+
+@router.get("/offline/export/{evaluation_run_id}")
+def export_offline_review_docx(
+    evaluation_run_id: str,
+    role: ReviewerRole = Depends(_resolve_reviewer_role),
+    db: Session = Depends(db_dep),
+) -> Response:
+    """Export a blinded, editable DOCX review packet for Reviewer 1 or Reviewer 2."""
+    eval_run = db.get(EvaluationRun, evaluation_run_id)
+    if eval_run is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Evaluation run not found.",
+        )
+
+    results = db.scalars(
+        select(EvaluationResult)
+        .where(EvaluationResult.evaluation_run_id == eval_run.id)
+        .order_by(EvaluationResult.position)
+    ).all()
+    if not results:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Evaluation run has no question results to export.",
+        )
+
+    items = [
+        OfflineQuestionItem(
+            question_id=r.question_id,
+            category=r.category,
+            question=r.question,
+            reference_answer=r.reference_answer,
+            generated_answer=r.generated_answer,
+            evidence_context=extract_blinded_evidence_context(r),
+        )
+        for r in results
+    ]
+    reviewer_str: Literal["reviewer1", "reviewer2"] = (
+        "reviewer1" if role == ReviewerRole.REVIEWER1 else "reviewer2"
+    )
+    docx_bytes = build_offline_review_docx(
+        evaluation_run=eval_run,
+        reviewer_role=reviewer_str,
+        items=items,
+    )
+    safe_dataset = "".join(
+        ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in eval_run.dataset_name
+    )
+    safe_ver = "".join(
+        ch if ch.isalnum() or ch in ("-", "_", ".") else "_" for ch in eval_run.dataset_version
+    )
+    filename = f"verifact_{safe_dataset}_v{safe_ver}_{eval_run.id[:8]}_{reviewer_str}.docx"
+
+    return Response(
+        content=docx_bytes,
+        media_type=DOCX_MIME_TYPE,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.post("/offline/validate", response_model=OfflineReviewValidationOut)
+def validate_offline_review_upload(
+    payload: OfflineDocxUploadRequest,
+    db: Session = Depends(db_dep),
+) -> OfflineReviewValidationOut:
+    """Parse and validate a completed reviewer DOCX without mutating database state."""
+    try:
+        docx_bytes = decode_docx_base64(payload.content_base64)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    res = validate_offline_review_docx(
+        db,
+        docx_bytes=docx_bytes,
+        expected_evaluation_run_id=payload.evaluation_run_id,
+        expected_reviewer_role=payload.expected_reviewer,
+        expected_dataset_version=payload.expected_dataset_version,
+    )
+    return _to_validation_out(res)
+
+
+@router.post("/offline/import", response_model=OfflineReviewImportOut)
+def import_offline_review_upload(
+    payload: OfflineDocxUploadRequest,
+    db: Session = Depends(db_dep),
+) -> OfflineReviewImportOut:
+    """Atomically validate and import a completed reviewer DOCX into VeriFact."""
+    try:
+        docx_bytes = decode_docx_base64(payload.content_base64)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    res, imported_count, remaining_disagreements = import_offline_review_docx(
+        db,
+        docx_bytes=docx_bytes,
+        filename=payload.filename,
+        expected_evaluation_run_id=payload.evaluation_run_id,
+        expected_reviewer_role=payload.expected_reviewer,
+        expected_dataset_version=payload.expected_dataset_version,
+    )
+    out = _to_validation_out(res)
+    if not res.can_import:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={
+                "message": res.errors[0] if res.errors else "Offline review DOCX validation failed.",
+                "validation": out.model_dump(),
+            },
+        )
+
+    return OfflineReviewImportOut(
+        imported_count=imported_count,
+        remaining_disagreements=remaining_disagreements,
+        reviewer_role=payload.expected_reviewer,
+        evaluation_run_id=payload.evaluation_run_id,
+        dataset_version=res.dataset_version,
+        filename=payload.filename,
+        validation=out,
+    )
 

@@ -36,9 +36,15 @@ def _enable_sqlite_foreign_keys(dbapi_connection, _connection_record) -> None:
 
 def init_db() -> None:
     from app.database import models  # noqa: F401
+    from app.database.immutability import (
+        apply_sqlite_immutability_triggers,
+        register_immutability_hooks,
+    )
 
+    register_immutability_hooks()
     Base.metadata.create_all(bind=engine)
     _ensure_sqlite_columns()
+    apply_sqlite_immutability_triggers(engine)
 
 
 def _sqlite_column_names(table: str) -> set[str]:
@@ -156,6 +162,9 @@ def _ensure_sqlite_columns() -> None:
             "combined_prediction": "ALTER TABLE evaluation_results ADD COLUMN combined_prediction VARCHAR(32)",
             "combined_outcome": "ALTER TABLE evaluation_results ADD COLUMN combined_outcome VARCHAR(32)",
             "component_details_json": "ALTER TABLE evaluation_results ADD COLUMN component_details_json TEXT DEFAULT '{}'",
+            "raw_traces_json": "ALTER TABLE evaluation_results ADD COLUMN raw_traces_json TEXT",
+            "gemma_generation_id": "ALTER TABLE evaluation_results ADD COLUMN gemma_generation_id VARCHAR(36)",
+            "cache_hit": "ALTER TABLE evaluation_results ADD COLUMN cache_hit BOOLEAN",
             "latency_ms": "ALTER TABLE evaluation_results ADD COLUMN latency_ms FLOAT",
             "error": "ALTER TABLE evaluation_results ADD COLUMN error TEXT",
             "judge_label": "ALTER TABLE evaluation_results ADD COLUMN judge_label VARCHAR(32)",

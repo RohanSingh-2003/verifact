@@ -509,7 +509,6 @@ async def test_generate_mutations_ollama_failure_raises_llm_error() -> None:
 
 @pytest.mark.asyncio
 async def test_mutation_generation_followed_by_gemini_verification() -> None:
-    from app.llm.gemini import MockGeminiClient
     from app.metaqa.detector import verify_mutations
 
     ollama_llm = MockLLMClient(scenario="reliable")
@@ -523,10 +522,10 @@ async def test_mutation_generation_followed_by_gemini_verification() -> None:
     )
     assert len(mutations) == 6
 
-    gemini_verifier = MockGeminiClient(scenario="reliable")
+    verifier_client = MockLLMClient(scenario="reliable")
     scored = await verify_mutations(
-        gemini_verifier,
-        verifier_model="gemini-2.5-flash",
+        verifier_client,
+        verifier_model="microsoft/phi-4-reasoning:free",
         question="What is the capital of India?",
         answer=ollama_llm.answer,
         mutations=mutations,
@@ -540,15 +539,10 @@ def test_gemini_failure_not_mistaken_for_mutation_generation_failure() -> None:
     from app.schemas.detect import RunStatus
     from app.services.run_service import classify_analysis_failure
 
-    gemini_err = Exception("Gemini verification unavailable. Check GEMINI_API_KEY.")
-    status_result, _msg = classify_analysis_failure(gemini_err, stage="verifying_mutations")
+    verifier_err = Exception("Verifier verification unavailable. Check API key.")
+    status_result, _msg = classify_analysis_failure(verifier_err, stage="verifying_mutations")
     assert status_result == RunStatus.VERIFICATION_FAILED
     assert status_result != RunStatus.MUTATION_GENERATION_FAILED
-
-    gemini_key_err = Exception("GEMINI_API_KEY is not configured.")
-    status_early, _msg_early = classify_analysis_failure(gemini_key_err, stage="answer_ready")
-    assert status_early == RunStatus.VERIFICATION_FAILED
-    assert status_early != RunStatus.MUTATION_GENERATION_FAILED
 
 
 # ── Requirement 13 Verification Tests ──────────────────────────────────────────
@@ -606,8 +600,8 @@ def test_requirement_13_6_ollama_cloud_gemma() -> None:
     """6. Gemma 4:26B is registered with Ollama Cloud provider."""
     from app.llm.registry import MODEL_REGISTRY
     assert "gemma" in MODEL_REGISTRY
-    assert MODEL_REGISTRY["gemma"].provider_display == "Ollama Cloud"
-    assert MODEL_REGISTRY["gemma"].default_model_name == "gemma4:26b"
+    assert MODEL_REGISTRY["gemma"].provider_display == "OpenRouter (Google)"
+    assert MODEL_REGISTRY["gemma"].default_model_name == "google/gemma-4-26b-a4b-it"
 
 
 def test_requirement_13_7_answer_generation_uses_cloud_registry() -> None:
@@ -618,10 +612,9 @@ def test_requirement_13_7_answer_generation_uses_cloud_registry() -> None:
 
 
 async def test_requirement_13_8_gemini_verification_unchanged() -> None:
-    """8. Gemini verification remains unchanged."""
-    from app.llm.gemini import MockGeminiClient
+    """8. Verifier verification remains unchanged."""
     from app.metaqa.detector import verify_mutations
-    gemini = MockGeminiClient(scenario="reliable")
+    verifier_client = MockLLMClient(scenario="reliable")
     llm = MockLLMClient(scenario="reliable")
     mutations = await generate_mutations(
         llm,
@@ -632,8 +625,8 @@ async def test_requirement_13_8_gemini_verification_unchanged() -> None:
         antonym_count=3,
     )
     scored = await verify_mutations(
-        gemini,
-        verifier_model="gemini-3.8-flash",
+        verifier_client,
+        verifier_model="microsoft/phi-4-reasoning:free",
         question="What is the capital of India?",
         answer="The capital of India is New Delhi.",
         mutations=mutations,

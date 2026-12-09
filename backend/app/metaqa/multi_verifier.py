@@ -7,14 +7,20 @@ import logging
 from typing import Any
 
 from app.config import Settings
-from app.llm.base import LLMClient, LLMRateLimitError, LLMTimeoutError, LLMUnavailableError
-from app.llm.gemini import _sanitize_error_message
+from app.llm.base import (
+    LLMClient,
+    LLMRateLimitError,
+    LLMTimeoutError,
+    LLMUnavailableError,
+    _sanitize_error_message,
+)
 from app.llm.mock import MockLLMClient
 from app.llm.prompts import VERIFY_SYSTEM, VERIFY_USER
 from app.llm.registry import (
     MODEL_REGISTRY,
     get_model_client,
     is_model_configured,
+    resolve_verifier_max_tokens,
 )
 from app.metaqa.mutation import GeneratedMutation
 from app.metaqa.scoring import (
@@ -90,9 +96,16 @@ async def evaluate_mutation_for_model(
             )
         else:
             client = get_model_client(model_id, settings)
+            resolved_model_name = str(getattr(client, "model_name", "") or mdef.default_model_name)
+            verifier_max_tokens = resolve_verifier_max_tokens(
+                resolved_model_name,
+                settings,
+                execution_path="metaqa",
+            )
             payload = await client.complete_json(
                 system_prompt=VERIFY_SYSTEM,
                 user_prompt=user_prompt,
+                max_tokens=verifier_max_tokens,
             )
 
         if not isinstance(payload, dict):
@@ -183,7 +196,7 @@ async def evaluate_mutation_for_model(
             provider=provider_name,
             verdict="FAILED — Timeout",
             rationale="",
-            error=f"API Error: {sanitized}" if sanitized.lower().startswith("gemini") else f"API Error: Request timed out ({sanitized})",
+            error=f"API Error: Request timed out ({sanitized})",
             status="failed",
             contribution=None,
         )

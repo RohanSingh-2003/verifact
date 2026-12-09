@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime
 import json
 
 import logging
@@ -20,9 +21,21 @@ from app.config import Settings
 
 from app.database.models import EvaluationMetric, EvaluationResult, EvaluationRun, Run, utcnow
 
-from app.evaluation.dataset_loader import load_dataset
+from app.evaluation.dataset_loader import _resolve_dataset_path, load_dataset
+from app.evaluation.gemma_cache import (
+    compute_gemma_cache_key,
+    compute_prompt_hash,
+    lookup_cached_gemma_generation,
+    persist_gemma_generation,
+)
 
 from app.evaluation.ground_truth import resolve_ground_truth
+from app.evaluation.trace_checkpoint import (
+    mark_checkpoint_failure,
+    record_stage_trace,
+    start_or_load_question_checkpoint,
+    update_checkpoint_stage,
+)
 
 from app.evaluation.schemas import GroundTruthSource
 
@@ -54,6 +67,10 @@ from app.llm.prompts import (
 
     ANSWER_PROMPT_VERSION,
 
+    ANSWER_SYSTEM,
+
+    ANSWER_USER,
+
     MUTATION_PROMPT_VERSION,
 
     PROMPT_BUNDLE_VERSION,
@@ -62,7 +79,15 @@ from app.llm.prompts import (
 
 )
 
-from app.metaqa.detector import DetectionResult, run_detection
+from app.metaqa.detector import (
+    BaseAnswer,
+    DetectionResult,
+    generate_answer,
+    run_detection,
+    run_metaqa_analysis,
+)
+
+_DEFAULT_RUN_DETECTION = run_detection
 
 from app.metaqa.scoring import Classification, classify
 
@@ -265,6 +290,12 @@ async def run_evaluation(
     pause_requested: Callable[[], bool] | None = None,
 
     worker_id: str | None = None,
+
+    use_gemma_cache: bool | None = None,
+
+    bypass_gemma_cache: bool = False,
+
+    cache_trial_id: str | None = None,
 
 ) -> EvaluationRun:
 
@@ -484,23 +515,15 @@ async def run_evaluation(
         if requested_evaluate_judge:
             logger.info("Gemini judge is disabled in formal benchmark evaluation (human adjudication and gold labels are the sole ground truth).")
     else:
-        # In non-formal legacy/debug runs, only run judge if explicitly requested (never automatically enabled)
-        run_judge = requested_evaluate_judge
-        effective_judge = None
-        if run_judge:
-            from app.evaluation.gemini_judge import GeminiJudgeClient
-
-            if judge_client is not None:
-                effective_judge = judge_client
-            else:
-                effective_judge = GeminiJudgeClient(
-                    api_key=settings.openrouter_api_key,
-                    model=getattr(settings, "ground_truth_judge_model", "") or getattr(settings, "gemini_judge_model", ""),
-                    timeout_seconds=getattr(settings, "ground_truth_judge_timeout_seconds", getattr(settings, "gemini_judge_timeout_seconds", 30.0)),
-                    base_url=getattr(settings, "openrouter_base_url", "https://openrouter.ai/api/v1"),
-                    settings=settings,
-                    test_llm=eval_llm if settings.llm_mode == "mock" else None,
-                )
+        # Obsolete Gemini ground-truth judge has been removed; only honor an explicitly injected test judge_client.
+        if requested_evaluate_judge and judge_client is not None:
+            run_judge = True
+            effective_judge = judge_client
+        else:
+            run_judge = False
+            effective_judge = None
+            if requested_evaluate_judge:
+                logger.info("Gemini ground-truth judge has been removed; human adjudication and gold labels are the sole ground truth.")
 
     # Resolve search client for web evidence
 
@@ -524,11 +547,30 @@ async def run_evaluation(
 
             effective_search = build_web_search_client(settings)
 
+    effective_use_cache = (
+        bool(use_gemma_cache)
+        if use_gemma_cache is not None
+        else bool(stored_config.get("use_gemma_cache", False))
+    )
+    effective_bypass_cache = bool(bypass_gemma_cache or stored_config.get("bypass_gemma_cache", False))
+    try:
+        import hashlib
+        resolved_ds_path = _resolve_dataset_path(effective_dataset)
+        dataset_sha256 = hashlib.sha256(resolved_ds_path.read_bytes()).hexdigest().upper()
+    except Exception:  # noqa: BLE001
+        dataset_sha256 = ""
+
     config = {
 
         "dataset": bundle.name,
 
         "dataset_version": bundle.version,
+
+        "dataset_sha256": dataset_sha256,
+
+        "use_gemma_cache": effective_use_cache,
+
+        "bypass_gemma_cache": effective_bypass_cache,
 
         "generator_model": generator,
 
@@ -677,27 +719,250 @@ async def run_evaluation(
 
     )
 
-    async def _detect(example: DatasetExample) -> DetectionResult:
+    async def _detect_or_cached(
+        example: DatasetExample,
+    ) -> tuple[DetectionResult, str | None, bool]:
+        if detect_fn is not None:
+            eval_llm.pop_traces()
+            return await detect_fn(example), None, False
+        if run_detection is not _DEFAULT_RUN_DETECTION:
+            eval_llm.pop_traces()
+            det = await run_detection(
+                eval_llm,
+                question=example.question,
+                settings=settings,
+                generator_model=generator,
+                verifier_model=verifier,
+                synonym_count=synonym_count,
+                antonym_count=antonym_count,
+            )
+            return det, None, False
 
-        return await run_detection(
-
-            eval_llm,
-
-            question=example.question,
-
-            settings=settings,
-
-            generator_model=generator,
-
-            verifier_model=verifier,
-
-            synonym_count=synonym_count,
-
-            antonym_count=antonym_count,
-
+        user_prompt_str = ANSWER_USER.format(question=example.question)
+        prompt_hash = compute_prompt_hash(ANSWER_SYSTEM, user_prompt_str)
+        gen_params = {
+            "temperature": settings.llm_temperature,
+            "max_tokens": settings.llm_answer_max_tokens,
+            "think": False,
+        }
+        provider_name = str(
+            getattr(eval_llm.inner, "provider_name", getattr(settings, "llm_provider", "openrouter"))
+        ).lower()
+        cache_key = compute_gemma_cache_key(
+            dataset_name=bundle.name,
+            dataset_version=bundle.version,
+            dataset_sha256=dataset_sha256,
+            question_id=example.id,
+            provider=str(provider_name),
+            configured_model_id=generator,
+            prompt_version=ANSWER_PROMPT_VERSION,
+            prompt_hash=prompt_hash,
+            generation_params=gen_params,
         )
 
-    detect = detect_fn or _detect
+        cached_row = (
+            lookup_cached_gemma_generation(db, cache_key)
+            if (effective_use_cache and not effective_bypass_cache)
+            else None
+        )
+        if cached_row is not None:
+            base_answer = BaseAnswer(
+                text=cached_row.cleaned_answer or "",
+                model=cached_row.configured_model_id,
+            )
+            gemma_gen_id = cached_row.id
+            is_cache_hit = True
+            gen_ms = 0.0
+        else:
+            eval_llm.pop_traces()
+            gen_started = time.perf_counter()
+            try:
+                base_answer = await generate_answer(
+                    eval_llm,
+                    example.question,
+                    generator,
+                    max_tokens=settings.llm_answer_max_tokens,
+                )
+            except Exception as gen_exc:
+                gen_ms = (time.perf_counter() - gen_started) * 1000
+                failed_traces = eval_llm.pop_traces()
+                last_trace = failed_traces[-1] if failed_traces else {}
+                persist_gemma_generation(
+                    db,
+                    cache_key=cache_key,
+                    trial_key=cache_trial_id or run.id,
+                    question_id=example.id,
+                    dataset_name=bundle.name,
+                    dataset_version=bundle.version,
+                    dataset_sha256=dataset_sha256,
+                    provider=str(provider_name),
+                    configured_model_id=generator,
+                    system_prompt=ANSWER_SYSTEM,
+                    user_prompt=user_prompt_str,
+                    prompt_version=ANSWER_PROMPT_VERSION,
+                    prompt_hash=prompt_hash,
+                    generation_params=gen_params,
+                    raw_response=last_trace.get("raw_response") if isinstance(last_trace, dict) else None,
+                    cleaned_answer=None,
+                    status="failed",
+                    error_message=str(gen_exc),
+                    evaluation_run_id=run.id,
+                    latency_ms=round(gen_ms, 2),
+                )
+                record_stage_trace(
+                    db,
+                    evaluation_run_id=run.id,
+                    question_id=example.id,
+                    stage="gemma_generation",
+                    trace_key="answer",
+                    payload={
+                        "cache_hit": False,
+                        "latency_ms": round(gen_ms, 2),
+                        "provider_traces": failed_traces,
+                    },
+                    status="failed",
+                    model_id=generator,
+                    provider=str(provider_name),
+                    error_message=str(gen_exc),
+                )
+                raise
+
+            gen_ms = (time.perf_counter() - gen_started) * 1000
+            gen_traces = eval_llm.pop_traces()
+            last_trace = gen_traces[-1] if gen_traces else {}
+            p_meta = last_trace.get("provider_metadata") if isinstance(last_trace, dict) else None
+            p_meta = p_meta if isinstance(p_meta, dict) else {}
+            trial_key = cache_trial_id or (run.id if effective_bypass_cache else "canonical")
+            gen_row = persist_gemma_generation(
+                db,
+                cache_key=cache_key,
+                trial_key=trial_key,
+                question_id=example.id,
+                dataset_name=bundle.name,
+                dataset_version=bundle.version,
+                dataset_sha256=dataset_sha256,
+                provider=str(p_meta.get("provider") or provider_name),
+                configured_model_id=generator,
+                provider_reported_model=p_meta.get("provider_reported_model"),
+                model_digest=p_meta.get("model_digest"),
+                system_prompt=ANSWER_SYSTEM,
+                user_prompt=user_prompt_str,
+                prompt_version=ANSWER_PROMPT_VERSION,
+                prompt_hash=prompt_hash,
+                generation_params=p_meta.get("request_options") or gen_params,
+                raw_response=(
+                    p_meta.get("raw_response_text")
+                    if p_meta.get("raw_response_text") is not None
+                    else base_answer.text
+                ),
+                cleaned_answer=base_answer.text,
+                status="completed",
+                evaluation_run_id=run.id,
+                attempt_number=int(p_meta.get("attempt_number") or 1),
+                latency_ms=round(gen_ms, 2),
+                prompt_eval_count=p_meta.get("prompt_eval_count"),
+                eval_count=p_meta.get("eval_count"),
+                provider_timing=p_meta.get("provider_timing"),
+                raw_provider_response=p_meta.get("raw_response_json"),
+            )
+            gemma_gen_id = gen_row.id
+            is_cache_hit = False
+
+        # Commit GemmaGeneration and checkpoint before downstream verification runs
+        update_checkpoint_stage(
+            db,
+            evaluation_run_id=run.id,
+            question_id=example.id,
+            completed_stage="gemma_generation",
+            gemma_generation_id=gemma_gen_id,
+        )
+        record_stage_trace(
+            db,
+            evaluation_run_id=run.id,
+            question_id=example.id,
+            stage="gemma_generation",
+            trace_key="answer",
+            payload={
+                "gemma_generation_id": gemma_gen_id,
+                "cache_hit": is_cache_hit,
+                "cleaned_answer": base_answer.text,
+                "latency_ms": round(gen_ms, 2),
+                "provider_traces": gen_traces if not is_cache_hit else [],
+            },
+            status="completed",
+            model_id=generator,
+            provider=str(provider_name),
+        )
+
+        def _on_mutations_ready(mutations_list: list[Any], gen_mut_ms: float) -> None:
+            serialized = [
+                m.model_dump() if hasattr(m, "model_dump") else {"text": str(m)}
+                for m in mutations_list
+            ]
+            update_checkpoint_stage(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                completed_stage="metaqa_mutations",
+                metaqa_mutations=serialized,
+            )
+            record_stage_trace(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                stage="metaqa_mutations",
+                trace_key="mutations",
+                payload={
+                    "mutations": serialized,
+                    "mutation_generation_ms": round(gen_mut_ms, 2),
+                },
+                status="completed",
+                model_id=generator,
+            )
+
+        def _on_mutation_verified(mut_idx: int, scored_mut: Any) -> None:
+            entry = (
+                scored_mut.model_dump()
+                if hasattr(scored_mut, "model_dump")
+                else {"value": str(scored_mut)}
+            )
+            entry["mutation_index"] = mut_idx
+            update_checkpoint_stage(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                completed_stage="metaqa_verification",
+                metaqa_verification_entry=entry,
+            )
+            record_stage_trace(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                stage="metaqa_verification",
+                trace_key=f"mutation_{mut_idx}",
+                payload=entry,
+                status="completed",
+                model_id=verifier,
+            )
+
+        eval_llm.pop_traces()
+        det_result = await run_metaqa_analysis(
+            eval_llm,
+            question=example.question,
+            answer=base_answer,
+            settings=settings,
+            generator_model=generator,
+            verifier_model=verifier,
+            synonym_count=synonym_count,
+            antonym_count=antonym_count,
+            answer_ms=gen_ms,
+            on_mutations_ready=_on_mutations_ready,
+            on_mutation_verified=_on_mutation_verified,
+        )
+        return det_result, gemma_gen_id, is_cache_hit
+
+    active_question_id: str | None = None
+    active_stage: str = "gemma_generation"
 
     try:
 
@@ -733,14 +998,30 @@ async def run_evaluation(
                     )
 
             start_example_time = time.perf_counter()
+            active_question_id = example.id
+            active_stage = "gemma_generation"
+            current_stage = "gemma_generation"
+            start_or_load_question_checkpoint(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                position=index,
+                dataset_name=bundle.name,
+                dataset_version=bundle.version,
+                dataset_sha256=dataset_sha256,
+                generator_model=generator,
+                verifier_model=verifier,
+            )
             max_cooldown_retries = max(0, int(getattr(settings, "cooldown_max_retries", 3)))
             max_cooldown_wait = max(0.05, float(getattr(settings, "cooldown_max_wait_seconds", 120.0)))
             detection: DetectionResult | None = None
+            gemma_gen_id: str | None = None
+            gemma_cache_hit: bool | None = None
             paused_during_cooldown = False
 
             for cooldown_attempt in range(max_cooldown_retries + 1):
                 try:
-                    detection = await detect(example)
+                    detection, gemma_gen_id, gemma_cache_hit = await _detect_or_cached(example)
                     break
                 except (LLMRateLimitError, AllKeysUnavailableError) as exc:
                     is_cooldown = isinstance(exc, LLMRateLimitError) or getattr(
@@ -832,6 +1113,14 @@ async def run_evaluation(
                         len(examples),
                         exc,
                     )
+                    mark_checkpoint_failure(
+                        db,
+                        evaluation_run_id=run.id,
+                        question_id=example.id,
+                        failed_stage=current_stage,
+                        error_message=str(exc),
+                        interrupted=False,
+                    )
                     run.status = "quota_exhausted"
                     run.completed_examples = len(completed_positions)
                     run.completed_at = utcnow()
@@ -850,6 +1139,14 @@ async def run_evaluation(
                             len(examples),
                             exc,
                         )
+                        mark_checkpoint_failure(
+                            db,
+                            evaluation_run_id=run.id,
+                            question_id=example.id,
+                            failed_stage=current_stage,
+                            error_message=str(exc),
+                            interrupted=False,
+                        )
                         run.status = "quota_exhausted"
                         run.completed_examples = len(completed_positions)
                         run.completed_at = utcnow()
@@ -859,14 +1156,64 @@ async def run_evaluation(
                         db.commit()
                         raise
                     logger.exception("evaluation example failed question_id=%s", example.id)
+                    mark_checkpoint_failure(
+                        db,
+                        evaluation_run_id=run.id,
+                        question_id=example.id,
+                        failed_stage=current_stage,
+                        error_message=str(exc),
+                        interrupted=False,
+                    )
                     detection = None
                     break
+                except asyncio.CancelledError:
+                    mark_checkpoint_failure(
+                        db,
+                        evaluation_run_id=run.id,
+                        question_id=example.id,
+                        failed_stage=current_stage,
+                        error_message="Evaluation interrupted",
+                        interrupted=True,
+                    )
+                    raise
+                except Exception as q_exc:
+                    mark_checkpoint_failure(
+                        db,
+                        evaluation_run_id=run.id,
+                        question_id=example.id,
+                        failed_stage=current_stage,
+                        error_message=str(q_exc),
+                        interrupted=False,
+                    )
+                    raise
 
             if paused_during_cooldown:
+                mark_checkpoint_failure(
+                    db,
+                    evaluation_run_id=run.id,
+                    question_id=example.id,
+                    failed_stage=current_stage,
+                    error_message="Paused during rate-limit cooldown",
+                    interrupted=True,
+                )
                 break
             if detection is None:
                 continue
 
+            metaqa_traces = eval_llm.pop_traces()
+            if metaqa_traces:
+                record_stage_trace(
+                    db,
+                    evaluation_run_id=run.id,
+                    question_id=example.id,
+                    stage="metaqa_traces",
+                    trace_key="llm_traces",
+                    payload={"traces": metaqa_traces},
+                    status="completed",
+                    model_id=verifier,
+                )
+            current_stage = "web_evidence"
+            active_stage = "web_evidence"
             generated_text = detection.base_answer.text
 
             metaqa_score = detection.hallucination_score
@@ -995,6 +1342,45 @@ async def run_evaluation(
 
                     web_status = "unavailable"
 
+            web_traces = eval_llm.pop_traces()
+            web_retrieval_timestamp = datetime.now(UTC).isoformat() if web_result is not None else None
+            web_payload = (
+                web_result.model_dump()
+                if web_result is not None and hasattr(web_result, "model_dump")
+                else None
+            )
+            update_checkpoint_stage(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                completed_stage="web_evidence",
+                web_evidence={
+                    "status": web_status,
+                    "score": web_score,
+                    "verdict": web_verdict,
+                    "prediction": web_pred.value if web_pred is not None else None,
+                    "retrieval_timestamp": web_retrieval_timestamp,
+                    "result": web_payload,
+                },
+            )
+            record_stage_trace(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                stage="web_evidence",
+                trace_key="summary",
+                payload={
+                    "status": web_status,
+                    "score": web_score,
+                    "verdict": web_verdict,
+                    "prediction": web_pred.value if web_pred is not None else None,
+                    "traces": web_traces,
+                },
+                status="failed" if web_status == "failed" else "completed",
+            )
+            current_stage = "multi_model"
+            active_stage = "multi_model"
+
             # ── Component C: Multi-model Verification ────────────────────────
 
             ai_verdicts = None
@@ -1008,6 +1394,10 @@ async def run_evaluation(
             multi_pred = None
 
             multi_agreement = None
+
+            quorum = effective_min_completed_verifiers
+
+            multi_live_traces: list[dict[str, Any]] = []
 
             if run_multi:
 
@@ -1037,6 +1427,39 @@ async def run_evaluation(
 
                             evidence_snippet = " ".join(snippets[:5])
 
+                    def _on_verifier_complete(
+                        verdict: Any,
+                        verifier_traces: list[dict[str, Any]],
+                        _question_id: str = example.id,
+                    ) -> None:
+                        verdict_dict = (
+                            verdict.model_dump()
+                            if hasattr(verdict, "model_dump")
+                            else dict(verdict)
+                        )
+                        update_checkpoint_stage(
+                            db,
+                            evaluation_run_id=run.id,
+                            question_id=_question_id,
+                            completed_stage="multi_model",
+                            multi_model_verdict_entry=verdict_dict,
+                        )
+                        record_stage_trace(
+                            db,
+                            evaluation_run_id=run.id,
+                            question_id=_question_id,
+                            stage="multi_model",
+                            trace_key=f"verifier_{verdict.model_id}",
+                            payload={
+                                "verdict": verdict_dict,
+                                "traces": verifier_traces,
+                            },
+                            status=getattr(verdict, "status", None) or "completed",
+                            model_id=verdict.model_id,
+                            provider=verdict.provider,
+                            error_message=getattr(verdict, "error", None),
+                        )
+
                     ai_verdicts = await evaluate_all_independent_verifiers(
 
                         question=example.question,
@@ -1047,15 +1470,17 @@ async def run_evaluation(
 
                         settings=settings,
 
-                        test_llm=eval_llm,
+                        test_llm=eval_llm if settings.llm_mode == "mock" else None,
 
                         claims=claim_texts,
 
                         web_evidence=evidence_snippet,
 
-                    )
+                        trace_collector=multi_live_traces if settings.llm_mode != "mock" else None,
 
-                    quorum = effective_min_completed_verifiers
+                        on_verifier_complete=_on_verifier_complete,
+
+                    )
 
                     multi_summary = build_multi_model_summary(ai_verdicts, min_quorum=quorum)
 
@@ -1162,6 +1587,18 @@ async def run_evaluation(
                     logger.warning("Multi-model evaluation error for question %s: %s", example.id, exc)
 
                     multi_status = "failed"
+
+            multi_traces = eval_llm.pop_traces() + multi_live_traces
+
+            for trace in multi_live_traces:
+
+                if trace.get("status") == "completed":
+
+                    eval_llm.success += 1
+
+                else:
+
+                    eval_llm.failed += 1
 
             # ── Component D: Combined Assessment ─────────────────────────────
 
@@ -1290,6 +1727,8 @@ async def run_evaluation(
                 "web_evidence": {
 
                     "status": web_status,
+
+                    "retrieval_timestamp": web_retrieval_timestamp,
 
                     "consistency_score": web_score,
 
@@ -1445,6 +1884,20 @@ async def run_evaluation(
 
                 component_details_json=json.dumps(details_payload),
 
+                raw_traces_json=json.dumps(
+                    {
+                        "gemma_generation_id": gemma_gen_id,
+                        "cache_hit": gemma_cache_hit,
+                        "metaqa_llm_traces": metaqa_traces,
+                        "web_evidence_llm_traces": web_traces,
+                        "multi_model_llm_traces": multi_traces,
+                    }
+                ),
+
+                gemma_generation_id=gemma_gen_id,
+
+                cache_hit=gemma_cache_hit,
+
                 latency_ms=latency_ms,
 
                 judge_label=judge_verdict.label if judge_verdict else None,
@@ -1514,6 +1967,28 @@ async def run_evaluation(
                     persist_exc,
                 )
                 raise
+
+            update_checkpoint_stage(
+                db,
+                evaluation_run_id=run.id,
+                question_id=example.id,
+                completed_stage="completed",
+                final_score={
+                    "metaqa_score": metaqa_score,
+                    "metaqa_prediction": metaqa_pred.value,
+                    "metaqa_outcome": metaqa_outcome,
+                    "web_evidence_score": web_score,
+                    "web_evidence_prediction": web_pred.value if web_pred is not None else None,
+                    "multi_model_consensus": multi_consensus,
+                    "multi_model_prediction": multi_pred.value if multi_pred is not None else None,
+                    "combined_risk_score": combined_risk,
+                    "combined_verdict": overall_verdict.value,
+                    "combined_prediction": combined_pred.value if combined_pred is not None else None,
+                },
+                evaluation_result_id=row.id,
+                final_status="completed",
+            )
+            active_question_id = None
 
             # ONLY after successful database persistence and commit, advance in-memory tracking
             completed_positions[index] = example.id
@@ -1984,6 +2459,15 @@ async def run_evaluation(
 
     except asyncio.CancelledError:
         logger.warning("evaluation cancelled by task runtime (id=%s)", run.id)
+        if active_question_id is not None:
+            mark_checkpoint_failure(
+                db,
+                evaluation_run_id=run.id,
+                question_id=active_question_id,
+                failed_stage=active_stage,
+                error_message="Evaluation interrupted",
+                interrupted=True,
+            )
         try:
             db.rollback()
             if run.status not in ("quota_exhausted", "paused"):
@@ -2001,7 +2485,16 @@ async def run_evaluation(
             logger.warning("Could not persist cancellation paused status to evaluation run %s: %s", run.id, cancel_exc)
             db.rollback()
         raise
-    except Exception:
+    except Exception as outer_exc:
+        if active_question_id is not None:
+            mark_checkpoint_failure(
+                db,
+                evaluation_run_id=run.id,
+                question_id=active_question_id,
+                failed_stage=active_stage,
+                error_message=str(outer_exc),
+                interrupted=False,
+            )
         try:
             db.rollback()
             persisted_run = db.get(EvaluationRun, run.id)

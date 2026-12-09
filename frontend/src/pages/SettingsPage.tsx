@@ -85,33 +85,33 @@ export function SettingsPage() {
   const verifiers: VerifierCardItem[] = [
     {
       id: 'phi',
-      name: 'Microsoft Phi-4 Reasoning',
-      provider: 'OpenRouter (Microsoft)',
-      modelId: settings?.phiVerifierModel || phiModel?.modelName || 'microsoft/phi-4-reasoning:free',
+      name: 'Microsoft Phi-4',
+      provider: 'OpenRouter (Microsoft · retires 2026-12-31)',
+      modelId: settings?.phiVerifierModel || phiModel?.modelName || 'microsoft/phi-4',
       role: 'MetaQA mutation reasoning & direct-answer peer review',
       configured: phiModel?.configured ?? settings?.phiVerifierReady ?? false,
     },
     {
       id: 'glm',
       name: 'GLM-4.7-Flash',
-      provider: 'Cloudflare Workers AI',
-      modelId: glmModel?.modelName || '@cf/zai-org/glm-4.7-flash',
+      provider: 'OpenRouter (Z.ai)',
+      modelId: glmModel?.modelName || 'z-ai/glm-4.7-flash',
       role: 'High-throughput cross-model mutation & answer verification',
       configured: glmModel?.configured ?? false,
     },
     {
       id: 'qwen',
-      name: 'Qwen-2.5-32B',
-      provider: 'Groq (Alibaba / Groq)',
-      modelId: qwenModel?.modelName || 'qwen-2.5-32b',
-      role: 'Ultra-low-latency semantic consistency & consensus analysis',
+      name: 'Qwen 3.8 27B',
+      provider: 'OpenRouter (Qwen)',
+      modelId: qwenModel?.modelName || 'qwen/qwen3.8-27b',
+      role: 'Semantic consistency & consensus analysis',
       configured: qwenModel?.configured ?? false,
     },
     {
       id: 'openrouter',
-      name: 'Liquid LFM-2.5',
+      name: 'Liquid AI LFM2.5-24B-A2B',
       provider: 'OpenRouter (Liquid AI)',
-      modelId: liquidModel?.modelName || 'liquid/lfm-2.5-2.6b:free',
+      modelId: liquidModel?.modelName || 'liquid/lfm-2.5-24b-a2b',
       role: 'Non-transformer hybrid neural architecture evaluation',
       configured: liquidModel?.configured ?? false,
     },
@@ -207,7 +207,7 @@ export function SettingsPage() {
               <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
                 <span>Model Identifier:</span>
                 <code className="rounded border border-line/70 bg-surface px-1.5 py-0.5 font-mono text-[11px] text-ink">
-                  {settings.generatorModel || 'gemma4:26b'}
+                  {settings.generatorModel || 'google/gemma-4-26b-a4b-it'}
                 </code>
               </div>
               <p className="text-xs text-ink-secondary leading-relaxed pt-1">
@@ -286,10 +286,6 @@ export function SettingsPage() {
                 </div>
               ))}
             </div>
-
-            <p className="text-[11px] text-ink-muted pt-1">
-              Note: Google Gemini is legacy and inactive; it is not included in the active verification pool.
-            </p>
           </section>
 
           {/* 4. Web Evidence Retrieval & Grounding */}

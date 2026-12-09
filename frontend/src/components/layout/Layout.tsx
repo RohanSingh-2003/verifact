@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import { BookOpen, Globe, History, ScanSearch, Settings } from 'lucide-react'
+import { Archive, BookOpen, Globe, History, ScanSearch, Settings } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { classNames } from '../../lib/format'
 
@@ -9,6 +9,7 @@ const primaryNav = [
 ] as const
 
 const secondaryNav = [
+  { to: '/evaluations', label: 'Evaluations', icon: Archive },
   { to: '/metaqa', label: 'MetaQA', icon: BookOpen },
   { to: '/web-analysis', label: 'Web Analysis', icon: Globe },
   { to: '/settings', label: 'Settings', icon: Settings },

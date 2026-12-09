@@ -1,6 +1,6 @@
 # VeriFact — Engineering Rules & Operational Guidelines
 
-**Document Version**: 1.0.0 (Release Freeze)
+**Document Version**: 2.0.0 (Unified OpenRouter & Research Infrastructure)
 **Target Audience**: Software Engineers, Research Contributors, and AI Coding Assistants (Google Antigravity, Claude, Cursor, Codex)
 **Parent Authority**: This document operates in tandem with and formalizes the policies defined in [`AGENTS.md`](./AGENTS.md).
 
@@ -14,7 +14,7 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 1. **Never Expose Credentials**: Never print, log, stage, commit, or transmit API keys, tokens, passwords, or credentials in conversation, code, or documentation.
 2. **Masked Inspection Only**: When inspecting environment variables or provider status, report only variable names and masked status indicators (e.g., `[CONFIGURED, length=N]`).
 3. **No Secret Staging**: Real credentials reside strictly inside the local, unversioned `backend/.env` file. Never stage `.env` files.
-4. **Placeholder Templates Only**: Only modify `.env.example`, `backend/.env.example`, or `frontend/.env.example` when introducing new configuration parameters, and ensure values remain strictly empty placeholders (e.g., `OLLAMA_API_KEY=`).
+4. **Placeholder Templates Only**: Only modify `.env.example`, `backend/.env.example`, or `frontend/.env.example` when introducing new configuration parameters, and ensure values remain strictly empty placeholders (e.g., `OPENROUTER_API_KEY=`).
 
 ### 1.2 Git & Version Control Safeguards
 1. **Destructive Commands Prohibited**: Never execute `git push --force`, `git push --force-with-lease`, `git reset --hard`, `git rebase`, `git clean`, or bulk filesystem deletions (`rm -rf`, `Remove-Item -Recurse -Force`) without obtaining explicit, written user approval first.
@@ -25,7 +25,7 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 ### 1.3 Research Artifact & Benchmark Protection
 1. **Protected Frozen Experiments**: Treat all files in `experiments/`—specifically the frozen mock run directory `experiments/results/58baff20-fb86-4f43-b20e-895a086ceb6b/` and configuration `experiments/config/final_experiment.yaml`—as immutable research artifacts. Never overwrite or delete them.
 2. **Protected Analysis Outputs**: Never delete or overwrite generated charts, figures, and CSV tables in `analysis/output/`.
-3. **Protected Benchmark Datasets**: Do not alter formal evaluation datasets (`backend/data/datasets/hallucination_benchmark.json`, `hallucination_benchmark.manifest.json`, `hallucination_benchmark_frozen.json`, and `hallucination_benchmark_frozen.manifest.json`). Note: the legacy 40-question `pilot.json` dataset was permanently retired in Task 3.1.1.
+3. **Protected Benchmark Datasets**: Do not alter formal evaluation datasets (`backend/data/datasets/hallucination_benchmark.json`, `hallucination_benchmark.manifest.json`, `hallucination_benchmark_frozen.json`, `hallucination_benchmark_frozen.manifest.json`, `hallucination_benchmark_v1.1.json`, `hallucination_benchmark_v1.1.manifest.json`). Canonical v1.0 (`475` primary / `38` temporal / `26` excluded / `11` review) remains active; `v1.1` remains inactive; human-adjudicated ground truth is required (`dev`/`test` isolation enforced, no test-set tuning, no fabricated results, FreshQA redistribution terms unverified).
 4. **Protected Documentation Locks**: Preserve research audit documentation in `docs/final_results_lock.md`.
 
 ---
@@ -37,7 +37,13 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 3. **Metric Separation**: **Never blend, average, or collapse the Web Evidence Consistency Score into the MetaQA Hallucination Score.** They are orthogonal signals and must remain distinct.
 4. **Role Architecture Integrity**: Gemma 4:26B generates answers and mutations. Configured cloud models act as the multi-model verifier pool and direct-answer reviewers. **The answer generator must never review itself.**
 5. **Absence is Not Falsity**: In Web Evidence, an unretrieved or missing source must never be presented as proof that a claim is false. Claims without relevant sources must be classified as `NOT_ASSESSED_NO_RELEVANT_SOURCE` and excluded from consistency scoring.
-6. **Failed Verifiers are Not Refutations**: When an API call to a verifier fails due to a rate limit or timeout, record status as `FAILED`. Never silently convert a failure into a negative or contradictory verdict.
+6. **Failed Verifiers are Not Refutations**: When an API call to a verifier fails due to a rate limit, timeout, or empty completion, record status as `FAILED`. Never silently convert a failure into a negative or contradictory verdict.
+7. **OpenRouter Key-Pool & Runtime Invariants**:
+   - Preserve sparse 4-slot identities (`OPENROUTER_API_KEY`, `OPENROUTER_API_KEY_1`..`_3`); forward-only rotation, never switch backwards automatically.
+   - Rotate slots **only** on genuine insufficient-credit HTTP 402; never mark slots exhausted on oversized-`max_tokens` 402, HTTP 429, network failures, or `empty_completion` HTTP 200.
+   - Preserve `EvaluationCoordinator` checkpoint/resume integrity and `database/immutability.py` SQLite triggers.
+   - Run Uvicorn with `--workers 1` in non-reload deployments to preserve the in-process `asyncio.Lock` in `openrouter_pool.py`.
+   - Never run live paid API calls or formal benchmark evaluations without explicit user authorization.
 
 ---
 
@@ -69,8 +75,8 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 
 1. **Pre-Implementation Inspection**: Always inspect existing code, schemas, and tests before making modifications. Base all changes on actual source-code behavior rather than assumptions.
 2. **Run Tests After Every Modification**:
-   - Backend: Run `pytest -q` inside `backend/` using the virtual environment (`.\.venv\Scripts\pytest -q`).
-   - Frontend: Run `npm test` and `npm run lint` inside `frontend/`.
+   - Backend: Run `pytest -q` and `ruff check app/ tests/` inside `backend/`.
+   - Frontend: Run `npm test -- --run`, `npm run lint`, and `npm run build` inside `frontend/`.
 3. **Verify Production Builds**: Run `npm run build` in `frontend/` to confirm TypeScript typechecking (`tsc -b`) and Vite production bundle generation succeed.
 4. **Accurate Reporting**:
    - Report every file modified or created.

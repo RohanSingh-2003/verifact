@@ -131,10 +131,10 @@ async def test_openrouter_primary_key_first():
 @pytest.mark.asyncio
 async def test_tavily_primary_key_first():
     settings = Settings(
+        _env_file=None,
         llm_mode="mock",
-        tavily_api_key="tvly-fallback",
-        tavily_api_key_1="tvly-key-1",
-        tavily_api_key_2="tvly-key-2",
+        tavily_api_key="tvly-key-1",
+        tavily_api_key_1="tvly-key-2",
     )
     pool = ProviderKeyPool(provider="Tavily", keys=settings.tavily_keys)
     client = TavilyClient(settings=settings, key_pool=pool)
@@ -424,6 +424,7 @@ async def test_all_keys_cooldown_raises_rate_limit_error():
 async def test_shared_openrouter_pool_across_phi_and_liquid():
     """Verify that OpenRouter uses ONE shared key pool for Phi-4 and Liquid LFM."""
     settings = Settings(
+        _env_file=None,
         llm_mode="mock",  # Will use get_shared_key_pool directly
         openrouter_api_key_1="shared-key-1",
         openrouter_api_key_2="shared-key-2",
@@ -563,44 +564,33 @@ async def test_concurrent_requests_key_pool_safety():
 
 def test_registry_injects_shared_pools():
     settings = Settings(
+        _env_file=None,
         llm_mode="live",
-        ollama_api_key_1="oll-1",
-        ollama_api_key_2="oll-2",
-        cloudflare_api_token_1="cf-1",
-        cloudflare_account_id_1="acc-1",
-        groq_api_key_1="gq-1",
         openrouter_api_key_1="or-1",
         openrouter_api_key_2="or-2",
     )
 
     gemma = get_model_client("gemma", settings)
-    assert gemma.key_pool is not None
-    assert gemma.key_pool.total_keys == 2
-
     glm = get_model_client("glm", settings)
-    assert glm.key_pool is not None
-    assert glm.key_pool.total_keys == 1
-
     qwen = get_model_client("qwen", settings)
-    assert qwen.key_pool is not None
-    assert qwen.key_pool.total_keys == 1
-
     openrouter = get_model_client("openrouter", settings)
     phi = get_model_client("phi", settings)
-    assert openrouter.key_pool is not None
-    assert phi.key_pool is not None
-    # CRITICAL: Verify Phi and OpenRouter share the exact same key pool instance!
-    assert openrouter.key_pool is phi.key_pool
-    assert openrouter.key_pool.total_keys == 2
+
+    assert gemma.key_pool is not None
+    assert gemma.key_pool is glm.key_pool
+    assert gemma.key_pool is qwen.key_pool
+    assert gemma.key_pool is openrouter.key_pool
+    assert gemma.key_pool is phi.key_pool
+    assert gemma.key_pool.total_keys == 2
 
 
 def test_pipeline_injects_shared_tavily_pool():
     settings = Settings(
+        _env_file=None,
         llm_mode="live",
         web_evidence_enabled=True,
-        tavily_api_key="tvly-fallback",
-        tavily_api_key_1="tvly-primary",
-        tavily_api_key_2="tvly-secondary",
+        tavily_api_key="tvly-primary",
+        tavily_api_key_1="tvly-secondary",
     )
     search_client = build_web_search_client(settings)
     assert isinstance(search_client, TavilyClient)

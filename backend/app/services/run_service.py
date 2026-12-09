@@ -67,7 +67,7 @@ def classify_analysis_failure(
     lower = message.casefold()
     stage_value = (stage or "").casefold()
 
-    if "gemini" in lower or "verif" in lower or stage_value == RunStatus.VERIFYING_MUTATIONS.value:
+    if "verif" in lower or stage_value == RunStatus.VERIFYING_MUTATIONS.value:
         if "429" in lower or "rate" in lower or "quota" in lower:
             return RunStatus.VERIFICATION_FAILED, "FAILED\nReason: Verifier API returned HTTP 429 (rate limit)"
         if "503" in lower or "unavailable" in lower or "high demand" in lower:

@@ -366,26 +366,6 @@ def test_phase3_error_codes_404_409_403_and_no_secret_exposure(tmp_path, monkeyp
             assert "worker_lease_at" not in status_json
             assert "sk-1234567890abcdef12345678" not in (status_json["error_message"] or "")
             assert "[REDACTED_API_KEY]" in (status_json["error_message"] or "")
-
-            monkeypatch.setenv("REVIEWER1_TOKEN", "r1-secret-token-for-testing-12345")
-            monkeypatch.setenv("REVIEWER2_TOKEN", "r2-secret-token-for-testing-12345")
-            monkeypatch.setenv("ADJUDICATOR_TOKEN", "adj-secret-token-for-testing-12345")
-            from app.config import get_settings
-
-            get_settings.cache_clear()
-            headers = {"Authorization": "Bearer r1-secret-token-for-testing-12345"}
-            assert client.get("/api/evaluations/run-completed-test/status", headers=headers).status_code == 403
-            assert client.post("/api/evaluations/run-completed-test/pause", headers=headers).status_code == 403
-            assert client.post("/api/evaluations/run-completed-test/resume", headers=headers).status_code == 403
-            assert (
-                client.post(
-                    "/api/evaluations/run",
-                    json={"dataset": "hallucination_benchmark_frozen", "max_questions": 1},
-                    headers=headers,
-                ).status_code
-                == 403
-            )
-            get_settings.cache_clear()
     finally:
         app.dependency_overrides.clear()
 
