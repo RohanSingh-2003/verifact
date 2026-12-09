@@ -46,12 +46,12 @@ class TestTargetedLiquidBudget:
         assert VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH == {
             ("z-ai/glm-4.7-flash", "independent"): 1200,
             ("qwen/qwen3.8-27b", "independent"): 600,
-            ("liquid/lfm-2.5-24b-a2b", "independent"): 1200,
+            ("liquid/lfm-2.5-24b-a2b", "independent"): 4096,
         }
 
         with caplog.at_level(logging.INFO, logger="verifact.llm.registry"):
-            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 800
-            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 1200
+            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 2048
+            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 4096
             assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="metaqa") == 800
             assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="independent") == 1200
             assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings, execution_path="metaqa") == 256
@@ -60,8 +60,8 @@ class TestTargetedLiquidBudget:
             assert resolve_verifier_max_tokens("microsoft/phi-4", settings, execution_path="independent") == 256
             assert resolve_verifier_max_tokens("unknown/model", settings, execution_path="independent") == 192
 
-        assert "execution_path=independent max_tokens=1200 source=model_and_path_specific" in caplog.text
-        assert "execution_path=metaqa max_tokens=800 source=model_specific" in caplog.text
+        assert "execution_path=independent max_tokens=4096 source=model_and_path_specific" in caplog.text
+        assert "execution_path=metaqa max_tokens=2048 source=model_specific" in caplog.text
 
     def test_generator_budgets_unchanged(self):
         settings = Settings(
@@ -111,8 +111,8 @@ class TestTargetedLiquidBudget:
                 settings=settings,
             )
         assert indep_res.status == "completed"
-        assert indep_payloads[0]["max_tokens"] == 1200
-        assert indep_payloads[0]["reasoning"] == {"effort": "low", "exclude": True}
+        assert indep_payloads[0]["max_tokens"] == 4096
+        assert indep_payloads[0]["reasoning"] == {"exclude": True}
 
         async def post_metaqa(url: str, *, headers: dict, json: dict) -> httpx.Response:
             metaqa_payloads.append(json)
@@ -137,8 +137,8 @@ class TestTargetedLiquidBudget:
             )
         await client.aclose()
         assert mq_res.status == "completed"
-        assert metaqa_payloads[0]["max_tokens"] == 800
-        assert metaqa_payloads[0]["reasoning"] == {"effort": "low", "exclude": True}
+        assert metaqa_payloads[0]["max_tokens"] == 2048
+        assert metaqa_payloads[0]["reasoning"] == {"exclude": True}
 
     @pytest.mark.asyncio
     async def test_empty_completion_at_1200_still_fails_preserves_metadata_and_does_not_exhaust_slot(self):
@@ -173,7 +173,7 @@ class TestTargetedLiquidBudget:
         assert res.status == "failed"
         assert res.verdict == "FAILED"
         assert client.last_call_metadata is not None
-        assert client.last_call_metadata["request_options"]["max_tokens"] == 1200
+        assert client.last_call_metadata["request_options"]["max_tokens"] == 4096
 
         with sf() as db:
             assert db.get(OpenRouterContributorState, 1).active_slot == 1  # type: ignore[union-attr]

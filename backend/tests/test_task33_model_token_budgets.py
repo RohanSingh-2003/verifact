@@ -41,11 +41,11 @@ class TestModelSpecificTokenBudgets:
         assert VERIFIER_MAX_TOKENS_BY_MODEL == {
             "z-ai/glm-4.7-flash": 800,
             "qwen/qwen3.8-27b": 256,
-            "liquid/lfm-2.5-24b-a2b": 800,
+            "liquid/lfm-2.5-24b-a2b": 2048,
             "microsoft/phi-4": 256,
         }
         assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings) == 800
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 800
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 2048
         assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings) == 256
         assert resolve_verifier_max_tokens("microsoft/phi-4", settings) == 256
         # Unknown model falls back to global settings.llm_verify_max_tokens
@@ -69,7 +69,7 @@ class TestModelSpecificTokenBudgets:
         ("role", "model_id", "expected_indep_budget", "expected_metaqa_budget"),
         [
             ("glm", "z-ai/glm-4.7-flash", 1200, 800),
-            ("openrouter", "liquid/lfm-2.5-24b-a2b", 1200, 800),
+            ("openrouter", "liquid/lfm-2.5-24b-a2b", 4096, 2048),
             ("qwen", "qwen/qwen3.8-27b", 600, 256),
             ("phi", "microsoft/phi-4", 256, 256),
         ],
@@ -113,6 +113,8 @@ class TestModelSpecificTokenBudgets:
         assert captured_indep[0]["max_tokens"] == expected_indep_budget
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_indep[0]
+        elif model_id == "liquid/lfm-2.5-24b-a2b":
+            assert captured_indep[0]["reasoning"] == {"exclude": True}
         else:
             assert captured_indep[0]["reasoning"] == {"effort": "low", "exclude": True}
 
@@ -142,6 +144,8 @@ class TestModelSpecificTokenBudgets:
         assert captured_metaqa[0]["max_tokens"] == expected_metaqa_budget
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_metaqa[0]
+        elif model_id == "liquid/lfm-2.5-24b-a2b":
+            assert captured_metaqa[0]["reasoning"] == {"exclude": True}
         else:
             assert captured_metaqa[0]["reasoning"] == {"effort": "low", "exclude": True}
 

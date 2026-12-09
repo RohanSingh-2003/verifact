@@ -32,6 +32,12 @@ from app.schemas.detect import ModelVerifierVerdict
 
 logger = logging.getLogger("verifact.metaqa.multi_verifier")
 
+LIQUID_METAQA_VERIFY_SYSTEM = (
+    "You are an independent statement verifier. Judge ONLY against the supplied question and candidate answer. "
+    "Respond directly with valid JSON and a concise rationale (under 20 words): "
+    '{"verdict": "YES" | "NO" | "NOT SURE", "rationale": "..."}.'
+)
+
 
 async def evaluate_mutation_for_model(
     model_id: str,
@@ -102,8 +108,13 @@ async def evaluate_mutation_for_model(
                 settings,
                 execution_path="metaqa",
             )
+            system_prompt = (
+                LIQUID_METAQA_VERIFY_SYSTEM
+                if (resolved_model_name == "liquid/lfm-2.5-24b-a2b" or model_id == "openrouter")
+                else VERIFY_SYSTEM
+            )
             payload = await client.complete_json(
-                system_prompt=VERIFY_SYSTEM,
+                system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 max_tokens=verifier_max_tokens,
             )

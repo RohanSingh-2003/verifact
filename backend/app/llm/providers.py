@@ -1134,6 +1134,9 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
             payload["response_format"] = {"type": "json_object"}
         if current_model == "google/gemma-4-26b-a4b-it" or self.model_role == "gemma":
             payload["reasoning"] = {"enabled": False, "exclude": True}
+        elif current_model == "liquid/lfm-2.5-24b-a2b":
+            # OpenRouter metadata marks reasoning mandatory on Liquid LFM2.5; preserve privacy without effort="low"/"none".
+            payload["reasoning"] = {"exclude": True}
         elif current_model != "microsoft/phi-4":
             payload["reasoning"] = {"effort": "low", "exclude": True}
 
@@ -1370,6 +1373,26 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                 usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
                 prompt_tokens = usage.get("prompt_tokens")
                 completion_tokens = usage.get("completion_tokens")
+                completion_details = (
+                    usage.get("completion_tokens_details")
+                    if isinstance(usage.get("completion_tokens_details"), dict)
+                    else {}
+                )
+                raw_reasoning_tokens = completion_details.get("reasoning_tokens")
+                reasoning_tokens = (
+                    raw_reasoning_tokens
+                    if isinstance(raw_reasoning_tokens, int) and not isinstance(raw_reasoning_tokens, bool)
+                    else None
+                )
+                visible_output_tokens = (
+                    max(0, completion_tokens - reasoning_tokens)
+                    if (
+                        isinstance(completion_tokens, int)
+                        and not isinstance(completion_tokens, bool)
+                        and reasoning_tokens is not None
+                    )
+                    else None
+                )
                 raw_cost = usage.get("cost") if usage.get("cost") is not None else usage.get("total_cost")
                 cost_usd = float(raw_cost) if isinstance(raw_cost, (int, float)) else None
                 provider_req_id = data.get("id") or req_id
@@ -1397,6 +1420,9 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     "contributor_slot": slot.slot_index,
                     "prompt_eval_count": prompt_tokens,
                     "eval_count": completion_tokens,
+                    "reasoning_tokens": reasoning_tokens,
+                    "visible_output_tokens": visible_output_tokens,
+                    "requested_max_tokens": effective_max_tokens,
                     "cost_usd": cost_usd,
                     "finish_reason": finish_reason,
                     "reasoning_only": has_reasoning_payload and not cleaned_content,

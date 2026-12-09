@@ -90,7 +90,7 @@ class TestOpenRouterTokenBudgets:
         expected_budgets = {
             "z-ai/glm-4.7-flash": 1200,
             "qwen/qwen3.8-27b": 600,
-            "liquid/lfm-2.5-24b-a2b": 1200,
+            "liquid/lfm-2.5-24b-a2b": 4096,
             "microsoft/phi-4": 256,
         }
         for p in captured_payloads:
@@ -98,6 +98,8 @@ class TestOpenRouterTokenBudgets:
             assert p["response_format"] == {"type": "json_object"}
             if p["model"] == "microsoft/phi-4":
                 assert "reasoning" not in p
+            elif p["model"] == "liquid/lfm-2.5-24b-a2b":
+                assert p["reasoning"] == {"exclude": True}
             else:
                 assert p["reasoning"] == {"effort": "low", "exclude": True}
 

@@ -79,6 +79,10 @@ class IndependentVerifierVerdict(BaseModel):
     retry_count: int | None = None
     failure_category: str | None = None
     contributed_to_consensus: bool | None = None
+    execution_path: str | None = None
+    requested_max_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    visible_output_tokens: int | None = None
 
 
 class MultiModelVerificationSummary(BaseModel):

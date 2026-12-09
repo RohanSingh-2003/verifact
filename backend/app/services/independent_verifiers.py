@@ -54,6 +54,22 @@ Rules:
   "confidence": null
 }"""
 
+LIQUID_INDEPENDENT_VERIFIER_SYSTEM = """You are an independent AI fact verifier.
+Evaluate ONLY the supplied question, answer, and evidence. Output valid JSON directly without extended preamble.
+
+Verdict options: "Correct" | "Incorrect" | "Uncertain".
+Rules:
+- Judge factual accuracy independently; list any incorrect/unsupported claims in "contradictory_claims".
+- Keep "reasoning" concise (under 20 words).
+- Set "confidence" between 0.0 and 1.0, or null.
+- Return JSON only:
+{
+  "verdict": "Correct" | "Incorrect" | "Uncertain",
+  "reasoning": "...",
+  "contradictory_claims": ["..."],
+  "confidence": null
+}"""
+
 INDEPENDENT_VERIFIER_USER = """Question:
 {question}
 
@@ -189,6 +205,10 @@ def _extract_client_diagnostics(client: Any, *, is_failed: bool, error: str | No
         "finish_reason": str(finish_reason) if finish_reason is not None else None,
         "prompt_tokens": meta.get("prompt_eval_count") if isinstance(meta.get("prompt_eval_count"), int) else None,
         "completion_tokens": meta.get("eval_count") if isinstance(meta.get("eval_count"), int) else None,
+        "reasoning_tokens": meta.get("reasoning_tokens") if isinstance(meta.get("reasoning_tokens"), int) else None,
+        "visible_output_tokens": meta.get("visible_output_tokens") if isinstance(meta.get("visible_output_tokens"), int) else None,
+        "requested_max_tokens": meta.get("requested_max_tokens") if isinstance(meta.get("requested_max_tokens"), int) else None,
+        "execution_path": "independent",
         "retry_count": retry_count,
         "failure_category": failure_cat,
         "contributed_to_consensus": not is_failed,
@@ -266,6 +286,11 @@ async def evaluate_single_verifier(
         answer=answer,
         context_section=context_section,
     )
+    system_prompt = (
+        LIQUID_INDEPENDENT_VERIFIER_SYSTEM
+        if (mdef.default_model_name == "liquid/lfm-2.5-24b-a2b" or model_id == "openrouter")
+        else INDEPENDENT_VERIFIER_SYSTEM
+    )
 
     client: Any = None
     started: float | None = None
@@ -273,7 +298,7 @@ async def evaluate_single_verifier(
         if test_llm is not None:
             payload = await test_llm.complete_json(
                 model=mdef.default_model_name,
-                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                system_prompt=system_prompt,
                 user_prompt=user_prompt,
             )
             latency_ms = 0.0
@@ -283,13 +308,15 @@ async def evaluate_single_verifier(
             if hasattr(client, "last_call_metadata"):
                 client.last_call_metadata = None
             resolved_model_name = str(getattr(client, "model_name", "") or mdef.default_model_name)
+            if resolved_model_name == "liquid/lfm-2.5-24b-a2b":
+                system_prompt = LIQUID_INDEPENDENT_VERIFIER_SYSTEM
             verifier_max_tokens = resolve_verifier_max_tokens(
                 resolved_model_name,
                 settings,
                 execution_path="independent",
             )
             payload = await client.complete_json(
-                system_prompt=INDEPENDENT_VERIFIER_SYSTEM,
+                system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 max_tokens=verifier_max_tokens,
             )
