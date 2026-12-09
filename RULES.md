@@ -35,7 +35,8 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 1. **Algorithm Preservation**: Do not modify the MetaQA metamorphic testing operators (`backend/app/metaqa/mutation.py`), deterministic scoring matrix (`backend/app/metaqa/scoring.py`), or evaluation formulas during refactoring or UI updates.
 2. **Threshold Lock**: The classification decision boundary is fixed at $\theta = 0.50$ (derived from Yang et al., *ACM FSE 2025*). Never alter this threshold to make tests pass.
 3. **Metric Separation**: **Never blend, average, or collapse the Web Evidence Consistency Score into the MetaQA Hallucination Score.** They are orthogonal signals and must remain distinct.
-4. **Role Architecture Integrity**: Gemma 4:26B generates answers and mutations. Configured cloud models act as the multi-model verifier pool and direct-answer reviewers. **The answer generator must never review itself.**
+4. **Role Architecture Integrity**: Gemma 4 26B (`google/gemma-4-26b-a4b-it`) generates answers and mutations. The four configured OpenRouter verifiers (`z-ai/glm-4.7-flash`, `qwen/qwen3.8-27b`, `liquid/lfm-2.5-24b-a2b`, `microsoft/phi-4`) act as the verifier pool and direct-answer reviewers. **The answer generator must never review itself, and legacy Gemini must never be used as formal benchmark ground truth.**
+5. **Preserve Raw Model Evidence & Research Separation**: Persist raw model responses, request metadata, usage, and failure states without fabrication; keep research methodology changes strictly separate from ordinary software refactoring.
 5. **Absence is Not Falsity**: In Web Evidence, an unretrieved or missing source must never be presented as proof that a claim is false. Claims without relevant sources must be classified as `NOT_ASSESSED_NO_RELEVANT_SOURCE` and excluded from consistency scoring.
 6. **Failed Verifiers are Not Refutations**: When an API call to a verifier fails due to a rate limit, timeout, or empty completion, record status as `FAILED`. Never silently convert a failure into a negative or contradictory verdict.
 7. **OpenRouter Key-Pool & Runtime Invariants**:
@@ -43,7 +44,8 @@ The following rules are non-negotiable. Violations jeopardize project security, 
    - Rotate slots **only** on genuine insufficient-credit HTTP 402; never mark slots exhausted on oversized-`max_tokens` 402, HTTP 429, network failures, or `empty_completion` HTTP 200.
    - Preserve `EvaluationCoordinator` checkpoint/resume integrity and `database/immutability.py` SQLite triggers.
    - Run Uvicorn with `--workers 1` in non-reload deployments to preserve the in-process `asyncio.Lock` in `openrouter_pool.py`.
-   - Never run live paid API calls or formal benchmark evaluations without explicit user authorization.
+   - Never run live paid API calls or formal benchmark evaluations without explicit user authorization, and respect contributor API-key consent and slot ordering.
+   - Require automated tests for all meaningful implementation changes.
 
 ---
 

@@ -68,7 +68,7 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 # Backend unit & integration tests + Ruff (Run inside backend/)
 cd backend
 .\.venv\Scripts\pytest -q
-ruff check app/ tests/
+ruff check .
 
 # Frontend tests, lint, and build (Run inside frontend/)
 cd frontend
@@ -77,9 +77,12 @@ npm run lint           # Run Oxlint
 npm run build          # Compile TypeScript (tsc -b) & Vite bundle
 ```
 
-**Latest Recorded QA Baseline (Last Verified Prior to Task 41 — not re-run in Tasks 41–43)**:
-- Backend: **781 passed, 2 skipped** (`pytest -q`), Ruff clean.
-- Frontend: **32 passed** across 6 files (`npm test -- --run`), build & lint clean.
+**Latest Verified QA & CI Baseline (`b1fbfe3`, CI #80)**:
+- Backend: **781 passed, 2 skipped** (`pytest -q`), `ruff check .` passed (`0` errors).
+- Frontend: **32 passed** across 6 files (`npm test -- --run`), `tsc -b && vite build` passed.
+- GitHub Actions: **CI #80 green** (`backend` and `frontend` jobs passed).
+- Remaining Engineering Cleanup: Remove dead `AnswerModelSelector.tsx` component; evaluate Phi-4 replacement prior to recorded codebase notice (`2026-12-31`, unverified live).
+- Pending Research Work: Generate formal benchmark answers, complete offline `.docx` human annotation (R1/R2) & adjudication on 475 primary items, resolve FreshQA public redistribution licensing, and draft research paper.
 
 ### Benchmark Status & Known Limitations
 - `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical; `v1.1` is inactive.

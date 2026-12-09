@@ -1,79 +1,110 @@
-# VeriFact — Project Status, QA Verification & Task Ledger
+# VeriFact — Project Task & Milestone Tracker
 
-**Document Version**: 1.0.0 (Release Freeze)
-**Status**: Feature-Complete & Quality-Audited
-**Baseline Commit**: [`54aff3c`](https://github.com/RohanSingh-2003/verifact/commit/54aff3c)
-
----
-
-## A. Completed Implementation Milestones
-
-### 1. Core Architecture & Backend
-- [x] **Decoupled Asynchronous API**: Built FastAPI backend with non-blocking async routes and background tasks (`app/api/routes_detect.py`).
-- [x] **Model Registry & Cloud Clients**: Implemented `MODEL_REGISTRY` supporting:
-  - Gemma 4:26B via Ollama Cloud (`gemma4:26b`) for answer generation.
-  - Microsoft Phi-4 Reasoning via OpenRouter (`microsoft/phi-4-reasoning:free`) for verifier pool.
-  - GLM-4.7-Flash via Cloudflare Workers AI (`@cf/zai-org/glm-4.7-flash`) for verifier pool.
-  - Qwen-2.5-32B via Groq (`qwen-2.5-32b`) for verifier pool.
-  - Liquid LFM-2.5 via OpenRouter (`liquid/lfm-2.5-2.6b:free`) for verifier pool.
-- [x] **MetaQA Metamorphic Engine**: Implemented synonym, antonym, and negation perturbation generators (`metaqa/mutation.py`), multi-model verification dispatcher (`metaqa/multi_verifier.py`), and Yang et al. Equation 5 deterministic scoring matrix (`metaqa/scoring.py`).
-- [x] **Direct-Answer Multi-Model Review**: Built concurrent cross-model evaluator (`services/independent_verifiers.py`) that collects independent judgments, confidence ratings, and contradiction flags without allowing Gemma to review itself.
-- [x] **Web Evidence Retrieval Engine**: Built atomic claim extractor (`web_evidence/claim_extractor.py`), multi-pass Tavily search client (`web_evidence/pipeline.py`), 6-tier domain authority classifier (`web_evidence/source_tiering.py`), relevance filtering ($\ge 0.20$), and evidence scoring.
-- [x] **SQLite Persistence**: Modeled relational tables (`runs`, `mutations`, `model_verdicts`, `evaluation_items`) in `database/models.py` with transactional integrity.
-
-### 2. Frontend User Interface
-- [x] **SPA Routing**: Configured React Router v7 routes (`/`, `/history`, `/metaqa`, `/web-analysis`, `/settings`) with `Layout` shell and `ScrollToTop`.
-- [x] **Detect Studio (`/`)**: Created interactive question input with client-side validation, live progress stepper, answer latency display, educational accordions (`MethodOverview.tsx`), score cards, independent verdict badges, and web evidence breakdown.
-- [x] **MetaQA Theory View (`/metaqa`)**: Designed accessible stacked fractions for Yang et al. Equation 5, interactive 4-step workflow diagram, plain-English bullet explanations, and threshold documentation ($\theta = 0.50$).
-- [x] **Web Analysis Theory View (`/web-analysis`)**: Created prominent human-readable consistency formula banner, 4-card contribution grid, 6-tier domain authority breakdown cards, and research caveat documentation.
-- [x] **Settings View (`/settings`)**: Redesigned clean layout **without decorative icons**, displaying model configuration status badges, theme toggle (Light / Dark / System), SQLite connectivity indicator, and research links.
-- [x] **History View (`/history`)**: Built persisted run history explorer displaying timestamps, questions, component scores, and run detail expansion.
-- [x] **Theme System**: Implemented HSL-tailored desaturated design system in `index.css` supporting light and dark themes with WCAG AA compliance.
-
-### 3. Documentation & Audits
-- [x] Synchronized `README.md`, `backend/README.md`, `frontend/README.md`, and `analysis/README.md`.
-- [x] Formalized safety guardrails and agent constraints in `AGENTS.md`.
-- [x] Completed comprehensive documentation pack (`PRD.md`, `ARCHITECTURE.md`, `RULES.md`, `DESIGN.md`, `TASKS.md`, `MEMORY.md`).
+**Baseline Commit**: `b1fbfe3` (`main`)  
+**Scope**: Tracks verified software engineering milestones vs. pending research and publication tasks.
 
 ---
 
-## B. Verified Quality Checks (Latest Final QA Results)
+## 1. Project Foundation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-FND-01** | FastAPI backend, React 19 + Vite frontend, SQLite WAL setup | **Completed** | `backend/app/main.py`, `backend/app/database/db.py`, `frontend/src/App.tsx` | — |
+| **T-FND-02** | Environment configuration, `.env.example` templates, and settings schema | **Completed** | `backend/app/config.py`, `.env.example`, `backend/.env.example` | T-FND-01 |
+| **T-FND-03** | Personal-research cleanup (removal of API rate-limiter & online reviewer tokens) | **Completed** | `backend/app/api/routes_review.py`, `backend/tests/test_task26_personal_research_cleanup.py` | T-FND-02 |
 
-The following verification metrics were independently executed and verified during the final quality assurance audit:
+## 2. Backend Implementation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-BE-01** | Core REST endpoints (`/api/detect`, `/api/runs`, `/api/health`, `/api/settings`) | **Completed** | `backend/app/api/routes_detect.py`, `routes_runs.py`, `routes_health.py`, `routes_settings.py` | T-FND-01 |
+| **T-BE-02** | Progressive background execution & run lifecycle orchestration | **Completed** | `backend/app/services/run_service.py`, `backend/app/services/overall_status.py` | T-BE-01 |
+| **T-BE-03** | Combined verification summary synthesis | **Completed** | `backend/app/services/verification_summary.py`, `backend/app/schemas/verification_summary.py` | T-BE-02 |
 
-| Verification Target | Command Executed | Reported Result | Notes |
-|---|---|---|---|
-| **Backend Unit & Integration Tests** | `.\.venv\Scripts\pytest -q` | **491 passed, 2 skipped, 0 failures** | Executed in 22.53s across 34 test files. 2 tests skipped due to optional live cloud token requirements. |
-| **Frontend Unit Tests** | `npm test` | **26 passed, 0 failures** | Executed in 1.48s across 4 test suites (`format.test.ts`, `ScrollToTop.test.tsx`, `QuestionInput.test.tsx`, `CollapsibleModelVerdicts.test.tsx`). |
-| **Frontend Linter** | `npm run lint` (`oxlint`) | **0 errors, 2 warnings** | 42 files inspected in 24ms. Warnings relate to standard React Compiler suggestions in `ThemeProvider.tsx`. |
-| **TypeScript Typecheck & Build** | `npm run build` (`tsc -b && vite build`) | **Compiled successfully in 384ms** | Production bundle generated: `index.html` (1.88 kB), CSS (50.28 kB), JS (439.27 kB). |
-| **Git Diff Cleanliness** | `git diff --check` | **Clean (Exit 0)** | Zero trailing whitespaces, zero formatting anomalies. |
-| **Live API Audit Script** | `test_e2e_live_audit.py` | **100% Passed** | Verified `/api/health`, `/api/settings`, `/api/models`, `/api/runs`, empty question validation (422), and missing ID lookup (404). |
+## 3. Frontend Implementation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-FE-01** | Interactive Detect dashboard, polling hook, and result cards | **Completed** | `frontend/src/pages/DetectPage.tsx`, `frontend/src/components/detect/*` | T-BE-01 |
+| **T-FE-02** | History, MetaQA, Web Analysis, and Settings pages | **Completed** | `frontend/src/pages/HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx` | T-FE-01 |
+| **T-FE-03** | Evaluations page, JSON archive export, and Offline Review UI | **Completed** | `frontend/src/pages/EvaluationsPage.tsx`, `frontend/src/components/research/OfflineReviewPanel.tsx` | T-EVAL-02, T-REV-01 |
+| **T-FE-04** | Remove or archive dead `AnswerModelSelector.tsx` component | **Pending** | `frontend/src/components/detect/AnswerModelSelector.tsx` | T-FE-01 |
 
----
+## 4. MetaQA Implementation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-MQA-01** | Core claim extraction & synonym/antonym mutation generator (5–35 words, 4-round retry) | **Completed** | `backend/app/metaqa/mutation.py` | T-BE-01 |
+| **T-MQA-02** | Prompt-blind verifier wrapper & `YES`/`NO`/`NOT SURE` parser | **Completed** | `backend/app/metaqa/verifier.py`, `backend/app/metaqa/multi_verifier.py` | T-MQA-01 |
+| **T-MQA-03** | Deterministic Eq. 5 penalty matrix & $\theta = 0.50$ classifier | **Completed** | `backend/app/metaqa/scoring.py`, `backend/app/metaqa/detector.py` | T-MQA-02 |
 
-## C. Known Limitations & Configuration Dependencies
+## 5. Multi-Model Verification
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-MMV-01** | Strict generator exclusion (Gemma 4 26B generates only; never verifies) | **Completed** | `backend/app/llm/registry.py`, `backend/tests/test_fixed_gemma_multi_model.py` | T-MQA-02 |
+| **T-MMV-02** | Four-verifier independent pool (GLM, Qwen, Liquid, Phi-4; Gemini removed) | **Completed** | `backend/app/services/independent_verifiers.py`, `backend/tests/test_task17_four_verifier_no_gemini.py` | T-MMV-01 |
 
-1. **Cloud Provider API Keys**:
-   - Running live evaluations requires valid external API keys configured in `backend/.env` (`OLLAMA_API_KEY`, `OPENROUTER_API_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GROQ_API_KEY`, `TAVILY_API_KEY`).
-   - If keys are missing, the system gracefully operates in `mock` mode (`LLM_MODE=mock`) using deterministic mock fixtures.
-2. **External Rate Limits**:
-   - Free or shared cloud API tiers (OpenRouter free models, Cloudflare rate limits) can experience transient throttling. VeriFact captures these as `FAILED` verdicts with error explanations rather than crashing.
-3. **Database Concurrency**:
-   - Uses SQLite (`db/verifact.db`). Highly reliable for single-server research prototypes and local demonstration, but not designed for distributed multi-region horizontal scaling.
-4. **Search Engine Horizon**:
-   - Tavily search results depend on index coverage; highly obscure, private, or real-time breaking events (past hour) may produce `INSUFFICIENT_EVIDENCE` or `NOT_ASSESSED_NO_RELEVANT_SOURCE`.
-5. **Non-Probability Scores**:
-   - MetaQA and Web Evidence consistency scores are normalized empirical heuristic metrics in $[0.0, 1.0]$; they are not calibrated Bayesian probabilities of factual truth.
+## 6. OpenRouter Migration and Key-Pool Infrastructure
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-OR-01** | Unified `OpenRouterClient` migration for all 5 LLM roles | **Completed** | `backend/app/llm/providers.py`, `backend/app/llm/registry.py`, `backend/tests/test_task23_openrouter_migration.py` | T-MMV-02 |
+| **T-OR-02** | 4-slot forward-only `SequentialOpenRouterKeyPool` with stable sparse slots | **Completed** | `backend/app/llm/openrouter_pool.py`, `backend/tests/test_task25_stable_slots.py` | T-OR-01 |
+| **T-OR-03** | Model- and execution-path-specific output token budgets (`800`/`256`/`1200`) & empty-completion repair | **Completed** | `backend/app/llm/registry.py`, `backend/tests/test_task33_model_token_budgets.py`, `test_task35_targeted_liquid_budget.py` | T-OR-01 |
+| **T-OR-04** | Pre-credential, key-rotation continuity, and single-worker Uvicorn (`--workers 1`) audits | **Completed** | `backend/app/llm/openrouter_pool.py` | T-OR-02 |
 
----
+## 7. Web Evidence
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-WEB-01** | 8-domain classifier, atomic claims, 2-pass Tavily search, and $\ge 0.20$ lexical filter | **Completed** | `backend/app/web_evidence/*.py`, `backend/app/web_search/tavily_client.py` | T-BE-01 |
+| **T-WEB-02** | Claim verification & Web Consistency Score (`SUPPORTED`/`CONTRADICTED`/`INSUFFICIENT_EVIDENCE`) | **Completed** | `backend/app/web_evidence/verifier.py`, `backend/app/web_evidence/scoring.py` | T-WEB-01 |
 
-## D. Future Possibilities (Optional Post-Freeze Roadmap)
+## 8. Evaluation Coordination and Persistence
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-EVAL-01** | `EvaluationCoordinator` with pause/resume & `dev`/`test` split isolation | **Completed** | `backend/app/evaluation/coordinator.py`, `evaluator.py`, `dataset_loader.py` | T-MQA-03 |
+| **T-EVAL-02** | Evaluation API routes (`/api/evaluations/*`, CSV, JSON archive, threshold sweeps) | **Completed** | `backend/app/api/routes_evaluations.py`, `backend/tests/test_evaluations_api.py` | T-EVAL-01 |
+| **T-EVAL-03** | SQLite database-level immutability triggers protecting research evidence | **Completed** | `backend/app/database/immutability.py`, `backend/tests/test_task20_immutability.py` | T-EVAL-01 |
 
-*The following items are optional prospective ideas and are not required for current release readiness:*
+## 9. Response Archiving and Caching
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-ARC-01** | `GemmaGeneration` deterministic caching & reuse | **Completed** | `backend/app/evaluation/gemma_cache.py`, `backend/tests/test_response_archiving_and_cache.py` | T-EVAL-01 |
+| **T-ARC-02** | Incremental `EvaluationQuestionCheckpoint` & append-only `EvaluationStageTrace` persistence | **Completed** | `backend/app/evaluation/trace_checkpoint.py`, `backend/tests/test_task19_incremental_traces.py` | T-ARC-01 |
 
-- [ ] **PostgreSQL Storage Adapter**: Provide an optional enterprise database backend for high-concurrency multi-user deployments.
-- [ ] **Streaming Answer Generation**: Stream Gemma's initial answer generation via Server-Sent Events (SSE) before triggering background verification tasks.
-- [ ] **Claim Highlight Annotations**: Visually highlight specific spans within the answer text that correspond directly to extracted claims.
-- [ ] **Automated PDF Export**: Generate one-click executive audit reports in PDF format summarizing the dual-pipeline findings and source citations.
-- [ ] **Custom Domain Whitelisting**: Allow enterprise users to configure custom domain authority rankings tailored to proprietary or internal knowledge bases.
+## 10. Offline Review
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-REV-01** | Blinded offline `.docx` export, schema validation, atomic import & adjudication | **Completed** | `backend/app/services/offline_review_docx.py`, `backend/app/api/routes_review.py`, `backend/tests/test_offline_review_docx.py` | T-EVAL-01 |
+
+## 11. Testing and Quality Assurance
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-QA-01** | Backend offline `pytest` (`781 passed, 2 skipped`) & `ruff check .` | **Completed** | `backend/tests/*.py`, `.github/workflows/ci.yml` | All code tasks |
+| **T-QA-02** | Frontend Vitest (`32 passed` across 6 files) & `tsc -b && vite build` | **Completed** | `frontend/src/**/*.test.tsx`, `.github/workflows/ci.yml` | T-FE-03 |
+| **T-QA-03** | GitHub Actions CI #80 green on `main` (`b1fbfe3`) | **Completed** | `.github/workflows/ci.yml` | T-QA-01, T-QA-02 |
+
+## 12. Documentation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-DOC-01** | Reconcile all 8 READMEs and `docs/` technical specifications | **Completed** | `README.md`, `backend/README.md`, `frontend/README.md`, `docs/*.md` | T-QA-03 |
+| **T-DOC-02** | Create/reconcile core dossier (`PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md`) | **Completed** | `PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md` | T-DOC-01 |
+
+## 13. Research and Experimental Evaluation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-RES-01** | Freeze canonical 550-question `v1.0-frozen` benchmark & verify 6 SHA-256 hashes | **Completed** | `backend/data/datasets/hallucination_benchmark_frozen.json` | — |
+| **T-RES-02** | Suitability & temporal audit (`475` primary / `38` temporal / `26` excluded / `11` review) | **Completed** | `backend/data/datasets/README.md`, `docs/temporal_validation_policy.md` | T-RES-01 |
+| **T-RES-03** | Generate Gemma 4 26B answers & run formal `v1.0-frozen` benchmark evaluation | **Pending** | `backend/app/evaluation/coordinator.py` | T-OR-04, T-RES-02 |
+| **T-RES-04** | Complete offline `.docx` human annotation (R1 & R2) & adjudication on 475 primary items | **Pending** | `backend/app/services/offline_review_docx.py`, `OfflineReviewPanel.tsx` | T-RES-03 |
+| **T-RES-05** | Resolve FreshQA raw-text public redistribution licensing or strip text for public release | **Blocked / Pending** | `backend/data/datasets/hallucination_benchmark*.json` | External legal/upstream check |
+
+## 14. Research Paper Preparation
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-PAP-01** | Compute precision, recall, F1, confusion matrices, and threshold analysis from human ground truth | **Pending** | `backend/app/evaluation/metrics.py` | T-RES-04 |
+| **T-PAP-02** | Separate 5-model comparative hallucination analysis | **Pending** | `analysis/` | T-RES-04 |
+| **T-PAP-03** | Draft and finalize research paper with verified empirical tables | **Pending** | — | T-PAP-01, T-PAP-02 |
+
+## 15. Future Improvements
+| Task ID | Description | Status | Relevant Files / Modules | Dependencies |
+|---|---|---|---|---|
+| **T-FUT-01** | Semantic embedding-based Web Evidence relevance filtering | **Pending** | `backend/app/web_evidence/relevance.py` | — |
+| **T-FUT-02** | PostgreSQL & distributed key-pool lock support for multi-worker scaling | **Pending** | `backend/app/database/db.py`, `backend/app/llm/openrouter_pool.py` | — |
+| **T-FUT-03** | Local offline LLM integration (e.g., local Ollama / `llama.cpp`) | **Pending** | `backend/app/llm/` | — |
+| **T-FUT-04** | Evaluate Phi-4 replacement prior to recorded OpenRouter notice (`2026-12-31`, unverified live) | **Pending** | `backend/app/llm/registry.py` | Live provider check |

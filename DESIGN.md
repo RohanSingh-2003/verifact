@@ -1,172 +1,195 @@
-# VeriFact — Design System & Visual Specification
+# VeriFact — Technical & Product Design Document
 
-**Document Version**: 1.0.0 (Release Freeze)
-**Implementation Source**: `frontend/src/index.css` · Tailwind CSS v4 · `frontend/src/theme/`
-
----
-
-## 1. Visual Philosophy & Design Principles
-
-VeriFact is an analytical research tool and interactive evaluation studio. Its user interface is designed to evoke **quiet confidence, scientific clarity, and visual comfort**.
-
-### Core Tenets
-1. **Calm & Desaturated Surfaces**: Avoid overly saturated, harsh, or neon colors. The interface uses muted, earthy neutrals with tailored tonal contrast that avoids eye fatigue during extended research sessions.
-2. **Strict Semantic Integrity**: Color carries meaning. Green indicates reliability and supported evidence; red/rose indicates hallucination or contradiction; amber indicates uncertainty or warnings; neutral stone indicates unassessed or informational context.
-3. **Restraint over Decoration**: No unnecessary gradients, glassmorphism, glowing borders, or decorative clutter. Every visual element (card, badge, border, gauge) serves an informational purpose.
-4. **Accessible Mathematical Presentation**: Equations and fractions are formatted using clean HTML/CSS stacked components, accompanied by plain-English explanations so non-mathematicians can interpret results immediately.
-5. **Seamless Theme Equivalence**: Dark mode is not an afterthought; both Light and Dark themes are calibrated for equal legibility, contrast, and hierarchy.
+**Document Version**: 2.0.0  
+**Related Specifications**: [ARCHITECTURE.md](ARCHITECTURE.md) · [PRD.md](PRD.md) · [RULES.md](RULES.md)
 
 ---
 
-## 2. Theme Architecture & Tokens
+## 1. Design Philosophy
 
-The design system is implemented via CSS custom properties mapped to Tailwind CSS v4 `@theme` tokens in `frontend/src/index.css`.
-
-### 2.1 Color Tokens Specification
-
-| Token | Light Mode Value | Dark Mode Value | Semantic Role |
-|---|---|---|---|
-| `--color-canvas` | `#f7f5f1` | `#121110` | App background, page canvas |
-| `--color-surface` | `#ffffff` | `#1a1816` | Panel containers, cards, elevated elements |
-| `--color-surface-muted` | `#f1eee8` | `#24211e` | Table headers, secondary card wells, pill backgrounds |
-| `--color-ink` | `#1c1917` | `#f2efe8` | Primary text headings, body text, strong emphasis |
-| `--color-ink-secondary` | `#57534e` | `#b0a89e` | Secondary body text, descriptions, labels |
-| `--color-ink-muted` | `#8a847a` | `#857e74` | Timestamps, metadata, disabled captions |
-| `--color-line` | `#e7e3db` | `#2c2925` | Standard structural borders, dividers |
-| `--color-line-strong` | `#d6d1c8` | `#3a3530` | Focused borders, active tabs, card outlines |
-| `--color-accent` | `#2f6f5e` | `#6ba894` | Primary brand accent, interactive elements |
-| `--color-accent-hover` | `#255a4c` | `#7fbaa6` | Hover states on accent elements |
-| `--color-accent-soft` | `#e8f2ee` | `#1d2f29` | Light tint for active tabs and accent highlights |
-| `--color-reliable` | `#2d6a4f` | `#6bb592` | Success, supported claims, low hallucination |
-| `--color-reliable-soft` | `#e8f3ec` | `#1a2c24` | Background tint for reliable badges and cards |
-| `--color-uncertain` | `#a16207` | `#d4a84b` | Insufficient evidence, conflicting verdicts |
-| `--color-uncertain-soft` | `#f8f0dc` | `#2f2714` | Background tint for warning/uncertain badges |
-| `--color-hallucinated` | `#9a4036` | `#d08a80` | Contradicted claims, hallucinated verdicts |
-| `--color-hallucinated-soft` | `#f6e8e6` | `#2f1e1c` | Background tint for error/hallucination badges |
-
-### 2.2 Elevation & Geometry
-
-| Token | Value | Purpose |
-|---|---|---|
-| `--radius-sm` | `8px` | Badges, buttons, nested cards, code blocks |
-| `--radius-md` | `12px` | Primary panels, top-level containers |
-| `--shadow-card` | `0 1px 2px rgba(28, 25, 23, 0.05)` (light) / `rgba(0, 0, 0, 0.35)` (dark) | Subtle card elevation |
-| `--shadow-float` | `0 10px 24px rgba(28, 25, 23, 0.1)` (light) / `rgba(0, 0, 0, 0.45)` (dark) | Floating tooltips, dropdowns |
-
-### 2.3 Typography
-
-- **Font Family**: `"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif`
-- **Monospace**: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` (for model IDs, code tokens, UUIDs, and mathematical symbols)
-- **Hierarchy**:
-  - Page Title: `text-[1.7rem] font-semibold tracking-tight`
-  - Section Header: `text-sm font-semibold tracking-tight`
-  - Body: `text-xs leading-relaxed`
-  - Microcopy / Captions: `text-[10px]` or `text-[11px]`
+VeriFact is designed around four principles:
+1. **Orthogonal Signal Separation**: Internal consistency (MetaQA), peer review, and external retrieval (Web Evidence) execute independently and are never mathematically collapsed into one research score.
+2. **Non-Blocking Progressive UX**: Answer generation finishes synchronously so users see text immediately, while slower verification branches stream updates via polling.
+3. **Fail-Safe Epistemics**: Missing evidence (`INSUFFICIENT_EVIDENCE` / `NOT_ASSESSED_NO_RELEVANT_SOURCE`), HTTP errors (`FAILED`), and empty completions (`empty_completion`) are preserved explicitly rather than converted into negative verdicts.
+4. **Research Immutability**: Benchmark evidence is persisted incrementally and protected at the SQLite layer against silent overwrites or deletions.
 
 ---
 
-## 3. Semantic Color Applications
+## 2. Overall System Design
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        SEMANTIC PALETTE ROLES                          │
-├────────────────────────────────────────────────────────────────────────┤
-│                                                                        │
-│   [RELIABLE / SUPPORTED]                                               │
-│   ● Text: #2d6a4f (light) / #6bb592 (dark)                             │
-│   ● Soft BG: #e8f3ec (light) / #1a2c24 (dark)                          │
-│   Applied to: Supported claims (1.0), MetaQA Reliable, Agreement       │
-│                                                                        │
-│   [UNCERTAIN / INSUFFICIENT EVIDENCE]                                  │
-│   ● Text: #a16207 (light) / #d4a84b (dark)                             │
-│   ● Soft BG: #f8f0dc (light) / #2f2714 (dark)                          │
-│   Applied to: Insufficient evidence (0.5), Disagreements, Not Sure     │
-│                                                                        │
-│   [HALLUCINATED / CONTRADICTED]                                        │
-│   ● Text: #9a4036 (light) / #d08a80 (dark)                             │
-│   ● Soft BG: #f6e8e6 (light) / #2f1e1c (dark)                          │
-│   Applied to: Contradicted claims (0.0), MetaQA Hallucinated (Score≥0.5)│
-│                                                                        │
-│   [NEUTRAL / UNASSESSED]                                               │
-│   ● Text: #57534e (light) / #b0a89e (dark)                             │
-│   ● Soft BG: #f1eee8 (light) / #24211e (dark)                          │
-│   Applied to: Not Assessed (no source found), Information, Metadata    │
-│                                                                        │
-└────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    UI["React 19 + Vite UI"] -->|REST /api/*| API["FastAPI (Uvicorn --workers 1)"]
+    API --> Sync["Sync Answer: Gemma 4 26B"]
+    API --> BG["BackgroundTasks (3 Parallel Branches)"]
+    BG --> MetaQA["MetaQA (app/metaqa/)"]
+    BG --> Peer["Independent Verifiers (app/services/)"]
+    BG --> Web["Web Evidence (app/web_evidence/)"]
+    Sync & MetaQA & Peer -->|Unified Client| OR["OpenRouterClient + SequentialOpenRouterKeyPool"]
+    Web -->|2-Pass Search| Tavily["TavilyClient"]
+    API & BG & Eval["EvaluationCoordinator"] --> DB["SQLite WAL + Immutability Triggers"]
 ```
 
 ---
 
-## 4. Source-Quality Tier Card Styling
+## 3. Frontend Architecture and User Workflows
 
-In Web Evidence, source tiers are differentiated by subtle tonal palettes that avoid neon highlights:
-
-| Tier | Tier Name | Light Mode Styling | Dark Mode Styling | Visual Character |
-|---|---|---|---|---|
-| **Tier 1** | **Primary & Official** | `#2d6350` / `bg-emerald-500/10` | `#7fbaa6` / `bg-emerald-500/15` | Muted Forest Sage |
-| **Tier 2** | **Academic & Research** | `#325b7a` / `bg-sky-500/10` | `#8cb8d8` / `bg-sky-500/15` | Slate Steel Blue |
-| **Tier 3** | **Reputable News & Fact-Check** | `#5a4e75` / `bg-indigo-500/10` | `#afa5cf` / `bg-indigo-500/15` | Dusky Lavender / Plum |
-| **Tier 4** | **Reference & Encyclopedias** | `#6e5833` / `bg-amber-500/10` | `#cfbd9a` / `bg-amber-500/15` | Warm Parchment / Sand |
-| **Tier 5** | **General Web** | `#5c5750` / `bg-stone-500/10` | `#a69f93` / `bg-stone-500/15` | Warm Stone |
-| **Tier 6** | **Low Priority** | `#7d776e` / `bg-stone-400/10` | `#888176` / `bg-stone-400/15` | Soft Granite Ash |
-
-All tier cards use subtle containers with `border border-line/70 bg-surface/80 p-3.5 space-y-2` and rounded corners (`var(--radius-sm)`).
+- **Stack**: React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router DOM 7 (`frontend/src/App.tsx`).
+- **Routes & Pages**:
+  - `/` -> `DetectPage.tsx` (question submission, `useVerificationPolling`, `AnswerCard`, `AnalysisProgress`, `MutationTabs`, `IndependentVerdictsCard`, `WebEvidencePanel`, `VerificationSummaryPanel`).
+  - `/history` -> `HistoryPage.tsx` (`HistoryTable.tsx` audit log).
+  - `/evaluations` -> `EvaluationsPage.tsx` (benchmark runs, JSON archive download, and `components/research/OfflineReviewPanel.tsx`).
+  - `/metaqa` -> `MetaQAPage.tsx`, `/web-analysis` -> `WebAnalysisPage.tsx`, `/settings` -> `SettingsPage.tsx`.
+- **State & API Layer**: `frontend/src/services/api.ts` and `frontend/src/types/index.ts` mirror backend Pydantic schemas.
 
 ---
 
-## 5. Component Patterns & Guidelines
+## 4. Backend Architecture
 
-### 5.1 Status Badges & Pills
-```tsx
-// Example: Reliable / Configured Badge
-<span className="inline-flex items-center gap-1 rounded-full bg-reliable-soft px-2.5 py-0.5 text-[11px] font-semibold text-reliable">
-  <CheckCircle2 className="h-3 w-3" />
-  Configured
-</span>
+Partitioned cleanly under `backend/app/`:
+- `api/`: Route controllers (`routes_detect.py`, `routes_runs.py`, `routes_evaluations.py`, `routes_annotations.py`, `routes_review.py`, `routes_health.py`, `routes_settings.py`, `deps.py`).
+- `llm/`: `BaseLLMClient` (`base.py`), `OpenRouterClient` (`providers.py`), `SequentialOpenRouterKeyPool` (`openrouter_pool.py`), `ProviderKeyPool` (`key_pool.py`), `MODEL_REGISTRY` & `resolve_verifier_max_tokens()` (`registry.py`), `MockLLMClient` (`mock.py`).
+- `metaqa/`: `detector.py`, `mutation.py`, `multi_verifier.py`, `verifier.py`, `scoring.py`.
+- `web_evidence/` & `web_search/`: `pipeline.py`, `claims.py`, `classifier.py`, `strategies.py`, `authority.py`, `relevance.py`, `verifier.py`, `scoring.py`, `tavily_client.py`.
+- `evaluation/`: `coordinator.py`, `evaluator.py`, `gemma_cache.py`, `trace_checkpoint.py`, `dataset_loader.py`, `ground_truth.py`, `metrics.py`, `agreement.py`.
+- `database/`: `db.py`, `models.py`, `immutability.py`, `backup.py`, `restore.py`.
+- `services/`: `run_service.py`, `independent_verifiers.py`, `verification_summary.py`, `offline_review_docx.py`, `evaluation_service.py`, `overall_status.py`.
 
-// Example: Hallucinated / Contradicted Badge
-<span className="inline-flex items-center gap-1 rounded-full bg-hallucinated-soft px-2.5 py-0.5 text-[11px] font-semibold text-hallucinated">
-  Contradicted
-</span>
+---
 
-// Example: Not Assessed Badge
-<span className="inline-flex items-center rounded-full bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary border border-line/60">
-  Not assessed (excluded)
-</span>
+## 5. API Interaction Design
+
+- **`POST /api/detect`**: Validates `DetectRequest` (`question`, `answer_model="gemma"`), generates answer synchronously, inserts `Run`, schedules background verification, and returns `DetectResponse` (`run_id`, `base_answer`, `status="answer_ready"`, `overall_status="running"`, `answer_model: AnswerModelOut`).
+- **`GET /api/runs/{run_id}`**: Polled by the UI until `status` and `overall_status` reach terminal states (`completed`, `partial`, `failed`).
+- **`GET /api/evaluations/{evaluation_id}/export/json`**: Streams redacted research JSON archive (metadata, results, checkpoints, stage traces).
+- **Offline Review**: `GET /api/review/offline/export/{evaluation_run_id}` returns `.docx`; `POST /api/review/offline/validate` and `POST /api/review/offline/import` accept `OfflineDocxUploadRequest` (`content_base64`, `filename`, `evaluation_run_id`, `expected_reviewer`, `expected_dataset_version`).
+
+---
+
+## 6. Database and Persistence Design
+
+SQLAlchemy 2.0 ORM over SQLite WAL (`backend/data/verifact.db` via `database/db.py`). Key tables in `database/models.py`:
+- **Interactive**: `runs`, `mutations`.
+- **Evaluations & Traces**: `evaluation_runs`, `evaluation_results`, `evaluation_metrics`, `gemma_generations`, `evaluation_question_checkpoints`, `evaluation_stage_traces`, `research_immutability_overrides`.
+- **Human Review**: `human_annotations`, `annotation_audit_logs`.
+- **OpenRouter Pool**: `openrouter_contributor_state`, `openrouter_contributor_slots`, `openrouter_contributor_usage`.
+- **Immutability (`database/immutability.py`)**: SQLite `BEFORE UPDATE`/`BEFORE DELETE` triggers protect persisted `gemma_generations`, `evaluation_stage_traces` (append-only), finalized `evaluation_results`, and prevent backward regression on `evaluation_question_checkpoints`.
+
+---
+
+## 7. LLM Provider Integration
+
+All five active models use `OpenRouterClient` (`https://openrouter.ai/api/v1/chat/completions`) configured via `backend/app/llm/registry.py`:
+- **Generator (`gemma`)**: `google/gemma-4-26b-a4b-it` (`llm_answer_max_tokens=350`, `llm_mutation_max_tokens=300`, `reasoning: {"exclude": true}`).
+- **Verifiers** (`resolve_verifier_max_tokens(model_name, settings, execution_path=...)`):
+  - `z-ai/glm-4.7-flash`: `800` (`metaqa`), `800` (`independent`).
+  - `qwen/qwen3.8-27b`: `256` (`metaqa`), `256` (`independent`).
+  - `liquid/lfm-2.5-24b-a2b`: `800` (`metaqa`), `1200` (`independent`).
+  - `microsoft/phi-4`: `256` (`metaqa`), `256` (`independent`) *(no `reasoning` payload override; codebase retirement notice `2026-12-31` not live-verified)*.
+
+---
+
+## 8. Shared OpenRouter Key-Pool Design
+
+`SequentialOpenRouterKeyPool` (`backend/app/llm/openrouter_pool.py`) maps four fixed contributor slots:
+- Slot 1: `OPENROUTER_API_KEY`
+- Slot 2: `OPENROUTER_API_KEY_1`
+- Slot 3: `OPENROUTER_API_KEY_2`
+- Slot 4: `OPENROUTER_API_KEY_3`
+
+Sparse slots preserve their exact slot number (never compacted). State persists in SQLite (`active_slot` advances forward-only). An in-process `asyncio.Lock` serializes concurrent exhaustion transitions, requiring single-worker Uvicorn (`--workers 1`). Administrative reactivation is available via `admin_reactivate_slot()` without clearing usage history.
+
+---
+
+## 9. MetaQA Pipeline Design
+
+1. `mutation.py`: Extracts core factual claims and generates `SYNONYM_COUNT=3` and `ANTONYM_COUNT=3` mutations (5–35 words, declarative, non-trivial, up to 4 partial-deficit retries).
+2. `multi_verifier.py`: Sends each mutation prompt-blindly (no mutation type, expected verdict, or scoring hint) to the four non-Gemma verifiers concurrently.
+3. `verifier.py`: Parses `YES`, `NO`, `NOT SURE` (with `parse_failed=True` tracking on malformed responses).
+4. `scoring.py`: Applies Eq. 5 deterministic penalties (`0.0`, `0.5`, `1.0`) and classifies $H \ge 0.50 \implies \text{Hallucinated}$, $H < 0.50 \implies \text{Reliable}$.
+
+---
+
+## 10. Independent Verifier Design
+
+`services/independent_verifiers.py` runs concurrently with MetaQA and Web Evidence, prompting the four non-Gemma verifiers directly on the question, candidate answer, claims, mutations, and web snippets to output structured JSON (`Correct`, `Incorrect`, `Uncertain`, `confidence`, `reasoning`, `contradictory_claims`). Enforces `MIN_COMPLETED_VERIFIERS=2` quorum; failed calls remain `FAILED` and are excluded from agreement denominators.
+
+---
+
+## 11. Web Evidence Design
+
+`web_evidence/pipeline.py` extracts up to `WEB_MAX_CLAIMS=3` atomic claims, classifies the query into 8 domains (`classifier.py`), routes 2-pass Tavily searches (`strategies.py`: authoritative whitelist first, open web fallback, capped at `WEB_MAX_SEARCHES=3`), filters snippets by lexical token overlap ($\ge 0.20$, `relevance.py`), verifies compound claims (`verifier.py` via Phi-4), and computes the Web Consistency Score (`SUPPORTED=1.0`, `INSUFFICIENT_EVIDENCE=0.5`, `CONTRADICTED=0.0`; `NOT_ASSESSED_NO_RELEVANT_SOURCE` excluded).
+
+---
+
+## 12. Combined Evaluation Design
+
+`services/verification_summary.py` contrasts MetaQA, Peer Review, and Web Evidence descriptively (`AGREE`, `DISAGREE`, `BOTH_CONCERNING`, `WEB_INSUFFICIENT`, `PARTIAL`) and computes an application-level heuristic Combined Risk ($0.5 \cdot H + 0.5 \cdot (1 - W)$ when both signals exist). Underlying MetaQA and Web Consistency metrics remain unblended.
+
+---
+
+## 13. Progressive Detect Behavior
+
+```mermaid
+sequenceDiagram
+    UI->>API: POST /api/detect {"question": "...", "answer_model": "gemma"}
+    API->>OpenRouter: Generate Gemma 4 26B answer (350 tok)
+    API->>SQLite: Persist Run (status="answer_ready")
+    API-->>UI: 200 DetectResponse (overall_status="running")
+    par BackgroundTasks
+        API->>MetaQA: Mutations + 4 Verifiers + Eq. 5
+        API->>Peer: 4 Independent Verifiers
+        API->>Web: Claims + Tavily + Phi-4 NLI
+    end
+    loop Every 3000ms
+        UI->>API: GET /api/runs/{run_id}
+        API-->>UI: Updated DetectResponse
+    end
 ```
 
-### 5.2 Educational Accordions (`MethodOverview.tsx`)
-- Accordion cards use `border border-line/70 bg-surface hover:border-line-strong transition-colors`.
-- Headers include clean typography with an expandable chevron that rotates $180^\circ$ upon expansion.
-- Content is organized in numbered steps with soft bullet points.
+---
 
-### 5.3 Mathematical Formula Rendering
-- **No LaTeX Entities**: Do not write raw LaTeX commands like `&frac12;` or `&Biggl;`.
-- **Accessible Stacked Fractions**: Implement stacked HTML fractions using flexbox columns:
-  ```tsx
-  <span className="inline-flex flex-col items-center leading-none px-1">
-    <span className="border-b border-ink/40 pb-0.5">1</span>
-    <span className="pt-0.5">2</span>
-  </span>
-  ```
-- **Plain-English Annotations**: Always pair formulas with readable breakdown cards and explanatory lists.
+## 14. Evaluation Coordination and Checkpoint/Resume
+
+`EvaluationCoordinator` (`evaluation/coordinator.py`) manages background benchmark runs over `hallucination_benchmark_frozen.json` (`dev` or `test` split):
+- Tracks per-question progress in `EvaluationQuestionCheckpoint` (`trace_checkpoint.py`).
+- Supports `pause` (`/api/evaluations/{id}/pause`) and `resume` (`/api/evaluations/{id}/resume`), verifying dataset/split/length consistency before resuming from the first incomplete checkpoint.
 
 ---
 
-## 6. Page-Specific Design Conventions
+## 15. Response Archiving and Caching
 
-| Page | Primary Focus | Key Visual Elements |
-|---|---|---|
-| **Detect (`/`)** | Studio for question submission and comprehensive analysis | Three green informational side-dots, clean multiline question input, interactive progress stepper, answer card with model latency, score cards, independent verdict badges, collapsible mutation rows, web claims breakdown. |
-| **MetaQA (`/metaqa`)** | Educational theory and metamorphic methodology | Interactive 4-step horizontal workflow diagram, accessible Eq. 5 stacked fraction formula, 3 explanatory bullet points, clear threshold cutoff indicator ($\theta = 0.50$). |
-| **Web Analysis (`/web-analysis`)** | External grounding methodology | Prominent Consistency Score banner, 4-card contribution grid, 6-tier domain authority hierarchy, multi-branch pipeline convergence diagram, research considerations box. |
-| **History (`/history`)** | Auditing persisted evaluations | Responsive table/list view, clear score pills, date timestamps, detail drawer for inspecting full analysis records. |
-| **Settings (`/settings`)** | System configuration and appearance | Theme selector (Light / Dark / System), clean section headers **without decorative icons**, model configuration status badges, SQLite database connectivity indicator, paper citation links. |
+- **`GemmaGeneration` Cache (`evaluation/gemma_cache.py`)**: Keys generations by dataset/question/model/prompt hash; avoids duplicate paid Gemma generations across resumed or repeated runs.
+- **Stage Traces (`evaluation/trace_checkpoint.py`)**: Appends stage-level prompts, raw/parsed outputs, token usage, request IDs, and error details to `EvaluationStageTrace`.
+- **JSON Export**: `/api/evaluations/{id}/export/json` bundles run metadata, results, checkpoints, and traces with secret redaction.
 
 ---
 
-## 7. Responsive Behavior & Accessibility
+## 16. Offline Review and DOCX Workflow
 
-- **Mobile Viewports ($< 640\text{px}$)**: Grids collapse from 2–3 columns to single-column vertical stacks. Formulas wrap gracefully without horizontal scrollbars.
-- **Keyboard Navigation**: All buttons, radio toggles, inputs, and accordion triggers include visible focus rings (`focus-visible:ring-2 focus-visible:ring-accent`).
-- **Contrast Ratios**: Body text meets a minimum contrast ratio of **4.5:1** against backgrounds, and large text meets **3:1** under both light and dark themes.
+1. **Export**: `GET /api/review/offline/export/{evaluation_run_id}` builds a blinded `.docx` packet (`services/offline_review_docx.py`) for Reviewer 1 or Reviewer 2, embedding stable question IDs, run ID, dataset version, and schema version while hiding peer judgments and final adjudicated labels.
+2. **Validate & Import**: `POST /api/review/offline/validate` verifies integrity without DB writes; `POST /api/review/offline/import` atomically stores annotations and flags disagreements.
+3. **Adjudicate**: Researcher resolves disagreements in `OfflineReviewPanel.tsx` via `POST /api/review/adjudicate/{annotation_id}` with audit logging (`annotation_audit_logs`).
+
+---
+
+## 17. Error States and Recovery Behavior
+
+- **Genuine 402 Insufficient Credits**: Exhausts active slot in `SequentialOpenRouterKeyPool`, persists state, advances to next active slot, and retries the in-flight request.
+- **Oversized-`max_tokens` 402 / HTTP 429 / Timeouts / `empty_completion` HTTP 200**: Classified distinctly; bounded retries apply for transient errors; healthy contributor slots are **never** falsely exhausted.
+
+---
+
+## 18. Security Considerations
+
+- Credentials stored solely in gitignored `.env` files; `routes_settings.py` and `export/json` return masked/redacted values only.
+- `OfflineReviewPanel` and `routes_review.py` enforce blinded isolation prior to adjudication.
+- SQLite triggers (`immutability.py`) prevent silent tampering with persisted research evidence.
+
+---
+
+## 19. Testing Strategy
+
+- **Backend (`backend/tests/`)**: Offline deterministic `pytest` suite (`LLM_MODE=mock`, in-memory SQLite) + `ruff check .`. Covers MetaQA scoring, Web Evidence filtering, OpenRouter key-pool rotation, token-budget resolution, empty-completion handling, incremental traces, SQLite triggers, and offline `.docx` round-trips.
+- **Frontend (`frontend/src/**/*.test.tsx`)**: Vitest + Testing Library covering `DetectPage` components, `EvaluationsPage` JSON export, `OfflineReviewPanel`, formatting helpers, and layout behavior, plus `tsc -b && vite build`.
+- **CI (`.github/workflows/ci.yml`)**: Runs backend (`ruff check .`, `pytest`) and frontend (`npm ci`, `npm run build`) on pushes and pull requests to `main`/`master`.

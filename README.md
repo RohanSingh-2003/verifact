@@ -853,6 +853,12 @@ When `LLM_MODE=mock` is set in `backend/.env` (or test fixtures), all external A
 
 For detailed architecture specifications, setup guides, and methodology references, consult:
 
+- **[PRD.md](PRD.md)**: Product Requirements Document (implemented vs. planned capabilities, functional/non-functional specs).
+- **[DESIGN.md](DESIGN.md)**: Technical & Product Design Document (system flows, OpenRouter pool, MetaQA, checkpoints, offline DOCX review).
+- **[ARCHITECTURE.md](ARCHITECTURE.md)**: Authoritative system architecture, package boundaries, database ER schema, and environment variables.
+- **[TASKS.md](TASKS.md)**: Project milestone tracker separating completed engineering tasks from pending research work.
+- **[RULES.md](RULES.md)**: Engineering rules, research invariants, and key-pool operational constraints.
+- **[MEMORY.md](MEMORY.md)**: Concise project continuity and operational reference.
 - **[backend/README.md](backend/README.md)**: Backend FastAPI architecture, OpenRouter key pool, SQLite immutability, offline DOCX review, and pytest/Ruff guide.
 - **[frontend/README.md](frontend/README.md)**: React/Vite UI architecture, `/evaluations` & `OfflineReviewPanel`, Vitest, and production build guide.
 - **[backend/data/datasets/README.md](backend/data/datasets/README.md)**: Benchmark dataset composition, `dev`/`test` stratification, SHA-256 manifests, and FreshQA policy.
