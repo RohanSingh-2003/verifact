@@ -220,7 +220,9 @@ export function VerificationSummaryPanel({
             <p className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-ink tabular-nums leading-tight">
               {summary.metaqaScore != null ? summary.metaqaScore.toFixed(2) : '—'}
             </p>
-            <p className="text-xs text-ink-secondary truncate">{metaqaShortStatus}</p>
+            <p className={`text-xs truncate ${summary.metaqaPartialCoverage ? 'font-semibold text-uncertain' : 'text-ink-secondary'}`}>
+              {metaqaShortStatus}
+            </p>
           </div>
 
           {/* Column 2: Web Evidence */}
@@ -248,7 +250,9 @@ export function VerificationSummaryPanel({
             <span>
               <strong className="text-ink">Independent Verifier Quorum:</strong>{' '}
               {summary.multiModelCompleted ?? 0}/{summary.multiModelRequired ?? 2} required completed (
-              {summary.multiModelAgreementState})
+              {summary.multiModelAgreementState === 'AGREEMENT' && (summary.multiModelIncorrect ?? 0) > 0
+                ? 'AGREEMENT — Consensus Incorrect'
+                : summary.multiModelAgreementState})
             </span>
             {(summary.multiModelIncorrect ?? 0) > 0 ? (
               <span className="font-semibold text-hallucinated">

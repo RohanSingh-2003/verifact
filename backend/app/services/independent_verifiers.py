@@ -23,6 +23,7 @@ from app.llm.base import (
 from app.llm.mock import MockLLMClient
 from app.llm.registry import (
     MODEL_REGISTRY,
+    VERIFIER_PROVIDER_LIMITS,
     get_model_client,
     is_model_configured,
     resolve_verifier_max_tokens,
@@ -42,9 +43,10 @@ Verdict options:
 
 Rules:
 - Evaluate independently without assumptions about what other models decide.
-- Do not assume the answer is automatically true or false.
+- If Retrieved Supporting Evidence is provided below, evaluate that dated evidence and consider it instead of relying exclusively on potentially outdated learned knowledge, while assessing it independently rather than blindly accepting it.
+- Do not assume the answer is automatically true or false, and identify genuine source conflicts or unsupported claims.
 - Identify specific contradictory statements or claims that appear incorrect or unsupported, if any.
-- Provide a concise reasoning (under 30 words).
+- Provide a concise reasoning (under 25 words) and return valid JSON directly.
 - If you can produce a meaningful confidence estimate, provide a confidence score between 0.0 and 1.0; otherwise return null.
 - Return JSON only:
 {
@@ -59,7 +61,8 @@ Evaluate ONLY the supplied question, answer, and evidence. Output valid JSON dir
 
 Verdict options: "Correct" | "Incorrect" | "Uncertain".
 Rules:
-- Judge factual accuracy independently; list any incorrect/unsupported claims in "contradictory_claims".
+- If Retrieved Supporting Evidence is provided below, evaluate that dated evidence and consider it instead of relying exclusively on potentially outdated learned knowledge, while assessing both the evidence and Gemma's answer independently rather than blindly accepting either.
+- Identify genuine source conflicts or incorrect/unsupported claims in "contradictory_claims".
 - Keep "reasoning" concise (under 20 words).
 - Set "confidence" between 0.0 and 1.0, or null.
 - Return JSON only:
@@ -84,6 +87,177 @@ Return JSON only (no markdown):
   "contradictory_claims": [],
   "confidence": null
 }}"""
+
+
+DEFAULT_VERIFIER_EVIDENCE_MAX_CHARS = 3200
+_GEO_RESTRICTED_PHRASES = (
+    "this content is not available in your location",
+    "available to uk users only",
+    "not available in your country",
+    "geo-restricted",
+)
+_OUTCOME_KEYWORDS = ("won", "winner", "defeated", "beat", "champions", "final", "trophy", "goal", "score")
+
+
+def _trim_at_sentence_boundary(text: str, max_chars: int) -> tuple[str, bool]:
+    """Trim text to <= max_chars at a sentence or word boundary without mid-word cuts."""
+    cleaned = " ".join((text or "").split())
+    if len(cleaned) <= max_chars:
+        return cleaned, False
+    if max_chars <= 20:
+        return cleaned[:max_chars].rstrip(), True
+    window = cleaned[: max_chars - 3]
+    best_sent = max(window.rfind(". "), window.rfind("! "), window.rfind("? "))
+    if best_sent >= max_chars // 2:
+        return window[: best_sent + 1].rstrip(), True
+    best_space = window.rfind(" ")
+    if best_space >= max_chars // 2:
+        return window[:best_space].rstrip() + "...", True
+    return window.rstrip() + "...", True
+
+
+def _source_priority_score(src: dict[str, Any]) -> tuple[float, float]:
+    """Rank sources by authority, relevance, and factual completeness."""
+    src_type = str(src.get("source_type") or "").upper()
+    title = str(src.get("title") or "").lower()
+    url = str(src.get("url") or "").lower()
+    snippet = str(src.get("snippet") or "").lower()
+    rel = float(src.get("relevance_score") or 0.0)
+
+    score = rel * 20.0
+    if src_type == "OFFICIAL":
+        score += 40.0
+    elif src_type in {"FACT_CHECK", "ENCYCLOPEDIA"}:
+        score += 25.0
+    elif src_type == "NEWS":
+        score += 15.0
+    else:
+        score += 5.0
+
+    if src.get("published_at") or src.get("event_date"):
+        score += 10.0
+    if any(kw in snippet for kw in _OUTCOME_KEYWORDS):
+        score += 8.0
+    if any(phrase in snippet for phrase in _GEO_RESTRICTED_PHRASES):
+        score -= 60.0
+    if "/videos/" in url or "/video/" in url:
+        score -= 25.0
+    if "schedule" in title and not any(kw in snippet for kw in ("defeated", "beat", "winner", "1-0")):
+        score -= 15.0
+
+    return (score, rel)
+
+
+def prioritize_verifier_sources(sources: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Deduplicate and order pre-grounded sources with highest-value evidence first."""
+    deduped: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for src in sources:
+        if not isinstance(src, dict) or not str(src.get("snippet") or "").strip():
+            continue
+        url = str(src.get("url") or "").strip()
+        if url and url in seen_urls:
+            continue
+        if url:
+            seen_urls.add(url)
+        deduped.append(src)
+    return sorted(deduped, key=_source_priority_score, reverse=True)
+
+
+def build_verifier_evidence_context(
+    *,
+    model_name: str,
+    question: str,
+    answer: str,
+    system_prompt: str,
+    settings: Settings,
+    evidence_sources: list[dict[str, Any]] | None = None,
+    web_evidence: str | None = None,
+    as_of_date: str | None = None,
+) -> tuple[str, dict[str, Any]]:
+    """Format dated supporting evidence within the model's safe context-window budget."""
+    configured_max = int(
+        getattr(settings, "llm_verifier_evidence_max_chars", DEFAULT_VERIFIER_EVIDENCE_MAX_CHARS)
+        or DEFAULT_VERIFIER_EVIDENCE_MAX_CHARS
+    )
+    _, ctx_window = VERIFIER_PROVIDER_LIMITS.get(model_name, (2048, 16384))
+    max_output_tokens = resolve_verifier_max_tokens(
+        model_name,
+        settings,
+        execution_path="independent",
+    )
+    base_chars = len(system_prompt) + len(question) + len(answer) + 256
+    reserved_tokens = (base_chars // 3) + 64 + max_output_tokens + 128
+    remaining_ctx_tokens = max(0, ctx_window - reserved_tokens)
+    budget_chars = min(configured_max, remaining_ctx_tokens * 3)
+
+    meta: dict[str, Any] = {
+        "budget_chars": budget_chars,
+        "included_sources": 0,
+        "omitted_sources": 0,
+        "truncated_sources": 0,
+    }
+
+    if evidence_sources:
+        ordered = prioritize_verifier_sources(evidence_sources)
+        if not ordered or budget_chars <= 80:
+            meta["omitted_sources"] = len(ordered)
+            return "", meta
+
+        per_source_cap = min(750, max(350, budget_chars // max(1, min(len(ordered), 4))))
+        entries: list[str] = []
+        used_chars = 0
+        for idx, src in enumerate(ordered):
+            title = str(src.get("title") or src.get("domain") or "Source").strip()
+            domain = str(src.get("domain") or "").strip()
+            url = str(src.get("url") or "").strip()
+            src_type = str(src.get("source_type") or "UNKNOWN").strip()
+            pub_date = str(src.get("published_at") or "").strip() or "not specified"
+            event_date = str(src.get("event_date") or "").strip()
+            excerpt_raw = str(src.get("snippet") or "").strip()
+
+            excerpt, was_trimmed = _trim_at_sentence_boundary(excerpt_raw, per_source_cap)
+            if was_trimmed:
+                meta["truncated_sources"] += 1
+
+            date_parts = [f"Published: {pub_date}"]
+            if event_date:
+                date_parts.append(f"Event date: {event_date}")
+            entry = (
+                f"[{idx + 1}] Title: {title} | Domain: {domain or 'unknown'} | "
+                f"Type: {src_type} | {' | '.join(date_parts)} | URL: {url}\n"
+                f"Excerpt: {excerpt}"
+            )
+            sep_len = 2 if entries else 0
+            note_reserve = 90 if idx < len(ordered) - 1 else 0
+            if used_chars + sep_len + len(entry) + note_reserve > budget_chars:
+                meta["omitted_sources"] = len(ordered) - len(entries)
+                break
+            entries.append(entry)
+            used_chars += sep_len + len(entry)
+
+        meta["included_sources"] = len(entries)
+        if not entries:
+            return "", meta
+        body = "\n\n".join(entries)
+        if meta["omitted_sources"] > 0:
+            logger.info(
+                "Verifier evidence omitted %d lower-priority source(s) for model=%s (budget_chars=%d)",
+                meta["omitted_sources"],
+                model_name,
+                budget_chars,
+            )
+            body += f"\n\n[Note: {meta['omitted_sources']} lower-priority source(s) omitted due to context budget.]"
+        return body, meta
+
+    raw_text = (web_evidence or "").strip()
+    if not raw_text or budget_chars <= 80:
+        return "", meta
+    trimmed, was_trimmed = _trim_at_sentence_boundary(raw_text, budget_chars)
+    if was_trimmed:
+        meta["truncated_sources"] = 1
+        trimmed += "\n[Note: Remaining evidence omitted due to context budget.]"
+    return trimmed, meta
 
 
 def _normalize_verdict_label(raw: str) -> tuple[str, bool]:
@@ -207,6 +381,7 @@ def _extract_client_diagnostics(client: Any, *, is_failed: bool, error: str | No
         "completion_tokens": meta.get("eval_count") if isinstance(meta.get("eval_count"), int) else None,
         "reasoning_tokens": meta.get("reasoning_tokens") if isinstance(meta.get("reasoning_tokens"), int) else None,
         "visible_output_tokens": meta.get("visible_output_tokens") if isinstance(meta.get("visible_output_tokens"), int) else None,
+        "token_accounting_note": meta.get("token_accounting_note") if isinstance(meta.get("token_accounting_note"), str) else None,
         "requested_max_tokens": meta.get("requested_max_tokens") if isinstance(meta.get("requested_max_tokens"), int) else None,
         "execution_path": "independent",
         "retry_count": retry_count,
@@ -225,6 +400,8 @@ async def evaluate_single_verifier(
     claims: list[str] | None = None,
     mutations: list[str] | None = None,
     web_evidence: str | None = None,
+    evidence_sources: list[dict[str, Any]] | None = None,
+    as_of_date: str | None = None,
     trace_collector: list[dict[str, Any]] | None = None,
 ) -> IndependentVerifierVerdict:
     """Execute an independent verification request for a single model in the verifier pool.
@@ -265,6 +442,12 @@ async def evaluate_single_verifier(
             status="failed",
         )
 
+    system_prompt = (
+        LIQUID_INDEPENDENT_VERIFIER_SYSTEM
+        if (mdef.default_model_name == "liquid/lfm-2.5-24b-a2b" or model_id == "openrouter")
+        else INDEPENDENT_VERIFIER_SYSTEM
+    )
+
     context_parts: list[str] = []
     if claims and len(claims) > 0:
         c_lines = "\n".join(f"- {c}" for c in claims[:3])
@@ -273,9 +456,23 @@ async def evaluate_single_verifier(
         m_lines = "\n".join(f"- {m}" for m in mutations[:3])
         context_parts.append(f"\nRelevant Claim Variations:\n{m_lines}")
 
-    if web_evidence and web_evidence.strip():
-        snippet = web_evidence.strip()[:600]
-        context_parts.append(f"\nRetrieved Web Evidence:\n{snippet}")
+    evidence_body, _ = build_verifier_evidence_context(
+        model_name=mdef.default_model_name,
+        question=question,
+        answer=answer,
+        system_prompt=system_prompt,
+        settings=settings,
+        evidence_sources=evidence_sources,
+        web_evidence=web_evidence,
+        as_of_date=as_of_date,
+    )
+    if evidence_body:
+        heading = (
+            f"Retrieved Supporting Evidence (As of {as_of_date}):"
+            if as_of_date
+            else "Retrieved Supporting Evidence:"
+        )
+        context_parts.append(f"\n{heading}\n{evidence_body}")
 
     context_section = "\n".join(context_parts)
     if context_section:
@@ -285,11 +482,6 @@ async def evaluate_single_verifier(
         question=question,
         answer=answer,
         context_section=context_section,
-    )
-    system_prompt = (
-        LIQUID_INDEPENDENT_VERIFIER_SYSTEM
-        if (mdef.default_model_name == "liquid/lfm-2.5-24b-a2b" or model_id == "openrouter")
-        else INDEPENDENT_VERIFIER_SYSTEM
     )
 
     client: Any = None
@@ -605,6 +797,8 @@ async def evaluate_all_independent_verifiers(
     claims: list[str] | None = None,
     mutations: list[str] | None = None,
     web_evidence: str | None = None,
+    evidence_sources: list[dict[str, Any]] | None = None,
+    as_of_date: str | None = None,
     trace_collector: list[dict[str, Any]] | None = None,
     on_verifier_complete: Callable[[IndependentVerifierVerdict, list[dict[str, Any]]], None] | None = None,
 ) -> list[IndependentVerifierVerdict]:
@@ -636,6 +830,8 @@ async def evaluate_all_independent_verifiers(
             claims=claims,
             mutations=mutations,
             web_evidence=web_evidence,
+            evidence_sources=evidence_sources,
+            as_of_date=as_of_date,
             trace_collector=local_traces if use_traces else None,
         )
         if trace_collector is not None and local_traces:

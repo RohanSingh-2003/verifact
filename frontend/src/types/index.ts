@@ -185,6 +185,9 @@ export interface VerificationSummary {
   metaqaScore: number | null
   metaqaClassification: string | null
   metaqaInterpretation: string
+  metaqaCallsCompleted?: number | null
+  metaqaCallsExpected?: number | null
+  metaqaPartialCoverage?: boolean
   webSignal: string
   webLabel: string
   webInterpretation: string
@@ -315,6 +318,9 @@ export interface AnalysisResult {
   question: string
   answer: string
   model: string
+  answerFreshness?: string
+  answerAsOfDate?: string | null
+  answerSources?: WebSourceRecord[]
   responseTimeMs: number
   score: number | null
   verdict: Verdict | null

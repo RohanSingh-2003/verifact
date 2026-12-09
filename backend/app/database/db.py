@@ -71,6 +71,10 @@ def _ensure_sqlite_columns() -> None:
         statements.append("ALTER TABLE runs ADD COLUMN web_evidence_error TEXT DEFAULT ''")
     if run_cols and "web_evidence_json" not in run_cols:
         statements.append("ALTER TABLE runs ADD COLUMN web_evidence_json TEXT DEFAULT ''")
+    if run_cols and "answer_freshness" not in run_cols:
+        statements.append("ALTER TABLE runs ADD COLUMN answer_freshness VARCHAR(32) DEFAULT 'STATIC'")
+    if run_cols and "answer_sources_json" not in run_cols:
+        statements.append("ALTER TABLE runs ADD COLUMN answer_sources_json TEXT DEFAULT ''")
     if run_cols and "ai_verdicts_json" not in run_cols:
         statements.append("ALTER TABLE runs ADD COLUMN ai_verdicts_json TEXT DEFAULT ''")
     if run_cols and "answer_ms" not in run_cols:

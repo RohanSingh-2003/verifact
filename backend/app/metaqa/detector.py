@@ -75,6 +75,8 @@ class DetectionResult:
     metaqa_completion: str = "complete"  # complete | partial
     verified_count: int = 0
     expected_count: int = 0
+    verifier_calls_completed: int = 0
+    verifier_calls_expected: int = 0
 
 
 def score_mutation(
@@ -155,6 +157,14 @@ async def run_detection(
         settings.verify_concurrency,
     )
 
+    from app.llm.registry import resolve_gemma_answer_max_tokens
+
+    answer_max_tokens = (
+        resolve_gemma_answer_max_tokens(cleaned_question, system_prompt=ANSWER_SYSTEM)
+        if "gemma" in generator.lower()
+        else settings.llm_answer_max_tokens
+    )
+
     total_started = time.perf_counter()
     try:
         answer_started = time.perf_counter()
@@ -162,7 +172,7 @@ async def run_detection(
             llm,
             cleaned_question,
             generator,
-            max_tokens=settings.llm_answer_max_tokens,
+            max_tokens=answer_max_tokens,
         )
         answer_ms = (time.perf_counter() - answer_started) * 1000
         logger.info("base answer generated in %.0f ms", answer_ms)
@@ -294,6 +304,17 @@ async def run_metaqa_analysis(
     ]
     expected_count = len(scored)
     verified_count = len(usable)
+    if verifier_models:
+        verifier_calls_expected = sum(len(getattr(item, "verdicts", ()) or ()) for item in scored)
+        verifier_calls_completed = sum(
+            1
+            for item in scored
+            for v in (getattr(item, "verdicts", ()) or ())
+            if getattr(v, "status", None) == "completed" and getattr(v, "contribution", None) is not None
+        )
+    else:
+        verifier_calls_expected = expected_count
+        verifier_calls_completed = verified_count
     if verified_count == 0:
         logger.error(
             "metaqa verification unavailable verified=0 expected=%s verify_ms=%.0f",
@@ -313,7 +334,11 @@ async def run_metaqa_analysis(
     classification = classify(score, settings.threshold)
     rate = not_sure_rate(verdicts) if verdicts else 0.0
     scoring_ms = (time.perf_counter() - scoring_started) * 1000
-    completion = "complete" if verified_count == expected_count else "partial"
+    completion = (
+        "complete"
+        if verified_count == expected_count and verifier_calls_completed == verifier_calls_expected
+        else "partial"
+    )
     verifier_label = verifier or "Multi-Model"
     logger.info(
         "MetaQA stage timings — Answer generation: %.1fs, Mutation generation: %.1fs, "
@@ -366,6 +391,8 @@ async def run_metaqa_analysis(
         metaqa_completion=completion,
         verified_count=verified_count,
         expected_count=expected_count,
+        verifier_calls_completed=verifier_calls_completed,
+        verifier_calls_expected=verifier_calls_expected,
     )
 
 

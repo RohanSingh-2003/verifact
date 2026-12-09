@@ -486,6 +486,7 @@ def build_verification_summary(
     threshold: float,
     web_evidence: WebEvidenceOut | None,
     multi_model_summary: Any = None,
+    metaqa_coverage: Any = None,
 ) -> dict:
     """Pure function returning a JSON-serializable verification summary dict."""
     metaqa = metaqa_signal_from_run(status=status, classification=classification, score=score)
@@ -520,6 +521,35 @@ def build_verification_summary(
     if mm_completed is not None and mm_required is not None and mm_state != "PENDING":
         mm_quorum_met = mm_completed >= mm_required
 
+    cov_completed: int | None = None
+    cov_expected: int | None = None
+    cov_partial = False
+    if metaqa_coverage is not None:
+        if isinstance(metaqa_coverage, dict):
+            cov_completed = metaqa_coverage.get("verifier_calls_completed")
+            cov_expected = metaqa_coverage.get("verifier_calls_expected")
+            cov_partial = bool(metaqa_coverage.get("is_partial"))
+        else:
+            cov_completed = getattr(metaqa_coverage, "verifier_calls_completed", None)
+            cov_expected = getattr(metaqa_coverage, "verifier_calls_expected", None)
+            cov_partial = bool(getattr(metaqa_coverage, "is_partial", False))
+
+    metaqa_label_value = _METAQA_LABELS[metaqa]
+    metaqa_interp_value = metaqa_interpretation(metaqa, score=score, threshold=threshold)
+    if cov_partial and cov_expected:
+        if metaqa is MetaqaSignal.CONSISTENT:
+            metaqa_label_value = f"Partial coverage ({cov_completed}/{cov_expected})"
+        score_str = f"{score:.2f}" if score is not None else "unavailable"
+        metaqa_interp_value = (
+            f"MetaQA score {score_str} was computed from partial verifier coverage "
+            f"({cov_completed}/{cov_expected} verifier calls completed). "
+            "Missing verifier calls are excluded from scoring and full reliability cannot be confirmed."
+        )
+        metaqa_summary_text = (
+            f"Partial MetaQA coverage ({cov_completed}/{cov_expected} verifier calls completed); "
+            "failed calls were excluded from scoring."
+        )
+
     # Never expose a final reliability verdict while independent verification is explicitly pending.
     if mm_state == "PENDING":
         ready = False
@@ -532,8 +562,11 @@ def build_verification_summary(
             mm_quorum_met is False
         )
         has_mm_contradiction = mm_incorrect > 0 or mm_state == "DISAGREEMENT"
+        all_mm_uncertain = mm_state == "UNCERTAIN"
 
-        if overall_verdict is OverallVerdict.LIKELY_RELIABLE and (insufficient_quorum or has_mm_contradiction):
+        if overall_verdict is OverallVerdict.LIKELY_RELIABLE and (
+            insufficient_quorum or has_mm_contradiction or all_mm_uncertain
+        ):
             overall_verdict = OverallVerdict.NEEDS_VERIFICATION
             if insufficient_quorum and has_mm_contradiction:
                 overall_explanation = (
@@ -546,6 +579,12 @@ def build_verification_summary(
                     f"Independent verification did not reach quorum ({mm_completed}/{mm_required} completed). "
                     "Failed verifiers do not count as agreement, so reliability cannot be confirmed."
                 )
+            elif all_mm_uncertain:
+                overall_explanation = (
+                    "Independent verification could not confirm factual accuracy "
+                    f"({mm_completed} completed verifier(s) returned Uncertain). "
+                    "Review external evidence before trusting this answer."
+                )
             else:
                 overall_explanation = (
                     f"Independent verification flagged {mm_incorrect} contradictory assessment(s) "
@@ -557,13 +596,23 @@ def build_verification_summary(
                 f"{mm_completed}/{mm_required} completed.)"
             )
 
+    if cov_partial and cov_expected and overall_verdict is OverallVerdict.LIKELY_RELIABLE:
+        overall_verdict = OverallVerdict.NEEDS_VERIFICATION
+        overall_explanation = (
+            f"MetaQA verifier coverage was incomplete ({cov_completed}/{cov_expected} calls completed). "
+            "Failed verifier calls do not count as reliable agreement, so full reliability cannot be confirmed."
+        )
+
     return {
         "ready": ready,
         "metaqa_signal": metaqa.value,
-        "metaqa_label": _METAQA_LABELS[metaqa],
+        "metaqa_label": metaqa_label_value,
         "metaqa_score": score,
         "metaqa_classification": class_raw,
-        "metaqa_interpretation": metaqa_interpretation(metaqa, score=score, threshold=threshold),
+        "metaqa_interpretation": metaqa_interp_value,
+        "metaqa_calls_completed": cov_completed,
+        "metaqa_calls_expected": cov_expected,
+        "metaqa_partial_coverage": cov_partial,
         "web_signal": web.value,
         "web_label": _WEB_LABELS[web],
         "web_interpretation": web_interpretation(web, web_evidence),

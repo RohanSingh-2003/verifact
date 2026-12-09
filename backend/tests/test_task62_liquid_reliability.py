@@ -25,15 +25,15 @@ def _resp(status_code: int, body: dict) -> httpx.Response:
 class TestLiquidVerifierConfigurationAndTelemetry:
     def test_liquid_and_other_verifier_token_budgets(self):
         settings = Settings(_env_file=None, llm_verify_max_tokens=256)
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 4096
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 2048
-        # Other verifier models retain their existing budgets
-        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="independent") == 1200
-        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="metaqa") == 800
-        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings, execution_path="independent") == 600
-        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings, execution_path="metaqa") == 256
-        assert resolve_verifier_max_tokens("microsoft/phi-4", settings, execution_path="independent") == 256
-        assert resolve_verifier_max_tokens("microsoft/phi-4", settings, execution_path="metaqa") == 256
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 8192
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 4096
+        # Other verifier models use their Task 68 budgets
+        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="independent") == 4096
+        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="metaqa") == 2048
+        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings, execution_path="independent") == 4096
+        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings, execution_path="metaqa") == 2048
+        assert resolve_verifier_max_tokens("microsoft/phi-4", settings, execution_path="independent") == 2048
+        assert resolve_verifier_max_tokens("microsoft/phi-4", settings, execution_path="metaqa") == 1024
 
     @pytest.mark.asyncio
     async def test_liquid_reasoning_payload_and_reasoning_token_extraction(self):
@@ -73,14 +73,14 @@ class TestLiquidVerifierConfigurationAndTelemetry:
             )
         await client.aclose()
 
-        assert captured[0]["max_tokens"] == 4096
+        assert captured[0]["max_tokens"] == 8192
         assert captured[0]["reasoning"] == {"exclude": True}
         assert captured[0]["messages"][0]["content"] == LIQUID_INDEPENDENT_VERIFIER_SYSTEM
         assert res.status == "completed"
         assert res.verdict == "Correct"
         assert res.finish_reason == "stop"
         assert res.execution_path == "independent"
-        assert res.requested_max_tokens == 4096
+        assert res.requested_max_tokens == 8192
         assert res.completion_tokens == 940
         assert res.reasoning_tokens == 880
         assert res.visible_output_tokens == 60
@@ -137,8 +137,8 @@ class TestLiquidVerifierConfigurationAndTelemetry:
                     "choices": [{"finish_reason": "length", "message": {"content": ""}}],
                     "usage": {
                         "prompt_tokens": 606,
-                        "completion_tokens": 4096,
-                        "completion_tokens_details": {"reasoning_tokens": 4096},
+                        "completion_tokens": 8192,
+                        "completion_tokens_details": {"reasoning_tokens": 8192},
                     },
                 },
             )
@@ -148,11 +148,11 @@ class TestLiquidVerifierConfigurationAndTelemetry:
             await client.complete_json(
                 system_prompt=LIQUID_INDEPENDENT_VERIFIER_SYSTEM,
                 user_prompt="Test",
-                max_tokens=4096,
+                max_tokens=8192,
             )
 
         assert client.last_call_metadata is not None
-        assert client.last_call_metadata["reasoning_tokens"] == 4096
+        assert client.last_call_metadata["reasoning_tokens"] == 8192
         assert client.last_call_metadata["visible_output_tokens"] == 0
 
         with patch("app.services.independent_verifiers.get_model_client", return_value=client):
@@ -168,8 +168,8 @@ class TestLiquidVerifierConfigurationAndTelemetry:
         assert res.verdict == "FAILED"
         assert res.failure_category == "token_exhaustion"
         assert res.finish_reason == "length"
-        assert res.requested_max_tokens == 4096
-        assert res.reasoning_tokens == 4096
+        assert res.requested_max_tokens == 8192
+        assert res.reasoning_tokens == 8192
         assert res.visible_output_tokens == 0
         assert res.contributed_to_consensus is False
 

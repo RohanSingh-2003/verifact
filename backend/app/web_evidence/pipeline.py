@@ -481,6 +481,7 @@ async def run_web_evidence(
     settings: Settings,
     model: str | None = None,
     on_stage: StageCallback | None = None,
+    pre_grounded_sources: list[WebSource] | None = None,
 ) -> WebEvidenceResult:
     """Classify → claims → one search/claim (concurrent) → batch evidence verify.
 
@@ -554,25 +555,59 @@ async def run_web_evidence(
     days = strategy.default_days if classification.freshness_required else None
     topic = strategy.topic if strategy.topic else "general"
 
-    (
-        claim_sources,
-        searches_used,
-        sources_found,
-        auth_failed,
-        search_error,
-        search_ms,
-    ) = await _search_claims_concurrent(
-        search,
-        claims,
-        preferred_domains=None,
-        secondary_domains=None,
-        question_text=question,
-        results_per_claim=results_per_claim,
-        max_searches=max_searches,
-        days=days,
-        topic=topic,
-        question_type=classification.type.value,
-    )
+    reused_claim_sources: list[tuple[str, str, str, list[WebSource], bool]] = []
+    claims_to_search: list[ExtractedClaim] = []
+    if pre_grounded_sources:
+        from app.web_evidence.relevance import filter_topically_relevant_sources
+
+        for claim in claims:
+            matched = filter_topically_relevant_sources(
+                claim.text,
+                pre_grounded_sources,
+                min_threshold=0.20,
+            )[:results_per_claim]
+            if matched:
+                reused_claim_sources.append(
+                    (claim.id, claim.text, claim_to_search_query(claim.text), matched, False)
+                )
+            else:
+                claims_to_search.append(claim)
+    else:
+        claims_to_search = claims
+
+    if claims_to_search:
+        (
+            searched_claim_sources,
+            searches_used,
+            searched_sources_found,
+            auth_failed,
+            search_error,
+            search_ms,
+        ) = await _search_claims_concurrent(
+            search,
+            claims_to_search,
+            preferred_domains=None,
+            secondary_domains=None,
+            question_text=question,
+            results_per_claim=results_per_claim,
+            max_searches=max_searches,
+            days=days,
+            topic=topic,
+            question_type=classification.type.value,
+        )
+    else:
+        searched_claim_sources = []
+        searches_used = 0
+        searched_sources_found = 0
+        auth_failed = False
+        search_error = None
+        search_ms = 0.0
+
+    by_id = {cid: row for cid, *row in reused_claim_sources}
+    for cid, *row in searched_claim_sources:
+        by_id[cid] = row
+    claim_sources = [(c.id, *by_id[c.id]) for c in claims if c.id in by_id]
+    sources_found = searched_sources_found + sum(len(s) for _, _, _, s, _ in reused_claim_sources)
 
     used_fallback_search = any(used_fb for _, _, _, _, used_fb in claim_sources)
 

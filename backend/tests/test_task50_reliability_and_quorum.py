@@ -29,10 +29,10 @@ class TestReasoningEffortAndDiagnostics:
     async def test_reasoning_models_receive_effort_low_and_phi_omits_reasoning(self):
         settings = Settings(_env_file=None, llm_mode="live", llm_provider="openrouter", openrouter_api_key="or-k1")
         for role, model_id, expected_budget in [
-            ("glm", "z-ai/glm-4.7-flash", 1200),
-            ("qwen", "qwen/qwen3.8-27b", 600),
-            ("openrouter", "liquid/lfm-2.5-24b-a2b", 4096),
-            ("phi", "microsoft/phi-4", 256),
+            ("glm", "z-ai/glm-4.7-flash", 4096),
+            ("qwen", "qwen/qwen3.8-27b", 4096),
+            ("openrouter", "liquid/lfm-2.5-24b-a2b", 8192),
+            ("phi", "microsoft/phi-4", 2048),
         ]:
             captured: list[dict] = []
             client = OpenRouterClient(api_key="or-k1", model_name=model_id, model_role=role)
@@ -71,10 +71,12 @@ class TestReasoningEffortAndDiagnostics:
             assert captured[0]["max_tokens"] == expected_budget
             if model_id == "microsoft/phi-4":
                 assert "reasoning" not in captured[0]
+            elif model_id == "z-ai/glm-4.7-flash":
+                assert captured[0]["reasoning"] == {"enabled": False, "exclude": True}
+            elif model_id == "qwen/qwen3.8-27b":
+                assert captured[0]["reasoning"] == {"effort": "none", "exclude": True}
             elif model_id == "liquid/lfm-2.5-24b-a2b":
                 assert captured[0]["reasoning"] == {"exclude": True}
-            else:
-                assert captured[0]["reasoning"] == {"effort": "low", "exclude": True}
 
     @pytest.mark.asyncio
     async def test_empty_completion_length_sets_token_exhaustion_diagnostics_without_exhausting_pool(self):

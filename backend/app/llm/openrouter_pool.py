@@ -43,12 +43,14 @@ class SequentialOpenRouterKeyPool:
     """Concurrency-safe, SQLite-backed sequential 4-contributor key pool."""
 
     MAX_KEYS = 4
+    DEFAULT_MAX_CONCURRENT_PER_KEY = 2
 
     def __init__(
         self,
         keys: list[str] | dict[int, str],
         *,
         session_factory: Callable[[], Session] | None = None,
+        max_concurrent_per_key: int = DEFAULT_MAX_CONCURRENT_PER_KEY,
     ) -> None:
         slot_map: dict[int, str] = {}
         seen: set[str] = set()
@@ -75,6 +77,8 @@ class SequentialOpenRouterKeyPool:
             raise ValueError("SequentialOpenRouterKeyPool requires at least one valid OpenRouter API key.")
 
         self._lock = asyncio.Lock()
+        self._max_concurrent_per_key = max(1, int(max_concurrent_per_key))
+        self._slot_semaphores: dict[tuple[int, int], asyncio.Semaphore] = {}
         self._slots: list[KeySlot] = [
             KeySlot(slot_num, key, provider="OpenRouter")
             for slot_num, key in sorted(slot_map.items())
@@ -158,6 +162,16 @@ class SequentialOpenRouterKeyPool:
         async with self._lock:
             with self._session_factory() as db:
                 return self._get_active_slot_from_db(db)
+
+    def slot_semaphore(self, slot_number: int) -> asyncio.Semaphore:
+        """Return the per-event-loop concurrency semaphore for the given contributor slot."""
+        loop_id = id(asyncio.get_running_loop())
+        key = (loop_id, int(slot_number))
+        sem = self._slot_semaphores.get(key)
+        if sem is None:
+            sem = asyncio.Semaphore(self._max_concurrent_per_key)
+            self._slot_semaphores[key] = sem
+        return sem
 
     async def advance_slot(
         self,

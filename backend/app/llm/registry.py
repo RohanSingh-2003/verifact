@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import logging
+import re
 from typing import Any, Literal
 
 from app.config import Settings
 from app.llm.openrouter_pool import get_sequential_openrouter_pool
 from app.llm.providers import (
+    MAX_OPENROUTER_OUTPUT_TOKENS_CAP,
     MockModelClient,
     ModelClient,
     OpenRouterClient,
@@ -72,16 +74,25 @@ MODEL_REGISTRY: dict[str, AnswerModelDefinition] = {
 DEFAULT_MODEL_ID = "gemma"
 
 VERIFIER_MAX_TOKENS_BY_MODEL: dict[str, int] = {
-    "z-ai/glm-4.7-flash": 800,
-    "qwen/qwen3.8-27b": 256,
-    "liquid/lfm-2.5-24b-a2b": 2048,
-    "microsoft/phi-4": 256,
+    "z-ai/glm-4.7-flash": 2048,
+    "qwen/qwen3.8-27b": 2048,
+    "liquid/lfm-2.5-24b-a2b": 4096,
+    "microsoft/phi-4": 1024,
 }
 
 VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH: dict[tuple[str, str], int] = {
-    ("z-ai/glm-4.7-flash", "independent"): 1200,
-    ("qwen/qwen3.8-27b", "independent"): 600,
-    ("liquid/lfm-2.5-24b-a2b", "independent"): 4096,
+    ("z-ai/glm-4.7-flash", "independent"): 4096,
+    ("qwen/qwen3.8-27b", "independent"): 4096,
+    ("liquid/lfm-2.5-24b-a2b", "independent"): 8192,
+    ("microsoft/phi-4", "independent"): 2048,
+}
+
+# (top_provider.max_completion_tokens, context_length) from OpenRouter model metadata.
+VERIFIER_PROVIDER_LIMITS: dict[str, tuple[int, int]] = {
+    "z-ai/glm-4.7-flash": (117964, 131072),
+    "qwen/qwen3.8-27b": (235929, 262144),
+    "liquid/lfm-2.5-24b-a2b": (8192, 128000),
+    "microsoft/phi-4": (14745, 16384),
 }
 
 
@@ -90,8 +101,11 @@ def resolve_verifier_max_tokens(
     settings: Settings,
     *,
     execution_path: Literal["metaqa", "independent"] = "metaqa",
+    prompt_tokens_estimate: int | None = None,
+    provider_max_completion_tokens: int | None = None,
+    context_window_tokens: int | None = None,
 ) -> int:
-    """Resolve explicit model- and execution-path-specific output-token budget."""
+    """Resolve explicit model- and execution-path-specific output-token budget, clamped to provider/context limits."""
     normalized = (model_name or "").strip().lower()
     normalized_path = (execution_path or "metaqa").strip().lower()
     if (normalized, normalized_path) in VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH:
@@ -103,12 +117,121 @@ def resolve_verifier_max_tokens(
     else:
         budget = int(settings.llm_verify_max_tokens)
         source = "global_fallback"
+
+    default_max_comp, default_ctx = VERIFIER_PROVIDER_LIMITS.get(
+        normalized, (MAX_OPENROUTER_OUTPUT_TOKENS_CAP, 128000)
+    )
+    eff_provider_max = max(1, int(provider_max_completion_tokens or default_max_comp))
+    eff_ctx_window = max(1, int(context_window_tokens or default_ctx))
+    est_prompt = max(0, int(prompt_tokens_estimate)) if prompt_tokens_estimate is not None else 0
+    remaining_ctx = max(1, eff_ctx_window - est_prompt)
+    clamped = min(budget, eff_provider_max, remaining_ctx, MAX_OPENROUTER_OUTPUT_TOKENS_CAP)
+
     logger.info(
         "Resolved verifier token budget model_id=%s execution_path=%s max_tokens=%d source=%s",
         normalized or "<unknown>",
         normalized_path,
-        budget,
+        clamped,
         source,
+    )
+    return clamped
+
+
+GEMMA_ANSWER_TOKEN_BUDGETS: dict[str, int] = {
+    "simple": 2048,
+    "normal": 4096,
+    "complex": 8192,
+    "long_form": 16384,
+}
+GEMMA_PROVIDER_MAX_COMPLETION_TOKENS = 235929
+GEMMA_CONTEXT_WINDOW_TOKENS = 262144
+
+_LONG_FORM_RE = re.compile(
+    r"\b("
+    r"comprehensive|exhaustive|long[- ]form|in[- ]depth\s+(?:analysis|explanation|report|review)|"
+    r"detailed\s+(?:analysis|explanation|reasoning|report|breakdown|comparison)|"
+    r"step[- ]by[- ]step\s+breakdown|thorough\s+(?:analysis|explanation)"
+    r")\b",
+    re.IGNORECASE,
+)
+_NUMBERED_SUBQUESTION_RE = re.compile(r"(?:^|\n)\s*(?:\d+[\.\)]|[-*]\s+\*\*[^*]+\*\*:)", re.MULTILINE)
+_COMPLEX_CUES_RE = re.compile(
+    r"\b("
+    r"compare|contrast|difference\s+between|differences\s+between|"
+    r"how\s+does\b.*\bdiffer\s+from|distinguish\s+between|"
+    r"pros\s+and\s+cons|advantages\s+and\s+disadvantages|"
+    r"step\s+by\s+step|break\s+your\s+analysis\s+into"
+    r")\b",
+    re.IGNORECASE,
+)
+_MULTI_ASK_JOIN_RE = re.compile(r",\s+and\s+(?:is|are|was|were|what|how|why|which|when|where|did|does)\b", re.IGNORECASE)
+_NORMAL_EXPLAIN_RE = re.compile(
+    r"\b(why|how|explain|describe|summarize|significance|mechanism|cause|impact|evaluate|assess)\b",
+    re.IGNORECASE,
+)
+
+
+def classify_question_complexity(
+    question: str,
+) -> Literal["simple", "normal", "complex", "long_form"]:
+    """Deterministically classify question complexity without any LLM call."""
+    text = (question or "").strip()
+    if not text:
+        return "simple"
+
+    numbered_parts = len(_NUMBERED_SUBQUESTION_RE.findall(text))
+    question_marks = text.count("?")
+
+    if _LONG_FORM_RE.search(text) or numbered_parts >= 4:
+        return "long_form"
+
+    if (
+        question_marks >= 2
+        or numbered_parts >= 2
+        or _COMPLEX_CUES_RE.search(text)
+        or _MULTI_ASK_JOIN_RE.search(text)
+    ):
+        return "complex"
+
+    if _NORMAL_EXPLAIN_RE.search(text):
+        return "normal"
+
+    return "simple"
+
+
+def resolve_gemma_answer_max_tokens(
+    question: str,
+    *,
+    system_prompt: str = "",
+    prompt_tokens_estimate: int | None = None,
+    provider_max_completion_tokens: int = GEMMA_PROVIDER_MAX_COMPLETION_TOKENS,
+    context_window_tokens: int = GEMMA_CONTEXT_WINDOW_TOKENS,
+    app_output_cap: int = MAX_OPENROUTER_OUTPUT_TOKENS_CAP,
+) -> int:
+    """Resolve an adaptive, provider- and context-safe max_tokens budget for Gemma answer generation."""
+    tier = classify_question_complexity(question)
+    tier_budget = GEMMA_ANSWER_TOKEN_BUDGETS[tier]
+
+    if prompt_tokens_estimate is not None:
+        estimated_prompt = max(0, int(prompt_tokens_estimate))
+    else:
+        total_chars = len(system_prompt or "") + len(question or "")
+        estimated_prompt = max(1, total_chars // 3) + 64
+
+    remaining_context = max(1, int(context_window_tokens) - estimated_prompt)
+    budget = min(
+        tier_budget,
+        max(1, int(provider_max_completion_tokens)),
+        remaining_context,
+        max(1, int(app_output_cap)),
+    )
+    logger.info(
+        "Resolved Gemma answer token budget tier=%s tier_budget=%d effective_max_tokens=%d estimated_prompt=%d remaining_context=%d",
+        tier,
+        tier_budget,
+        budget,
+        estimated_prompt,
+        remaining_context,
     )
     return budget
 

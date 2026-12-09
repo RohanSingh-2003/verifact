@@ -206,10 +206,12 @@ class BaseOpenAICompatibleProviderClient(ModelClient):
         *,
         max_tokens: int | None = None,
         temperature: float = 0.0,
+        system_prompt: str | None = None,
+        user_prompt: str | None = None,
     ) -> str:
         return await self.complete_text(
-            system_prompt=ANSWER_SYSTEM,
-            user_prompt=ANSWER_USER.format(question=question),
+            system_prompt=system_prompt if system_prompt is not None else ANSWER_SYSTEM,
+            user_prompt=user_prompt if user_prompt is not None else ANSWER_USER.format(question=question),
             max_tokens=max_tokens,
             temperature=temperature,
         )
@@ -564,10 +566,12 @@ class OllamaCloudClient(ModelClient):
         *,
         max_tokens: int | None = None,
         temperature: float = 0.0,
+        system_prompt: str | None = None,
+        user_prompt: str | None = None,
     ) -> str:
         return await self.complete_text(
-            system_prompt=ANSWER_SYSTEM,
-            user_prompt=ANSWER_USER.format(question=question),
+            system_prompt=system_prompt if system_prompt is not None else ANSWER_SYSTEM,
+            user_prompt=user_prompt if user_prompt is not None else ANSWER_USER.format(question=question),
             max_tokens=max_tokens,
             temperature=temperature,
         )
@@ -948,6 +952,14 @@ def _is_oversized_max_tokens_402(message: str, requested_max_tokens: int) -> boo
     return upstream_requested > requested_max_tokens and affordable >= requested_max_tokens
 
 
+def _is_transient_inflight_402(status_code: int, message: str) -> bool:
+    """Return True only when HTTP 402 explicitly indicates temporary in-flight credit reservation."""
+    if status_code != 402:
+        return False
+    lower_msg = (message or "").lower()
+    return "in-flight requests" in lower_msg and "retry after in-flight requests settle" in lower_msg
+
+
 def _is_confirmed_openrouter_balance_exhaustion(status_code: int, code: str | None, message: str) -> bool:
     """Distinguish confirmed account balance/credit exhaustion from ambiguous payment errors."""
     lower_msg = message.lower()
@@ -1134,6 +1146,12 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
             payload["response_format"] = {"type": "json_object"}
         if current_model == "google/gemma-4-26b-a4b-it" or self.model_role == "gemma":
             payload["reasoning"] = {"enabled": False, "exclude": True}
+        elif current_model == "z-ai/glm-4.7-flash":
+            # OpenRouter metadata: reasoning.mandatory=false, default_enabled=true. Disable optional reasoning for verifier JSON.
+            payload["reasoning"] = {"enabled": False, "exclude": True}
+        elif current_model == "qwen/qwen3.8-27b":
+            # OpenRouter metadata: supported_efforts includes "none" (mandatory=false).
+            payload["reasoning"] = {"effort": "none", "exclude": True}
         elif current_model == "liquid/lfm-2.5-24b-a2b":
             # OpenRouter metadata marks reasoning mandatory on Liquid LFM2.5; preserve privacy without effort="low"/"none".
             payload["reasoning"] = {"exclude": True}
@@ -1146,6 +1164,7 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
         max_attempts = max(self.max_retries + 1, self._key_pool.total_keys * (self.max_retries + 1))
         slot_consecutive_5xx: dict[int, int] = {}
         per_key_5xx_limit = max(1, self.max_retries)
+        inflight_402_retried = False
 
         for attempt in range(max_attempts):
             elapsed = time.monotonic() - start_time
@@ -1174,13 +1193,26 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                 "X-Title": "VeriFact",
             }
             req_started = time.perf_counter()
+            slot_sem = (
+                self._key_pool.slot_semaphore(slot.slot_index)
+                if hasattr(self._key_pool, "slot_semaphore")
+                else None
+            )
 
             try:
-                response = await self._client.post(
-                    "/chat/completions",
-                    headers=headers,
-                    json=payload,
-                )
+                if slot_sem is not None:
+                    async with slot_sem:
+                        response = await self._client.post(
+                            "/chat/completions",
+                            headers=headers,
+                            json=payload,
+                        )
+                else:
+                    response = await self._client.post(
+                        "/chat/completions",
+                        headers=headers,
+                        json=payload,
+                    )
                 req_id = response.headers.get("x-request-id") or response.headers.get("cf-ray")
 
                 if response.status_code == 429:
@@ -1234,6 +1266,22 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     if _is_oversized_max_tokens_402(err_msg, effective_max_tokens):
                         raise LLMError(
                             f"OpenRouter request rejected due to token budget (HTTP 402) on slot {slot.slot_index}: {err_msg}"
+                        )
+                    if _is_transient_inflight_402(402, err_msg):
+                        remaining_budget = self.total_retry_timeout - (time.monotonic() - start_time)
+                        if not inflight_402_retried and remaining_budget > 0.05:
+                            inflight_402_retried = True
+                            wait_time = min(max(0.25, self.initial_retry_wait), 0.75, remaining_budget)
+                            logger.warning(
+                                "[OpenRouter] Transient in-flight HTTP 402 on slot %d (model=%s); retrying once after %.2fs.",
+                                slot.slot_index,
+                                current_model,
+                                wait_time,
+                            )
+                            await asyncio.sleep(wait_time)
+                            continue
+                        raise LLMQuotaExhaustedError(
+                            f"Ambiguous OpenRouter HTTP 402 response on slot {slot.slot_index}: {err_msg or 'no detail'}."
                         )
                     confirmed = _is_confirmed_openrouter_balance_exhaustion(402, err_code, err_msg)
                     if not confirmed:
@@ -1384,15 +1432,6 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     if isinstance(raw_reasoning_tokens, int) and not isinstance(raw_reasoning_tokens, bool)
                     else None
                 )
-                visible_output_tokens = (
-                    max(0, completion_tokens - reasoning_tokens)
-                    if (
-                        isinstance(completion_tokens, int)
-                        and not isinstance(completion_tokens, bool)
-                        and reasoning_tokens is not None
-                    )
-                    else None
-                )
                 raw_cost = usage.get("cost") if usage.get("cost") is not None else usage.get("total_cost")
                 cost_usd = float(raw_cost) if isinstance(raw_cost, (int, float)) else None
                 provider_req_id = data.get("id") or req_id
@@ -1410,6 +1449,22 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                 )
 
                 cleaned_content = _strip_reasoning_tags(raw_content) if isinstance(raw_content, str) else ""
+                token_accounting_note: str | None = None
+                if (
+                    isinstance(completion_tokens, int)
+                    and not isinstance(completion_tokens, bool)
+                    and reasoning_tokens is not None
+                ):
+                    if reasoning_tokens > completion_tokens:
+                        visible_output_tokens = None
+                        token_accounting_note = "reasoning_tokens_exceeds_completion_tokens"
+                    elif reasoning_tokens == completion_tokens and bool(cleaned_content):
+                        visible_output_tokens = None
+                        token_accounting_note = "reasoning_equals_completion_with_visible_output"
+                    else:
+                        visible_output_tokens = completion_tokens - reasoning_tokens
+                else:
+                    visible_output_tokens = None
 
                 self.last_call_metadata = {
                     "provider": "openrouter",
@@ -1422,6 +1477,7 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                     "eval_count": completion_tokens,
                     "reasoning_tokens": reasoning_tokens,
                     "visible_output_tokens": visible_output_tokens,
+                    "token_accounting_note": token_accounting_note,
                     "requested_max_tokens": effective_max_tokens,
                     "cost_usd": cost_usd,
                     "finish_reason": finish_reason,

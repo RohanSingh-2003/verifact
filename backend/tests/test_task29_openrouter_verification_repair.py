@@ -88,20 +88,22 @@ class TestOpenRouterTokenBudgets:
 
         assert len(captured_payloads) == 4
         expected_budgets = {
-            "z-ai/glm-4.7-flash": 1200,
-            "qwen/qwen3.8-27b": 600,
-            "liquid/lfm-2.5-24b-a2b": 4096,
-            "microsoft/phi-4": 256,
+            "z-ai/glm-4.7-flash": 4096,
+            "qwen/qwen3.8-27b": 4096,
+            "liquid/lfm-2.5-24b-a2b": 8192,
+            "microsoft/phi-4": 2048,
         }
         for p in captured_payloads:
             assert p["max_tokens"] == expected_budgets[p["model"]]
             assert p["response_format"] == {"type": "json_object"}
             if p["model"] == "microsoft/phi-4":
                 assert "reasoning" not in p
+            elif p["model"] == "z-ai/glm-4.7-flash":
+                assert p["reasoning"] == {"enabled": False, "exclude": True}
+            elif p["model"] == "qwen/qwen3.8-27b":
+                assert p["reasoning"] == {"effort": "none", "exclude": True}
             elif p["model"] == "liquid/lfm-2.5-24b-a2b":
                 assert p["reasoning"] == {"exclude": True}
-            else:
-                assert p["reasoning"] == {"effort": "low", "exclude": True}
 
     @pytest.mark.asyncio
     async def test_metaqa_multi_verifier_passes_explicit_max_tokens(self):
@@ -142,7 +144,7 @@ class TestOpenRouterTokenBudgets:
             )
         await mock_client.aclose()
         assert verdict.status == "completed"
-        assert captured[0]["max_tokens"] == 800
+        assert captured[0]["max_tokens"] == 2048
 
     @pytest.mark.asyncio
     async def test_openrouter_rejects_invalid_budgets_before_http_request(self):

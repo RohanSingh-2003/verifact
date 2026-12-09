@@ -80,7 +80,7 @@ class TestGemmaReasoningAndTruncation:
             assert out == "Au is gold."
 
         assert captured["gemma"]["reasoning"] == {"enabled": False, "exclude": True}
-        assert captured["glm"]["reasoning"] == {"effort": "low", "exclude": True}
+        assert captured["glm"]["reasoning"] == {"enabled": False, "exclude": True}
         assert "reasoning" not in captured["phi"]
 
     @pytest.mark.asyncio

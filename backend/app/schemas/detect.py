@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.metaqa.scoring import Classification, MutationType, Verdict
 from app.schemas.verification_summary import VerificationSummaryOut
-from app.schemas.web_evidence import WebEvidenceOut
+from app.schemas.web_evidence import WebEvidenceOut, WebSourceOut
 
 
 class RunStatus(str, Enum):
@@ -83,6 +83,7 @@ class IndependentVerifierVerdict(BaseModel):
     requested_max_tokens: int | None = None
     reasoning_tokens: int | None = None
     visible_output_tokens: int | None = None
+    token_accounting_note: str | None = None
 
 
 class MultiModelVerificationSummary(BaseModel):
@@ -125,6 +126,9 @@ class DetectRequest(BaseModel):
 class BaseAnswerOut(BaseModel):
     text: str
     model: str
+    freshness: str = "STATIC"
+    as_of_date: str | None = None
+    sources: list[WebSourceOut] = Field(default_factory=list)
 
 
 class ModelVerifierVerdict(BaseModel):
@@ -181,6 +185,14 @@ class DetectTiming(BaseModel):
     number_of_ollama_calls: int | None = None
 
 
+class MetaqaCoverageOut(BaseModel):
+    verified_mutations: int = 0
+    expected_mutations: int = 0
+    verifier_calls_completed: int = 0
+    verifier_calls_expected: int = 0
+    is_partial: bool = False
+
+
 class DetectResponse(BaseModel):
     run_id: str
     question: str
@@ -196,6 +208,7 @@ class DetectResponse(BaseModel):
     status: RunStatus = RunStatus.COMPLETED
     overall_status: OverallStatus = OverallStatus.COMPLETED
     analysis_error: str | None = None
+    metaqa_coverage: MetaqaCoverageOut | None = None
     web_evidence: WebEvidenceOut | None = None
     verification_summary: VerificationSummaryOut | None = None
     answer_model: AnswerModelOut | None = None

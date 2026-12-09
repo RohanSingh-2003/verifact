@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 
 from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session, selectinload
@@ -23,6 +24,8 @@ from app.schemas.verification_summary import VerificationSummaryOut
 from app.schemas.web_evidence import WebClaimOut, WebEvidenceOut, WebSourceOut
 from app.services.overall_status import derive_overall_status
 from app.services.verification_summary import build_verification_summary
+
+logger = logging.getLogger("verifact.run_service")
 from app.web_evidence.types import EvidenceVerdict, WebEvidenceResult, WebEvidenceStatus
 
 
@@ -149,6 +152,8 @@ def create_answer_ready_run(
     llm_mode: str = "live",
     answer_ms: float | None = None,
     ai_verdicts_json: str = "",
+    answer_freshness: str = "STATIC",
+    answer_sources_json: str = "",
 ) -> Run:
     run = Run(
         id=new_id(),
@@ -165,6 +170,8 @@ def create_answer_ready_run(
         web_evidence_status=WebEvidenceStatus.PENDING.value,
         web_evidence_error="",
         web_evidence_json="",
+        answer_freshness=answer_freshness,
+        answer_sources_json=answer_sources_json,
         ai_verdicts_json=ai_verdicts_json,
         answer_ms=answer_ms,
     )
@@ -442,10 +449,17 @@ def complete_run_analysis(
     run.mutation_verifier_model = result.verifier_model
     run.status = RunStatus.COMPLETED.value
     if result.metaqa_completion == "partial" and result.expected_count:
-        run.analysis_error = PARTIAL_VERIFICATION_NOTE.format(
-            verified=result.verified_count,
-            expected=result.expected_count,
-        )
+        if result.verifier_calls_expected > 0 and result.verifier_calls_completed < result.verifier_calls_expected:
+            run.analysis_error = (
+                f"MetaQA partially completed: {result.verified_count} of {result.expected_count} "
+                f"mutations verified ({result.verifier_calls_completed}/{result.verifier_calls_expected} verifier calls completed). "
+                "Failed verifier calls were excluded from scoring."
+            )
+        else:
+            run.analysis_error = PARTIAL_VERIFICATION_NOTE.format(
+                verified=result.verified_count,
+                expected=result.expected_count,
+            )
     else:
         run.analysis_error = ""
     if result.timing is not None:
@@ -676,6 +690,51 @@ def _mutation_out(item: Mutation) -> MutationOut:
     )
 
 
+def _compute_metaqa_coverage(run: Run) -> object | None:
+    """Compute mutation-level and verifier-call-level MetaQA coverage from persisted mutations."""
+    from app.schemas.detect import MetaqaCoverageOut
+
+    mutations = list(getattr(run, "mutations", []) or [])
+    if not mutations:
+        return None
+    expected_mutations = len(mutations)
+    verified_mutations = sum(
+        1 for m in mutations if getattr(m, "verified", True) and not getattr(m, "parse_failed", False)
+    )
+    calls_expected = 0
+    calls_completed = 0
+    for m in mutations:
+        raw_v = getattr(m, "verdicts_json", "") or ""
+        if raw_v.strip():
+            try:
+                parsed = json.loads(raw_v)
+                if isinstance(parsed, list) and parsed:
+                    calls_expected += len(parsed)
+                    calls_completed += sum(
+                        1
+                        for v in parsed
+                        if isinstance(v, dict)
+                        and v.get("status") == "completed"
+                        and v.get("contribution") is not None
+                    )
+                    continue
+            except Exception as exc:  # noqa: BLE001
+                logger.debug("Failed to parse verdicts_json for mutation coverage: %s", exc)
+        calls_expected += 1
+        if getattr(m, "verified", True) and not getattr(m, "parse_failed", False):
+            calls_completed += 1
+    is_partial = (verified_mutations < expected_mutations) or (
+        calls_expected > 0 and calls_completed < calls_expected
+    )
+    return MetaqaCoverageOut(
+        verified_mutations=verified_mutations,
+        expected_mutations=expected_mutations,
+        verifier_calls_completed=calls_completed,
+        verifier_calls_expected=calls_expected,
+        is_partial=is_partial,
+    )
+
+
 def to_detect_response(run: Run) -> DetectResponse:
     status = _parse_run_status(run.status)
     complete = status == RunStatus.COMPLETED
@@ -775,6 +834,7 @@ def to_detect_response(run: Run) -> DetectResponse:
         has_answer=bool((run.base_answer or "").strip()),
         independent_done=independent_done,
     )
+    metaqa_coverage = _compute_metaqa_coverage(run) if complete else None
     summary_payload = build_verification_summary(
         status=status,
         classification=classification,
@@ -782,12 +842,38 @@ def to_detect_response(run: Run) -> DetectResponse:
         threshold=run.threshold,
         web_evidence=web_evidence,
         multi_model_summary=multi_summary_info if has_persisted_iv else None,
+        metaqa_coverage=metaqa_coverage,
     )
+
+    raw_answer_sources = getattr(run, "answer_sources_json", "") or ""
+    answer_sources: list[WebSourceOut] = []
+    answer_as_of_date: str | None = None
+    if raw_answer_sources.strip():
+        try:
+            parsed_ans_sources = json.loads(raw_answer_sources)
+            if isinstance(parsed_ans_sources, dict):
+                answer_as_of_date = parsed_ans_sources.get("as_of_date")
+                raw_list = parsed_ans_sources.get("sources", [])
+            elif isinstance(parsed_ans_sources, list):
+                raw_list = parsed_ans_sources
+            else:
+                raw_list = []
+            for item in raw_list:
+                if isinstance(item, dict):
+                    answer_sources.append(WebSourceOut.model_validate(item))
+        except Exception:  # noqa: BLE001
+            answer_sources = []
 
     return DetectResponse(
         run_id=run.id,
         question=run.question,
-        base_answer=BaseAnswerOut(text=run.base_answer, model=run.generator_model),
+        base_answer=BaseAnswerOut(
+            text=run.base_answer,
+            model=run.generator_model,
+            freshness=getattr(run, "answer_freshness", None) or "STATIC",
+            as_of_date=answer_as_of_date,
+            sources=answer_sources,
+        ),
         mutation_generator_model=getattr(run, "mutation_generator_model", None) or run.generator_model,
         mutation_verifier_model=getattr(run, "mutation_verifier_model", None),
         mutations=[_mutation_out(item) for item in run.mutations] if include_mutations else [],
@@ -800,6 +886,7 @@ def to_detect_response(run: Run) -> DetectResponse:
         status=status,
         overall_status=OverallStatus(overall.value),
         analysis_error=run.analysis_error or None,
+        metaqa_coverage=metaqa_coverage,
         web_evidence=web_evidence,
         verification_summary=VerificationSummaryOut.model_validate(summary_payload),
         answer_model=answer_model_info,

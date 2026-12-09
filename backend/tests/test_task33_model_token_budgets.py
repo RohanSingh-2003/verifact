@@ -39,15 +39,15 @@ class TestModelSpecificTokenBudgets:
     def test_exact_model_budget_mapping_and_unknown_fallback(self):
         settings = Settings(_env_file=None, llm_verify_max_tokens=192)
         assert VERIFIER_MAX_TOKENS_BY_MODEL == {
-            "z-ai/glm-4.7-flash": 800,
-            "qwen/qwen3.8-27b": 256,
-            "liquid/lfm-2.5-24b-a2b": 2048,
-            "microsoft/phi-4": 256,
+            "z-ai/glm-4.7-flash": 2048,
+            "qwen/qwen3.8-27b": 2048,
+            "liquid/lfm-2.5-24b-a2b": 4096,
+            "microsoft/phi-4": 1024,
         }
-        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings) == 800
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 2048
-        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings) == 256
-        assert resolve_verifier_max_tokens("microsoft/phi-4", settings) == 256
+        assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings) == 2048
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 4096
+        assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings) == 2048
+        assert resolve_verifier_max_tokens("microsoft/phi-4", settings) == 1024
         # Unknown model falls back to global settings.llm_verify_max_tokens
         assert resolve_verifier_max_tokens("some-vendor/unknown-model", settings) == 192
 
@@ -68,10 +68,10 @@ class TestModelSpecificTokenBudgets:
     @pytest.mark.parametrize(
         ("role", "model_id", "expected_indep_budget", "expected_metaqa_budget"),
         [
-            ("glm", "z-ai/glm-4.7-flash", 1200, 800),
-            ("openrouter", "liquid/lfm-2.5-24b-a2b", 4096, 2048),
-            ("qwen", "qwen/qwen3.8-27b", 600, 256),
-            ("phi", "microsoft/phi-4", 256, 256),
+            ("glm", "z-ai/glm-4.7-flash", 4096, 2048),
+            ("openrouter", "liquid/lfm-2.5-24b-a2b", 8192, 4096),
+            ("qwen", "qwen/qwen3.8-27b", 4096, 2048),
+            ("phi", "microsoft/phi-4", 2048, 1024),
         ],
     )
     async def test_independent_verification_and_metaqa_use_model_specific_budgets(
@@ -113,10 +113,12 @@ class TestModelSpecificTokenBudgets:
         assert captured_indep[0]["max_tokens"] == expected_indep_budget
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_indep[0]
+        elif model_id == "z-ai/glm-4.7-flash":
+            assert captured_indep[0]["reasoning"] == {"enabled": False, "exclude": True}
+        elif model_id == "qwen/qwen3.8-27b":
+            assert captured_indep[0]["reasoning"] == {"effort": "none", "exclude": True}
         elif model_id == "liquid/lfm-2.5-24b-a2b":
             assert captured_indep[0]["reasoning"] == {"exclude": True}
-        else:
-            assert captured_indep[0]["reasoning"] == {"effort": "low", "exclude": True}
 
         async def post_metaqa(url: str, *, headers: dict, json: dict) -> httpx.Response:
             captured_metaqa.append(json)
@@ -144,10 +146,12 @@ class TestModelSpecificTokenBudgets:
         assert captured_metaqa[0]["max_tokens"] == expected_metaqa_budget
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_metaqa[0]
+        elif model_id == "z-ai/glm-4.7-flash":
+            assert captured_metaqa[0]["reasoning"] == {"enabled": False, "exclude": True}
+        elif model_id == "qwen/qwen3.8-27b":
+            assert captured_metaqa[0]["reasoning"] == {"effort": "none", "exclude": True}
         elif model_id == "liquid/lfm-2.5-24b-a2b":
             assert captured_metaqa[0]["reasoning"] == {"exclude": True}
-        else:
-            assert captured_metaqa[0]["reasoning"] == {"effort": "low", "exclude": True}
 
     @pytest.mark.asyncio
     async def test_empty_completion_still_fails_preserves_metadata_and_does_not_exhaust_slot(self):
@@ -182,7 +186,7 @@ class TestModelSpecificTokenBudgets:
         assert res.status == "failed"
         assert res.verdict == "FAILED"
         assert client.last_call_metadata is not None
-        assert client.last_call_metadata["request_options"]["max_tokens"] == 1200
+        assert client.last_call_metadata["request_options"]["max_tokens"] == 4096
         assert client.last_call_metadata["finish_reason"] == "length"
 
         with sf() as db:

@@ -14,6 +14,9 @@ class VerificationSummaryOut(BaseModel):
     metaqa_score: float | None = None
     metaqa_classification: str | None = None
     metaqa_interpretation: str = ""
+    metaqa_calls_completed: int | None = None
+    metaqa_calls_expected: int | None = None
+    metaqa_partial_coverage: bool = False
     web_signal: str
     web_label: str
     web_interpretation: str = ""

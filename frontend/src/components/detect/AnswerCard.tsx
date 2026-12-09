@@ -1,13 +1,16 @@
 import { Check } from 'lucide-react'
 import { CopyButton } from '../ui/CopyButton'
 import { classNames, formatModelDisplay, formatResponseTime } from '../../lib/format'
-import type { WebClaimRecord } from '../../types'
+import type { WebClaimRecord, WebSourceRecord } from '../../types'
 import { EvidenceVerdict } from '../../types'
 
 interface AnswerCardProps {
   answer?: string
   model?: string
   answerModel?: { id: string; name: string; provider: string; modelName?: string } | null
+  freshness?: string
+  asOfDate?: string | null
+  sources?: WebSourceRecord[]
   responseTimeMs?: number
   isGenerating?: boolean
   claims?: WebClaimRecord[]
@@ -31,6 +34,9 @@ export function AnswerCard({
   answer,
   model,
   answerModel,
+  freshness,
+  asOfDate,
+  sources,
   responseTimeMs,
   isGenerating = false,
   claims,
@@ -86,6 +92,11 @@ export function AnswerCard({
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {freshness === 'TIME_SENSITIVE' ? (
+            <span className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+              Web-grounded{asOfDate ? ` · As of ${asOfDate}` : ''}
+            </span>
+          ) : null}
           <span className="inline-flex items-center gap-1 rounded-full bg-reliable-soft px-2.5 py-0.5 text-[11px] font-medium text-reliable">
             <Check className="h-3 w-3" strokeWidth={2.5} />
             Generated
@@ -107,6 +118,30 @@ export function AnswerCard({
           </div>
         ) : null}
       </dl>
+
+      {sources && sources.length > 0 ? (
+        <div className="mt-4 border-t border-line pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            Grounding Sources{asOfDate ? ` (As of ${asOfDate})` : ''}
+          </p>
+          <ul className="mt-2 space-y-1.5">
+            {sources.map((src, idx) => (
+              <li key={`${src.url}-${idx}`} className="text-xs text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-accent hover:underline"
+                >
+                  {src.title || src.domain}
+                </a>
+                <span className="text-ink-muted">· {src.domain}</span>
+                {src.publishedAt ? <span className="text-ink-muted">· {src.publishedAt}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {showClaims ? (
         <div className="mt-5 border-t border-line pt-4">

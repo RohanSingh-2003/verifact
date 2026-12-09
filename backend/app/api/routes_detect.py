@@ -253,6 +253,7 @@ async def _continue_web_evidence(
     answer_text: str,
     selected_answer_model: str = "gemma",
     request_llm: LLMClient | None = None,
+    pre_grounded_sources: list[Any] | None = None,
 ) -> None:
     """Background Web Evidence pipeline — independent of MetaQA status/fields."""
     cleaned_answer = (answer_text or "").strip()
@@ -322,6 +323,7 @@ async def _continue_web_evidence(
             answer=answer_text,
             settings=settings,
             on_stage=on_stage,
+            pre_grounded_sources=pre_grounded_sources,
         )
         db = SessionLocal()
         try:
@@ -389,6 +391,8 @@ async def _continue_independent_verdicts(
             claim_list = [s.strip() for s in re.split(r"(?<=[.!?])\s+", answer_text) if len(s.strip()) > 5]
 
         evidence_text = web_evidence
+        evidence_sources: list[dict[str, Any]] = []
+        as_of_date: str | None = None
         if not evidence_text:
             check_db = SessionLocal()
             try:
@@ -402,10 +406,39 @@ async def _continue_independent_verdicts(
                             for c in we_data.get("claims", []):
                                 for s in c.get("sources", []):
                                     if s.get("snippet"):
-                                        snippets.append(s["snippet"])
+                                        evidence_sources.append(s)
+                                        title = s.get("title") or s.get("domain") or "Source"
+                                        url = s.get("url") or ""
+                                        pub = s.get("published_at") or "date unknown"
+                                        snippets.append(f"[{title} ({pub}) - {url}]: {str(s['snippet'])[:260]}")
                             if snippets:
-                                evidence_text = " ".join(snippets[:5])
+                                evidence_text = " | ".join(snippets[:4])
                     except Exception:  # noqa: BLE001, S110 - Defensive fallback if web_evidence_result JSON is malformed
+                        pass
+                if run_row and getattr(run_row, "answer_sources_json", ""):
+                    try:
+                        ans_src_data = json.loads(run_row.answer_sources_json)
+                        if isinstance(ans_src_data, dict):
+                            as_of_date = ans_src_data.get("as_of_date")
+                            raw_sources = ans_src_data.get("sources", [])
+                        elif isinstance(ans_src_data, list):
+                            raw_sources = ans_src_data
+                        else:
+                            raw_sources = []
+                        if not evidence_sources:
+                            evidence_sources = [s for s in raw_sources if isinstance(s, dict) and s.get("snippet")]
+                        if not evidence_text:
+                            src_lines = []
+                            for s in raw_sources[:4]:
+                                if isinstance(s, dict) and s.get("snippet"):
+                                    title = s.get("title") or s.get("domain") or "Source"
+                                    url = s.get("url") or ""
+                                    pub = s.get("published_at") or "date unknown"
+                                    src_lines.append(f"[{title} ({pub}) - {url}]: {str(s['snippet'])[:260]}")
+                            if src_lines:
+                                prefix = f"As-of date: {as_of_date}. " if as_of_date else ""
+                                evidence_text = prefix + " | ".join(src_lines)
+                    except Exception:  # noqa: BLE001, S110 - Defensive fallback if answer_sources_json is malformed
                         pass
             finally:
                 check_db.close()
@@ -419,6 +452,8 @@ async def _continue_independent_verdicts(
             claims=claim_list,
             mutations=mutations,
             web_evidence=evidence_text,
+            evidence_sources=evidence_sources or None,
+            as_of_date=as_of_date,
         )
         db = SessionLocal()
         try:
@@ -476,10 +511,17 @@ async def detect(
     if not question:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Enter a factual question.")
 
+    from app.llm.prompts import ANSWER_SYSTEM, GROUNDED_ANSWER_SYSTEM, GROUNDED_ANSWER_USER
     from app.llm.registry import (
         MODEL_REGISTRY,
         get_model_client,
         is_model_configured,
+        resolve_gemma_answer_max_tokens,
+    )
+    from app.web_evidence.pre_grounding import (
+        PreGroundingResult,
+        format_grounding_context,
+        retrieve_pre_generation_grounding,
     )
 
     # Gemma 4:26B is permanently fixed as the answer generator in VeriFact.
@@ -503,6 +545,15 @@ async def detect(
     try:
         answer_started = time.perf_counter()
         is_test_mock = isinstance(llm, MockLLMClient) or settings.llm_mode == "mock"
+        pre_grounding: PreGroundingResult | None = None
+        if not is_test_mock:
+            pre_search = build_web_search_client(settings)
+            pre_grounding = await retrieve_pre_generation_grounding(
+                question,
+                search_client=pre_search,
+                settings=settings,
+            )
+
         if is_test_mock:
             # Deterministic test mock or mock mode
             base_ans = await generate_answer(
@@ -514,21 +565,55 @@ async def detect(
             answer = BaseAnswer(text=base_ans.text, model=model_def.display_name)
         else:
             model_client = get_model_client(canonical_model_id, settings)
-            text = await model_client.generate_answer(
-                question,
-                max_tokens=settings.llm_answer_max_tokens,
-            )
+            if pre_grounding is not None and pre_grounding.freshness.is_time_sensitive:
+                grounding_ctx = format_grounding_context(pre_grounding)
+                sys_prompt = GROUNDED_ANSWER_SYSTEM.format(as_of_date=pre_grounding.as_of_date)
+                usr_prompt = GROUNDED_ANSWER_USER.format(
+                    question=question,
+                    grounding_context=grounding_ctx,
+                    as_of_date=pre_grounding.as_of_date,
+                )
+                answer_max_tokens = resolve_gemma_answer_max_tokens(question, system_prompt=sys_prompt)
+                text = await model_client.generate_answer(
+                    question,
+                    max_tokens=answer_max_tokens,
+                    system_prompt=sys_prompt,
+                    user_prompt=usr_prompt,
+                )
+            else:
+                answer_max_tokens = resolve_gemma_answer_max_tokens(question, system_prompt=ANSWER_SYSTEM)
+                text = await model_client.generate_answer(
+                    question,
+                    max_tokens=answer_max_tokens,
+                )
             answer = BaseAnswer(text=text.strip(), model=model_def.display_name)
             if not answer.text:
                 raise LLMError("Generated answer was empty.")
 
         answer_ms = round((time.perf_counter() - answer_started) * 1000, 1)
 
+        from dataclasses import asdict
         import json
         from app.services.independent_verifiers import build_pending_independent_verifiers
 
         pending_iv = build_pending_independent_verifiers(canonical_model_id, settings)
         ai_verdicts_json = json.dumps([v.model_dump() for v in pending_iv], ensure_ascii=False)
+        answer_freshness = (
+            pre_grounding.freshness.kind.value
+            if pre_grounding is not None
+            else "STATIC"
+        )
+        answer_sources_json = (
+            json.dumps(
+                {
+                    "as_of_date": pre_grounding.as_of_date,
+                    "sources": [asdict(s) for s in pre_grounding.sources],
+                },
+                ensure_ascii=False,
+            )
+            if pre_grounding is not None and pre_grounding.freshness.is_time_sensitive
+            else ""
+        )
 
         try:
             run = create_answer_ready_run(
@@ -540,6 +625,8 @@ async def detect(
                 llm_mode=settings.llm_mode,
                 answer_ms=answer_ms,
                 ai_verdicts_json=ai_verdicts_json,
+                answer_freshness=answer_freshness,
+                answer_sources_json=answer_sources_json,
             )
             db.commit()
         except SQLAlchemyError as exc:
@@ -572,6 +659,7 @@ async def detect(
                     answer_text=answer.text,
                     selected_answer_model=canonical_model_id,
                     request_llm=llm if is_test_mock else None,
+                    pre_grounded_sources=pre_grounding.sources if pre_grounding is not None else None,
                 ),
                 _continue_independent_verdicts(
                     run_id=run.id,

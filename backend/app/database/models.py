@@ -36,6 +36,8 @@ class Run(Base):
     web_evidence_status: Mapped[str] = mapped_column(String(32), nullable=False, default="pending")
     web_evidence_error: Mapped[str] = mapped_column(Text, nullable=False, default="")
     web_evidence_json: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    answer_freshness: Mapped[str] = mapped_column(String(32), nullable=False, default="STATIC")
+    answer_sources_json: Mapped[str] = mapped_column(Text, nullable=False, default="")
     ai_verdicts_json: Mapped[str] = mapped_column(Text, nullable=False, default="")
     combined_risk_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     overall_verdict: Mapped[str | None] = mapped_column(String(64), nullable=True)

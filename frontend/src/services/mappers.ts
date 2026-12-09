@@ -121,7 +121,13 @@ interface DetectApiWebEvidence {
 interface DetectApiResponse {
   run_id: string
   question: string
-  base_answer: { text: string; model: string }
+  base_answer: {
+    text: string
+    model: string
+    freshness?: string
+    as_of_date?: string | null
+    sources?: DetectApiWebSource[]
+  }
   mutations: DetectApiMutation[]
   hallucination_score: number | null
   threshold: number
@@ -177,6 +183,9 @@ interface DetectApiVerificationSummary {
   metaqa_score?: number | null
   metaqa_classification?: string | null
   metaqa_interpretation?: string
+  metaqa_calls_completed?: number | null
+  metaqa_calls_expected?: number | null
+  metaqa_partial_coverage?: boolean
   web_signal?: string
   web_label?: string
   web_interpretation?: string
@@ -398,6 +407,9 @@ function mapVerificationSummary(
     metaqaScore: payload.metaqa_score ?? null,
     metaqaClassification: payload.metaqa_classification ?? null,
     metaqaInterpretation: payload.metaqa_interpretation || '',
+    metaqaCallsCompleted: payload.metaqa_calls_completed ?? null,
+    metaqaCallsExpected: payload.metaqa_calls_expected ?? null,
+    metaqaPartialCoverage: Boolean(payload.metaqa_partial_coverage),
     webSignal: payload.web_signal || 'PENDING',
     webLabel: payload.web_label || 'Pending',
     webInterpretation: payload.web_interpretation || '',
@@ -437,6 +449,19 @@ export function mapDetectResponse(payload: DetectApiResponse, responseTimeMs: nu
     question: payload.question,
     answer: payload.base_answer.text,
     model: payload.base_answer.model,
+    answerFreshness: payload.base_answer.freshness ?? 'STATIC',
+    answerAsOfDate: payload.base_answer.as_of_date ?? null,
+    answerSources: (payload.base_answer.sources ?? []).map((s) => ({
+      title: s.title,
+      url: s.url,
+      domain: s.domain,
+      snippet: s.snippet,
+      publishedAt: s.published_at ?? null,
+      relevanceScore: s.relevance_score ?? null,
+      sourceType: s.source_type ?? undefined,
+      questionType: s.question_type ?? null,
+      evidenceSummary: s.evidence_summary ?? null,
+    })),
     responseTimeMs: timeToAnswer != null ? Math.round(timeToAnswer) : responseTimeMs,
     score: payload.hallucination_score,
     verdict: mapVerdict(payload.classification),

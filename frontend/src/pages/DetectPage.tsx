@@ -441,6 +441,9 @@ export function DetectPage() {
             <AnswerCard
               answer={result.answer}
               model={result.model}
+              freshness={result.answerFreshness}
+              asOfDate={result.answerAsOfDate}
+              sources={result.answerSources}
               answerModel={
                 result.answerModel || {
                   id: 'gemma',

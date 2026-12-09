@@ -61,6 +61,7 @@ export function IndependentVerdictsCard({
       agreementState !== 'PENDING')
   const isAllFailed = agreementState === 'FAILED'
   const isPending = agreementState === 'PENDING' || verdictCounts.pending > 0
+  const isUncertain = agreementState === 'UNCERTAIN'
   const hasDisagreement =
     !isInsufficientQuorum &&
     (Boolean(summary?.disagreementsDetected) || (verdictCounts.correct > 0 && verdictCounts.incorrect > 0))
@@ -122,6 +123,11 @@ export function IndependentVerdictsCard({
               <span className="inline-flex items-center gap-1 rounded-full bg-uncertain-soft px-2 py-0.5 text-[10px] font-bold text-uncertain">
                 <AlertTriangle className="h-3 w-3" />
                 Disagreement
+              </span>
+            ) : isUncertain ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-uncertain-soft px-2 py-0.5 text-[10px] font-bold text-uncertain">
+                <AlertTriangle className="h-3 w-3" />
+                Uncertain
               </span>
             ) : verdictCounts.correct > 0 && verdictCounts.incorrect === 0 ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-reliable-soft px-2 py-0.5 text-[10px] font-bold text-reliable">
