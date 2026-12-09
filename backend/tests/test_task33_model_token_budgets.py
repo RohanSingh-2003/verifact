@@ -68,9 +68,9 @@ class TestModelSpecificTokenBudgets:
     @pytest.mark.parametrize(
         ("role", "model_id", "expected_indep_budget", "expected_metaqa_budget"),
         [
-            ("glm", "z-ai/glm-4.7-flash", 800, 800),
+            ("glm", "z-ai/glm-4.7-flash", 1200, 800),
             ("openrouter", "liquid/lfm-2.5-24b-a2b", 1200, 800),
-            ("qwen", "qwen/qwen3.8-27b", 256, 256),
+            ("qwen", "qwen/qwen3.8-27b", 600, 256),
             ("phi", "microsoft/phi-4", 256, 256),
         ],
     )
@@ -114,7 +114,7 @@ class TestModelSpecificTokenBudgets:
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_indep[0]
         else:
-            assert captured_indep[0]["reasoning"] == {"exclude": True}
+            assert captured_indep[0]["reasoning"] == {"effort": "low", "exclude": True}
 
         async def post_metaqa(url: str, *, headers: dict, json: dict) -> httpx.Response:
             captured_metaqa.append(json)
@@ -143,7 +143,7 @@ class TestModelSpecificTokenBudgets:
         if model_id == "microsoft/phi-4":
             assert "reasoning" not in captured_metaqa[0]
         else:
-            assert captured_metaqa[0]["reasoning"] == {"exclude": True}
+            assert captured_metaqa[0]["reasoning"] == {"effort": "low", "exclude": True}
 
     @pytest.mark.asyncio
     async def test_empty_completion_still_fails_preserves_metadata_and_does_not_exhaust_slot(self):
@@ -178,7 +178,7 @@ class TestModelSpecificTokenBudgets:
         assert res.status == "failed"
         assert res.verdict == "FAILED"
         assert client.last_call_metadata is not None
-        assert client.last_call_metadata["request_options"]["max_tokens"] == 800
+        assert client.last_call_metadata["request_options"]["max_tokens"] == 1200
         assert client.last_call_metadata["finish_reason"] == "length"
 
         with sf() as db:

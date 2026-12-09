@@ -81,6 +81,7 @@ npm run build          # Compile TypeScript (tsc -b) & Vite bundle
 - Backend: **781 passed, 2 skipped** (`pytest -q`), `ruff check .` passed (`0` errors).
 - Frontend: **32 passed** across 6 files (`npm test -- --run`), `tsc -b && vite build` passed.
 - GitHub Actions: **CI #80 green** (`backend` and `frontend` jobs passed).
+- Latest Synthetic Engineering Validation (Tasks 56–57, **not a formal benchmark result**): Run `037af6ed-60c7-4d36-a099-411d3ef9b69a` completed all stages (`6/6` mutations, `24/24` MetaQA, `4/4` independent verifiers, `3` Tavily searches, `$0.0065496959` USD OpenRouter cost across `32` events); see [`docs/synthetic_live_validation_task56_57.md`](docs/synthetic_live_validation_task56_57.md).
 - Remaining Engineering Cleanup: Remove dead `AnswerModelSelector.tsx` component; evaluate Phi-4 replacement prior to recorded codebase notice (`2026-12-31`, unverified live).
 - Pending Research Work: Generate formal benchmark answers, complete offline `.docx` human annotation (R1/R2) & adjudication on 475 primary items, resolve FreshQA public redistribution licensing, and draft research paper.
 

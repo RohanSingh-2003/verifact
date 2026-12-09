@@ -11,13 +11,14 @@ def derive_overall_status(
     web_status: WebEvidenceStatus | str | None,
     *,
     has_answer: bool,
+    independent_done: bool = True,
 ) -> OverallStatus:
     """Overall status never treats a single verification failure as a total run failure.
 
     - failed: only when the AI answer itself is missing
-    - running: either MetaQA or Web Evidence is still in progress
-    - completed: both branches finished successfully (MetaQA completed + Web completed)
-    - partial: both terminal, but at least one verification branch failed / unavailable
+    - running: MetaQA, Web Evidence, or independent verification is still in progress
+    - completed: all active verification branches finished successfully
+    - partial: all branches terminal, but at least one verification branch failed / unavailable
     """
     if not has_answer:
         return OverallStatus.FAILED
@@ -35,7 +36,7 @@ def derive_overall_status(
 
     metaqa_done = RunStatus.is_terminal(metaqa)
     web_done = WebEvidenceStatus.is_terminal(web)
-    if not metaqa_done or not web_done:
+    if not metaqa_done or not web_done or not independent_done:
         return OverallStatus.RUNNING
 
     metaqa_ok = metaqa == RunStatus.COMPLETED

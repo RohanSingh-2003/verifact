@@ -72,6 +72,13 @@ class IndependentVerifierVerdict(BaseModel):
     confidence: float | None = None
     error: str | None = None
     status: str = "completed"  # "completed", "failed", "pending"
+    raw_completion_available: bool | None = None
+    finish_reason: str | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    retry_count: int | None = None
+    failure_category: str | None = None
+    contributed_to_consensus: bool | None = None
 
 
 class MultiModelVerificationSummary(BaseModel):

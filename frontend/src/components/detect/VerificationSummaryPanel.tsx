@@ -242,7 +242,21 @@ export function VerificationSummaryPanel({
           </div>
         </div>
 
-        {/* Small Muted Disclaimer */}
+        {/* Small Muted Disclaimer & Quorum Status */}
+        {summary.multiModelAgreementState ? (
+          <div className="rounded-[var(--radius-sm)] border border-line/70 bg-canvas/60 px-3 py-2 text-xs text-ink-secondary flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong className="text-ink">Independent Verifier Quorum:</strong>{' '}
+              {summary.multiModelCompleted ?? 0}/{summary.multiModelRequired ?? 2} required completed (
+              {summary.multiModelAgreementState})
+            </span>
+            {(summary.multiModelIncorrect ?? 0) > 0 ? (
+              <span className="font-semibold text-hallucinated">
+                {summary.multiModelIncorrect} flagged contradiction(s)
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <p className="text-[11px] leading-relaxed text-ink-muted pt-0.5">
           Combined risk is an application-level VeriFact signal based on both verification branches.
           It is not a calibrated probability of hallucination.

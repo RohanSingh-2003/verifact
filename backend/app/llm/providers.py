@@ -1132,8 +1132,10 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
-        if current_model != "microsoft/phi-4":
-            payload["reasoning"] = {"exclude": True}
+        if current_model == "google/gemma-4-26b-a4b-it" or self.model_role == "gemma":
+            payload["reasoning"] = {"enabled": False, "exclude": True}
+        elif current_model != "microsoft/phi-4":
+            payload["reasoning"] = {"effort": "low", "exclude": True}
 
         start_time = time.monotonic()
         last_error: Exception | None = None
@@ -1440,6 +1442,18 @@ class OpenRouterClient(BaseOpenAICompatibleProviderClient):
                         error_code=f"FINISH_{str(finish_reason).upper()}" if finish_reason else "EMPTY_COMPLETION",
                     )
                     raise LLMEmptyResponseError(empty_reason)
+
+                if finish_reason == "length":
+                    await self._record_pool_usage(
+                        slot,
+                        outcome="truncated_completion",
+                        provider_request_id=str(provider_req_id) if provider_req_id else None,
+                        prompt_tokens=int(prompt_tokens) if isinstance(prompt_tokens, int) else None,
+                        completion_tokens=int(completion_tokens) if isinstance(completion_tokens, int) else None,
+                        cost_usd=cost_usd,
+                        error_code="FINISH_LENGTH",
+                    )
+                    raise LLMEmptyResponseError("OpenRouter returned a truncated completion (finish_reason=length).")
 
                 await self._record_pool_usage(
                     slot,

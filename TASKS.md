@@ -84,6 +84,7 @@
 |---|---|---|---|---|
 | **T-DOC-01** | Reconcile all 8 READMEs and `docs/` technical specifications | **Completed** | `README.md`, `backend/README.md`, `frontend/README.md`, `docs/*.md` | T-QA-03 |
 | **T-DOC-02** | Create/reconcile core dossier (`PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md`) | **Completed** | `PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md` | T-DOC-01 |
+| **T-DOC-03** | Synthetic live validation (Task 56), post-run audit (Task 57), and documentation record (Task 58; not a formal benchmark result) | **Completed** | `docs/synthetic_live_validation_task56_57.md`, `docs/README.md`, `docs/limitations.md` | T-DOC-02 |
 
 ## 13. Research and Experimental Evaluation
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
@@ -108,3 +109,5 @@
 | **T-FUT-02** | PostgreSQL & distributed key-pool lock support for multi-worker scaling | **Pending** | `backend/app/database/db.py`, `backend/app/llm/openrouter_pool.py` | — |
 | **T-FUT-03** | Local offline LLM integration (e.g., local Ollama / `llama.cpp`) | **Pending** | `backend/app/llm/` | — |
 | **T-FUT-04** | Evaluate Phi-4 replacement prior to recorded OpenRouter notice (`2026-12-31`, unverified live) | **Pending** | `backend/app/llm/registry.py` | Live provider check |
+| **T-FUT-05** | Optionally persist raw OpenRouter provider envelopes for ordinary `/api/detect` runs | **Pending** | `backend/app/api/routes_detect.py`, `backend/app/database/models.py` | — |
+| **T-FUT-06** | Persist per-stage wall-clock completion timestamps on `runs` | **Pending** | `backend/app/database/models.py`, `backend/app/services/run_service.py` | — |

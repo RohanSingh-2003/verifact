@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
+from typing import Any
 
 from app.metaqa.scoring import Classification
 from app.schemas.detect import RunStatus
@@ -451,6 +452,32 @@ def compute_overall_assessment(
         )
 
 
+def _extract_multi_model_fields(
+    multi_model_summary: Any,
+) -> tuple[str | None, int | None, int | None, int, list[str]]:
+    if multi_model_summary is None:
+        return None, None, None, 0, []
+    if isinstance(multi_model_summary, dict):
+        state = multi_model_summary.get("agreement_state")
+        completed = multi_model_summary.get("completed_verifiers")
+        required = multi_model_summary.get("required_quorum")
+        incorrect = int(multi_model_summary.get("incorrect_count") or 0)
+        contradictions = list(multi_model_summary.get("contradictory_claims") or [])
+    else:
+        state = getattr(multi_model_summary, "agreement_state", None)
+        completed = getattr(multi_model_summary, "completed_verifiers", None)
+        required = getattr(multi_model_summary, "required_quorum", None)
+        incorrect = int(getattr(multi_model_summary, "incorrect_count", 0) or 0)
+        contradictions = list(getattr(multi_model_summary, "contradictory_claims", None) or [])
+    return (
+        str(state) if state is not None else None,
+        int(completed) if completed is not None else None,
+        int(required) if required is not None else None,
+        incorrect,
+        [str(c) for c in contradictions if str(c).strip()],
+    )
+
+
 def build_verification_summary(
     *,
     status: RunStatus | str,
@@ -458,6 +485,7 @@ def build_verification_summary(
     score: float | None,
     threshold: float,
     web_evidence: WebEvidenceOut | None,
+    multi_model_summary: Any = None,
 ) -> dict:
     """Pure function returning a JSON-serializable verification summary dict."""
     metaqa = metaqa_signal_from_run(status=status, classification=classification, score=score)
@@ -484,6 +512,50 @@ def build_verification_summary(
         web_signal=web,
         web_evidence=web_evidence,
     )
+
+    mm_state, mm_completed, mm_required, mm_incorrect, mm_contradictions = _extract_multi_model_fields(
+        multi_model_summary
+    )
+    mm_quorum_met: bool | None = None
+    if mm_completed is not None and mm_required is not None and mm_state != "PENDING":
+        mm_quorum_met = mm_completed >= mm_required
+
+    # Never expose a final reliability verdict while independent verification is explicitly pending.
+    if mm_state == "PENDING":
+        ready = False
+        overall_verdict = OverallVerdict.PENDING
+        overall_explanation = "Independent multi-model verification is still in progress."
+        combined_risk = None
+    # Enforce evidence-aware safeguards when independent multi-model verification is available.
+    elif mm_state is not None:
+        insufficient_quorum = mm_state in {"INSUFFICIENT_QUORUM", "FAILED"} or (
+            mm_quorum_met is False
+        )
+        has_mm_contradiction = mm_incorrect > 0 or mm_state == "DISAGREEMENT"
+
+        if overall_verdict is OverallVerdict.LIKELY_RELIABLE and (insufficient_quorum or has_mm_contradiction):
+            overall_verdict = OverallVerdict.NEEDS_VERIFICATION
+            if insufficient_quorum and has_mm_contradiction:
+                overall_explanation = (
+                    f"Independent verification did not reach quorum ({mm_completed}/{mm_required} completed), "
+                    f"and {mm_incorrect} completed verifier(s) flagged contradictory claims. "
+                    "Reliability cannot be confirmed from an incomplete or conflicting sample."
+                )
+            elif insufficient_quorum:
+                overall_explanation = (
+                    f"Independent verification did not reach quorum ({mm_completed}/{mm_required} completed). "
+                    "Failed verifiers do not count as agreement, so reliability cannot be confirmed."
+                )
+            else:
+                overall_explanation = (
+                    f"Independent verification flagged {mm_incorrect} contradictory assessment(s) "
+                    "despite low MetaQA inconsistency. Review conflicting claims before trusting this answer."
+                )
+        elif overall_verdict is OverallVerdict.POTENTIALLY_HALLUCINATED and insufficient_quorum:
+            overall_explanation = (
+                f"{overall_explanation} (Independent verification quorum not met: "
+                f"{mm_completed}/{mm_required} completed.)"
+            )
 
     return {
         "ready": ready,
@@ -517,4 +589,10 @@ def build_verification_summary(
         "combined_risk_score": combined_risk,
         "web_risk_score": web_risk,
         "overall_note": OVERALL_RESEARCH_NOTE,
+        "multi_model_agreement_state": mm_state,
+        "multi_model_completed": mm_completed,
+        "multi_model_required": mm_required,
+        "multi_model_quorum_met": mm_quorum_met,
+        "multi_model_incorrect": mm_incorrect if mm_state is not None else None,
+        "multi_model_contradictions": mm_contradictions,
     }

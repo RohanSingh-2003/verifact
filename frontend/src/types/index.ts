@@ -102,14 +102,19 @@ export const OverallStatus = {
 
 export type OverallStatus = (typeof OverallStatus)[keyof typeof OverallStatus]
 
-/** Keep polling while either MetaQA or Web Evidence is non-terminal. */
+/** Keep polling while MetaQA, Web Evidence, or independent verification is non-terminal. */
 export function analysisStillRunning(analysis: {
   status: RunStatus | string | null | undefined
+  overallStatus?: OverallStatus | string | null
   webEvidence?: { status?: WebEvidenceStatus | string | null } | null
+  aiVerdicts?: Array<{ status?: string | null; verdict?: string | null }> | null
 }): boolean {
   const metaqaDone = isTerminalRunStatus(analysis.status)
   const webDone = isWebEvidenceTerminal(analysis.webEvidence?.status)
-  return !(metaqaDone && webDone)
+  const ivPending =
+    analysis.overallStatus === OverallStatus.Running ||
+    (analysis.aiVerdicts ?? []).some((v) => v.status === 'pending' || v.verdict === 'PENDING')
+  return !(metaqaDone && webDone && !ivPending)
 }
 
 export interface WebSourceRecord {
@@ -203,6 +208,12 @@ export interface VerificationSummary {
   combinedRiskScore?: number | null
   webRiskScore?: number | null
   overallNote?: string
+  multiModelAgreementState?: string | null
+  multiModelCompleted?: number | null
+  multiModelRequired?: number | null
+  multiModelQuorumMet?: boolean | null
+  multiModelIncorrect?: number | null
+  multiModelContradictions?: string[]
 }
 
 export const OverallVerdict = {
@@ -276,16 +287,24 @@ export interface IndependentAiVerdict {
   confidence?: number | null
   error?: string | null
   status: 'completed' | 'failed' | 'pending' | string
+  rawCompletionAvailable?: boolean | null
+  finishReason?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  retryCount?: number | null
+  failureCategory?: string | null
+  contributedToConsensus?: boolean | null
 }
 
 export interface MultiModelVerificationSummary {
   totalVerifiers: number
   completedVerifiers: number
+  requiredQuorum?: number
   correctCount: number
   incorrectCount: number
   uncertainCount: number
   failedCount: number
-  agreementState: 'AGREEMENT' | 'DISAGREEMENT' | 'UNCERTAIN' | 'FAILED' | 'PENDING' | string
+  agreementState: 'AGREEMENT' | 'DISAGREEMENT' | 'INSUFFICIENT_QUORUM' | 'UNCERTAIN' | 'FAILED' | 'PENDING' | string
   summaryText: string
   disagreementsDetected: boolean
   contradictoryClaims: string[]

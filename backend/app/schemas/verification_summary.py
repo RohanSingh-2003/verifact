@@ -37,3 +37,10 @@ class VerificationSummaryOut(BaseModel):
     combined_risk_score: float | None = None
     web_risk_score: float | None = None
     overall_note: str = ""
+    # Independent Multi-Model Quorum Status
+    multi_model_agreement_state: str | None = None
+    multi_model_completed: int | None = None
+    multi_model_required: int | None = None
+    multi_model_quorum_met: bool | None = None
+    multi_model_incorrect: int | None = None
+    multi_model_contradictions: list[str] = Field(default_factory=list)

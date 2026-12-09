@@ -30,6 +30,7 @@ export function MutationTabs({ mutations, verifying = false }: MutationTabsProps
   const antonym = mutations.filter((item) => item.kind === MutationKindValue.Antonym)
   const visible = tab === MutationKindValue.Synonym ? synonym : antonym
   const verifiedCount = mutations.filter((item) => item.verified).length
+  const failedCount = mutations.filter((item) => !item.verified && item.parseFailed).length
   const allVerified = mutations.length > 0 && verifiedCount === mutations.length
 
   return (
@@ -38,8 +39,15 @@ export function MutationTabs({ mutations, verifying = false }: MutationTabsProps
         <h2 className="text-base font-semibold tracking-tight text-ink">MetaQA Analysis</h2>
         <p className="mt-1 text-sm leading-6 text-ink-secondary">
           VeriFact creates controlled changes to the AI&apos;s answer and checks whether the model
-          reacts consistently.
+          reacts consistently (0.00 reflects internal consistency, not external factual truth).
         </p>
+        {mutations.length > 0 ? (
+          <p className="mt-1.5 font-mono text-[11px] text-ink-muted">
+            Generated: {mutations.length} ({synonym.length} syn / {antonym.length} ant) · Evaluated:{' '}
+            {verifiedCount}/{mutations.length}
+            {failedCount > 0 ? ` · Failed: ${failedCount}` : ''}
+          </p>
+        ) : null}
         {verifying && !allVerified ? (
           <p className="mt-2 text-xs text-ink-muted" aria-live="polite">
             Verifying mutations… {verifiedCount}/{mutations.length} complete

@@ -88,8 +88,8 @@ class TestOpenRouterTokenBudgets:
 
         assert len(captured_payloads) == 4
         expected_budgets = {
-            "z-ai/glm-4.7-flash": 800,
-            "qwen/qwen3.8-27b": 256,
+            "z-ai/glm-4.7-flash": 1200,
+            "qwen/qwen3.8-27b": 600,
             "liquid/lfm-2.5-24b-a2b": 1200,
             "microsoft/phi-4": 256,
         }
@@ -99,7 +99,7 @@ class TestOpenRouterTokenBudgets:
             if p["model"] == "microsoft/phi-4":
                 assert "reasoning" not in p
             else:
-                assert p["reasoning"] == {"exclude": True}
+                assert p["reasoning"] == {"effort": "low", "exclude": True}
 
     @pytest.mark.asyncio
     async def test_metaqa_multi_verifier_passes_explicit_max_tokens(self):

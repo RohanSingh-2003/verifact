@@ -53,8 +53,17 @@ export function IndependentVerdictsCard({
 
   const totalModels = verdicts.length
   const verifiedCount = totalModels - verdictCounts.pending
+  const agreementState = (summary?.agreementState || '').toUpperCase()
+  const isInsufficientQuorum =
+    agreementState === 'INSUFFICIENT_QUORUM' ||
+    (summary?.requiredQuorum != null &&
+      summary.completedVerifiers < summary.requiredQuorum &&
+      agreementState !== 'PENDING')
+  const isAllFailed = agreementState === 'FAILED'
+  const isPending = agreementState === 'PENDING' || verdictCounts.pending > 0
   const hasDisagreement =
-    Boolean(summary?.disagreementsDetected) || (verdictCounts.correct > 0 && verdictCounts.incorrect > 0)
+    !isInsufficientQuorum &&
+    (Boolean(summary?.disagreementsDetected) || (verdictCounts.correct > 0 && verdictCounts.incorrect > 0))
 
   const verdictSummaryString = `Correct: ${verdictCounts.correct} · Incorrect: ${verdictCounts.incorrect} · Uncertain: ${verdictCounts.uncertain}${
     verdictCounts.failed > 0 ? ` · Failed: ${verdictCounts.failed}` : ''
@@ -95,7 +104,21 @@ export function IndependentVerdictsCard({
             <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
               Multi-Model Verification
             </h3>
-            {hasDisagreement ? (
+            {isAllFailed ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-hallucinated-soft px-2 py-0.5 text-[10px] font-bold text-hallucinated">
+                <ShieldAlert className="h-3 w-3" />
+                Verification Failed
+              </span>
+            ) : isInsufficientQuorum ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-uncertain-soft px-2 py-0.5 text-[10px] font-bold text-uncertain">
+                <AlertTriangle className="h-3 w-3" />
+                Insufficient Quorum
+              </span>
+            ) : isPending ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-[10px] font-bold text-ink-muted">
+                Verifying…
+              </span>
+            ) : hasDisagreement ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-uncertain-soft px-2 py-0.5 text-[10px] font-bold text-uncertain">
                 <AlertTriangle className="h-3 w-3" />
                 Disagreement
@@ -326,6 +349,22 @@ export function IndependentVerdictsCard({
                           </ul>
                         </div>
                       ) : null}
+
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-2 border-t border-line/40 text-[10px] text-ink-muted font-mono">
+                        <span>Status: {item.status}</span>
+                        <span>Consensus: {item.contributedToConsensus === false || isFailed ? 'No' : 'Yes'}</span>
+                        {item.finishReason ? <span>Finish: {item.finishReason}</span> : null}
+                        {item.failureCategory ? <span>Category: {item.failureCategory}</span> : null}
+                        {item.promptTokens != null || item.completionTokens != null ? (
+                          <span>
+                            Tokens: {item.promptTokens ?? '?'} in / {item.completionTokens ?? '?'} out
+                          </span>
+                        ) : null}
+                        {item.retryCount != null ? <span>Retries: {item.retryCount}</span> : null}
+                        {item.rawCompletionAvailable != null ? (
+                          <span>Raw output: {item.rawCompletionAvailable ? 'Available' : 'Empty'}</span>
+                        ) : null}
+                      </div>
                     </div>
                   )}
                 </div>

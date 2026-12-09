@@ -24,11 +24,11 @@ class Run(Base):
     mutation_generator_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
     mutation_verifier_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
     base_answer: Mapped[str] = mapped_column(Text, nullable=False)
-    # Placeholder values until MetaQA completes; API maps Incomplete → null.
-    hallucination_score: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    # NULL until MetaQA completes; incomplete runs must never store a fake 0.0.
+    hallucination_score: Mapped[float | None] = mapped_column(Float, nullable=True, default=None)
     threshold: Mapped[float] = mapped_column(Float, nullable=False)
     classification: Mapped[str] = mapped_column(String(32), nullable=False, default="Incomplete")
-    not_sure_rate: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    not_sure_rate: Mapped[float | None] = mapped_column(Float, nullable=True, default=None)
     llm_mode: Mapped[str] = mapped_column(String(16), nullable=False, default="live")
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="completed")
     analysis_error: Mapped[str] = mapped_column(Text, nullable=False, default="")

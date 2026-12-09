@@ -155,10 +155,10 @@ def create_answer_ready_run(
         question=question,
         generator_model=generator_model,
         base_answer=base_answer,
-        hallucination_score=0.0,
+        hallucination_score=None,
         threshold=threshold,
         classification=INCOMPLETE_CLASSIFICATION,
-        not_sure_rate=0.0,
+        not_sure_rate=None,
         llm_mode=llm_mode,
         status=RunStatus.ANSWER_READY.value,
         analysis_error="",
@@ -285,6 +285,24 @@ def web_evidence_from_run(run: Run) -> WebEvidenceOut | None:
     )
 
 
+def _multi_model_summary_for_run(run: Run) -> object | None:
+    """Compute MultiModelVerificationSummary from persisted ai_verdicts when available."""
+    raw_verdicts = getattr(run, "ai_verdicts_json", None)
+    if not raw_verdicts:
+        return None
+    from app.config import get_settings
+    from app.llm.registry import resolve_model_id
+    from app.services.independent_verifiers import build_multi_model_summary, load_independent_verdicts
+
+    app_settings = get_settings()
+    ans_model_id = resolve_model_id(run.generator_model) or "gemma"
+    ai_verdicts_info = load_independent_verdicts(run, ans_model_id, app_settings)
+    return build_multi_model_summary(
+        ai_verdicts_info,
+        min_quorum=getattr(app_settings, "min_completed_verifiers", 2),
+    )
+
+
 def _update_run_verification_summary(run: Run) -> None:
     status = _parse_run_status(run.status)
     complete = status == RunStatus.COMPLETED
@@ -295,12 +313,14 @@ def _update_run_verification_summary(run: Run) -> None:
     )
     score = run.hallucination_score if complete else None
     web_evidence = web_evidence_from_run(run)
+    mm_summary = _multi_model_summary_for_run(run)
     summary_payload = build_verification_summary(
         status=status,
         classification=classification,
         score=score,
         threshold=run.threshold,
         web_evidence=web_evidence,
+        multi_model_summary=mm_summary,
     )
     if summary_payload.get("ready"):
         run.combined_risk_score = summary_payload.get("combined_risk_score")
@@ -502,6 +522,8 @@ def fail_run_analysis(
     run.status = status.value if RunStatus.is_failure(status) else RunStatus.FAILED.value
     run.analysis_error = message.strip() or GENERIC_ANALYSIS_ERROR
     # Do not publish a fake completed score/classification.
+    run.hallucination_score = None
+    run.not_sure_rate = None
     run.classification = INCOMPLETE_CLASSIFICATION
     db.flush()
 
@@ -558,12 +580,14 @@ def _to_run_summary(run: Run) -> RunSummary:
         web_consistency_score = web_evidence.consistency_score
 
     if (combined_risk_score is None or overall_verdict is None) and (complete or web_evidence):
+        mm_summary = _multi_model_summary_for_run(run)
         summary_payload = build_verification_summary(
             status=status,
             classification=classification,
             score=hallucination_score,
             threshold=run.threshold,
             web_evidence=web_evidence,
+            multi_model_summary=mm_summary,
         )
         if summary_payload.get("ready"):
             if combined_risk_score is None:
@@ -711,19 +735,7 @@ def to_detect_response(run: Run) -> DetectResponse:
         else None
     )
     score = run.hallucination_score if complete else None
-    summary_payload = build_verification_summary(
-        status=status,
-        classification=classification,
-        score=score,
-        threshold=run.threshold,
-        web_evidence=web_evidence,
-    )
     web_status = web_evidence.status if web_evidence is not None else None
-    overall = derive_overall_status(
-        status,
-        web_status,
-        has_answer=bool((run.base_answer or "").strip()),
-    )
 
     from app.config import get_settings
     from app.llm.registry import MODEL_REGISTRY, get_verifier_pool, resolve_model_id
@@ -754,6 +766,22 @@ def to_detect_response(run: Run) -> DetectResponse:
     multi_summary_info = build_multi_model_summary(
         ai_verdicts_info,
         min_quorum=getattr(app_settings, "min_completed_verifiers", 2),
+    )
+    has_persisted_iv = bool((getattr(run, "ai_verdicts_json", "") or "").strip())
+    independent_done = (not has_persisted_iv) or all(v.status != "pending" for v in ai_verdicts_info)
+    overall = derive_overall_status(
+        status,
+        web_status,
+        has_answer=bool((run.base_answer or "").strip()),
+        independent_done=independent_done,
+    )
+    summary_payload = build_verification_summary(
+        status=status,
+        classification=classification,
+        score=score,
+        threshold=run.threshold,
+        web_evidence=web_evidence,
+        multi_model_summary=multi_summary_info if has_persisted_iv else None,
     )
 
     return DetectResponse(

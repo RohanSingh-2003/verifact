@@ -44,6 +44,7 @@ def init_db() -> None:
     register_immutability_hooks()
     Base.metadata.create_all(bind=engine)
     _ensure_sqlite_columns()
+    _migrate_runs_nullable_scores()
     apply_sqlite_immutability_triggers(engine)
 
 
@@ -196,6 +197,83 @@ def _ensure_sqlite_columns() -> None:
     with engine.begin() as conn:
         for statement in statements:
             conn.execute(text(statement))
+
+
+def _migrate_runs_nullable_scores(target_engine=None) -> None:
+    """Ensure runs.hallucination_score and runs.not_sure_rate allow NULL on existing SQLite DBs."""
+    active_engine = target_engine or engine
+    if active_engine.dialect.name != "sqlite":
+        return
+    with active_engine.connect() as conn:
+        cols = conn.execute(text("PRAGMA table_info(runs)")).fetchall()
+    if not cols:
+        return
+    needs_migration = any(row[1] in {"hallucination_score", "not_sure_rate"} and row[3] == 1 for row in cols)
+    if not needs_migration:
+        return
+
+    with active_engine.connect() as conn:
+        ddl_row = conn.execute(
+            text("SELECT sql FROM sqlite_master WHERE type='table' AND name='runs'")
+        ).fetchone()
+        index_rows = conn.execute(
+            text(
+                "SELECT sql FROM sqlite_master "
+                "WHERE type='index' AND tbl_name='runs' AND sql IS NOT NULL"
+            )
+        ).fetchall()
+    if not ddl_row or not ddl_row[0]:
+        return
+
+    import re
+
+    new_ddl = re.sub(
+        r'(["`\[]?\bhallucination_score\b["`\]]?\s+[^\s,]+(?:\s+[^\s,]+)*?)\s+NOT\s+NULL',
+        r"\1",
+        str(ddl_row[0]),
+        flags=re.IGNORECASE,
+    )
+    new_ddl = re.sub(
+        r'(["`\[]?\bnot_sure_rate\b["`\]]?\s+[^\s,]+(?:\s+[^\s,]+)*?)\s+NOT\s+NULL',
+        r"\1",
+        new_ddl,
+        flags=re.IGNORECASE,
+    )
+    new_ddl = re.sub(
+        r"CREATE\s+TABLE\s+([\"`\[]?runs[\"`\]]?)",
+        "CREATE TABLE runs_nullable_migrated",
+        new_ddl,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+    index_ddls = [str(row[0]) for row in index_rows if row[0]]
+    col_list = ", ".join(f'"{row[1]}"' for row in cols)
+
+    raw_conn = active_engine.raw_connection()
+    cur = raw_conn.cursor()
+    try:
+        # Must run outside an active transaction; SQLite ignores PRAGMA foreign_keys inside BEGIN.
+        if raw_conn.in_transaction:
+            raw_conn.rollback()
+        cur.execute("PRAGMA foreign_keys=OFF")
+        cur.execute("BEGIN")
+        cur.execute(new_ddl)
+        cur.execute(f"INSERT INTO runs_nullable_migrated ({col_list}) SELECT {col_list} FROM runs")
+        cur.execute("DROP TABLE runs")
+        cur.execute("ALTER TABLE runs_nullable_migrated RENAME TO runs")
+        for idx_sql in index_ddls:
+            cur.execute(idx_sql)
+        raw_conn.commit()
+    except Exception:
+        if raw_conn.in_transaction:
+            raw_conn.rollback()
+        raise
+    finally:
+        try:
+            cur.execute("PRAGMA foreign_keys=ON")
+        finally:
+            cur.close()
+            raw_conn.close()
 
 
 def get_db() -> Generator[Session, None, None]:

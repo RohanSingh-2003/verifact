@@ -146,10 +146,18 @@ interface DetectApiResponse {
     confidence?: number | null
     error?: string | null
     status: string
+    raw_completion_available?: boolean | null
+    finish_reason?: string | null
+    prompt_tokens?: number | null
+    completion_tokens?: number | null
+    retry_count?: number | null
+    failure_category?: string | null
+    contributed_to_consensus?: boolean | null
   }> | null
   multi_model_summary?: {
     total_verifiers: number
     completed_verifiers: number
+    required_quorum?: number
     correct_count: number
     incorrect_count: number
     uncertain_count: number
@@ -191,6 +199,12 @@ interface DetectApiVerificationSummary {
   combined_risk_score?: number | null
   web_risk_score?: number | null
   overall_note?: string
+  multi_model_agreement_state?: string | null
+  multi_model_completed?: number | null
+  multi_model_required?: number | null
+  multi_model_quorum_met?: boolean | null
+  multi_model_incorrect?: number | null
+  multi_model_contradictions?: string[]
 }
 
 interface RunListResponse {
@@ -406,6 +420,12 @@ function mapVerificationSummary(
     combinedRiskScore: payload.combined_risk_score ?? null,
     webRiskScore: payload.web_risk_score ?? null,
     overallNote: payload.overall_note || '',
+    multiModelAgreementState: payload.multi_model_agreement_state ?? null,
+    multiModelCompleted: payload.multi_model_completed ?? null,
+    multiModelRequired: payload.multi_model_required ?? null,
+    multiModelQuorumMet: payload.multi_model_quorum_met ?? null,
+    multiModelIncorrect: payload.multi_model_incorrect ?? null,
+    multiModelContradictions: payload.multi_model_contradictions ?? [],
   }
 }
 
@@ -453,11 +473,19 @@ export function mapDetectResponse(payload: DetectApiResponse, responseTimeMs: nu
       confidence: v.confidence ?? null,
       error: v.error ?? null,
       status: v.status,
+      rawCompletionAvailable: v.raw_completion_available ?? null,
+      finishReason: v.finish_reason ?? null,
+      promptTokens: v.prompt_tokens ?? null,
+      completionTokens: v.completion_tokens ?? null,
+      retryCount: v.retry_count ?? null,
+      failureCategory: v.failure_category ?? null,
+      contributedToConsensus: v.contributed_to_consensus ?? null,
     })),
     multiModelSummary: payload.multi_model_summary
       ? {
           totalVerifiers: payload.multi_model_summary.total_verifiers,
           completedVerifiers: payload.multi_model_summary.completed_verifiers,
+          requiredQuorum: payload.multi_model_summary.required_quorum,
           correctCount: payload.multi_model_summary.correct_count,
           incorrectCount: payload.multi_model_summary.incorrect_count,
           uncertainCount: payload.multi_model_summary.uncertain_count,

@@ -255,6 +255,26 @@ async def _continue_web_evidence(
     request_llm: LLMClient | None = None,
 ) -> None:
     """Background Web Evidence pipeline — independent of MetaQA status/fields."""
+    cleaned_answer = (answer_text or "").strip()
+    if not cleaned_answer:
+        db = SessionLocal()
+        try:
+            persist_web_evidence_result(
+                db,
+                run_id,
+                WebEvidenceResult(
+                    status=WebEvidenceStatus.UNAVAILABLE,
+                    error="Web Evidence unavailable because candidate answer generation was incomplete.",
+                ),
+            )
+            db.commit()
+        except Exception:
+            db.rollback()
+            logger.exception("failed to mark web evidence unavailable run_id=%s", run_id)
+        finally:
+            db.close()
+        return
+
     settings = get_settings()
     owns_client = False
     if isinstance(request_llm, MockLLMClient) and request_llm is not None:
@@ -410,8 +430,28 @@ async def _continue_independent_verdicts(
             logger.exception("failed to persist independent verdicts run_id=%s", run_id)
         finally:
             db.close()
-    except Exception:
+    except Exception as exc:
         logger.exception("background independent verdicts evaluation crashed run_id=%s", run_id)
+        fail_db = SessionLocal()
+        try:
+            from app.services.independent_verifiers import (
+                build_pending_independent_verifiers,
+                persist_independent_verdicts,
+            )
+
+            failed_verdicts = build_pending_independent_verifiers(selected_answer_model, settings)
+            for item in failed_verdicts:
+                if item.status == "pending":
+                    item.status = "failed"
+                    item.verdict = "FAILED"
+                    item.error = f"Independent verification failed: {str(exc)[:180]}"
+            persist_independent_verdicts(fail_db, run_id, failed_verdicts)
+            fail_db.commit()
+        except Exception:
+            fail_db.rollback()
+            logger.exception("failed to persist independent verdicts crash state run_id=%s", run_id)
+        finally:
+            fail_db.close()
 
 
 @router.get("/api/models")
@@ -479,10 +519,16 @@ async def detect(
                 max_tokens=settings.llm_answer_max_tokens,
             )
             answer = BaseAnswer(text=text.strip(), model=model_def.display_name)
+            if not answer.text:
+                raise LLMError("Generated answer was empty.")
 
         answer_ms = round((time.perf_counter() - answer_started) * 1000, 1)
 
-        ai_verdicts_json = ""
+        import json
+        from app.services.independent_verifiers import build_pending_independent_verifiers
+
+        pending_iv = build_pending_independent_verifiers(canonical_model_id, settings)
+        ai_verdicts_json = json.dumps([v.model_dump() for v in pending_iv], ensure_ascii=False)
 
         try:
             run = create_answer_ready_run(

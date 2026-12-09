@@ -143,6 +143,58 @@ def _record_live_verifier_trace(
     )
 
 
+def _extract_client_diagnostics(client: Any, *, is_failed: bool, error: str | None = None) -> dict[str, Any]:
+    """Extract safe diagnostic metadata from an LLM client's last_call_metadata."""
+    meta = getattr(client, "last_call_metadata", None) if client is not None else None
+    if not isinstance(meta, dict):
+        failure_cat = None
+        if is_failed and error:
+            lower = error.lower()
+            if "not configured" in lower:
+                failure_cat = "unconfigured"
+            elif "rate limit" in lower or "429" in lower:
+                failure_cat = "rate_limit"
+            elif "timed out" in lower or "timeout" in lower:
+                failure_cat = "timeout"
+            else:
+                failure_cat = "provider_error"
+        return {
+            "raw_completion_available": not is_failed if client is not None else False,
+            "finish_reason": None,
+            "prompt_tokens": None,
+            "completion_tokens": None,
+            "retry_count": None,
+            "failure_category": failure_cat,
+            "contributed_to_consensus": not is_failed,
+        }
+    raw_text = meta.get("raw_response_text")
+    finish_reason = meta.get("finish_reason")
+    attempt_number = meta.get("attempt_number")
+    retry_count = max(0, int(attempt_number) - 1) if isinstance(attempt_number, int) else None
+    failure_cat = None
+    if is_failed:
+        lower = (error or "").lower()
+        if "empty completion" in lower or meta.get("reasoning_only"):
+            failure_cat = "token_exhaustion" if finish_reason == "length" else "empty_completion"
+        elif "malformed" in lower or "json" in lower or "unsupported verdict" in lower:
+            failure_cat = "malformed_output"
+        elif "rate limit" in lower or "429" in lower:
+            failure_cat = "rate_limit"
+        elif "timed out" in lower or "timeout" in lower:
+            failure_cat = "timeout"
+        else:
+            failure_cat = "provider_error"
+    return {
+        "raw_completion_available": bool(isinstance(raw_text, str) and raw_text.strip()),
+        "finish_reason": str(finish_reason) if finish_reason is not None else None,
+        "prompt_tokens": meta.get("prompt_eval_count") if isinstance(meta.get("prompt_eval_count"), int) else None,
+        "completion_tokens": meta.get("eval_count") if isinstance(meta.get("eval_count"), int) else None,
+        "retry_count": retry_count,
+        "failure_category": failure_cat,
+        "contributed_to_consensus": not is_failed,
+    }
+
+
 async def evaluate_single_verifier(
     model_id: str,
     *,
@@ -195,14 +247,14 @@ async def evaluate_single_verifier(
 
     context_parts: list[str] = []
     if claims and len(claims) > 0:
-        c_lines = "\n".join(f"- {c}" for c in claims[:6])
+        c_lines = "\n".join(f"- {c}" for c in claims[:3])
         context_parts.append(f"\nRelevant Extracted Claims:\n{c_lines}")
     elif mutations and len(mutations) > 0:
-        m_lines = "\n".join(f"- {m}" for m in mutations[:6])
+        m_lines = "\n".join(f"- {m}" for m in mutations[:3])
         context_parts.append(f"\nRelevant Claim Variations:\n{m_lines}")
 
     if web_evidence and web_evidence.strip():
-        snippet = web_evidence.strip()[:1200]
+        snippet = web_evidence.strip()[:600]
         context_parts.append(f"\nRetrieved Web Evidence:\n{snippet}")
 
     context_section = "\n".join(context_parts)
@@ -349,6 +401,7 @@ async def evaluate_single_verifier(
             confidence=confidence,
             error=None,
             status="completed",
+            **_extract_client_diagnostics(client, is_failed=False),
         )
     except LLMRateLimitError as exc:
         sanitized = _sanitize_error_message(str(exc))
@@ -469,6 +522,7 @@ async def evaluate_single_verifier(
             confidence=None,
             error=f"API Error: {sanitized}",
             status="failed",
+            **_extract_client_diagnostics(client, is_failed=True, error=sanitized),
         )
     except Exception as exc:
         sanitized = _sanitize_error_message(str(exc))
@@ -502,6 +556,7 @@ async def evaluate_single_verifier(
             confidence=None,
             error=f"API Error: {sanitized}",
             status="failed",
+            **_extract_client_diagnostics(client, is_failed=True, error=sanitized),
         )
     finally:
         if client is not None and client is not test_llm and not isinstance(client, MockLLMClient):
@@ -616,11 +671,14 @@ def build_multi_model_summary(
     incorrect_count = 0
     uncertain_count = 0
     failed_count = 0
+    pending_count = 0
     all_contradictory: list[str] = []
 
     for v in verdicts:
         norm = (v.verdict or "").strip().upper()
-        if v.status == "failed" or norm.startswith("FAILED") or v.error:
+        if v.status == "pending" or norm == "PENDING":
+            pending_count += 1
+        elif v.status == "failed" or norm.startswith("FAILED") or v.error:
             failed_count += 1
         elif norm in ("CORRECT", "YES"):
             correct_count += 1
@@ -636,6 +694,22 @@ def build_multi_model_summary(
                 all_contradictory.append(c)
 
     completed_verifiers = correct_count + incorrect_count + uncertain_count
+
+    # 0. Any verifier still in flight
+    if pending_count > 0:
+        return MultiModelVerificationSummary(
+            total_verifiers=total_verifiers,
+            completed_verifiers=completed_verifiers,
+            required_quorum=min_quorum,
+            correct_count=correct_count,
+            incorrect_count=incorrect_count,
+            uncertain_count=uncertain_count,
+            failed_count=failed_count,
+            agreement_state="PENDING",
+            summary_text="Multi-model verifications are in progress...",
+            disagreements_detected=False,
+            contradictory_claims=all_contradictory,
+        )
 
     # 1. Zero completed
     if completed_verifiers == 0:
