@@ -136,6 +136,19 @@ def test_restricted_test_docx_parser() -> None:
     assert len({r["anon_item_id"] for r in test_recs}) == 13
 
 
+def test_frozen_hashes_intact() -> None:
+    """Verify all 6 frozen benchmark and lock hashes remain intact without requiring TEST_DOCX."""
+    hashes = verify_frozen_hashes()
+    assert len(hashes) == 6
+    assert hashes["backend/data/datasets/hallucination_benchmark_frozen.json"] == (
+        "14f88776744f5ab111d1d2291afe134d66485b44aa65b63dbdb54229ef3d6fb3"
+    )
+
+
+@pytest.mark.skipif(
+    not TEST_DOCX.exists(),
+    reason="Restricted held-out adjudication DOCX is intentionally excluded from the public repository",
+)
 def test_integration_idempotent_on_temp_copy_and_frozen_hashes_intact(tmp_path: Path) -> None:
     temp_pkg = tmp_path / "v1.0-frozen"
     shutil.copytree(PKG_DIR, temp_pkg, ignore=shutil.ignore_patterns("backups", "integration_reports"))
