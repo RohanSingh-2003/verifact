@@ -31,9 +31,9 @@
 
 ## 3. Deliverable Index
 
-1. [PREFLIGHT_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/PREFLIGHT_REPORT.md)
-2. [TEST_ISOLATION_AUDIT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/TEST_ISOLATION_AUDIT.md)
-3. [PIPELINE_INTEGRATION_AUDIT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/PIPELINE_INTEGRATION_AUDIT.md)
-4. [DATASET_READINESS.json](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/DATASET_READINESS.json)
-5. [COST_AND_QUOTA_READINESS.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/COST_AND_QUOTA_READINESS.md)
-6. [RESEARCH_INTEGRITY_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_preflight/RESEARCH_INTEGRITY_REPORT.md)
+1. [PREFLIGHT_REPORT.md](docs/research/verifact_v1_2/live_validation_preflight/PREFLIGHT_REPORT.md)
+2. [TEST_ISOLATION_AUDIT.md](docs/research/verifact_v1_2/live_validation_preflight/TEST_ISOLATION_AUDIT.md)
+3. [PIPELINE_INTEGRATION_AUDIT.md](docs/research/verifact_v1_2/live_validation_preflight/PIPELINE_INTEGRATION_AUDIT.md)
+4. [DATASET_READINESS.json](docs/research/verifact_v1_2/live_validation_preflight/DATASET_READINESS.json)
+5. [COST_AND_QUOTA_READINESS.md](docs/research/verifact_v1_2/live_validation_preflight/COST_AND_QUOTA_READINESS.md)
+6. [RESEARCH_INTEGRITY_REPORT.md](docs/research/verifact_v1_2/live_validation_preflight/RESEARCH_INTEGRITY_REPORT.md)

@@ -19,10 +19,10 @@
 ---
 
 ## 2. Deliverable Index
-1. [BUDGET_RESERVATION_IMPLEMENTATION.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/BUDGET_RESERVATION_IMPLEMENTATION.md)
-2. [TQA_0169_RECONCILIATION.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/TQA_0169_RECONCILIATION.md)
-3. [CORRECTION_ACCEPTANCE_FIX.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/CORRECTION_ACCEPTANCE_FIX.md)
-4. [BATCHED_VERIFICATION_DESIGN.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/BATCHED_VERIFICATION_DESIGN.md)
-5. [OFFLINE_TEST_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/OFFLINE_TEST_REPORT.md)
-6. [RESEARCH_INTEGRITY_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/RESEARCH_INTEGRITY_REPORT.md)
-7. [FINAL_FIX_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/audit_fixes/FINAL_FIX_REPORT.md)
+1. [BUDGET_RESERVATION_IMPLEMENTATION.md](docs/research/verifact_v1_2/audit_fixes/BUDGET_RESERVATION_IMPLEMENTATION.md)
+2. [TQA_0169_RECONCILIATION.md](docs/research/verifact_v1_2/audit_fixes/TQA_0169_RECONCILIATION.md)
+3. [CORRECTION_ACCEPTANCE_FIX.md](docs/research/verifact_v1_2/audit_fixes/CORRECTION_ACCEPTANCE_FIX.md)
+4. [BATCHED_VERIFICATION_DESIGN.md](docs/research/verifact_v1_2/audit_fixes/BATCHED_VERIFICATION_DESIGN.md)
+5. [OFFLINE_TEST_REPORT.md](docs/research/verifact_v1_2/audit_fixes/OFFLINE_TEST_REPORT.md)
+6. [RESEARCH_INTEGRITY_REPORT.md](docs/research/verifact_v1_2/audit_fixes/RESEARCH_INTEGRITY_REPORT.md)
+7. [FINAL_FIX_REPORT.md](docs/research/verifact_v1_2/audit_fixes/FINAL_FIX_REPORT.md)

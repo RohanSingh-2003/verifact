@@ -1,6 +1,6 @@
 # Cost & Token Report — VeriFact v1.2 Live Validation
 
-**Source:** [spending_ledger.json](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/spending_ledger.json)
+**Source:** [spending_ledger.json](docs/research/verifact_v1_2/live_validation/spending_ledger.json)
 
 ## 1. OpenRouter Breakdown (`478` Calls, `$0.420552` USD)
 

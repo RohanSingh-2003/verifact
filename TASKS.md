@@ -25,7 +25,7 @@
 | **T-FE-01** | Interactive Detect dashboard, polling hook, and result cards | **Completed** | `frontend/src/pages/DetectPage.tsx`, `frontend/src/components/detect/*` | T-BE-01 |
 | **T-FE-02** | History, MetaQA, Web Analysis, and Settings pages | **Completed** | `frontend/src/pages/HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx` | T-FE-01 |
 | **T-FE-03** | Evaluations page, JSON archive export, and Offline Review UI | **Completed** | `frontend/src/pages/EvaluationsPage.tsx`, `frontend/src/components/research/OfflineReviewPanel.tsx` | T-EVAL-02, T-REV-01 |
-| **T-FE-04** | Remove or archive dead `AnswerModelSelector.tsx` component | **Pending** | `frontend/src/components/detect/AnswerModelSelector.tsx` | T-FE-01 |
+| **T-FE-04** | Remove dead `AnswerModelSelector.tsx` component | **Completed** | Removed in Phase 2B cleanup | T-FE-01 |
 
 ## 4. MetaQA Implementation
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
@@ -75,32 +75,32 @@
 ## 11. Testing and Quality Assurance
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
 |---|---|---|---|---|
-| **T-QA-01** | Backend offline `pytest` (`781 passed, 2 skipped`) & `ruff check .` | **Completed** | `backend/tests/*.py`, `.github/workflows/ci.yml` | All code tasks |
-| **T-QA-02** | Frontend Vitest (`32 passed` across 6 files) & `tsc -b && vite build` | **Completed** | `frontend/src/**/*.test.tsx`, `.github/workflows/ci.yml` | T-FE-03 |
-| **T-QA-03** | GitHub Actions CI #80 green on `main` (`b1fbfe3`) | **Completed** | `.github/workflows/ci.yml` | T-QA-01, T-QA-02 |
+| **T-QA-01** | Backend offline `pytest` (`915 passed, 2 skipped, 1 deselected`) & `ruff check app tests scripts` | **Completed** | `backend/tests/*.py`, `.github/workflows/ci.yml` | All code tasks |
+| **T-QA-02** | Frontend Vitest (`38 passed` across 9 files) & `tsc -b && vite build` | **Completed** | `frontend/src/**/*.test.tsx`, `.github/workflows/ci.yml` | T-FE-03 |
+| **T-QA-03** | GitHub Actions CI & v1.2 freeze (`1ce0032`) | **Completed** | `.github/workflows/ci.yml` | T-QA-01, T-QA-02 |
 
 ## 12. Documentation
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
 |---|---|---|---|---|
-| **T-DOC-01** | Reconcile all 8 READMEs and `docs/` technical specifications | **Completed** | `README.md`, `backend/README.md`, `frontend/README.md`, `docs/*.md` | T-QA-03 |
+| **T-DOC-01** | Reconcile all READMEs and `docs/` technical specifications | **Completed** | `README.md`, `backend/README.md`, `frontend/README.md`, `docs/*.md` | T-QA-03 |
 | **T-DOC-02** | Create/reconcile core dossier (`PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md`) | **Completed** | `PRD.md`, `DESIGN.md`, `TASKS.md`, `ARCHITECTURE.md`, `RULES.md`, `MEMORY.md` | T-DOC-01 |
-| **T-DOC-03** | Synthetic live validation (Task 56), post-run audit (Task 57), and documentation record (Task 58; not a formal benchmark result) | **Completed** | `docs/synthetic_live_validation_task56_57.md`, `docs/README.md`, `docs/limitations.md` | T-DOC-02 |
+| **T-DOC-03** | Synthetic live validation (Task 56), post-run audit (Task 57), and documentation record (Task 58; archived) | **Completed** | `docs/research/archive/synthetic_live_validation_task56_57.md`, `docs/README.md`, `docs/limitations.md` | T-DOC-02 |
 
 ## 13. Research and Experimental Evaluation
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
 |---|---|---|---|---|
 | **T-RES-01** | Freeze canonical 550-question `v1.0-frozen` benchmark & verify 6 SHA-256 hashes | **Completed** | `backend/data/datasets/hallucination_benchmark_frozen.json` | — |
 | **T-RES-02** | Suitability & temporal audit (`475` primary / `38` temporal / `26` excluded / `11` review) | **Completed** | `backend/data/datasets/README.md`, `docs/temporal_validation_policy.md` | T-RES-01 |
-| **T-RES-03** | Generate Gemma 4 26B answers & run formal `v1.0-frozen` benchmark evaluation | **Pending** | `backend/app/evaluation/coordinator.py` | T-OR-04, T-RES-02 |
-| **T-RES-04** | Complete offline `.docx` human annotation (R1 & R2) & adjudication on 475 primary items | **Pending** | `backend/app/services/offline_review_docx.py`, `OfflineReviewPanel.tsx` | T-RES-03 |
+| **T-RES-03** | Gate 2 Gemma 4 26B generation (`550/550`), Gate 4 (`440/386`), v1.1 (`144`), v1.2 (`144/143`), Gate 5 (`110/102`) | **Completed** | `docs/research/gate4/`, `docs/research/verifact_v1_2/`, `docs/research/gate5/` | T-OR-04, T-RES-02 |
+| **T-RES-04** | Offline `.docx` human annotation (R1 & R2) & adjudication on all 550 items (`386` dev + `102` test binary-eligible) | **Completed** | `docs/research/annotation_packages/v1.0-frozen/` | T-RES-03 |
 | **T-RES-05** | Resolve FreshQA raw-text public redistribution licensing or strip text for public release | **Blocked / Pending** | `backend/data/datasets/hallucination_benchmark*.json` | External legal/upstream check |
 
 ## 14. Research Paper Preparation
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |
 |---|---|---|---|---|
-| **T-PAP-01** | Compute precision, recall, F1, confusion matrices, and threshold analysis from human ground truth | **Pending** | `backend/app/evaluation/metrics.py` | T-RES-04 |
-| **T-PAP-02** | Separate 5-model comparative hallucination analysis | **Pending** | `analysis/` | T-RES-04 |
-| **T-PAP-03** | Draft and finalize research paper with verified empirical tables | **Pending** | — | T-PAP-01, T-PAP-02 |
+| **T-PAP-01** | Compute precision, recall, F1, confusion matrices, Wilson 95% CIs, and threshold analysis from human ground truth | **Completed** | `backend/app/evaluation/metrics.py`, `docs/research/gate4/`, `docs/research/gate5/` | T-RES-04 |
+| **T-PAP-02** | Independent audits of v1.2 (`143` scored) and Gate 5 (`110/102` held-out) | **Completed** | `docs/research/verifact_v1_2_final_audit/`, `docs/research/gate5/final_independent_audit/` | T-RES-04 |
+| **T-PAP-03** | Consolidate Results and Analysis manuscript across all four non-pooled cohorts | **Completed** | `docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx` | T-PAP-01, T-PAP-02 |
 
 ## 15. Future Improvements
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |

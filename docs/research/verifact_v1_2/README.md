@@ -7,11 +7,11 @@ VeriFact v1.2 is an isolated, strictly additive upgrade over v1.1 designed to ad
 
 ## Documentation Index
 
-- [ARCHITECTURE.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/ARCHITECTURE.md)
-- [METHODOLOGY.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/METHODOLOGY.md)
-- [IMPLEMENTATION_LOG.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/IMPLEMENTATION_LOG.md)
-- [TEST_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/TEST_REPORT.md)
-- [LIMITATIONS.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/LIMITATIONS.md)
-- [API_COST_ESTIMATE.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/API_COST_ESTIMATE.md)
-- [CHANGELOG.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/CHANGELOG.md)
-- [FINAL_IMPLEMENTATION_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/FINAL_IMPLEMENTATION_REPORT.md)
+- [ARCHITECTURE.md](docs/research/verifact_v1_2/ARCHITECTURE.md)
+- [METHODOLOGY.md](docs/research/verifact_v1_2/METHODOLOGY.md)
+- [IMPLEMENTATION_LOG.md](docs/research/verifact_v1_2/IMPLEMENTATION_LOG.md)
+- [TEST_REPORT.md](docs/research/verifact_v1_2/TEST_REPORT.md)
+- [LIMITATIONS.md](docs/research/verifact_v1_2/LIMITATIONS.md)
+- [API_COST_ESTIMATE.md](docs/research/verifact_v1_2/API_COST_ESTIMATE.md)
+- [CHANGELOG.md](docs/research/verifact_v1_2/CHANGELOG.md)
+- [FINAL_IMPLEMENTATION_REPORT.md](docs/research/verifact_v1_2/FINAL_IMPLEMENTATION_REPORT.md)

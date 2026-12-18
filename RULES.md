@@ -52,7 +52,7 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 ## 3. Codebase Conventions & Standards
 
 ### 3.1 Backend (Python & FastAPI)
-- **Runtime**: Python 3.12 managed with virtual environment (`backend/.venv/`).
+- **Runtime**: Python 3.12+ managed with virtual environment (`backend/.venv/`).
 - **Framework**: FastAPI with Pydantic v2 schemas and SQLAlchemy 2.0 ORM.
 - **Typing**: Strict type annotations on all functions (`def foo(param: str) -> bool:`). Use `from __future__ import annotations` where needed.
 - **Formatting & Linting**: Ruff / Flake8 compliance. Keep imports sorted: standard library, third-party, application local.
@@ -77,7 +77,7 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 
 1. **Pre-Implementation Inspection**: Always inspect existing code, schemas, and tests before making modifications. Base all changes on actual source-code behavior rather than assumptions.
 2. **Run Tests After Every Modification**:
-   - Backend: Run `pytest -q` and `ruff check app/ tests/` inside `backend/`.
+   - Backend: Run `pytest -m "not live" -q` and `ruff check app tests scripts` inside `backend/`.
    - Frontend: Run `npm test -- --run`, `npm run lint`, and `npm run build` inside `frontend/`.
 3. **Verify Production Builds**: Run `npm run build` in `frontend/` to confirm TypeScript typechecking (`tsc -b`) and Vite production bundle generation succeed.
 4. **Accurate Reporting**:
@@ -100,3 +100,4 @@ The following rules are non-negotiable. Violations jeopardize project security, 
 | **Verifier Pool** | Cross-model review (Phi-4, GLM, Qwen, Liquid), handling failures. | Allowing Gemma 4:26B to verify itself; treating failed calls as `NO`. |
 | **Web Evidence** | 6-tier authority ranking, excluding unassessed claims. | Conflating missing evidence with proof of falsehood. |
 | **User Interface** | Desaturated palette, accessible math rendering, light/dark themes. | Flashy neon colors, raw LaTeX entities, decorative clutter in settings. |
+| **Cohort Separation** | Report Gate 4 (`440/386`), v1.1 (`144`), v1.2 (`144/143`), and Gate 5 (`110/102`) separately with exact denominators & abstentions. | Pooling distinct cohorts into one confusion matrix; fabricating or silently altering frozen results; editing `docs/research/final_paper/`. |

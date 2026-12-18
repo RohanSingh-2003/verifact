@@ -23,13 +23,13 @@
 ---
 
 ## 2. Deliverable Index
-1. [INDEPENDENT_METRIC_RECONCILIATION.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/INDEPENDENT_METRIC_RECONCILIATION.md)
-2. [EVIDENCE_QUALITY_AUDIT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/EVIDENCE_QUALITY_AUDIT.md)
-3. [CORRECTION_QUALITY_AUDIT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/CORRECTION_QUALITY_AUDIT.md)
-4. [BUDGET_OVERRUN_ROOT_CAUSE.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/BUDGET_OVERRUN_ROOT_CAUSE.md)
-5. [CHECKPOINT_RECONCILIATION.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/CHECKPOINT_RECONCILIATION.md)
-6. [COST_OPTIMIZATION_ANALYSIS.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/COST_OPTIMIZATION_ANALYSIS.md)
-7. [BALANCED_EVALUATION_PLAN.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/BALANCED_EVALUATION_PLAN.md)
-8. [DETECTION_TARGET_ANALYSIS.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/DETECTION_TARGET_ANALYSIS.md)
-9. [RESEARCH_INTEGRITY_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/RESEARCH_INTEGRITY_REPORT.md)
-10. [FINAL_AUDIT_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_audit/FINAL_AUDIT_REPORT.md)
+1. [INDEPENDENT_METRIC_RECONCILIATION.md](docs/research/verifact_v1_2/live_validation_audit/INDEPENDENT_METRIC_RECONCILIATION.md)
+2. [EVIDENCE_QUALITY_AUDIT.md](docs/research/verifact_v1_2/live_validation_audit/EVIDENCE_QUALITY_AUDIT.md)
+3. [CORRECTION_QUALITY_AUDIT.md](docs/research/verifact_v1_2/live_validation_audit/CORRECTION_QUALITY_AUDIT.md)
+4. [BUDGET_OVERRUN_ROOT_CAUSE.md](docs/research/verifact_v1_2/live_validation_audit/BUDGET_OVERRUN_ROOT_CAUSE.md)
+5. [CHECKPOINT_RECONCILIATION.md](docs/research/verifact_v1_2/live_validation_audit/CHECKPOINT_RECONCILIATION.md)
+6. [COST_OPTIMIZATION_ANALYSIS.md](docs/research/verifact_v1_2/live_validation_audit/COST_OPTIMIZATION_ANALYSIS.md)
+7. [BALANCED_EVALUATION_PLAN.md](docs/research/verifact_v1_2/live_validation_audit/BALANCED_EVALUATION_PLAN.md)
+8. [DETECTION_TARGET_ANALYSIS.md](docs/research/verifact_v1_2/live_validation_audit/DETECTION_TARGET_ANALYSIS.md)
+9. [RESEARCH_INTEGRITY_REPORT.md](docs/research/verifact_v1_2/live_validation_audit/RESEARCH_INTEGRITY_REPORT.md)
+10. [FINAL_AUDIT_REPORT.md](docs/research/verifact_v1_2/live_validation_audit/FINAL_AUDIT_REPORT.md)

@@ -100,8 +100,7 @@ frontend/
 │   │   │   ├── MutationTabs.tsx        # Synonym vs. Antonym mutation tables
 │   │   │   ├── IndependentVerdictsCard.tsx # Multi-model peer consensus panel
 │   │   │   ├── WebEvidencePanel.tsx    # Extracted claims & verified sources
-│   │   │   ├── OverallResultCard.tsx   # Combined risk & executive verdict
-│   │   │   └── AnswerModelSelector.tsx # Dead code (model selection is disabled)
+│   │   │   └── OverallResultCard.tsx   # Combined risk & executive verdict
 │   │   ├── research/                   # Research evaluation & offline review UI
 │   │   │   └── OfflineReviewPanel.tsx  # Blinded DOCX export, validation, import & adjudication
 │   │   ├── history/                    # History view components

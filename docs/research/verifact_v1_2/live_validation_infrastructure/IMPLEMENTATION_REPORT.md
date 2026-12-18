@@ -26,10 +26,10 @@
 ---
 
 ## 3. Deliverable Index
-1. [IMPLEMENTATION_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/IMPLEMENTATION_REPORT.md)
-2. [LIVE_ADAPTERS.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/LIVE_ADAPTERS.md)
-3. [BUDGET_ENFORCEMENT_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/BUDGET_ENFORCEMENT_REPORT.md)
-4. [CHECKPOINT_RECOVERY_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/CHECKPOINT_RECOVERY_REPORT.md)
-5. [PYTEST_ISOLATION_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/PYTEST_ISOLATION_REPORT.md)
-6. [OFFLINE_TEST_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/OFFLINE_TEST_REPORT.md)
-7. [RESEARCH_INTEGRITY_REPORT.md](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation_infrastructure/RESEARCH_INTEGRITY_REPORT.md)
+1. [IMPLEMENTATION_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/IMPLEMENTATION_REPORT.md)
+2. [LIVE_ADAPTERS.md](docs/research/verifact_v1_2/live_validation_infrastructure/LIVE_ADAPTERS.md)
+3. [BUDGET_ENFORCEMENT_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/BUDGET_ENFORCEMENT_REPORT.md)
+4. [CHECKPOINT_RECOVERY_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/CHECKPOINT_RECOVERY_REPORT.md)
+5. [PYTEST_ISOLATION_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/PYTEST_ISOLATION_REPORT.md)
+6. [OFFLINE_TEST_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/OFFLINE_TEST_REPORT.md)
+7. [RESEARCH_INTEGRITY_REPORT.md](docs/research/verifact_v1_2/live_validation_infrastructure/RESEARCH_INTEGRITY_REPORT.md)

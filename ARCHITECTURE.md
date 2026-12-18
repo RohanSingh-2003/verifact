@@ -137,7 +137,6 @@ frontend/src/
 │   │   ├── AnalysisProgress.tsx       # Multi-step live progress indicators
 │   │   ├── AnalysisSummary.tsx        # Executive summary and verdict pill
 │   │   ├── AnswerCard.tsx             # Gemma answer card with latency
-│   │   ├── AnswerModelSelector.tsx    # Model selector with cloud readiness
 │   │   ├── CollapsibleModelVerdicts.tsx # Model verification explanations & verdicts
 │   │   ├── IndependentVerdictsCard.tsx# Multi-model direct peer-review panel
 │   │   ├── MethodOverview.tsx         # 4-step explanation & educational accordions
@@ -483,6 +482,21 @@ All settings load through Pydantic BaseSettings in `backend/app/config.py`:
 
 ---
 
+## 10A. VeriFact v1.1 and v1.2 Extensions (Frozen at `1ce0032`)
+
+In addition to the core v1.0 `/api/detect` pipeline, the backend mounts versioned v1.1 and v1.2 verification pipelines (`backend/app/main.py`):
+
+- **v1.1 Pipeline (`backend/app/v1_1/`, `routes_v1_1.py`):** Exposes `POST /api/v1_1/verify` and `GET /api/v1_1/runs/{run_id}`, backed by SQLite table `verifact_v1_1_runs`. Introduces MetaQA Layer B factual verification and initial evidence-grounded correction.
+- **v1.2 Pipeline (`backend/app/v1_2/`, `routes_v1_2.py`, frozen at commit `1ce0032`):** Exposes `POST /api/v1_2/verify` and `GET /api/v1_2/runs/{run_id}`, backed by SQLite table `verifact_v1_2_runs`:
+  - `metaqa_v1_2.py`: MetaQA Layer B factual consistency verification.
+  - `web_evidence_v1_2.py`: Upgraded Tavily Web Evidence retrieval, evidence sufficiency gating, and claim scoring.
+  - `multi_model_v1_2.py`: Multi-model verification with secondary escalation for uncertain items.
+  - `fusion_v1_2.py`: Hallucination-focused fusion with conservative `NEEDS_VERIFICATION` abstention when evidence is insufficient.
+  - `correction_v1_2.py`: Evidence-grounded answer correction with strict invariant checks and independent re-verification (`LIKELY_RELIABLE` gating).
+  - `live_adapters.py`: Concurrency-safe atomic OpenRouter budget reservation and Tavily adapter layer.
+
+---
+
 ## 11. Development Startup & Testing Commands
 
 ### Backend Startup & Tests
@@ -496,9 +510,9 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 # Non-reload production:
 # uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 
-# Run comprehensive test suite (781 passed, 2 skipped, last verified prior to Task 41) & linter
-pytest -q
-ruff check app/ tests/
+# Run comprehensive test suite (915 passed, 2 skipped, 1 deselected) & linter
+pytest -m "not live" -q
+ruff check app tests scripts
 ```
 
 ### Frontend Startup & Tests
@@ -511,7 +525,7 @@ npm install
 # Start Vite dev server (Port 5173)
 npm run dev
 
-# Run unit tests (Vitest — 32 passed across 6 files, last verified prior to Task 41)
+# Run unit tests (Vitest — 38 passed across 9 files)
 npm test -- --run
 
 # Run linter (Oxlint)

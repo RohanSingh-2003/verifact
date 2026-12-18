@@ -131,8 +131,7 @@ A common naive approach is "self-reflection": prompting the generator model to r
 | **Combined Risk Synthesis** | Application | Linear fusion: $0.5 \times \text{MetaQA} + 0.5 \times (1.0 - \text{WebConsistency})$. | **Fully Implemented** |
 | **Progressive UI Polling** | Frontend | Polls `/api/runs/{id}` every 3000ms, progressively rendering cards as background tasks finish. | **Fully Implemented** |
 | **Audit Log & History** | Frontend | Interactive historical run table with search, status filtering, and individual run inspection. | **Fully Implemented** |
-| **Frozen 550 Benchmark** | Evaluation | 550 standardized questions (400 TruthfulQA, 150 FreshQA; 440 `dev` / 110 `test`) with incremental traces, JSON archive export, and blinded offline DOCX human review. | **Fully Implemented** (Human adjudication pending) |
-| **Frontend Model Selector** | Frontend | `AnswerModelSelector.tsx` UI component. | **Dead Code** (Gemma 4:26B is hardcoded) |
+| **Frozen 550 Benchmark** | Evaluation | 550 standardized questions (400 TruthfulQA, 150 FreshQA; 440 `dev` / 110 `test`) with incremental traces, JSON archive export, and blinded offline DOCX human review. | **Fully Implemented** (550/550 annotated & adjudicated) |
 | **Separate Verdicts Table** | Database | Relational table `MODEL_VERDICTS`. | **Not Used** (Stored as JSON in `runs` and `mutations`) |
 
 ---
@@ -425,9 +424,9 @@ All five LLM roles route through `OpenRouterClient` (`https://openrouter.ai/api/
 - **SQLite3**: Transactional relational storage with WAL (Write-Ahead Logging) mode enabled
 
 ### Testing & Development Tools
-- **Pytest**: `^8.1.1` (backend automated test runner: `781 passed, 2 skipped`, last verified prior to Task 41)
-- **Ruff**: Backend linter (`ruff check app/ tests/`)
-- **Vitest**: `^5.0.3` (frontend component test runner: `32 passed` across 6 files, last verified prior to Task 41)
+- **Pytest**: `^8.3.0` (backend automated test runner: `915 passed, 2 skipped, 1 deselected` via `pytest -m "not live" -q`)
+- **Ruff**: Backend linter (`ruff check app tests scripts`)
+- **Vitest**: `^5.0.3` (frontend component test runner: `38 passed` across 9 files)
 - **Oxlint**: `^1.79.0` (high-performance JavaScript/TypeScript linter)
 
 ---
@@ -444,7 +443,9 @@ verifact/
 │   │   │   ├── routes_evaluations.py       # POST /api/evaluations/*, CSV & JSON export
 │   │   │   ├── routes_review.py            # Offline DOCX review export/validate/import
 │   │   │   ├── routes_health.py            # GET /api/health
-│   │   │   └── routes_settings.py          # GET /api/settings
+│   │   │   ├── routes_settings.py          # GET /api/settings
+│   │   │   ├── routes_v1_1.py              # VeriFact v1.1 verification routes
+│   │   │   └── routes_v1_2.py              # VeriFact v1.2 verification & correction routes
 │   │   ├── database/                       # SQLAlchemy models, DB & immutability triggers
 │   │   │   ├── db.py                       # Engine & SessionLocal setup
 │   │   │   ├── immutability.py             # SQLite triggers for research evidence
@@ -487,7 +488,7 @@ verifact/
 │   │       ├── hallucination_benchmark_frozen.json
 │   │       └── hallucination_benchmark_frozen.manifest.json
 │   ├── scripts/                            # Dataset & benchmark utility scripts
-│   ├── tests/                              # Pytest test suite (781 passed, 2 skipped prior to Task 41)
+│   ├── tests/                              # Pytest test suite (915 passed, 2 skipped, 1 deselected)
 │   ├── pyproject.toml                      # Backend dependencies & tools
 │   └── README.md                           # Backend developer guide
 ├── frontend/                               # React 19 + TypeScript + Vite UI
@@ -797,16 +798,16 @@ $$\text{Combined Hallucination Risk} = 0.5 \times H_{\text{MetaQA}} + 0.5 \times
 ## M. Testing & Quality Assurance
 
 ### Backend Pytest Suite & Linting
-The backend test suite (`781 passed, 2 skipped` in `pytest -q`, last verified prior to Task 41) covers API routes, scoring formulas, mutation validation, OpenRouter key-pool rotation, immutability triggers, offline DOCX review, and search routing:
+The backend test suite (`915 passed, 2 skipped, 1 deselected` in `pytest -m "not live" -q`) covers API routes, scoring formulas, mutation validation, OpenRouter key-pool rotation, immutability triggers, offline DOCX review, and search routing:
 
 ```bash
 cd backend
-pytest -q
-ruff check app/ tests/
+pytest -m "not live" -q
+ruff check app tests scripts
 ```
 
 ### Frontend Vitest Suite, Build & Linting
-The frontend includes `32` unit tests across 6 files (last verified prior to Task 41), TypeScript production build, and Oxlint:
+The frontend includes `38` unit tests across 9 files, TypeScript production build, and Oxlint:
 
 ```bash
 cd frontend
@@ -828,11 +829,10 @@ When `LLM_MODE=mock` is set in `backend/.env` (or test fixtures), all external A
 - **Third-Party API Rate Limits**: High concurrency can trigger HTTP 429 rate limits on free-tier LLM and Tavily API keys.
 
 ### Known Implementation Issues & Policy Notes
-- `AnswerModelSelector.tsx` remains in the frontend codebase as dead code (model selection is fixed to Gemma 4 26B).
 - Single-worker Uvicorn (`--workers 1`) is required in non-reload deployments because `SequentialOpenRouterKeyPool` uses an in-process `asyncio.Lock`.
 - OpenRouter retirement notice recorded in the current codebase for `microsoft/phi-4`: `2026-12-31`; not independently re-verified against live provider documentation.
 - The historical run in `experiments/results/58baff20...` used synthetic mock providers (`model-a`, `model-b`), not live commercial LLMs.
-- **Benchmark Policy, Suitability & Licensing**: `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items) is canonical and `v1.1` (`hallucination_benchmark_v1.1.json`) remains inactive. Of the 550 items, **475** are primary evaluation candidates (`INCLUDE`), **38** are separated into a temporal stratum (`fast_changing`), **26** are excluded (`EXCLUDE`), and **11** require review (`NEEDS_REVIEW`). Human annotation and adjudication are still required—the 475 primary candidates do not yet have validated human ground truth. Raw FreshQA text redistribution licensing remains unverified for public release and is distinct from VeriFact's MIT code license.
+- **Benchmark Policy, Four Non-Pooled Evaluation Cohorts & Licensing**: `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev`, 110 `test`) is canonical. All 550 Gemma 4 26B answers have completed blinded two-reviewer annotation and human adjudication (`386` dev binary-eligible + `102` test binary-eligible). Consolidated empirical results across the four distinct, non-pooled cohorts—Gate 4 Baseline (`n=440/386`), VeriFact v1.1 (`n=144`), VeriFact v1.2 (`n=144` intended / `143` scored, `tqa_0169` excluded), and Gate 5 Held-Out (`n=110/102`)—are documented in [VeriFact_Final_Results_and_Analysis.docx](docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx). Raw FreshQA text redistribution licensing remains unverified for public release and is distinct from VeriFact's MIT code license.
 
 ### Future Improvements
 - Semantic embedding-based relevance filtering using small local sentence transformers.
@@ -844,7 +844,7 @@ When `LLM_MODE=mock` is set in `backend/.env` (or test fixtures), all external A
 
 ## O. Project Status and License
 
-- **Project Status**: **v1.0.0 Production Prototype** — Dual verification engines, multi-model review, and 550-question benchmark module fully functional.
+- **Project Status**: **VeriFact v1.2 Frozen (`1ce0032`) / Research Evaluation Complete** — Dual verification engines, multi-model review, evidence-grounded correction, and Gate 4 + Gate 5 held-out benchmark evaluations complete.
 - **License**: Released under the **MIT License** — see [LICENSE](LICENSE) for full legal text.
 
 ---

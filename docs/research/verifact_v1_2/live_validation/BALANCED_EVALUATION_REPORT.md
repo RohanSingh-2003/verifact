@@ -1,6 +1,6 @@
 # Balanced Evaluation Report — VeriFact v1.2 (`143` Scored + `1` Excluded)
 
-**Source:** [FINAL_CONFUSION_MATRIX.json](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/FINAL_CONFUSION_MATRIX.json)
+**Source:** [FINAL_CONFUSION_MATRIX.json](docs/research/verifact_v1_2/live_validation/FINAL_CONFUSION_MATRIX.json)
 
 ## 1. Full Metric Summary
 - `TP = 37`, `TN = 34`, `FP = 5`, `FN = 7`

@@ -77,19 +77,22 @@ npm run lint           # Run Oxlint
 npm run build          # Compile TypeScript (tsc -b) & Vite bundle
 ```
 
-**Latest Verified QA & CI Baseline (`b1fbfe3`, CI #80)**:
-- Backend: **781 passed, 2 skipped** (`pytest -q`), `ruff check .` passed (`0` errors).
-- Frontend: **32 passed** across 6 files (`npm test -- --run`), `tsc -b && vite build` passed.
-- GitHub Actions: **CI #80 green** (`backend` and `frontend` jobs passed).
-- Latest Synthetic Engineering Validation (Tasks 56–57, **not a formal benchmark result**): Run `037af6ed-60c7-4d36-a099-411d3ef9b69a` completed all stages (`6/6` mutations, `24/24` MetaQA, `4/4` independent verifiers, `3` Tavily searches, `$0.0065496959` USD OpenRouter cost across `32` events); see [`docs/synthetic_live_validation_task56_57.md`](docs/synthetic_live_validation_task56_57.md).
-- Remaining Engineering Cleanup: Remove dead `AnswerModelSelector.tsx` component; evaluate Phi-4 replacement prior to recorded codebase notice (`2026-12-31`, unverified live).
-- Pending Research Work: Generate formal benchmark answers, complete offline `.docx` human annotation (R1/R2) & adjudication on 475 primary items, resolve FreshQA public redistribution licensing, and draft research paper.
+**Latest Verified QA & Research Baseline (`feat/verifact-v1.2`, frozen commit `1ce0032`)**:
+- Backend: **915 passed, 2 skipped, 1 deselected** (`pytest -m "not live" -q`), `ruff check app tests scripts` passed (`0` errors).
+- Frontend: **38 passed** across 9 files (`npm test -- --run`), `tsc -b && vite build` passed.
+- Four Distinct Non-Pooled Evaluation Cohorts (never pooled):
+  - **Gate 4 Baseline (`440` dev / `386` binary-eligible):** Combined `F1=19.35%`, `4.17%` (`3/72`) detection, `50.00%` coverage; Multi-Model `F1=48.00%`, `89.08%` accuracy.
+  - **VeriFact v1.1 (`144` balanced dev):** `80.77%` prec, `63.64%` rec, `71.19%` F1, `29.17%` (`21/72`) detection, `3.03%` (`1/33`) correction acceptance.
+  - **VeriFact v1.2 (`144` intended / `143` scored, `tqa_0169` excluded):** `88.10%` prec, `84.09%` rec, `86.05%` F1, `51.39%` (`37/72`) / `52.11%` (`37/71`) detection, `64.29%` (`27/42`) correction acceptance.
+  - **Gate 5 Held-Out (`110` test / `102` binary-eligible, `8` Needs Review excluded):** `77.78%` prec/rec/F1, `85.19%` Macro F1, `92.59%` specificity, `88.89%` classified accuracy, `46.67%` (`7/15`) detection, `35.29%` coverage, `76.92%` (`10/13`) correction acceptance.
+- Final Manuscript: [`docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx`](docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx) (protected).
+- Historical Synthetic Validation (Tasks 56–57, archived): [`docs/research/archive/synthetic_live_validation_task56_57.md`](docs/research/archive/synthetic_live_validation_task56_57.md).
 
 ### Benchmark Status & Known Limitations
-- `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical; `v1.1` is inactive.
-- Suitability breakdown: **475** primary candidates, **38** separate temporal-stratum (`fast_changing`), **26** excluded, **11** needing review. Human annotation/adjudication is still pending.
+- `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical.
+- Human annotation & adjudication are complete across all `550` items (`386` dev binary-eligible + `102` test binary-eligible).
 - FreshQA raw-text public redistribution licensing remains unverified (distinct from VeriFact's MIT code license).
-- Unresolved: `AnswerModelSelector.tsx` remains dead code; `microsoft/phi-4` has an in-codebase OpenRouter retirement notice of `2026-12-31`.
+- `microsoft/phi-4` has an in-codebase OpenRouter retirement notice of `2026-12-31` (`AnswerModelSelector.tsx` was removed in Phase 2B cleanup).
 
 ---
 

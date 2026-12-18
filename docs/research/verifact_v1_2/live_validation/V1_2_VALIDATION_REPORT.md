@@ -38,8 +38,8 @@ Because the `$0.42` OpenRouter cap was reached during question 65 (`tqa_0169`), 
 ---
 
 ## 3. Output Artifacts
-- [EXP_A_RESULTS.jsonl](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/EXP_A_RESULTS.jsonl) (`64` rows)
-- [EXP_B_RESULTS.jsonl](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/EXP_B_RESULTS.jsonl) (`64` rows)
-- [EXP_C_RESULTS.jsonl](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/EXP_C_RESULTS.jsonl) (`34` rows)
-- [spending_ledger.json](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/spending_ledger.json)
+- [EXP_A_RESULTS.jsonl](docs/research/verifact_v1_2/live_validation/EXP_A_RESULTS.jsonl) (`64` rows)
+- [EXP_B_RESULTS.jsonl](docs/research/verifact_v1_2/live_validation/EXP_B_RESULTS.jsonl) (`64` rows)
+- [EXP_C_RESULTS.jsonl](docs/research/verifact_v1_2/live_validation/EXP_C_RESULTS.jsonl) (`34` rows)
+- [spending_ledger.json](docs/research/verifact_v1_2/live_validation/spending_ledger.json)
 - `checkpoints/` (`64` completed + `1` in-progress `tqa_0169`)

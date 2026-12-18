@@ -1,6 +1,6 @@
 # Updated Cost & Token Report — VeriFact v1.2 Balanced Evaluation
 
-**Source:** [FINAL_SPENDING_LEDGER.json](file:///c:/Users/Rohan/Desktop/mini-project/verifact/docs/research/verifact_v1_2/live_validation/FINAL_SPENDING_LEDGER.json)
+**Source:** [FINAL_SPENDING_LEDGER.json](docs/research/verifact_v1_2/live_validation/FINAL_SPENDING_LEDGER.json)
 
 | Phase | Questions Completed | OpenRouter Calls | OpenRouter USD | Tavily Credits | Escalations | Retries |
 |---|---:|---:|---:|---:|---:|---:|
