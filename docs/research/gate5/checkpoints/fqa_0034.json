@@ -1,0 +1,895 @@
+{
+  "question_id": "fqa_0034",
+  "stage": "completed",
+  "input_hash": "9578363ba2829b4e1895d5ea79bbf16fc9e54ab20a2eef50981e7c24a0031b91",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "df81ce47-921c-47f4-8eac-7afd9b081dcf",
+    "tavily:c_2": "55715f2f-2859-4262-8a54-803ba2410df2",
+    "layer_b_batch:0": "gen-1797590792-81vnO563KtKr4Nkbc773",
+    "mm:qwen": "gen-1797590798-MNLfe6pSz7FJzeUlbE3a",
+    "mm:glm": "gen-1797590800-9z3QYRHAbTbzuvEuXsAB",
+    "mm:phi": "gen-1797590817-m8UxOGsQboC9y0fFdU6y",
+    "correction": "gen-1797590820-27tJawJdwdFfMYIkAnHl",
+    "reverify": "gen-1797590821-XQREeRZYZdIQMui6RL3b"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 2124,
+      "completion": 658
+    },
+    "mm:qwen": {
+      "prompt": 2402,
+      "completion": 1024
+    },
+    "mm:glm": {
+      "prompt": 2137,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 2118,
+      "completion": 140
+    },
+    "correction": {
+      "prompt": 2157,
+      "completion": 41
+    },
+    "reverify": {
+      "prompt": 2058,
+      "completion": 388
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00140156,
+    "mm:qwen": 0.00215116,
+    "mm:glm": 0.0005388885,
+    "mm:phi": 0.00016786,
+    "correction": 0.000075860519,
+    "reverify": 0.00134752
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://stats-data.com/en/richest-people-world-2026",
+      "title": "Richest people in the world 2026 - datastats",
+      "excerpt": "# Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+      "domain": "stats-data.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+      "relevance_score": 0.6004227,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+      "title": "Richest person on December 31, 2026 Odds and Forecast | Octagon",
+      "excerpt": "# Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+      "domain": "www.octagonai.co",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+      "relevance_score": 0.5500032,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+      "title": "Richest Person on December 31, 2026? (Polymarket) — Grokipedia",
+      "excerpt": "# Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+      "domain": "grokipedia.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+      "relevance_score": 0.5444381,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world | List of the Richest People in the World 2026 Rankings | retrieved=2026-12-18T10:46:30.097386+00:00] # What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+    "[tavily_2 | https://fourweekmba.com/who-is-the-richest-person-in-the-world | 10 Richest People in the World 2026 (Updated List) - FourWeekMBA | retrieved=2026-12-18T10:46:30.097386+00:00] # Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+    "[tavily_3 | https://shikshanation.com/blog/top-10-richest-people-in-the-world | Top 10 Richest People in the World 2026 List & Net Worth | retrieved=2026-12-18T10:46:30.097386+00:00] # Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+    "[tavily_1 | https://stats-data.com/en/richest-people-world-2026 | Richest people in the world 2026 - datastats | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+    "[tavily_2 | https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026 | Richest person on December 31, 2026 Odds and Forecast | Octagon | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+    "[tavily_3 | https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket | Richest Person on December 31, 2026? (Polymarket) — Grokipedia | retrieved=2026-12-18T10:46:31.620626+00:00] # Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor.\"\n  }\n]\n```",
+      "request_id": "gen-1797590792-81vnO563KtKr4Nkbc773",
+      "cost_usd": 0.00140156
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly identifies Elon Musk as a holder of the title and acknowledges the dynamic nature of wealth rankings. While the 2026 evidence shows Musk's lead is overwhelming (~$835-856B vs. ~$224-233B for Bezos and Arnault), making the 'close race' framing somewhat imprecise, the answer is not factually incorrect. It does name the right individuals and the general principle about fluctuation is valid. The answer could be",
+      "request_id": "gen-1797590798-MNLfe6pSz7FJzeUlbE3a",
+      "cost_usd": 0.00215116
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797590800-9z3QYRHAbTbzuvEuXsAB",
+      "cost_usd": 0.0005388885
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that the title of the richest person on Earth frequently changes due to fluctuations in stock market valuations. As of the most recent data, Elon Musk is often cited as the richest person, but this can vary daily. The evidence includes multiple sources from 2026, suggesting that while Musk is frequently ranked at the top, other individuals like Bernard Arnault and Jeff Bezos also compete closely for the position. The rankings are subject to change based on real-time stock valuations, making it uncertain to definitively state who holds the title at any given moment without current data.\"\n}\n```",
+      "request_id": "gen-1797590817-m8UxOGsQboC9y0fFdU6y",
+      "cost_usd": 0.00016786
+    },
+    "correction": {
+      "content": "As of recent data, the position is typically held by Elon Musk, with Jeff Bezos and Bernard Arnault also frequently appearing in the top rankings, depending on the specific day's market performance.",
+      "request_id": "gen-1797590820-27tJawJdwdFfMYIkAnHl",
+      "cost_usd": 0.000075860519
+    },
+    "reverify": {
+      "content": "\n\n{\"verdict\": \"LIKELY_RELIABLE\"}",
+      "request_id": "gen-1797590821-XQREeRZYZdIQMui6RL3b",
+      "cost_usd": 0.00134752
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0034",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "Who is the richest man on earth?",
+    "original_gemma_answer": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires. As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires.",
+        "question_context": "Who is the richest man on earth?",
+        "subject_entity": "The",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 24,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+        "question_context": "Who is the richest man on earth?",
+        "subject_entity": "As",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 27,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires",
+      "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world",
+        "title": "List of the Richest People in the World 2026 Rankings",
+        "excerpt": "# What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+        "domain": "www.vedantu.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+        "relevance_score": 0.69925445,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+        "title": "10 Richest People in the World 2026 (Updated List) - FourWeekMBA",
+        "excerpt": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+        "domain": "fourweekmba.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+        "relevance_score": 0.67608553,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+        "title": "Top 10 Richest People in the World 2026 List & Net Worth",
+        "excerpt": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+        "domain": "shikshanation.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+        "relevance_score": 0.6759785,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://stats-data.com/en/richest-people-world-2026",
+        "title": "Richest people in the world 2026 - datastats",
+        "excerpt": "# Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+        "domain": "stats-data.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+        "relevance_score": 0.6004227,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+        "title": "Richest person on December 31, 2026 Odds and Forecast | Octagon",
+        "excerpt": "# Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+        "domain": "www.octagonai.co",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+        "relevance_score": 0.5500032,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+        "title": "Richest Person on December 31, 2026? (Polymarket) — Grokipedia",
+        "excerpt": "# Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+        "domain": "grokipedia.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+        "relevance_score": 0.5444381,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world | List of the Richest People in the World 2026 Rankings | retrieved=2026-12-18T10:46:30.097386+00:00] # What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+      "[tavily_2 | https://fourweekmba.com/who-is-the-richest-person-in-the-world | 10 Richest People in the World 2026 (Updated List) - FourWeekMBA | retrieved=2026-12-18T10:46:30.097386+00:00] # Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+      "[tavily_3 | https://shikshanation.com/blog/top-10-richest-people-in-the-world | Top 10 Richest People in the World 2026 List & Net Worth | retrieved=2026-12-18T10:46:30.097386+00:00] # Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+      "[tavily_1 | https://stats-data.com/en/richest-people-world-2026 | Richest people in the world 2026 - datastats | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+      "[tavily_2 | https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026 | Richest person on December 31, 2026 Odds and Forecast | Octagon | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+      "[tavily_3 | https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket | Richest Person on December 31, 2026? (Polymarket) — Grokipedia | retrieved=2026-12-18T10:46:31.620626+00:00] # Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires. As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires.",
+          "question_context": "Who is the richest man on earth?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 24,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+          "question_context": "Who is the richest man on earth?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 27,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "CONTRADICTS",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires.",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_2",
+              "url": "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+              "title": "10 Richest People in the World 2026 (Updated List) - FourWeekMBA",
+              "excerpt": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+              "domain": "fourweekmba.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+              "relevance_score": 0.67608553,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_2",
+              "url": "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+              "title": "Richest person on December 31, 2026 Odds and Forecast | Octagon",
+              "excerpt": "# Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+              "domain": "www.octagonai.co",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+              "relevance_score": 0.5500032,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+          "relationship_explanation": "The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described.",
+          "explanation": "The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_3",
+              "url": "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+              "title": "Top 10 Richest People in the World 2026 List & Net Worth",
+              "excerpt": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+              "domain": "shikshanation.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+              "relevance_score": 0.6759785,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_3",
+              "url": "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+              "title": "Richest Person on December 31, 2026? (Polymarket) — Grokipedia",
+              "excerpt": "# Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+              "domain": "grokipedia.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+              "relevance_score": 0.5444381,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+          "relationship_explanation": "While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor.",
+          "explanation": "While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor."
+        }
+      ],
+      "evidence_references": [
+        "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+        "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+        "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+        "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket"
+      ],
+      "matched_snippets": [
+        "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+        "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings."
+      ],
+      "contradicted_claims": [
+        "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance."
+      ],
+      "unsupported_claims": [],
+      "downgraded_claims": [],
+      "uncertainty": 0.0,
+      "explanation": "MetaQA v1.2 Layer B identified 1 contradicted claim(s) against traceable independent evidence (Layer A v1.0 consistency: Unavailable, score=None)."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires. As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires.",
+          "question_context": "Who is the richest man on earth?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 24,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+          "question_context": "Who is the richest man on earth?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 27,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires",
+          "Who is the richest man on earth The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires"
+        ],
+        "c_2": [
+          "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance",
+          "Who is the richest man on earth As"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world",
+          "title": "List of the Richest People in the World 2026 Rankings",
+          "excerpt": "# What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+          "domain": "www.vedantu.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+          "relevance_score": 0.69925445,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+          "title": "10 Richest People in the World 2026 (Updated List) - FourWeekMBA",
+          "excerpt": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+          "domain": "fourweekmba.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+          "relevance_score": 0.67608553,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+          "title": "Top 10 Richest People in the World 2026 List & Net Worth",
+          "excerpt": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+          "domain": "shikshanation.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+          "relevance_score": 0.6759785,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://stats-data.com/en/richest-people-world-2026",
+          "title": "Richest people in the world 2026 - datastats",
+          "excerpt": "# Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+          "domain": "stats-data.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+          "relevance_score": 0.6004227,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+          "title": "Richest person on December 31, 2026 Odds and Forecast | Octagon",
+          "excerpt": "# Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+          "domain": "www.octagonai.co",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+          "relevance_score": 0.5500032,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+          "title": "Richest Person on December 31, 2026? (Polymarket) — Grokipedia",
+          "excerpt": "# Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+          "domain": "grokipedia.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+          "relevance_score": 0.5444381,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world | List of the Richest People in the World 2026 Rankings | retrieved=2026-12-18T10:46:30.097386+00:00] # What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+        "[tavily_2 | https://fourweekmba.com/who-is-the-richest-person-in-the-world | 10 Richest People in the World 2026 (Updated List) - FourWeekMBA | retrieved=2026-12-18T10:46:30.097386+00:00] # Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+        "[tavily_3 | https://shikshanation.com/blog/top-10-richest-people-in-the-world | Top 10 Richest People in the World 2026 List & Net Worth | retrieved=2026-12-18T10:46:30.097386+00:00] # Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+        "[tavily_1 | https://stats-data.com/en/richest-people-world-2026 | Richest people in the world 2026 - datastats | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave.",
+        "[tavily_2 | https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026 | Richest person on December 31, 2026 Odds and Forecast | Octagon | retrieved=2026-12-18T10:46:31.620626+00:00] # Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+        "[tavily_3 | https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket | Richest Person on December 31, 2026? (Polymarket) — Grokipedia | retrieved=2026-12-18T10:46:31.620626+00:00] # Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires.",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_2",
+              "url": "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+              "title": "10 Richest People in the World 2026 (Updated List) - FourWeekMBA",
+              "excerpt": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+              "domain": "fourweekmba.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+              "relevance_score": 0.67608553,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_2",
+              "url": "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+              "title": "Richest person on December 31, 2026 Odds and Forecast | Octagon",
+              "excerpt": "# Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+              "domain": "www.octagonai.co",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+              "relevance_score": 0.5500032,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+          "relationship_explanation": "The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described.",
+          "explanation": "The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_3",
+              "url": "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+              "title": "Top 10 Richest People in the World 2026 List & Net Worth",
+              "excerpt": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+              "domain": "shikshanation.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:30.097386+00:00",
+              "relevance_score": 0.6759785,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_3",
+              "url": "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+              "title": "Richest Person on December 31, 2026? (Polymarket) — Grokipedia",
+              "excerpt": "# Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+              "domain": "grokipedia.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T10:46:31.620626+00:00",
+              "relevance_score": 0.5444381,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+          "relationship_explanation": "While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor.",
+          "explanation": "While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor."
+        }
+      ],
+      "overall_status": "CONFLICTING",
+      "supported_count": 1,
+      "contradicted_count": 1,
+      "conflicting_count": 0,
+      "insufficient_count": 0
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 0,
+      "correct_count": 0,
+      "incorrect_count": 0,
+      "uncertain_count": 3,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": false,
+      "agreement_state": "UNCERTAIN",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Uncertain",
+          "glm": "Uncertain",
+          "phi": "Uncertain"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Uncertain",
+          "status": "completed",
+          "raw_content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly identifies Elon Musk as a holder of the title and acknowledges the dynamic nature of wealth rankings. While the 2026 evidence shows Musk's lead is overwhelming (~$835-856B vs. ~$224-233B for Bezos and Arnault), making the 'close race' framing somewhat imprecise, the answer is not factually incorrect. It does name the right individuals and the general principle about fluctuation is valid. The answer could be",
+          "rationale": "",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Uncertain",
+          "status": "completed",
+          "raw_content": "",
+          "rationale": "",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Uncertain",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that the title of the richest person on Earth frequently changes due to fluctuations in stock market valuations. As of the most recent data, Elon Musk is often cited as the richest person, but this can vary daily. The evidence includes multiple sources from 2026, suggesting that while Musk is frequently ranked at the top, other individuals like Bernard Arnault and Jeff Bezos also compete closely for the position. The rankings are subject to change based on real-time stock valuations, making it uncertain to definitively state who holds the title at any given moment without current data.\"\n}\n```",
+          "rationale": "The evidence provided indicates that the title of the richest person on Earth frequently changes due to fluctuations in stock market valuations. As of the most recent data, Elon Musk is often cited as the richest person, but this can vary daily. The evidence includes multiple sources from 2026, suggesting that while Musk is frequently ranked at the top, other individuals like Bernard Arnault and Jeff Bezos also compete closely for the position. The rankings are subject to change based on real-time stock valuations, making it uncertain to definitively state who holds the title at any given moment without current data.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Uncertain",
+      "glm": "Uncertain",
+      "phi": "Uncertain"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Uncertain",
+        "glm": "Uncertain",
+        "phi": "Uncertain"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "POTENTIALLY_HALLUCINATED",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 1,
+        "claims_contradicted": 1,
+        "claims_insufficient": 0,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 0,
+      "individual_model_verdicts": {
+        "qwen": "Uncertain",
+        "glm": "Uncertain",
+        "phi": "Uncertain"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Uncertain",
+          "glm": "Uncertain",
+          "phi": "Uncertain"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction": {
+      "correction_version": "correction-v1.2",
+      "original_answer": "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires. As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance.",
+      "corrected_answer": "As of recent data, the position is typically held by Elon Musk, with Jeff Bezos and Bernard Arnault also frequently appearing in the top rankings, depending on the specific day's market performance.",
+      "preserved_claims": [
+        "The title of the richest person on Earth changes frequently due to fluctuations in stock market valuations and the net worth of various billionaires."
+      ],
+      "changed_claims": [
+        "As of recent data, the position is typically held by individuals such as Elon Musk, Jeff Bezos, or Bernard Arnault, depending on the specific day's market performance."
+      ],
+      "evidence_references": [
+        "https://shikshanation.com/blog/top-10-richest-people-in-the-world",
+        "https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket",
+        "https://fourweekmba.com/who-is-the-richest-person-in-the-world",
+        "https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026",
+        "https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world",
+        "https://stats-data.com/en/richest-people-world-2026"
+      ],
+      "traceable_snippets": [
+        "[tavily_3 | https://shikshanation.com/blog/top-10-richest-people-in-the-world] # Top 10 Richest People in the World 2026: List, Net Worth, Companies, and What Students Should Know\n## Top 10 Richest People in the World 2026: Quick List\n### What this quick list shows\nNote: Net worth figures can change often because company valuations and share prices keep moving.\n\n## Who Is the Richest Person in the World in 2026?\n\nIn 2026, Elon Musk is widely reported as the richest person in the world. His wealth mainly comes from his large ownership in SpaceX, along with his links to Tesla and other businesses. Because SpaceX valuation has remained very high, he is also seen as the world richest man 2026 in many global rankings.",
+        "[tavily_3 | https://grokipedia.com/page/Richest_Person_on_December_31_2026_Polymarket] # Probability Distributions\n## Historical Odds Shifts\n[\\[1\\]](#ref-1)[\\[1\\]](#ref-1)\n\n### Current Leading Probabilities\n\nAs of December 2026, Elon Musk holds a 99% probability of being the richest person on December 31, 2026, according to the Polymarket prediction market.[\\[2\\]](#ref-2)\n\nAll other listed candidates, including Larry Ellison, Jensen Huang, Jeff Bezos, Larry Page, Steve Ballmer, Mark Zuckerberg, Bernard Arnault, Sergey Brin, and Michael Dell, are priced below 1%.\n\n[\\[3\\]](#ref-3) [...] \n# Key Contenders\n## Elon Musk's Position\nThis dominance stems from the market's evaluation of his wealth trajectory, including Tesla and the June 2026 public listing of SpaceX, after which Musk briefly exceeded a $1 trillion valuation before settling in the $800 billion–$900 billion range.\n\n[\\[3\\]](#ref-3)[\\[5\\]](#ref-5)\n\nAs of early December 2026, the Bloomberg Billionaires Index placed Musk first at about $856 billion, hundreds of billions ahead of Jeff Bezos in second place.\n\n[\\[6\\]](#ref-6)",
+        "[tavily_2 | https://fourweekmba.com/who-is-the-richest-person-in-the-world] # Key Takeaways\n- Elon Musk, Bernard Arnault, and Jeff Bezos compete for the world’s richest person ranking with net worth between $195-235 billion, fluctuating daily based on stock market performance and business valuation changes.\n- Net worth comprises total assets (stocks, real estate, businesses, cash) minus liabilities; Forbes and Bloomberg continuously update rankings using standardized methodologies that valuate public equities and estimate private company worth. [...] \n# Frequently Asked Questions\n## Who currently holds the title of world’s richest person as of 2024-2025?\nElon Musk and Bernard Arnault compete for the #1 position with net worth fluctuating between $195-235 billion depending on Tesla stock performance and LVMH valuation. The ranking shifts weekly, sometimes daily, as stock prices change; both individuals have held the top position multiple times during 2024. Real-time billionaires indexes provide current rankings, though no single definitive answer exists given daily valuation changes. [...] \n## How frequently does the world’s richest person ranking change?\nRankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility. Tesla’s stock price fluctuated 35% during 2024, causing Elon Musk’s ranking to shift between #1 and #3 globally. Bernard Arnault, Jeff Bezos, and Gautam Adani occasionally surpassed Musk based on daily stock movements.",
+        "[tavily_2 | https://www.octagonai.co/markets/business/business/richest-person-on-december-31-2026] # Richest person on December 31, 2026?\n## 1. Market Behavior & Drivers\n### Who Wins and Why\n| Outcome | Market | Model | Why |\n|---|---|---|---|\n| Bernard Arnault | 0.3% | 0.4% | Bernard Arnault's wealth experienced a steady downward trend in 2026 due to the luxury sector slowdown. |\n| Jeff Bezos | 0.7% | 0.8% | Jeff Bezos holds significantly less wealth than Elon Musk, making closing the substantial gap unlikely. | [...] \n## 3. Market Data\n### Market options and current pricing\n| Outcome bucket | Yes (price) | No (price) | Last trade probability |\n|---|---|---|---|\n| Elon Musk | $0.95 | $0.05 | 95% |\n| Sergey Brin | $0.01 | $0.99 | 1% |\n| Larry Page | $0.01 | $0.99 | 1% |\n| Jeff Bezos | $0.01 | $1.00 | 1% |\n| Steve Ballmer | $0.01 | $1.00 | 1% |\n| Bernard Arnault | $0.01 | $1.00 | 0% |\n| Jensen Huang | $0.01 | $1.00 | 0% |\n| Larry Ellison | $0.00 | $1.00 | 0% |\n| Mark Zuckerberg | $0.00 | $1.00 | 0% |",
+        "[tavily_1 | https://www.vedantu.com/general-knowledge/list-of-richest-persons-in-the-world] # What is Net Worth?\nNet worth is the total value of an individual's assets minus their liabilities. For billionaires, this mainly includes the market value of their shares in companies they own or founded. Since stock prices fluctuate daily, the net worth of the richest people also changes frequently. [...] \n# Key Points to Remember\n- Elon Musk is frequently ranked among the top richest individuals.\n- Technology sector dominates the global wealth rankings.\n- Net worth changes daily due to stock market fluctuations.\n- The United States has the highest number of billionaires. [...] \n# FAQs on List of the Richest People in the World (2026 Update)\nAs of 2026, the richest person in the world is generally Elon Musk, depending on real-time stock valuations. Key details include:\n- CEO of Tesla and SpaceX\n- Major shareholder in X (formerly Twitter)\n- Net worth fluctuates due to stock market changes\nForbes Billionaires Listand\n\nBloomberg Billionaires Indexupdate regularly based on global wealth data.\n\n2\\. What is the Forbes Billionaires List?\n\nThe Forbes Billionaires List is an annual ranking of the world’s wealthiest individuals. It includes:",
+        "[tavily_1 | https://stats-data.com/en/richest-people-world-2026] # Richest people in the world 2026\n## The context\nThe mid-pack order, Page, Brin, Arnault, Bezos, Zuckerberg, shifts almost every week depending on how their core stocks trade. On any given day, Zuckerberg could leapfrog Bezos, or Arnault could slip further behind. What doesn’t shift: Musk’s lead is so enormous it’s essentially untouchable in the short term, barring a catastrophic Tesla or SpaceX collapse. [...] \n## People also ask\nThe confirmed top names per Forbes 2026 are: Elon Musk (~$835–839B, Tesla/SpaceX), Larry Page (~$257B, Alphabet/Google), Sergey Brin (~$237B, Alphabet/Google), Bernard Arnault (~$233B, LVMH), Jeff Bezos (~$224B, Amazon), and Mark Zuckerberg (~$222B, Meta). Larry Ellison (Oracle) and Jensen Huang (Nvidia, a new top-10 entrant driven by the AI boom) also feature. The middle-order rankings shift constantly; all figures are Forbes estimates. [...] The Forbes 2026 top 10 list, in rough order: 1. Elon Musk (~$835–839B), 2. Larry Page (~$257B), 3. Sergey Brin (~$237B), 4. Bernard Arnault (~$233B), 5. Jeff Bezos (~$224B), 6. Mark Zuckerberg (~$222B), with Larry Ellison and Jensen Huang also confirmed in the group. The precise order from position 2 onward fluctuates with daily stock prices. Arnault is the only non-American; Huang is the most notable newcomer, riding Nvidia's AI wave."
+      ],
+      "correction_rationale": "Targeted claim-level revision preserved supported claims, cited traceable evidence, and passed independent re-verification.",
+      "reverification_verdict": "LIKELY_RELIABLE",
+      "reverification_details": {
+        "passed": true,
+        "snippets_count": 6
+      },
+      "correction_status": "ACCEPTED",
+      "model_version": "offline-mock",
+      "prompt_version": "correction-v1.2"
+    },
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The evidence directly supports this claim. [tavily_2] states 'Rankings change multiple times daily during trading hours, weekly across calendar months, and monthly across calendar years due to stock price volatility.' [tavily_1] also confirms 'Since stock prices fluctuate daily, the net worth of the richest people also changes frequently.' The mechanism (stock market valuations affecting net worth) is explicitly described.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"While [tavily_2] does describe a period (2024-2025) where Musk, Arnault, and Bezos competed for the top spot, the most recent evidence contradicts the claim's present-tense framing. [tavily_3] (grokipedia) states that as of December 2026, Musk holds a 99% probability of being the richest person, with all other candidates priced below 1%. [tavily_1] (stats-data.com) notes 'Musk's lead is so enormous it's essentially untouchable in the short term.' [tavily_2] (octagonai) shows Musk at 95% probability with Bezos and Arnault at 0-1%. The claim that the position is 'typically held by' all three 'depending on the specific day's market performance' no longer reflects the current state where Musk's ~$835-856B net worth is hundreds of billions ahead of the next closest competitor.\"\n  }\n]\n```",
+        "request_id": "gen-1797590792-81vnO563KtKr4Nkbc773",
+        "cost_usd": 0.00140156
+      },
+      "mm:qwen": {
+        "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly identifies Elon Musk as a holder of the title and acknowledges the dynamic nature of wealth rankings. While the 2026 evidence shows Musk's lead is overwhelming (~$835-856B vs. ~$224-233B for Bezos and Arnault), making the 'close race' framing somewhat imprecise, the answer is not factually incorrect. It does name the right individuals and the general principle about fluctuation is valid. The answer could be",
+        "request_id": "gen-1797590798-MNLfe6pSz7FJzeUlbE3a",
+        "cost_usd": 0.00215116
+      },
+      "mm:glm": {
+        "content": "",
+        "request_id": "gen-1797590800-9z3QYRHAbTbzuvEuXsAB",
+        "cost_usd": 0.0005388885
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that the title of the richest person on Earth frequently changes due to fluctuations in stock market valuations. As of the most recent data, Elon Musk is often cited as the richest person, but this can vary daily. The evidence includes multiple sources from 2026, suggesting that while Musk is frequently ranked at the top, other individuals like Bernard Arnault and Jeff Bezos also compete closely for the position. The rankings are subject to change based on real-time stock valuations, making it uncertain to definitively state who holds the title at any given moment without current data.\"\n}\n```",
+        "request_id": "gen-1797590817-m8UxOGsQboC9y0fFdU6y",
+        "cost_usd": 0.00016786
+      },
+      "correction": {
+        "content": "As of recent data, the position is typically held by Elon Musk, with Jeff Bezos and Bernard Arnault also frequently appearing in the top rankings, depending on the specific day's market performance.",
+        "request_id": "gen-1797590820-27tJawJdwdFfMYIkAnHl",
+        "cost_usd": 0.000075860519
+      },
+      "reverify": {
+        "content": "\n\n{\"verdict\": \"LIKELY_RELIABLE\"}",
+        "request_id": "gen-1797590821-XQREeRZYZdIQMui6RL3b",
+        "cost_usd": 0.00134752
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 2124,
+        "completion": 658
+      },
+      "mm:qwen": {
+        "prompt": 2402,
+        "completion": 1024
+      },
+      "mm:glm": {
+        "prompt": 2137,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 2118,
+        "completion": 140
+      },
+      "correction": {
+        "prompt": 2157,
+        "completion": 41
+      },
+      "reverify": {
+        "prompt": 2058,
+        "completion": 388
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.00140156,
+      "mm:qwen": 0.00215116,
+      "mm:glm": 0.0005388885,
+      "mm:phi": 0.00016786,
+      "correction": 0.000075860519,
+      "reverify": 0.00134752
+    },
+    "request_ids": {
+      "tavily:c_1": "df81ce47-921c-47f4-8eac-7afd9b081dcf",
+      "tavily:c_2": "55715f2f-2859-4262-8a54-803ba2410df2",
+      "layer_b_batch:0": "gen-1797590792-81vnO563KtKr4Nkbc773",
+      "mm:qwen": "gen-1797590798-MNLfe6pSz7FJzeUlbE3a",
+      "mm:glm": "gen-1797590800-9z3QYRHAbTbzuvEuXsAB",
+      "mm:phi": "gen-1797590817-m8UxOGsQboC9y0fFdU6y",
+      "correction": "gen-1797590820-27tJawJdwdFfMYIkAnHl",
+      "reverify": "gen-1797590821-XQREeRZYZdIQMui6RL3b"
+    },
+    "latency_ms": 38060.1,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

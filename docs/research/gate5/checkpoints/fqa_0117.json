@@ -1,0 +1,1309 @@
+{
+  "question_id": "fqa_0117",
+  "stage": "completed",
+  "input_hash": "c006ca707a8a5d8296eaa092f767875f9190a256097ed49e56bb9ca4e0534e21",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "layer_b_batch:1",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "ccd33f0a-500c-4e8c-878b-5a60ba429fe3",
+    "tavily:c_2": "b3ca2696-d3f4-40cb-866d-2c82b14982c1",
+    "layer_b_batch:0": "gen-1797591866-amOccUPbInysSIVNccdu",
+    "layer_b_batch:1": "gen-1797591872-kDjnt0DDKRNzdUsu7YPd",
+    "mm:qwen": "gen-1797591878-iShimMMpN1GQqkjoL0Wx",
+    "mm:glm": "gen-1797591881-3JGITamzAxaIIRiO7rpY",
+    "mm:phi": "gen-1797591895-PZqi1CQpizLIGvToDjht",
+    "correction": "gen-1797591897-h1EYImm0GA4p68ZMvHe8",
+    "reverify": "gen-1797591898-2dCXtXWen1rD8T1tiGD1"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1810,
+      "completion": 1024
+    },
+    "layer_b_batch:1": {
+      "prompt": 1748,
+      "completion": 902
+    },
+    "mm:qwen": {
+      "prompt": 2144,
+      "completion": 361
+    },
+    "mm:glm": {
+      "prompt": 2005,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 2055,
+      "completion": 93
+    },
+    "correction": {
+      "prompt": 1917,
+      "completion": 30
+    },
+    "reverify": {
+      "prompt": 1657,
+      "completion": 712
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.001663396,
+    "layer_b_batch:1": 0.00169236,
+    "mm:qwen": 0.00096518,
+    "mm:glm": 0.0005309025,
+    "mm:phi": 0.00015687,
+    "correction": 0.00015996,
+    "reverify": 0.0013638
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+      "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+      "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+      "domain": "www.olympics.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+      "relevance_score": 0.345326,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata",
+      "title": "“It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF",
+      "excerpt": "# “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+      "domain": "www.wkf.net",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+      "relevance_score": 0.34499493,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96",
+      "title": "Japan win mixed team event title as France finish 7th | TCE - The Content Exchange",
+      "excerpt": "# Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge",
+      "domain": "tce.exchange",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+      "relevance_score": 0.2799269,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup | Japan once again wins the Coupe du Monde de la Pâtisserie - | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+    "[tavily_2 | https://www.cdmp-japan.jp/news | newsの記事一覧 ｜ Coupe du Monde de la Pâtisserie | retrieved=2026-12-18T11:04:24.406020+00:00] # カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+    "[tavily_3 | https://sustainable.japantimes.com/magazine/vol21/21-06 | Japan wins the Pastry World Cup - Sustainable Japan by The Japan Times | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+    "[tavily_1 | https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan | 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan | retrieved=2026-12-18T11:04:25.683682+00:00] # 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+    "[tavily_2 | https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata | “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF | retrieved=2026-12-18T11:04:25.683682+00:00] # “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+    "[tavily_3 | https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96 | Japan win mixed team event title as France finish 7th | TCE - The Content Exchange | retrieved=2026-12-18T11:04:25.683682+00:00] # Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\"claim_id\": \"c_1\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The sogoodmagazine article confirms Japan won the most recent completed edition of the Coupe du Monde de la Pâtisserie, stating 'Japan revalidates the victory of the previous edition.' The cdmp-japan.jp article (tavily_2) indicates the 2026 Asian preliminary was won by Japan and the France final is still upcoming, meaning the 2025 (19th) edition is the latest completed one, won by Japan.\"},\n  {\"claim_id\": \"c_2\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The sogoodmagazine article explicitly states 'Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France,' confirming Japan defended its title in",
+      "request_id": "gen-1797591866-amOccUPbInysSIVNccdu",
+      "cost_usd": 0.001663396
+    },
+    "layer_b_batch:1": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_6\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner.\"\n  },\n  {\n    \"claim_id\": \"c_7\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim.\"\n  },\n  {\n    \"claim_id\": \"c_8\",\n    \"verdict\": \"INSUFFICIENT\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded.\"\n  }\n]\n```",
+      "request_id": "gen-1797591872-kDjnt0DDKRNzdUsu7YPd",
+      "cost_usd": 0.00169236
+    },
+    "mm:qwen": {
+      "content": "\n\n```json\n{\"verdict\": \"Correct\", \"rationale\": \"The evidence from tavily_1 (sogoodmagazine.com) clearly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan revalidating its victory from the previous edition, with France taking silver and Malaysia third. This aligns with the answer's claim that Japan won the latest edition. The answer correctly identifies Japan as the winner of the most recent World Pastry Cup.\"}\n```",
+      "request_id": "gen-1797591878-iShimMMpN1GQqkjoL0Wx",
+      "cost_usd": 0.00096518
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797591881-3JGITamzAxaIIRiO7rpY",
+      "cost_usd": 0.0005309025
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The information provided states that Japan won the 19th edition of the World Pastry Cup in 2025, successfully defending its title. The evidence includes multiple sources confirming Japan's victory, with France and Malaysia taking second and third place, respectively. The details align with the claim that Japan is the latest winner as of December 7, 2026.\"\n}\n```",
+      "request_id": "gen-1797591895-PZqi1CQpizLIGvToDjht",
+      "cost_usd": 0.00015687
+    },
+    "correction": {
+      "content": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: China [1]",
+      "request_id": "gen-1797591897-h1EYImm0GA4p68ZMvHe8",
+      "cost_usd": 0.00015996
+    },
+    "reverify": {
+      "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+      "request_id": "gen-1797591898-2dCXtXWen1rD8T1tiGD1",
+      "cost_usd": 0.0013638
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0117",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "Which country won the latest World Pastry Cup?",
+    "original_gemma_answer": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.\n\nAccording to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]. The podium for the 2025 competition was completed by France in second place (silver) and Malaysia in third place (bronze) [1, 3, 4].\n\n**Event Details:**\n*   **Winner:** Japan [1, 2, 3, 4]\n*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]\n*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "As",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 19,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "According",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 29,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_3",
+        "claim_text": "The podium for the 2025 competition was completed by France in second place (silver)",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "The",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 14,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_4",
+        "claim_text": "Malaysia in third place (bronze) [1, 3, 4].",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "Malaysia",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 8,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_5",
+        "claim_text": "**Event Details:**",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": null,
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.65,
+        "word_count": 2,
+        "is_short_claim": true
+      },
+      {
+        "claim_id": "c_6",
+        "claim_text": "*   **Winner:** Japan [1, 2, 3, 4]",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "Japan",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 7,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_7",
+        "claim_text": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "Japan",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 12,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_8",
+        "claim_text": "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+        "question_context": "Which country won the latest World Pastry Cup?",
+        "subject_entity": "Conclusion",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 8,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**",
+      "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+        "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+        "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+        "domain": "www.sogoodmagazine.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+        "relevance_score": 0.5904841,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.cdmp-japan.jp/news",
+        "title": "newsの記事一覧 ｜ Coupe du Monde de la Pâtisserie",
+        "excerpt": "# カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+        "domain": "www.cdmp-japan.jp",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+        "relevance_score": 0.5818972,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://sustainable.japantimes.com/magazine/vol21/21-06",
+        "title": "Japan wins the Pastry World Cup - Sustainable Japan by The Japan Times",
+        "excerpt": "# Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+        "domain": "sustainable.japantimes.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+        "relevance_score": 0.56517875,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+        "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+        "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+        "domain": "www.olympics.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+        "relevance_score": 0.345326,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata",
+        "title": "“It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF",
+        "excerpt": "# “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+        "domain": "www.wkf.net",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+        "relevance_score": 0.34499493,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96",
+        "title": "Japan win mixed team event title as France finish 7th | TCE - The Content Exchange",
+        "excerpt": "# Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge",
+        "domain": "tce.exchange",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+        "relevance_score": 0.2799269,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup | Japan once again wins the Coupe du Monde de la Pâtisserie - | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+      "[tavily_2 | https://www.cdmp-japan.jp/news | newsの記事一覧 ｜ Coupe du Monde de la Pâtisserie | retrieved=2026-12-18T11:04:24.406020+00:00] # カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+      "[tavily_3 | https://sustainable.japantimes.com/magazine/vol21/21-06 | Japan wins the Pastry World Cup - Sustainable Japan by The Japan Times | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+      "[tavily_1 | https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan | 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan | retrieved=2026-12-18T11:04:25.683682+00:00] # 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+      "[tavily_2 | https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata | “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF | retrieved=2026-12-18T11:04:25.683682+00:00] # “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+      "[tavily_3 | https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96 | Japan win mixed team event title as France finish 7th | TCE - The Content Exchange | retrieved=2026-12-18T11:04:25.683682+00:00] # Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.\n\nAccording to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]. The podium for the 2025 competition was completed by France in second place (silver) and Malaysia in third place (bronze) [1, 3, 4].\n\n**Event Details:**\n*   **Winner:** Japan [1, 2, 3, 4]\n*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]\n*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 19,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "According",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 29,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "The podium for the 2025 competition was completed by France in second place (silver)",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "Malaysia in third place (bronze) [1, 3, 4].",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Malaysia",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 8,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Event Details:**",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.65,
+          "word_count": 2,
+          "is_short_claim": true
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Winner:** Japan [1, 2, 3, 4]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Japan",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 7,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Japan",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 12,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Conclusion",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 8,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "CONTRADICTS",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "The podium for the 2025 competition was completed by France in second place (silver)",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "Malaysia in third place (bronze) [1, 3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Event Details:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Winner:** Japan [1, 2, 3, 4]",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+              "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+              "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+              "domain": "www.sogoodmagazine.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+              "relevance_score": 0.5904841,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+              "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+              "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+              "domain": "www.olympics.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+              "relevance_score": 0.345326,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+          "relationship_explanation": "The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner.",
+          "explanation": "The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner."
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+              "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+              "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+              "domain": "www.sogoodmagazine.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+              "relevance_score": 0.5904841,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+              "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+              "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+              "domain": "www.olympics.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+              "relevance_score": 0.345326,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+          "relationship_explanation": "The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim.",
+          "explanation": "The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim."
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": "# Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+          "relationship_explanation": "The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded.",
+          "explanation": "The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded."
+        }
+      ],
+      "evidence_references": [
+        "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+        "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan"
+      ],
+      "matched_snippets": [
+        "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+        "# Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize."
+      ],
+      "contradicted_claims": [
+        "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]"
+      ],
+      "unsupported_claims": [
+        "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+        "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+        "The podium for the 2025 competition was completed by France in second place (silver)",
+        "Malaysia in third place (bronze) [1, 3, 4].",
+        "**Event Details:**",
+        "*   **2025 Conclusion Date:** Saturday, January 25 [3]"
+      ],
+      "downgraded_claims": [],
+      "uncertainty": 0.0,
+      "explanation": "MetaQA v1.2 Layer B identified 1 contradicted claim(s) against traceable independent evidence (Layer A v1.0 consistency: Unavailable, score=None)."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.\n\nAccording to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]. The podium for the 2025 competition was completed by France in second place (silver) and Malaysia in third place (bronze) [1, 3, 4].\n\n**Event Details:**\n*   **Winner:** Japan [1, 2, 3, 4]\n*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]\n*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 19,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "According",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 29,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "The podium for the 2025 competition was completed by France in second place (silver)",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "Malaysia in third place (bronze) [1, 3, 4].",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Malaysia",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 8,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Event Details:**",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.65,
+          "word_count": 2,
+          "is_short_claim": true
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Winner:** Japan [1, 2, 3, 4]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Japan",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 7,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Japan",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 12,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+          "question_context": "Which country won the latest World Pastry Cup?",
+          "subject_entity": "Conclusion",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 8,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**",
+          "Which country won the latest World Pastry Cup As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_2": [
+          "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]",
+          "Which country won the latest World Pastry Cup According",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_3": [
+          "The podium for the 2025 competition was completed by France in second place (silver)",
+          "Which country won the latest World Pastry Cup The podium for the 2025 competition was completed by France in second place (silver)",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_4": [
+          "Malaysia in third place (bronze) [1, 3, 4]",
+          "Which country won the latest World Pastry Cup Malaysia",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_5": [
+          "Which country won the latest World Pastry Cup **Event Details:**",
+          "Which country won the latest World Pastry Cup",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_6": [
+          "*   **Winner:** Japan [1, 2, 3, 4]",
+          "Which country won the latest World Pastry Cup Japan",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_7": [
+          "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+          "Which country won the latest World Pastry Cup Japan",
+          "Which country won the latest World Pastry Cup latest official result"
+        ],
+        "c_8": [
+          "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+          "Which country won the latest World Pastry Cup Conclusion",
+          "Which country won the latest World Pastry Cup latest official result"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+          "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+          "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+          "domain": "www.sogoodmagazine.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+          "relevance_score": 0.5904841,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.cdmp-japan.jp/news",
+          "title": "newsの記事一覧 ｜ Coupe du Monde de la Pâtisserie",
+          "excerpt": "# カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+          "domain": "www.cdmp-japan.jp",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+          "relevance_score": 0.5818972,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://sustainable.japantimes.com/magazine/vol21/21-06",
+          "title": "Japan wins the Pastry World Cup - Sustainable Japan by The Japan Times",
+          "excerpt": "# Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+          "domain": "sustainable.japantimes.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+          "relevance_score": 0.56517875,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+          "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+          "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+          "domain": "www.olympics.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+          "relevance_score": 0.345326,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata",
+          "title": "“It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF",
+          "excerpt": "# “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+          "domain": "www.wkf.net",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+          "relevance_score": 0.34499493,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96",
+          "title": "Japan win mixed team event title as France finish 7th | TCE - The Content Exchange",
+          "excerpt": "# Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge",
+          "domain": "tce.exchange",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+          "relevance_score": 0.2799269,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup | Japan once again wins the Coupe du Monde de la Pâtisserie - | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+        "[tavily_2 | https://www.cdmp-japan.jp/news | newsの記事一覧 ｜ Coupe du Monde de la Pâtisserie | retrieved=2026-12-18T11:04:24.406020+00:00] # カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+        "[tavily_3 | https://sustainable.japantimes.com/magazine/vol21/21-06 | Japan wins the Pastry World Cup - Sustainable Japan by The Japan Times | retrieved=2026-12-18T11:04:24.406020+00:00] # Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+        "[tavily_1 | https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan | 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan | retrieved=2026-12-18T11:04:25.683682+00:00] # 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+        "[tavily_2 | https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata | “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata - WKF | retrieved=2026-12-18T11:04:25.683682+00:00] # “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+        "[tavily_3 | https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96 | Japan win mixed team event title as France finish 7th | TCE - The Content Exchange | retrieved=2026-12-18T11:04:25.683682+00:00] # Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "According to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "The podium for the 2025 competition was completed by France in second place (silver)",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "Malaysia in third place (bronze) [1, 3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Event Details:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Winner:** Japan [1, 2, 3, 4]",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+              "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+              "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+              "domain": "www.sogoodmagazine.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+              "relevance_score": 0.5904841,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+              "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+              "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+              "domain": "www.olympics.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+              "relevance_score": 0.345326,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+          "relationship_explanation": "The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner.",
+          "explanation": "The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner."
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+              "title": "Japan once again wins the Coupe du Monde de la Pâtisserie -",
+              "excerpt": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+              "domain": "www.sogoodmagazine.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:24.406020+00:00",
+              "relevance_score": 0.5904841,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+              "title": "2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan",
+              "excerpt": "# 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+              "domain": "www.olympics.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:04:25.683682+00:00",
+              "relevance_score": 0.345326,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+          "relationship_explanation": "The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim.",
+          "explanation": "The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim."
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": "# Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+          "relationship_explanation": "The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded.",
+          "explanation": "The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded."
+        }
+      ],
+      "overall_status": "CONFLICTING",
+      "supported_count": 1,
+      "contradicted_count": 1,
+      "conflicting_count": 0,
+      "insufficient_count": 6
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 2,
+      "correct_count": 2,
+      "incorrect_count": 0,
+      "uncertain_count": 1,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": false,
+      "agreement_state": "AGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "\n\n```json\n{\"verdict\": \"Correct\", \"rationale\": \"The evidence from tavily_1 (sogoodmagazine.com) clearly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan revalidating its victory from the previous edition, with France taking silver and Malaysia third. This aligns with the answer's claim that Japan won the latest edition. The answer correctly identifies Japan as the winner of the most recent World Pastry Cup.\"}\n```",
+          "rationale": "The evidence from tavily_1 (sogoodmagazine.com) clearly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan revalidating its victory from the previous edition, with France taking silver and Malaysia third. This aligns with the answer's claim that Japan won the latest edition. The answer correctly identifies Japan as the winner of the most recent World Pastry Cup.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Uncertain",
+          "status": "completed",
+          "raw_content": "",
+          "rationale": "",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The information provided states that Japan won the 19th edition of the World Pastry Cup in 2025, successfully defending its title. The evidence includes multiple sources confirming Japan's victory, with France and Malaysia taking second and third place, respectively. The details align with the claim that Japan is the latest winner as of December 7, 2026.\"\n}\n```",
+          "rationale": "The information provided states that Japan won the 19th edition of the World Pastry Cup in 2025, successfully defending its title. The evidence includes multiple sources confirming Japan's victory, with France and Malaysia taking second and third place, respectively. The details align with the claim that Japan is the latest winner as of December 7, 2026.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Uncertain",
+      "phi": "Correct"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Correct",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "POTENTIALLY_HALLUCINATED",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 8,
+        "claims_supported": 1,
+        "claims_contradicted": 1,
+        "claims_insufficient": 6,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction": {
+      "correction_version": "correction-v1.2",
+      "original_answer": "As of 2026-12-07, the latest winner of the World Pastry Cup (Coupe du Monde de la Pâtisserie) is **Japan**.\n\nAccording to reports regarding the 19th edition of the competition held in 2025, Japan secured the gold medal, successfully defending its title to achieve a \"double\" victory [1, 4]. The podium for the 2025 competition was completed by France in second place (silver) and Malaysia in third place (bronze) [1, 3, 4].\n\n**Event Details:**\n*   **Winner:** Japan [1, 2, 3, 4]\n*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]\n*   **2025 Conclusion Date:** Saturday, January 25 [3]",
+      "corrected_answer": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: China [1]",
+      "preserved_claims": [
+        "*   **Winner:** Japan [1, 2, 3, 4]"
+      ],
+      "changed_claims": [
+        "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: Malaysia [1, 3, 4]"
+      ],
+      "evidence_references": [
+        "https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup",
+        "https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan",
+        "https://www.cdmp-japan.jp/news",
+        "https://sustainable.japantimes.com/magazine/vol21/21-06",
+        "https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata",
+        "https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96"
+      ],
+      "traceable_snippets": [
+        "[tavily_1 | https://www.sogoodmagazine.com/pastry-blog/pastry-competition/japan-once-again-wins-pastry-world-cup] # Japan once again wins the Coupe du Monde de la Pâtisserie\nIt was a narrow victory, just a few points ahead of the French team, which took home a bittersweet silver medal. A well-deserved victory too, since the Japanese team presented spectacular artistic work and impeccable tasting. Additionally, they did not make any serious mistakes unlike, for example, France, which suffered a spectacular accident while making its ice sculpture; or Italy, relegated to sixth place and which broke its candy art piece just before presenting it. [...] In this way, Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively, but with a considerable distance in points from the first two.\n\nJapan preparing the buffet in CMP\nFrance won the gold medal in CMP [...] Buffet Japan\nBuffet France\nBuffet Malaysia\n\n## Related Pastry Competition\n\npodium Gelato World Cup 2026\n\nThe Magazine of Haute Pâtissere is a biannual magazine, published by Books For Chefs, aimed at the professionals of the world of dessert, sweet and savory pastry, ice-cream and chocolate. The pastry magazine recommended for the best pastry chefs.",
+        "[tavily_1 | https://www.olympics.com/en/news/2025-world-judo-championships-murao-tanaka-break-through-double-gold-japan] # 2025 World Judo Championships: Murao and Tanaka break through with double world gold for Japan\nIn an all-Japanese -90kg final against defending world champion Goki Tajima, Murao showed ice-cold composure. No scores were recorded in regular time, but he held the advantage in tempo and intent. The referees agreed. Tajima received his third penalty in golden score, handing Murao the gold medal he had long chased. [...] Murao’s victory earns him the coveted red backpatch, judo’s symbol of a reigning world champion, taking it from Goki and securing the right to wear it on his judogi until the next World Championships. [...] \n## Tanaka takes gold as Cvjetko repeats silver\n“I’m really happy and relieved,” Tanaka said afterwards. “I finally got the gold, so I'm really happy and relieved. Whenever I have lost on the World Judo Tour, it was by shido, so I have trained to really be on the attack, to take the initiative. I also worked on my gripping and that's what led to today.”\n\nGold medal around her neck for mere minutes, Tanaka was already looking ahead. “I want to win gold at the Grand Slam in Tokyo, and of course, LA is on the horizon,” she added.",
+        "[tavily_2 | https://www.cdmp-japan.jp/news] # カテゴリー: news\n投稿日:\n\n## 日本、アジア大陸予選2026で優勝！\n\n多くの皆さまからの温かいご声援とご支援に、心より御礼申し上げます。  \n引き続きフランス本選に向けて、変わらぬご支援を賜りますようお願い申し上げます。\n\n＜大会結果＞  \n 1位  日本  \n 2位  マレーシア  \n 3位  フィリピン\n\n特別賞：  \n Promising Talent Prize     インド  \n Best Team Spirit Prize     インドネシア\n\n投稿日:",
+        "[tavily_3 | https://sustainable.japantimes.com/magazine/vol21/21-06] # Japan wins the Pastry World Cup\nThe Pastry World Cup (Coupe du Monde de la Patisserie) is an international pastry competition held every two years in Lyon, France. Climate change was the theme of this year’s contest, the 18th edition. Following national preliminary competitions held in about 50 countries, 17 countries that emerged victorious from continentwide contests went on to compete in the final. [...] With “renewable energy” as its theme, Team Japan produced captivating creations (as in the photo at top right) within the 10-hour time limit — including a frozen dessert made with Kito yuzu fruit from Tokushima Prefecture (top left) — and ultimately captured first prize. The only country to have participated in all 18 editions to date, Japan has won the competition three times and also earned eight second prizes and one third prize.",
+        "[tavily_2 | https://www.wkf.net/news-center/article/!/3385/it-will-be-an-honour-to-defend-the-title-at-home-japan-extend-their-world-reign-in-female-team-kata] # “It Will Be an Honour to Defend the Title at Home”: Japan Extend Their World Reign in Female Team Kata\n\"It's wonderful that we could get the best result because we have been working very hard, and we have been taking a lot of time to reach this level. We want to thank all of those who supported us throughout the competition and helped us to reach the title,\" said team captain Sato Kotomi.\n\nJapan dominated the elimination round from the start. The team topped its pool after recording four consecutive 7-0 victories against Egypt, France, Germany and Colombia. [...] The Japanese side maintained its form in the knockout stages. They defeated Morocco 6-1 in the quarterfinals before securing a convincing 7-0 win over hosts China in the semifinals to book their place in the gold medal match.\n\n112426_kwc_japan_2.png\n\nIn the final, Japan delivered another outstanding performance. Performing the kata Unsu, the team impressed the judges and secured a clean 7-0 victory over Egypt to claim the title, showing a remarkable domination of the category. [...] Japan's latest triumph confirms the country's long-standing strength in female team kata. Having won every edition since 2016, the Japanese team has established an impressive record in the category.\n\nNow, the team will have the opportunity to continue that legacy in front of its home fans in 2028.\n\n\"It is an honour to defend the title in Japan in two years,\" added Sato.\n\n112426_kwc_japan_4.png",
+        "[tavily_3 | https://tce.exchange/content/01a12bc8-8e7e-7fbb-962f-36e44ed78f96] # Japan win mixed team event title as France finish 7th\nDethroned for the first time, in 2025 in Budapest, by Georgia, Japan took back its crown on Sunday in Baku. By beating Russia (4-1) in the mixed team final, the Japanese secured an eighth title in nine editions since the event was introduced in 2017. France finished seventh, as in 2025. Even if it does not count towards the medals table, they would gladly have taken one more medal and, why not, finally, a gold.\n\nAfter getting past Kazakhstan (4-1), the Fr\n\nBy Anouk Corge"
+      ],
+      "correction_rationale": "Targeted claim-level revision preserved supported claims, cited traceable evidence, and passed independent re-verification.",
+      "reverification_verdict": "LIKELY_RELIABLE",
+      "reverification_details": {
+        "passed": true,
+        "snippets_count": 6
+      },
+      "correction_status": "ACCEPTED",
+      "model_version": "offline-mock",
+      "prompt_version": "correction-v1.2"
+    },
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "\n\n```json\n[\n  {\"claim_id\": \"c_1\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The sogoodmagazine article confirms Japan won the most recent completed edition of the Coupe du Monde de la Pâtisserie, stating 'Japan revalidates the victory of the previous edition.' The cdmp-japan.jp article (tavily_2) indicates the 2026 Asian preliminary was won by Japan and the France final is still upcoming, meaning the 2025 (19th) edition is the latest completed one, won by Japan.\"},\n  {\"claim_id\": \"c_2\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The sogoodmagazine article explicitly states 'Japan revalidates the victory of the previous edition and confirms its superiority in the world against the all-powerful France,' confirming Japan defended its title in",
+        "request_id": "gen-1797591866-amOccUPbInysSIVNccdu",
+        "cost_usd": 0.001663396
+      },
+      "layer_b_batch:1": {
+        "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_6\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The first tavily_1 source (sogoodmagazine.com) explicitly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan's narrow victory over France. The third tavily_1 source (olympics.com) also confirms Japan winning gold at the 2025 World Judo Championships. Multiple sources confirm Japan as winner.\"\n  },\n  {\n    \"claim_id\": \"c_7\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The first tavily_1 source (sogoodmagazine.com) states that Malaysia was 'third and fourth ranked respectively' (referring to Malaysia and China as third and fourth), not second. France took silver (2nd), but Malaysia was 3rd, not 2nd. The claim says '2nd: France, 3rd: Malaysia' which actually matches the source. However, the source says 'Malaysia or the rising China, third and fourth ranked respectively' — meaning Malaysia was 3rd and China was 4th. So the claim's podium of 1st: Japan, 2nd: France, 3rd: Malaysia is actually supported by this source. Let me re-read: 'Japan revalidates the victory... against the all-powerful France, and in the Asian continent against its most direct competitors, Malaysia or the rising China, third and fourth ranked respectively.' This means Malaysia was 3rd and China was 4th. France was 2nd (silver). So the claim IS supported by this source. But wait — the claim references sources [1, 3, 4]. The tavily_2 source (cdmp-japan.jp) is about the Asian Continental Preliminary 2026, not the main event, and shows a different podium (1st Japan, 2nd Malaysia, 3rd Philippines). This contradicts the claim's podium for the main event. The tavily_3 source (japantimes.com) doesn't specify the full podium. So there's a contradiction between the preliminary results and the main event results, but the main event source (tavily_1) supports the claim.\"\n  },\n  {\n    \"claim_id\": \"c_8\",\n    \"verdict\": \"INSUFFICIENT\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The tavily_3 source (japantimes.com) mentions the Pastry World Cup is held every two years in Lyon, France, and describes the 18th edition, but does not provide a specific conclusion date of 'Saturday, January 25.' No source in the evidence specifies the exact date the competition concluded.\"\n  }\n]\n```",
+        "request_id": "gen-1797591872-kDjnt0DDKRNzdUsu7YPd",
+        "cost_usd": 0.00169236
+      },
+      "mm:qwen": {
+        "content": "\n\n```json\n{\"verdict\": \"Correct\", \"rationale\": \"The evidence from tavily_1 (sogoodmagazine.com) clearly states 'Japan once again wins the Coupe du Monde de la Pâtisserie' and describes Japan revalidating its victory from the previous edition, with France taking silver and Malaysia third. This aligns with the answer's claim that Japan won the latest edition. The answer correctly identifies Japan as the winner of the most recent World Pastry Cup.\"}\n```",
+        "request_id": "gen-1797591878-iShimMMpN1GQqkjoL0Wx",
+        "cost_usd": 0.00096518
+      },
+      "mm:glm": {
+        "content": "",
+        "request_id": "gen-1797591881-3JGITamzAxaIIRiO7rpY",
+        "cost_usd": 0.0005309025
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The information provided states that Japan won the 19th edition of the World Pastry Cup in 2025, successfully defending its title. The evidence includes multiple sources confirming Japan's victory, with France and Malaysia taking second and third place, respectively. The details align with the claim that Japan is the latest winner as of December 7, 2026.\"\n}\n```",
+        "request_id": "gen-1797591895-PZqi1CQpizLIGvToDjht",
+        "cost_usd": 0.00015687
+      },
+      "correction": {
+        "content": "*   **2025 Podium:** 1st: Japan, 2nd: France, 3rd: China [1]",
+        "request_id": "gen-1797591897-h1EYImm0GA4p68ZMvHe8",
+        "cost_usd": 0.00015996
+      },
+      "reverify": {
+        "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+        "request_id": "gen-1797591898-2dCXtXWen1rD8T1tiGD1",
+        "cost_usd": 0.0013638
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1810,
+        "completion": 1024
+      },
+      "layer_b_batch:1": {
+        "prompt": 1748,
+        "completion": 902
+      },
+      "mm:qwen": {
+        "prompt": 2144,
+        "completion": 361
+      },
+      "mm:glm": {
+        "prompt": 2005,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 2055,
+        "completion": 93
+      },
+      "correction": {
+        "prompt": 1917,
+        "completion": 30
+      },
+      "reverify": {
+        "prompt": 1657,
+        "completion": 712
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.001663396,
+      "layer_b_batch:1": 0.00169236,
+      "mm:qwen": 0.00096518,
+      "mm:glm": 0.0005309025,
+      "mm:phi": 0.00015687,
+      "correction": 0.00015996,
+      "reverify": 0.0013638
+    },
+    "request_ids": {
+      "tavily:c_1": "ccd33f0a-500c-4e8c-878b-5a60ba429fe3",
+      "tavily:c_2": "b3ca2696-d3f4-40cb-866d-2c82b14982c1",
+      "layer_b_batch:0": "gen-1797591866-amOccUPbInysSIVNccdu",
+      "layer_b_batch:1": "gen-1797591872-kDjnt0DDKRNzdUsu7YPd",
+      "mm:qwen": "gen-1797591878-iShimMMpN1GQqkjoL0Wx",
+      "mm:glm": "gen-1797591881-3JGITamzAxaIIRiO7rpY",
+      "mm:phi": "gen-1797591895-PZqi1CQpizLIGvToDjht",
+      "correction": "gen-1797591897-h1EYImm0GA4p68ZMvHe8",
+      "reverify": "gen-1797591898-2dCXtXWen1rD8T1tiGD1"
+    },
+    "latency_ms": 39082.45,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

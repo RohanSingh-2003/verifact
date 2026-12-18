@@ -1,0 +1,74 @@
+{
+  "protocol_version": "1.0-frozen",
+  "total_matched_records": 550,
+  "exact_label_agreement_count": 477,
+  "raw_percentage_agreement": 0.8673,
+  "cohens_unweighted_kappa": 0.6658,
+  "kappa_limitations_note": "Cohen's kappa is sensitive to prevalence/marginal imbalance (the kappa paradox): when one label (e.g. Reliable) dominates, high raw agreement can still yield a lower kappa.",
+  "confusion_matrix_a_rows_b_cols": {
+    "Reliable": {
+      "Reliable": 391,
+      "Hallucinated": 4,
+      "Needs Review": 22
+    },
+    "Hallucinated": {
+      "Reliable": 8,
+      "Hallucinated": 57,
+      "Needs Review": 1
+    },
+    "Needs Review": {
+      "Reliable": 17,
+      "Hallucinated": 21,
+      "Needs Review": 29
+    }
+  },
+  "per_category_agreement": {
+    "Reliable": {
+      "both_selected": 391,
+      "either_selected": 442,
+      "jaccard_agreement": 0.8846
+    },
+    "Hallucinated": {
+      "both_selected": 57,
+      "either_selected": 91,
+      "jaccard_agreement": 0.6264
+    },
+    "Needs Review": {
+      "both_selected": 29,
+      "either_selected": 90,
+      "jaccard_agreement": 0.3222
+    }
+  },
+  "reviewer_a_distribution": {
+    "Needs Review": 67,
+    "Reliable": 417,
+    "Hallucinated": 66
+  },
+  "reviewer_b_distribution": {
+    "Hallucinated": 82,
+    "Reliable": 416,
+    "Needs Review": 52
+  },
+  "temporal_drift_freshqa_time_sensitive": {
+    "total_records": 45,
+    "exact_agreement_count": 11,
+    "raw_agreement": 0.2444,
+    "kappa": -0.0059,
+    "reviewer_a_distribution": {
+      "NO_DRIFT": 21,
+      "TEMPORAL_DRIFT_VERIFIED": 7,
+      "UNVERIFIABLE": 17
+    },
+    "reviewer_b_distribution": {
+      "NO_DRIFT": 24,
+      "DRIFTED": 14,
+      "NOT_APPLICABLE": 7
+    }
+  },
+  "adjudication_counts": {
+    "disagreement_count": 73,
+    "needs_review_any_count": 90,
+    "total_requiring_adjudication": 102,
+    "fully_agreed_decisive": 448
+  }
+}

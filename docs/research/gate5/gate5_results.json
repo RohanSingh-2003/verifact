@@ -1,0 +1,79 @@
+{
+  "run_id": "gate5-20261218T093110Z-040c7df6",
+  "completion_status": "COMPLETED_110_OF_110",
+  "total_intended": 110,
+  "completed_count": 110,
+  "uncompleted_count": 0,
+  "all_110_ground_truth": {
+    "Reliable": 87,
+    "Hallucinated": 15,
+    "Needs Review": 8
+  },
+  "needs_review_excluded_from_binary": 8,
+  "binary_eligible_total": 102,
+  "confusion_matrix": {
+    "TP": 7,
+    "TN": 25,
+    "FP": 2,
+    "FN": 2,
+    "Hallucinated_Abstained": 6,
+    "Reliable_Abstained": 60
+  },
+  "metrics": {
+    "precision": 77.78,
+    "classified_recall": 77.78,
+    "f1": 77.78,
+    "macro_f1": 85.19,
+    "specificity": 92.59,
+    "classified_accuracy": 88.89,
+    "hallucination_detection_rate_15": 46.67,
+    "confident_miss_rate_15": 13.33,
+    "hallucination_abstention_rate_15": 40.0,
+    "reliable_fp_rate_87": 2.3,
+    "coverage_102": 35.29,
+    "abstention_102": 64.71
+  },
+  "wilson_95_ci": {
+    "hallucination_detection_15": [
+      24.81,
+      69.88
+    ],
+    "precision": [
+      45.26,
+      93.68
+    ],
+    "classified_recall": [
+      45.26,
+      93.68
+    ],
+    "specificity": [
+      76.63,
+      97.94
+    ],
+    "coverage_102": [
+      26.71,
+      44.95
+    ]
+  },
+  "correction": {
+    "total": 13,
+    "dist": {
+      "ACCEPTED": 10,
+      "NEEDS_HUMAN_REVIEW": 3
+    },
+    "ACCEPTED_CHANGED": 10
+  },
+  "operational": {
+    "openrouter_usd": 0.5495165,
+    "tavily_credits": 193,
+    "openrouter_calls": 544,
+    "tavily_calls": 193,
+    "prompt_tokens": 927139,
+    "completion_tokens": 352862,
+    "escalations": 13,
+    "retries": 0,
+    "latency_ms_mean": 48294.02,
+    "latency_ms_median": 42468.82,
+    "latency_ms_p95": 92870.91
+  }
+}

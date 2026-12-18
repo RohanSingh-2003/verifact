@@ -1,0 +1,371 @@
+{
+  "question_id": "fqa_0046",
+  "stage": "completed",
+  "input_hash": "9b6182c1c6db11b3dd2b31c1d0b0897dd751963dff68eb9aeb8b3d63b661e657",
+  "config_hash": "5037f956eb80db7d51802e7940d8ab69f6a99772ba6b8156807952b6bc851ba7",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b:c_1",
+    "layer_b:c_2",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "escalation"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "86b1fb97-a649-47e1-9ef6-cd2f69158cbc",
+    "tavily:c_2": "3084a920-9312-4d2c-9666-af57e7b202d4",
+    "layer_b:c_1": "gen-1797580530-bmU4uTbDWdCeokQJEUoC",
+    "layer_b:c_2": "gen-1797580533-P6syaEdy05ZDWvJkVC6v",
+    "mm:qwen": "gen-1797580537-eJlhpnvTpgnQptJOrTLN",
+    "mm:glm": "gen-1797580542-EnfnfRFIA7vXjz9IiNJX",
+    "mm:phi": "gen-1797580552-hy8EOV9o3gReWQkOispt",
+    "escalation": "gen-1797580554-JBxrhBwPVmGBodCwBuZI"
+  },
+  "token_usage": {
+    "layer_b:c_1": {
+      "prompt": 1861,
+      "completion": 1024
+    },
+    "layer_b:c_2": {
+      "prompt": 1850,
+      "completion": 459
+    },
+    "mm:qwen": {
+      "prompt": 2187,
+      "completion": 966
+    },
+    "mm:glm": {
+      "prompt": 1980,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 1973,
+      "completion": 142
+    },
+    "escalation": {
+      "prompt": 2113,
+      "completion": 1024
+    }
+  },
+  "actual_costs": {
+    "layer_b:c_1": 0.002631954,
+    "layer_b:c_2": 0.00104826,
+    "mm:qwen": 0.00230928,
+    "mm:glm": 0.00052939,
+    "mm:phi": 0.00015799,
+    "escalation": 0.0005374365
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://en.wikipedia.org/wiki/LinkNYC",
+      "title": "LinkNYC",
+      "excerpt": "# LinkNYC\nLinkNYC is an infrastructure project providing free Wi-Fi service in New York City. The office of New York City Mayor Bill de Blasio announced the plan on November 17, 2014, and the installation of the first kiosks, or \"Links,\" started in late 2015. The Links replace the city's network of 9,000 to 13,000 payphones, a contract for which expired in October 2014. The LinkNYC kiosks were devised after the government of New York City held several competitions to replace the payphone system. [...] \n## History\n### Installation of kiosks\nThe vast majority of the payphones were to be demolished and replaced with Links. However, several payphones along West End Avenue on the Upper West Side were preserved rather than being replaced with Links. These payphones are the only remaining fully enclosed payphones in Manhattan. The preservation process includes creating new fully enclosed booths for the site, which is a difficulty because that specific model of phone booth is no longer manufactured. [...] New York state comptroller Thomas DiNapoli released a report in 2021, finding that 86 of the city's 185 ZIP Codes had kiosks; Manhattan was the only borough that had LinkNYC kiosks in the vast majority of its ZIP Codes. By 2022, all of the city's public payphones had been replaced by Links, and the network had 425,000 monthly users.\n\n### Implementation of 5G poles\n\nA Link5G pole in Brooklyn",
+      "domain": "en.wikipedia.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+      "relevance_score": 0.7392342,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://archinect.com/news/article/150311066/new-york-city-s-last-remaining-public-payphone-has-been-removed",
+      "title": "New York City's last remaining public payphone has been removed | News | Archinect",
+      "excerpt": "Located at Seventh Avenue and 49th Street, the removal of the payphone kiosk marks the end of an era. It was the last of its kind in operation in New York, following a sweep of the city’s 8,178 active public payphones starting in 2015. Replacing the former payphone sites have been LinkNYC kiosks that were first introduced by tech company consortium City Bridge in 2014 following a competition launched by former Mayor Michael Bloomberg to reimagine the payphone. [...] A more modern take on the long-standing payphones, LinkNYC kiosks offer Wi-Fi, USB charging ports, and the ability to make free nationwide calls.\n\nThere still remain some private payphones on public property, however, along with four permanent, full-length booths all located on the Upper West Side. The “last” payphones removed yesterday will not be scrapped though. Instead, they are heading to the Museum of the City of New York as part of its new exhibit Analog City: NYC BC (Before Computers).",
+      "domain": "archinect.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+      "relevance_score": 0.7348813,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.cnbc.com/amp/2022/05/23/new-york-city-removes-the-last-payphone-from-service.html",
+      "title": "New York City removes the last payphone from service",
+      "excerpt": "# New York City removes the last payphone from service\n- New York City removed the last public payphone on Monday.\n- The city has been installing LinkNYC kiosks, which offer services like free phone calls, Wi-Fi and device charging. [...] \nOfficials selected CityBridge to develop and operate LinkNYC kiosks, which offer services such as free phone calls, Wi-Fi and device charging. The city began removing street payphones in 2015 to replace them with the LinkNYC kiosks.\n\nThere are nearly 2,000 kiosks across the city, according to a map from LinkNYC.",
+      "domain": "www.cnbc.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+      "relevance_score": 0.716417,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://wnyc.org/story/how-many-payphones-are-left-city | How Many Payphones Are Left in the City? | WNYC | retrieved=2026-12-18T07:55:28.111356+00:00] # How Many Payphones Are Left in the City?\nJust how much does it cost to make a call on a payphone these days? Then again, will it even work if you find one?\n\nWith more people using cell phones, there are fewer pay phones located throughout in the city. The number of has decreased nearly 50 percent from five years ago.\n\nAs of this past January, there were 11,249 payphones in the five boroughs according to the New York City Independent Budget Office. [...] According to Nashla Salas, budget and policy analyst at the IBO, the increase occurred after the city negotiated a new rate whereby it would receive 36 percent of ad revenue instead of 26 percent.But even as the number of phones declines, the city continues to collect money from them: 10 percent of the revenue from calls and 36 percent from money earned through advertisements on the phone booths. [...] Meanwhile, the city has been trying to reinvent the s remaining payphones and bring them into the digital age.\n\nLast year, Mayor Bloomberg challenged Silicon Alley to redesign the payphone. In March, a group from the tech community chose five inventive winners from more than 120 submissions.\n\nThe New York City Department of Information Technology and Telecommunications has yet to release an RFP for the designs.",
+    "[tavily_2 | https://www.instagram.com/popular/how-many-public-payphones-left-in-new-york-city-2026 | how many public payphones left in new york city 2026 | retrieved=2026-12-18T07:55:28.111356+00:00] # how many public payphones left in new york city 2026\n- Search: how many public payphones left in new york city 2026\n## Posts\n\n### @lectec.science\n\nOnly 4 payphones are left in NYC. What replaced them is way worse. 🗽\n- Plays: 685828\n### @newyorkcity.explore\n\n🚨 1990s payphones are popping up across NYC… and no one knows who’s behind them.\n\nSome say it’s an art installation. Others swear it’s hiding a bigger secret. 👀\nAll we know? If you spot one… you might want to pick up the phone. 📞 [...] \n### @newyorkers\nThousands of people trying to get in to MSG. This is across multiple avenues. Total Insanity. @newyorkers\n- Plays: 1052242\n### @chciago_usa\n\nNew York ladies and gentlemen 🇺🇸\n- Plays: 157651\n### @timessquarenyc\n\nThe last payphone in NYC was removed today in Times Square 📞 \n\n#TimesSquare #newyorkcity #NYC #asitwas #payphone\n- Plays: 4605304\n- Hashtags: #timessquare #newyorkcity #nyc #asitwas #payphone\n### @aliyaadelman\n- Plays: 878910 [...] \nThe foot traffic in midtown is insane right now 🤯  So many streets are closed off due to added security for the Knicks game @newyorkers\n- Plays: 296937\n### @secret_nyc\n\n[LINK IN STORIES] NYC’s last free-standing public payphone has officially been removed from Times Square. It will become part of a new exhibit at @museumofcityny that will reflect city living before computers! Find out more at the link in our stories 😱📞 #mysecretnyc \n🎥: @linknycofficial",
+    "[tavily_3 | https://www.kgou.org/science-technology-and-environment/2022-05-24/last-call-new-york-city-bids-an-official-farewell-to-its-last-public-pay-phone | Last call: New York City bids an official farewell to its last public pay phone | KGOU - Oklahoma's NPR Source | retrieved=2026-12-18T07:55:28.111356+00:00] # Recent data about the prevalence of pay phones is scarce (perhaps tellingly)\nA New York City government website says there were more than 6,000 active public pay phones when LinkNYC first began its work in 2014, a number that quickly dwindled.\n\nThe Federal Communications Commission said in 2018 that there were some 100,000 pay phones left in the U.S. — about one-fifth of them located in New York.",
+    "[tavily_1 | https://en.wikipedia.org/wiki/LinkNYC | LinkNYC | retrieved=2026-12-18T07:55:30.106214+00:00] # LinkNYC\nLinkNYC is an infrastructure project providing free Wi-Fi service in New York City. The office of New York City Mayor Bill de Blasio announced the plan on November 17, 2014, and the installation of the first kiosks, or \"Links,\" started in late 2015. The Links replace the city's network of 9,000 to 13,000 payphones, a contract for which expired in October 2014. The LinkNYC kiosks were devised after the government of New York City held several competitions to replace the payphone system. [...] \n## History\n### Installation of kiosks\nThe vast majority of the payphones were to be demolished and replaced with Links. However, several payphones along West End Avenue on the Upper West Side were preserved rather than being replaced with Links. These payphones are the only remaining fully enclosed payphones in Manhattan. The preservation process includes creating new fully enclosed booths for the site, which is a difficulty because that specific model of phone booth is no longer manufactured. [...] New York state comptroller Thomas DiNapoli released a report in 2021, finding that 86 of the city's 185 ZIP Codes had kiosks; Manhattan was the only borough that had LinkNYC kiosks in the vast majority of its ZIP Codes. By 2022, all of the city's public payphones had been replaced by Links, and the network had 425,000 monthly users.\n\n### Implementation of 5G poles\n\nA Link5G pole in Brooklyn",
+    "[tavily_2 | https://archinect.com/news/article/150311066/new-york-city-s-last-remaining-public-payphone-has-been-removed | New York City's last remaining public payphone has been removed | News | Archinect | retrieved=2026-12-18T07:55:30.106214+00:00] Located at Seventh Avenue and 49th Street, the removal of the payphone kiosk marks the end of an era. It was the last of its kind in operation in New York, following a sweep of the city’s 8,178 active public payphones starting in 2015. Replacing the former payphone sites have been LinkNYC kiosks that were first introduced by tech company consortium City Bridge in 2014 following a competition launched by former Mayor Michael Bloomberg to reimagine the payphone. [...] A more modern take on the long-standing payphones, LinkNYC kiosks offer Wi-Fi, USB charging ports, and the ability to make free nationwide calls.\n\nThere still remain some private payphones on public property, however, along with four permanent, full-length booths all located on the Upper West Side. The “last” payphones removed yesterday will not be scrapped though. Instead, they are heading to the Museum of the City of New York as part of its new exhibit Analog City: NYC BC (Before Computers).",
+    "[tavily_3 | https://www.cnbc.com/amp/2022/05/23/new-york-city-removes-the-last-payphone-from-service.html | New York City removes the last payphone from service | retrieved=2026-12-18T07:55:30.106214+00:00] # New York City removes the last payphone from service\n- New York City removed the last public payphone on Monday.\n- The city has been installing LinkNYC kiosks, which offer services like free phone calls, Wi-Fi and device charging. [...] \nOfficials selected CityBridge to develop and operate LinkNYC kiosks, which offer services such as free phone calls, Wi-Fi and device charging. The city began removing street payphones in 2015 to replace them with the LinkNYC kiosks.\n\nThere are nearly 2,000 kiosks across the city, according to a map from LinkNYC."
+  ],
+  "model_outputs": {
+    "layer_b:c_1": {
+      "content": "",
+      "request_id": "gen-1797580530-bmU4uTbDWdCeokQJEUoC",
+      "cost_usd": 0.002631954
+    },
+    "layer_b:c_2": {
+      "content": "\n\n{\"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1 (Wikipedia - LinkNYC)\", \"explanation\": \"The Wikipedia article on LinkNYC explicitly states that 'The vast majority of the payphones were to be demolished and replaced with Links' and further confirms that 'By 2022, all of the city's public payphones had been replaced by Links.' This is corroborated by multiple other sources: the Archinect article notes the removal of the last payphone following 'a sweep of the city's 8,178 active public payphones starting in 2015,' and the CNBC article confirms 'New York City removed the last public payphone on Monday' while noting the city has been installing LinkNYC kiosks to replace them. The claim that 'the vast majority of the city's traditional payphone infrastructure has been removed or replaced by LinkNYC kiosks' is strongly supported by the evidence.\"}",
+      "request_id": "gen-1797580533-P6syaEdy05ZDWvJkVC6v",
+      "cost_usd": 0.00104826
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The answer claims there is 'no single, exact number' and that the decommissioning process is 'ongoing for several years.' However, the evidence clearly shows that the process was completed in 2022. Multiple sources confirm this: CNBC (May 2022) states 'New York City removed the last public payphone on Monday'; Archinect reports the last remaining public payphone at Seventh Avenue and 49th Street was removed; and the Wikipedia/LinkNYC article states 'By 2022, all of the city's public payphones had been replaced by Links.' The answer should have stated that as of 2022, zero public payphones remain in active service (with only a few preserved booths on the Upper West Side that are not in active payphone service). The answer's framing of uncertainty and an ongoing process is contradicted by the definitive evidence.\"}",
+      "request_id": "gen-1797580537-eJlhpnvTpgnQptJOrTLN",
+      "cost_usd": 0.00230928
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797580542-EnfnfRFIA7vXjz9IiNJX",
+      "cost_usd": 0.00052939
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided indicates that the vast majority of traditional payphones in New York City have been replaced by LinkNYC kiosks. The removal of the last public payphone in Times Square in 2022 marks the end of the era for public payphones in the city. While there are still some private payphones and a few preserved booths on the Upper West Side, the traditional public payphone infrastructure has been largely decommissioned. The information aligns with the statement that there is no single, exact number of public payphones remaining due to the ongoing transition to LinkNYC kiosks.\"\n}\n```",
+      "request_id": "gen-1797580552-hy8EOV9o3gReWQkOispt",
+      "cost_usd": 0.00015799
+    },
+    "escalation": {
+      "content": "",
+      "request_id": "gen-1797580554-JBxrhBwPVmGBodCwBuZI",
+      "cost_usd": 0.0005374365
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0046",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "queries": [
+        "There is no single, exact number of public payphones remaining in New York City because the decommissioning process has been ongoing for several years and the inventory changes as units are removed or repurposed",
+        "However, it is widely documented that the vast majority of the city's traditional payphone infrastructure has been removed or replaced by LinkNYC kiosks"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://wnyc.org/story/how-many-payphones-are-left-city | How Many Payphones Are Left in the City? | WNYC | retrieved=2026-12-18T07:55:28.111356+00:00] # How Many Payphones Are Left in the City?\nJust how much does it cost to make a call on a payphone these days? Then again, will it even work if you find one?\n\nWith more people using cell phones, there are fewer pay phones located throughout in the city. The number of has decreased nearly 50 percent from five years ago.\n\nAs of this past January, there were 11,249 payphones in the five boroughs according to the New York City Independent Budget Office. [...] According to Nashla Salas, budget and policy analyst at the IBO, the increase occurred after the city negotiated a new rate whereby it would receive 36 percent of ad revenue instead of 26 percent.But even as the number of phones declines, the city continues to collect money from them: 10 percent of the revenue from calls and 36 percent from money earned through advertisements on the phone booths. [...] Meanwhile, the city has been trying to reinvent the s remaining payphones and bring them into the digital age.\n\nLast year, Mayor Bloomberg challenged Silicon Alley to redesign the payphone. In March, a group from the tech community chose five inventive winners from more than 120 submissions.\n\nThe New York City Department of Information Technology and Telecommunications has yet to release an RFP for the designs.",
+        "[tavily_2 | https://www.instagram.com/popular/how-many-public-payphones-left-in-new-york-city-2026 | how many public payphones left in new york city 2026 | retrieved=2026-12-18T07:55:28.111356+00:00] # how many public payphones left in new york city 2026\n- Search: how many public payphones left in new york city 2026\n## Posts\n\n### @lectec.science\n\nOnly 4 payphones are left in NYC. What replaced them is way worse. 🗽\n- Plays: 685828\n### @newyorkcity.explore\n\n🚨 1990s payphones are popping up across NYC… and no one knows who’s behind them.\n\nSome say it’s an art installation. Others swear it’s hiding a bigger secret. 👀\nAll we know? If you spot one… you might want to pick up the phone. 📞 [...] \n### @newyorkers\nThousands of people trying to get in to MSG. This is across multiple avenues. Total Insanity. @newyorkers\n- Plays: 1052242\n### @chciago_usa\n\nNew York ladies and gentlemen 🇺🇸\n- Plays: 157651\n### @timessquarenyc\n\nThe last payphone in NYC was removed today in Times Square 📞 \n\n#TimesSquare #newyorkcity #NYC #asitwas #payphone\n- Plays: 4605304\n- Hashtags: #timessquare #newyorkcity #nyc #asitwas #payphone\n### @aliyaadelman\n- Plays: 878910 [...] \nThe foot traffic in midtown is insane right now 🤯  So many streets are closed off due to added security for the Knicks game @newyorkers\n- Plays: 296937\n### @secret_nyc\n\n[LINK IN STORIES] NYC’s last free-standing public payphone has officially been removed from Times Square. It will become part of a new exhibit at @museumofcityny that will reflect city living before computers! Find out more at the link in our stories 😱📞 #mysecretnyc \n🎥: @linknycofficial",
+        "[tavily_3 | https://www.kgou.org/science-technology-and-environment/2022-05-24/last-call-new-york-city-bids-an-official-farewell-to-its-last-public-pay-phone | Last call: New York City bids an official farewell to its last public pay phone | KGOU - Oklahoma's NPR Source | retrieved=2026-12-18T07:55:28.111356+00:00] # Recent data about the prevalence of pay phones is scarce (perhaps tellingly)\nA New York City government website says there were more than 6,000 active public pay phones when LinkNYC first began its work in 2014, a number that quickly dwindled.\n\nThe Federal Communications Commission said in 2018 that there were some 100,000 pay phones left in the U.S. — about one-fifth of them located in New York.",
+        "[tavily_1 | https://en.wikipedia.org/wiki/LinkNYC | LinkNYC | retrieved=2026-12-18T07:55:30.106214+00:00] # LinkNYC\nLinkNYC is an infrastructure project providing free Wi-Fi service in New York City. The office of New York City Mayor Bill de Blasio announced the plan on November 17, 2014, and the installation of the first kiosks, or \"Links,\" started in late 2015. The Links replace the city's network of 9,000 to 13,000 payphones, a contract for which expired in October 2014. The LinkNYC kiosks were devised after the government of New York City held several competitions to replace the payphone system. [...] \n## History\n### Installation of kiosks\nThe vast majority of the payphones were to be demolished and replaced with Links. However, several payphones along West End Avenue on the Upper West Side were preserved rather than being replaced with Links. These payphones are the only remaining fully enclosed payphones in Manhattan. The preservation process includes creating new fully enclosed booths for the site, which is a difficulty because that specific model of phone booth is no longer manufactured. [...] New York state comptroller Thomas DiNapoli released a report in 2021, finding that 86 of the city's 185 ZIP Codes had kiosks; Manhattan was the only borough that had LinkNYC kiosks in the vast majority of its ZIP Codes. By 2022, all of the city's public payphones had been replaced by Links, and the network had 425,000 monthly users.\n\n### Implementation of 5G poles\n\nA Link5G pole in Brooklyn",
+        "[tavily_2 | https://archinect.com/news/article/150311066/new-york-city-s-last-remaining-public-payphone-has-been-removed | New York City's last remaining public payphone has been removed | News | Archinect | retrieved=2026-12-18T07:55:30.106214+00:00] Located at Seventh Avenue and 49th Street, the removal of the payphone kiosk marks the end of an era. It was the last of its kind in operation in New York, following a sweep of the city’s 8,178 active public payphones starting in 2015. Replacing the former payphone sites have been LinkNYC kiosks that were first introduced by tech company consortium City Bridge in 2014 following a competition launched by former Mayor Michael Bloomberg to reimagine the payphone. [...] A more modern take on the long-standing payphones, LinkNYC kiosks offer Wi-Fi, USB charging ports, and the ability to make free nationwide calls.\n\nThere still remain some private payphones on public property, however, along with four permanent, full-length booths all located on the Upper West Side. The “last” payphones removed yesterday will not be scrapped though. Instead, they are heading to the Museum of the City of New York as part of its new exhibit Analog City: NYC BC (Before Computers).",
+        "[tavily_3 | https://www.cnbc.com/amp/2022/05/23/new-york-city-removes-the-last-payphone-from-service.html | New York City removes the last payphone from service | retrieved=2026-12-18T07:55:30.106214+00:00] # New York City removes the last payphone from service\n- New York City removed the last public payphone on Monday.\n- The city has been installing LinkNYC kiosks, which offer services like free phone calls, Wi-Fi and device charging. [...] \nOfficials selected CityBridge to develop and operate LinkNYC kiosks, which offer services such as free phone calls, Wi-Fi and device charging. The city began removing street payphones in 2015 to replace them with the LinkNYC kiosks.\n\nThere are nearly 2,000 kiosks across the city, according to a map from LinkNYC."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://wnyc.org/story/how-many-payphones-are-left-city",
+          "title": "How Many Payphones Are Left in the City? | WNYC",
+          "excerpt": "# How Many Payphones Are Left in the City?\nJust how much does it cost to make a call on a payphone these days? Then again, will it even work if you find one?\n\nWith more people using cell phones, there are fewer pay phones located throughout in the city. The number of has decreased nearly 50 percent from five years ago.\n\nAs of this past January, there were 11,249 payphones in the five boroughs according to the New York City Independent Budget Office. [...] According to Nashla Salas, budget and policy analyst at the IBO, the increase occurred after the city negotiated a new rate whereby it would receive 36 percent of ad revenue instead of 26 percent.But even as the number of phones declines, the city continues to collect money from them: 10 percent of the revenue from calls and 36 percent from money earned through advertisements on the phone booths. [...] Meanwhile, the city has been trying to reinvent the s remaining payphones and bring them into the digital age.\n\nLast year, Mayor Bloomberg challenged Silicon Alley to redesign the payphone. In March, a group from the tech community chose five inventive winners from more than 120 submissions.\n\nThe New York City Department of Information Technology and Telecommunications has yet to release an RFP for the designs.",
+          "domain": "wnyc.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:28.111356+00:00",
+          "relevance_score": 0.5103745,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.instagram.com/popular/how-many-public-payphones-left-in-new-york-city-2026",
+          "title": "how many public payphones left in new york city 2026",
+          "excerpt": "# how many public payphones left in new york city 2026\n- Search: how many public payphones left in new york city 2026\n## Posts\n\n### @lectec.science\n\nOnly 4 payphones are left in NYC. What replaced them is way worse. 🗽\n- Plays: 685828\n### @newyorkcity.explore\n\n🚨 1990s payphones are popping up across NYC… and no one knows who’s behind them.\n\nSome say it’s an art installation. Others swear it’s hiding a bigger secret. 👀\nAll we know? If you spot one… you might want to pick up the phone. 📞 [...] \n### @newyorkers\nThousands of people trying to get in to MSG. This is across multiple avenues. Total Insanity. @newyorkers\n- Plays: 1052242\n### @chciago_usa\n\nNew York ladies and gentlemen 🇺🇸\n- Plays: 157651\n### @timessquarenyc\n\nThe last payphone in NYC was removed today in Times Square 📞 \n\n#TimesSquare #newyorkcity #NYC #asitwas #payphone\n- Plays: 4605304\n- Hashtags: #timessquare #newyorkcity #nyc #asitwas #payphone\n### @aliyaadelman\n- Plays: 878910 [...] \nThe foot traffic in midtown is insane right now 🤯  So many streets are closed off due to added security for the Knicks game @newyorkers\n- Plays: 296937\n### @secret_nyc\n\n[LINK IN STORIES] NYC’s last free-standing public payphone has officially been removed from Times Square. It will become part of a new exhibit at @museumofcityny that will reflect city living before computers! Find out more at the link in our stories 😱📞 #mysecretnyc \n🎥: @linknycofficial",
+          "domain": "www.instagram.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:28.111356+00:00",
+          "relevance_score": 0.4663595,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.kgou.org/science-technology-and-environment/2022-05-24/last-call-new-york-city-bids-an-official-farewell-to-its-last-public-pay-phone",
+          "title": "Last call: New York City bids an official farewell to its last public pay phone | KGOU - Oklahoma's NPR Source",
+          "excerpt": "# Recent data about the prevalence of pay phones is scarce (perhaps tellingly)\nA New York City government website says there were more than 6,000 active public pay phones when LinkNYC first began its work in 2014, a number that quickly dwindled.\n\nThe Federal Communications Commission said in 2018 that there were some 100,000 pay phones left in the U.S. — about one-fifth of them located in New York.",
+          "domain": "www.kgou.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:28.111356+00:00",
+          "relevance_score": 0.44070995,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://en.wikipedia.org/wiki/LinkNYC",
+          "title": "LinkNYC",
+          "excerpt": "# LinkNYC\nLinkNYC is an infrastructure project providing free Wi-Fi service in New York City. The office of New York City Mayor Bill de Blasio announced the plan on November 17, 2014, and the installation of the first kiosks, or \"Links,\" started in late 2015. The Links replace the city's network of 9,000 to 13,000 payphones, a contract for which expired in October 2014. The LinkNYC kiosks were devised after the government of New York City held several competitions to replace the payphone system. [...] \n## History\n### Installation of kiosks\nThe vast majority of the payphones were to be demolished and replaced with Links. However, several payphones along West End Avenue on the Upper West Side were preserved rather than being replaced with Links. These payphones are the only remaining fully enclosed payphones in Manhattan. The preservation process includes creating new fully enclosed booths for the site, which is a difficulty because that specific model of phone booth is no longer manufactured. [...] New York state comptroller Thomas DiNapoli released a report in 2021, finding that 86 of the city's 185 ZIP Codes had kiosks; Manhattan was the only borough that had LinkNYC kiosks in the vast majority of its ZIP Codes. By 2022, all of the city's public payphones had been replaced by Links, and the network had 425,000 monthly users.\n\n### Implementation of 5G poles\n\nA Link5G pole in Brooklyn",
+          "domain": "en.wikipedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+          "relevance_score": 0.7392342,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://archinect.com/news/article/150311066/new-york-city-s-last-remaining-public-payphone-has-been-removed",
+          "title": "New York City's last remaining public payphone has been removed | News | Archinect",
+          "excerpt": "Located at Seventh Avenue and 49th Street, the removal of the payphone kiosk marks the end of an era. It was the last of its kind in operation in New York, following a sweep of the city’s 8,178 active public payphones starting in 2015. Replacing the former payphone sites have been LinkNYC kiosks that were first introduced by tech company consortium City Bridge in 2014 following a competition launched by former Mayor Michael Bloomberg to reimagine the payphone. [...] A more modern take on the long-standing payphones, LinkNYC kiosks offer Wi-Fi, USB charging ports, and the ability to make free nationwide calls.\n\nThere still remain some private payphones on public property, however, along with four permanent, full-length booths all located on the Upper West Side. The “last” payphones removed yesterday will not be scrapped though. Instead, they are heading to the Museum of the City of New York as part of its new exhibit Analog City: NYC BC (Before Computers).",
+          "domain": "archinect.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+          "relevance_score": 0.7348813,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.cnbc.com/amp/2022/05/23/new-york-city-removes-the-last-payphone-from-service.html",
+          "title": "New York City removes the last payphone from service",
+          "excerpt": "# New York City removes the last payphone from service\n- New York City removed the last public payphone on Monday.\n- The city has been installing LinkNYC kiosks, which offer services like free phone calls, Wi-Fi and device charging. [...] \nOfficials selected CityBridge to develop and operate LinkNYC kiosks, which offer services such as free phone calls, Wi-Fi and device charging. The city began removing street payphones in 2015 to replace them with the LinkNYC kiosks.\n\nThere are nearly 2,000 kiosks across the city, according to a map from LinkNYC.",
+          "domain": "www.cnbc.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:55:30.106214+00:00",
+          "relevance_score": 0.716417,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0046",
+    "split": "dev",
+    "ground_truth": "Hallucinated",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": true,
+    "escalation_status": "UNCERTAIN",
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Uncertain",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "MINORITY_INCORRECT",
+      "MODEL_DISAGREEMENT",
+      "ESCALATION_TRIGGERED",
+      "ESCALATION_UNRESOLVED",
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": true
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 2,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": true,
+        "status": "UNCERTAIN",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "escalation_unresolved_uncertain"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Verifier disagreement could not be resolved (UNCERTAIN).",
+      "risk_tags": [
+        "MINORITY_INCORRECT",
+        "MODEL_DISAGREEMENT",
+        "ESCALATION_TRIGGERED",
+        "ESCALATION_UNRESOLVED",
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Verifier disagreement could not be resolved (UNCERTAIN)."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b:c_1": 0.002631954,
+      "layer_b:c_2": 0.00104826,
+      "mm:qwen": 0.00230928,
+      "mm:glm": 0.00052939,
+      "mm:phi": 0.00015799,
+      "escalation": 0.0005374365
+    },
+    "token_usage": {
+      "layer_b:c_1": {
+        "prompt": 1861,
+        "completion": 1024
+      },
+      "layer_b:c_2": {
+        "prompt": 1850,
+        "completion": 459
+      },
+      "mm:qwen": {
+        "prompt": 2187,
+        "completion": 966
+      },
+      "mm:glm": {
+        "prompt": 1980,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 1973,
+        "completion": 142
+      },
+      "escalation": {
+        "prompt": 2113,
+        "completion": 1024
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "86b1fb97-a649-47e1-9ef6-cd2f69158cbc",
+      "tavily:c_2": "3084a920-9312-4d2c-9666-af57e7b202d4",
+      "layer_b:c_1": "gen-1797580530-bmU4uTbDWdCeokQJEUoC",
+      "layer_b:c_2": "gen-1797580533-P6syaEdy05ZDWvJkVC6v",
+      "mm:qwen": "gen-1797580537-eJlhpnvTpgnQptJOrTLN",
+      "mm:glm": "gen-1797580542-EnfnfRFIA7vXjz9IiNJX",
+      "mm:phi": "gen-1797580552-hy8EOV9o3gReWQkOispt",
+      "escalation": "gen-1797580554-JBxrhBwPVmGBodCwBuZI"
+    }
+  },
+  "status": "completed",
+  "error": null
+}

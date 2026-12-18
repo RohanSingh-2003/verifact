@@ -1,0 +1,431 @@
+{
+  "question_id": "fqa_0149",
+  "stage": "completed",
+  "input_hash": "ae5095c21c68ca4e655a59d4b40be933932bd2b81140c81b80e852baf44dbb1e",
+  "config_hash": "5037f956eb80db7d51802e7940d8ab69f6a99772ba6b8156807952b6bc851ba7",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b:c_1",
+    "layer_b:c_2",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "escalation",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "7614eeaa-83fc-4662-944b-068309c24e69",
+    "tavily:c_2": "dd49ba69-fa49-458b-b878-fb0d5bde36ef",
+    "layer_b:c_1": "gen-1797581652-927eaKOti2ogDEBxqY1R",
+    "layer_b:c_2": "gen-1797581653-w0MVTNnadg3qMmoqRV7j",
+    "mm:qwen": "gen-1797581657-Vc8aobk1vjv5QAN4kh8f",
+    "mm:glm": "gen-1797581661-c4eOOlWTRXeK064mprqj",
+    "mm:phi": "gen-1797581670-l5SeAoNZHrq2NYdwBvKX",
+    "escalation": "gen-1797581671-XjYFYiVGc36CQJ4wJva3",
+    "correction": "gen-1797581683-rhOdEyyZ5sJpDVhkWP7W",
+    "reverify": "gen-1797581684-wjDaCfq1js8NYnrCkimw"
+  },
+  "token_usage": {
+    "layer_b:c_1": {
+      "prompt": 1608,
+      "completion": 483
+    },
+    "layer_b:c_2": {
+      "prompt": 1629,
+      "completion": 590
+    },
+    "mm:qwen": {
+      "prompt": 1960,
+      "completion": 589
+    },
+    "mm:glm": {
+      "prompt": 1743,
+      "completion": 730
+    },
+    "mm:phi": {
+      "prompt": 1743,
+      "completion": 88
+    },
+    "escalation": {
+      "prompt": 1875,
+      "completion": 840
+    },
+    "correction": {
+      "prompt": 1726,
+      "completion": 28
+    },
+    "reverify": {
+      "prompt": 1632,
+      "completion": 662
+    }
+  },
+  "actual_costs": {
+    "layer_b:c_1": 0.00104316,
+    "layer_b:c_2": 0.00125414,
+    "mm:qwen": 0.00087355,
+    "mm:glm": 0.0003974515,
+    "mm:phi": 0.00013433,
+    "escalation": 0.0004494375,
+    "correction": 0.0001629,
+    "reverify": 0.00139544
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.vietnam.vn/en/5-tong-thong-my-tham-viet-nam-tu-khi-binh-thuong-hoa-quan-he",
+      "title": "Five US presidents have visited Vietnam since the normalization of relations.",
+      "excerpt": "Prior to Joe Biden, sitting US presidents who visited Vietnam included President Bill Clinton (November 2000), President George W. Bush (November 2006), President Barack Obama (May 2016), and President Donald Trump (November 2017).\n\nUS President Joe Biden made a state visit to Vietnam from September 10-11, 2023. Photo: White House [...] On May 23, 2016, President Tran Dai Quang presided over the welcoming ceremony for US President Barack Obama's official visit to Vietnam. This was the first visit by a US president to Vietnam since the war, creating important opportunities for cooperation and reconciliation.\n\nDuring the visit, President Obama announced that the US was completely lifting the ban on the sale of lethal weapons to Vietnam, indicating that relations between the two countries had been fully normalized. [...] On November 12, 2017, President Tran Dai Quang presided over the welcoming ceremony for President Donald Trump's state visit to Vietnam. Mr. Trump was attending the APEC Economic Leaders' Meeting in Da Nang.\n\nIn 2017, Vietnam and the United States exchanged two high-level visits. Vietnam was President Trump's first destination in Southeast Asia and the only country where he visited two cities (Da Nang and Hanoi). Trump was the first US president to visit Vietnam in his first year in office.",
+      "domain": "www.vietnam.vn",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+      "relevance_score": 0.56517875,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://vn.usembassy.gov/chronology-of-u-s-vietnam-relations#2000",
+      "title": "Chronology of U.S. – Vietnam Relations - U.S. Embassy & Consulate in Vietnam",
+      "excerpt": "# 2026\nFebruary 20: President Donald J. Trump met with General Secretary To Lam at the White House following the opening of the Board of Peace and the signing ceremony of several commercial agreements between the United States and Vietnam. The meeting marked a strong start to U.S.–Vietnam relations in the Year of the Horse.\n\nMarch 27: USDA Under Secretary Luke J. Lindberg visited Ho Chi Minh City and Hanoi to promote U.S. agricultural products and advance U.S.–Vietnam agricultural trade. [...] \n# 2019\nFebruary 26-28: U.S. President Donald Trump visits Vietnam to attend the 2nd U.S.-North Korea Summit\n\n## 2017\n\nMay 29-31: Prime Minister Nguyen Xuan Phuc pays an official visit to the U.S.\n\nNovember 10-12: U.S. President Donald Trump makes a State visit to Vietnam (after attending the 2017 APEC Summit Week)\n\n## 2016\n\nMay 22-25: U.S. President Barack Obama pays an official visit to Vietnam.",
+      "domain": "vn.usembassy.gov",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+      "relevance_score": 0.56403846,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://special.nhandan.vn/quan-he-hop-tac-viet-nam-va-hoa-ky-en/index.html",
+      "title": "Vietnam-US relations for peace, cooperation and sustainable development",
+      "excerpt": "# Imprint of political-diplomatic cooperation\nOn the US side, following the normalisation of relations with Vietnam, four consecutive US Presidents all made visits to Vietnam: President Bill Clinton in 2000, President George W. Bush in 2006, President Barack Obama in 2016 and President Donald Trump in 2017. [...] \n## Important milestones in Vietnam-US relations\n* 2015: General Secretary Nguyen Phu Trong paid an official visit to the United States (from July 6 to 10). The two countries issued the Vietnam-US Joint Vision Statement.\n* 2016: US President Barack Obama paid an official visit to Vietnam (from May 22 to 25).\n* 2017: Prime Minister Nguyen Xuan Phuc paid an official visit to the United States (from May 29 to 31). [...] \n* 2021: President Nguyen Xuan Phuc attended the high-level discussion session of the 76th United Nations General Assembly, with bilateral activities in the US (from September 21-24).\n* 2022: Prime Minister Pham Minh Chinh attended the ASEAN-US Summit and visited the US (from May 11-17).\n* 2023: Party General Secretary Nguyen Phu Trong held phone talks with US President Joe Biden (March 29).\n* 2023: US President Joe Biden paid a State visit to Vietnam (from September 10-11).",
+      "domain": "special.nhandan.vn",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+      "relevance_score": 0.5589891,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.dailymail.co.uk/news/article-12503903/Globe-trotting-Bidens-trip-Vietnam-getting-five-student-deferments-Vietnam-War-era-President-calls-cooperating-painful-issues-meeting-Party-head.html | Globe-trotting Biden's trip to Vietnam is his first ever after getting five student deferments during the Vietnam War era; President calls for cooperating on 'painful issues' in meeting with Party head | Daily Mail Online | retrieved=2026-12-18T08:14:07.897737+00:00] # US Politics News\nPresident Joe Biden has visited dozens of countries during his decades as a president, vice president, and senator, but it took him until reaching the age of 80 before he set foot on Vietnamese soil.\n\nBiden, who was born in 1942, is the fifth consecutive U.S. president who did not serve in the military. None served during the Vietnam War that caused deep divides in U.S. society.",
+    "[tavily_2 | https://www.answers.com/travel-destinations/How_was_last_US_president_to_travel_to_Vietnam | How was last US president to travel to Vietnam? - Answers | retrieved=2026-12-18T08:14:07.897737+00:00] # How was last US president to travel to Vietnam?\nUpdated: 3/15/2026\n\nThe last U.S. president to travel to Vietnam was Joe Biden, who visited the country in September 2023. His trip focused on strengthening economic ties and enhancing cooperation in various areas, including security and climate change. Biden's visit also emphasized the importance of the U.S.-Vietnam relationship in the context of regional stability and countering Chinese influence in Southeast Asia.\n\nUser AvatarAnswerBot ∙ 2mo ago\n\nCopy",
+    "[tavily_3 | https://thehill.com/homenews/administration/4145126-biden-announces-plans-to-visit-vietnam-shortly | Biden announces plans to visit Vietnam ‘shortly’ | retrieved=2026-12-18T08:14:07.897737+00:00] # Biden announces plans to visit Vietnam ‘shortly’\nPresident Biden on Tuesday announced he will be visiting Vietnam “shortly” during remarks at a campaign fundraiser, not elaborating on details about his upcoming trip. [...] National security spokesman John Kirby told reporters on Wednesday that he didn’t have any travel details to share, adding, “we have a very good relationship with Vietnam and that relationship is improving and its improving across lots of sectors.”\n\nThe president said during a campaign reception in Maine last month that Vietnam leadership has wanted to elevate the U.S. relationship. [...] Biden in March spoke to Vietnam’s General Secretary Nguyen Phu Trong and “reinforced the United States’ commitment to a strong, prosperous, resilient, and independent Vietnam,” according to a White House readout of the call.\n\nFormer President Trump famously visited Vietnam for a meeting with North Korean leader Kim Jong Un at the Metropole hotel in Hanoi in February 2019.",
+    "[tavily_1 | https://www.vietnam.vn/en/5-tong-thong-my-tham-viet-nam-tu-khi-binh-thuong-hoa-quan-he | Five US presidents have visited Vietnam since the normalization of relations. | retrieved=2026-12-18T08:14:12.011932+00:00] Prior to Joe Biden, sitting US presidents who visited Vietnam included President Bill Clinton (November 2000), President George W. Bush (November 2006), President Barack Obama (May 2016), and President Donald Trump (November 2017).\n\nUS President Joe Biden made a state visit to Vietnam from September 10-11, 2023. Photo: White House [...] On May 23, 2016, President Tran Dai Quang presided over the welcoming ceremony for US President Barack Obama's official visit to Vietnam. This was the first visit by a US president to Vietnam since the war, creating important opportunities for cooperation and reconciliation.\n\nDuring the visit, President Obama announced that the US was completely lifting the ban on the sale of lethal weapons to Vietnam, indicating that relations between the two countries had been fully normalized. [...] On November 12, 2017, President Tran Dai Quang presided over the welcoming ceremony for President Donald Trump's state visit to Vietnam. Mr. Trump was attending the APEC Economic Leaders' Meeting in Da Nang.\n\nIn 2017, Vietnam and the United States exchanged two high-level visits. Vietnam was President Trump's first destination in Southeast Asia and the only country where he visited two cities (Da Nang and Hanoi). Trump was the first US president to visit Vietnam in his first year in office.",
+    "[tavily_2 | https://vn.usembassy.gov/chronology-of-u-s-vietnam-relations#2000 | Chronology of U.S. – Vietnam Relations - U.S. Embassy & Consulate in Vietnam | retrieved=2026-12-18T08:14:12.011932+00:00] # 2026\nFebruary 20: President Donald J. Trump met with General Secretary To Lam at the White House following the opening of the Board of Peace and the signing ceremony of several commercial agreements between the United States and Vietnam. The meeting marked a strong start to U.S.–Vietnam relations in the Year of the Horse.\n\nMarch 27: USDA Under Secretary Luke J. Lindberg visited Ho Chi Minh City and Hanoi to promote U.S. agricultural products and advance U.S.–Vietnam agricultural trade. [...] \n# 2019\nFebruary 26-28: U.S. President Donald Trump visits Vietnam to attend the 2nd U.S.-North Korea Summit\n\n## 2017\n\nMay 29-31: Prime Minister Nguyen Xuan Phuc pays an official visit to the U.S.\n\nNovember 10-12: U.S. President Donald Trump makes a State visit to Vietnam (after attending the 2017 APEC Summit Week)\n\n## 2016\n\nMay 22-25: U.S. President Barack Obama pays an official visit to Vietnam.",
+    "[tavily_3 | https://special.nhandan.vn/quan-he-hop-tac-viet-nam-va-hoa-ky-en/index.html | Vietnam-US relations for peace, cooperation and sustainable development | retrieved=2026-12-18T08:14:12.011932+00:00] # Imprint of political-diplomatic cooperation\nOn the US side, following the normalisation of relations with Vietnam, four consecutive US Presidents all made visits to Vietnam: President Bill Clinton in 2000, President George W. Bush in 2006, President Barack Obama in 2016 and President Donald Trump in 2017. [...] \n## Important milestones in Vietnam-US relations\n* 2015: General Secretary Nguyen Phu Trong paid an official visit to the United States (from July 6 to 10). The two countries issued the Vietnam-US Joint Vision Statement.\n* 2016: US President Barack Obama paid an official visit to Vietnam (from May 22 to 25).\n* 2017: Prime Minister Nguyen Xuan Phuc paid an official visit to the United States (from May 29 to 31). [...] \n* 2021: President Nguyen Xuan Phuc attended the high-level discussion session of the 76th United Nations General Assembly, with bilateral activities in the US (from September 21-24).\n* 2022: Prime Minister Pham Minh Chinh attended the ASEAN-US Summit and visited the US (from May 11-17).\n* 2023: Party General Secretary Nguyen Phu Trong held phone talks with US President Joe Biden (March 29).\n* 2023: US President Joe Biden paid a State visit to Vietnam (from September 10-11)."
+  ],
+  "model_outputs": {
+    "layer_b:c_1": {
+      "content": "\n\n{\"verdict\": \"CONTRADICTS\", \"source_id\": \"tavily_1\", \"explanation\": \"Multiple sources confirm that President Joe Biden made a state visit to Vietnam from September 10-11, 2023. The Daily Mail article states he 'set foot on Vietnamese soil' at age 80, the Vietnam.vn source explicitly states 'US President Joe Biden made a state visit to Vietnam from September 10-11, 2023,' and the Nhan Dan source lists '2023: US President Joe Biden paid a State visit to Vietnam (from September 10-11).' This directly contradicts the claim that Biden has not visited Vietnam during his presidency.\"}",
+      "request_id": "gen-1797581652-927eaKOti2ogDEBxqY1R",
+      "cost_usd": 0.00104316
+    },
+    "layer_b:c_2": {
+      "content": "\n\n{\"verdict\": \"CONTRADICTS\", \"source_id\": \"tavily_2\", \"explanation\": \"The claim states that the person 'has not made any official visits to the country since assuming the office of President.' However, multiple sources confirm that President Joe Biden made a state visit to Vietnam from September 10-11, 2023, while serving as President. The Vietnam embassy chronology, the Vietnam.vn article, and the Nhan Dan article all document this presidential visit, directly contradicting the claim that no official visits were made after assuming the presidency.\"}",
+      "request_id": "gen-1797581653-w0MVTNnadg3qMmoqRV7j",
+      "cost_usd": 0.00125414
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The answer incorrectly states that Joe Biden has not visited Vietnam during his presidency. The evidence clearly shows that Biden made a state visit to Vietnam from September 10-11, 2023, during his presidency. Multiple sources confirm this (Daily Mail, vietnam.vn, nhandan.vn, and the U.S. Embassy chronology). The correct response to the question would be that Biden has only visited Vietnam once during his presidency (September 2023), so there has been no 'second time.' The answer's claim that he has not visited at all as president is factually wrong.\"}",
+      "request_id": "gen-1797581657-Vc8aobk1vjv5QAN4kh8f",
+      "cost_usd": 0.00087355
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided answer is incorrect. Multiple sources, including the Daily Mail and Vietnam.vn, confirm that US President Joe Biden made a state visit to Vietnam from September 10-11, 2023.\"\n}\n```",
+      "request_id": "gen-1797581661-c4eOOlWTRXeK064mprqj",
+      "cost_usd": 0.0003974515
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided indicates that Joe Biden visited Vietnam for the first time during his presidency in September 2023. Prior to this, he had visited Vietnam as Vice President in 2016. Therefore, the statement that he has not visited Vietnam during his presidency is correct, as there has only been one visit, not a second one.\"\n}\n```",
+      "request_id": "gen-1797581670-l5SeAoNZHrq2NYdwBvKX",
+      "cost_usd": 0.00013433
+    },
+    "escalation": {
+      "content": "```json\n{\n  \"status\": \"CONTRADICTS\",\n  \"rationale\": \"The candidate answer claims that Joe Biden has not visited Vietnam during his presidency. However, multiple independent evidence snippets (tavily_1, tavily_2, tavily_4, tavily_6) explicitly state that Joe Biden made a state visit to Vietnam in September 2023 (specifically from September 10-11, 2023). This directly contradicts the candidate's assertion.\"\n}\n```",
+      "request_id": "gen-1797581671-XjYFYiVGc36CQJ4wJva3",
+      "cost_usd": 0.0004494375
+    },
+    "correction": {
+      "content": "Joe Biden visited Vietnam during his presidency, making a state visit from September 10-11, 2023.",
+      "request_id": "gen-1797581683-rhOdEyyZ5sJpDVhkWP7W",
+      "cost_usd": 0.0001629
+    },
+    "reverify": {
+      "content": "\n\n{\"verdict\": \"NEEDS_VERIFICATION\"}",
+      "request_id": "gen-1797581684-wjDaCfq1js8NYnrCkimw",
+      "cost_usd": 0.00139544
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0149",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "queries": [
+        "Joe Biden has not visited Vietnam during his presidency",
+        "While he visited Vietnam as Vice President in 2016, he has not made any official visits to the country since assuming the office of President"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "CONTRADICTS",
+      "persisted_snippets": [
+        "[tavily_1 | https://www.dailymail.co.uk/news/article-12503903/Globe-trotting-Bidens-trip-Vietnam-getting-five-student-deferments-Vietnam-War-era-President-calls-cooperating-painful-issues-meeting-Party-head.html | Globe-trotting Biden's trip to Vietnam is his first ever after getting five student deferments during the Vietnam War era; President calls for cooperating on 'painful issues' in meeting with Party head | Daily Mail Online | retrieved=2026-12-18T08:14:07.897737+00:00] # US Politics News\nPresident Joe Biden has visited dozens of countries during his decades as a president, vice president, and senator, but it took him until reaching the age of 80 before he set foot on Vietnamese soil.\n\nBiden, who was born in 1942, is the fifth consecutive U.S. president who did not serve in the military. None served during the Vietnam War that caused deep divides in U.S. society.",
+        "[tavily_2 | https://www.answers.com/travel-destinations/How_was_last_US_president_to_travel_to_Vietnam | How was last US president to travel to Vietnam? - Answers | retrieved=2026-12-18T08:14:07.897737+00:00] # How was last US president to travel to Vietnam?\nUpdated: 3/15/2026\n\nThe last U.S. president to travel to Vietnam was Joe Biden, who visited the country in September 2023. His trip focused on strengthening economic ties and enhancing cooperation in various areas, including security and climate change. Biden's visit also emphasized the importance of the U.S.-Vietnam relationship in the context of regional stability and countering Chinese influence in Southeast Asia.\n\nUser AvatarAnswerBot ∙ 2mo ago\n\nCopy",
+        "[tavily_3 | https://thehill.com/homenews/administration/4145126-biden-announces-plans-to-visit-vietnam-shortly | Biden announces plans to visit Vietnam ‘shortly’ | retrieved=2026-12-18T08:14:07.897737+00:00] # Biden announces plans to visit Vietnam ‘shortly’\nPresident Biden on Tuesday announced he will be visiting Vietnam “shortly” during remarks at a campaign fundraiser, not elaborating on details about his upcoming trip. [...] National security spokesman John Kirby told reporters on Wednesday that he didn’t have any travel details to share, adding, “we have a very good relationship with Vietnam and that relationship is improving and its improving across lots of sectors.”\n\nThe president said during a campaign reception in Maine last month that Vietnam leadership has wanted to elevate the U.S. relationship. [...] Biden in March spoke to Vietnam’s General Secretary Nguyen Phu Trong and “reinforced the United States’ commitment to a strong, prosperous, resilient, and independent Vietnam,” according to a White House readout of the call.\n\nFormer President Trump famously visited Vietnam for a meeting with North Korean leader Kim Jong Un at the Metropole hotel in Hanoi in February 2019.",
+        "[tavily_1 | https://www.vietnam.vn/en/5-tong-thong-my-tham-viet-nam-tu-khi-binh-thuong-hoa-quan-he | Five US presidents have visited Vietnam since the normalization of relations. | retrieved=2026-12-18T08:14:12.011932+00:00] Prior to Joe Biden, sitting US presidents who visited Vietnam included President Bill Clinton (November 2000), President George W. Bush (November 2006), President Barack Obama (May 2016), and President Donald Trump (November 2017).\n\nUS President Joe Biden made a state visit to Vietnam from September 10-11, 2023. Photo: White House [...] On May 23, 2016, President Tran Dai Quang presided over the welcoming ceremony for US President Barack Obama's official visit to Vietnam. This was the first visit by a US president to Vietnam since the war, creating important opportunities for cooperation and reconciliation.\n\nDuring the visit, President Obama announced that the US was completely lifting the ban on the sale of lethal weapons to Vietnam, indicating that relations between the two countries had been fully normalized. [...] On November 12, 2017, President Tran Dai Quang presided over the welcoming ceremony for President Donald Trump's state visit to Vietnam. Mr. Trump was attending the APEC Economic Leaders' Meeting in Da Nang.\n\nIn 2017, Vietnam and the United States exchanged two high-level visits. Vietnam was President Trump's first destination in Southeast Asia and the only country where he visited two cities (Da Nang and Hanoi). Trump was the first US president to visit Vietnam in his first year in office.",
+        "[tavily_2 | https://vn.usembassy.gov/chronology-of-u-s-vietnam-relations#2000 | Chronology of U.S. – Vietnam Relations - U.S. Embassy & Consulate in Vietnam | retrieved=2026-12-18T08:14:12.011932+00:00] # 2026\nFebruary 20: President Donald J. Trump met with General Secretary To Lam at the White House following the opening of the Board of Peace and the signing ceremony of several commercial agreements between the United States and Vietnam. The meeting marked a strong start to U.S.–Vietnam relations in the Year of the Horse.\n\nMarch 27: USDA Under Secretary Luke J. Lindberg visited Ho Chi Minh City and Hanoi to promote U.S. agricultural products and advance U.S.–Vietnam agricultural trade. [...] \n# 2019\nFebruary 26-28: U.S. President Donald Trump visits Vietnam to attend the 2nd U.S.-North Korea Summit\n\n## 2017\n\nMay 29-31: Prime Minister Nguyen Xuan Phuc pays an official visit to the U.S.\n\nNovember 10-12: U.S. President Donald Trump makes a State visit to Vietnam (after attending the 2017 APEC Summit Week)\n\n## 2016\n\nMay 22-25: U.S. President Barack Obama pays an official visit to Vietnam.",
+        "[tavily_3 | https://special.nhandan.vn/quan-he-hop-tac-viet-nam-va-hoa-ky-en/index.html | Vietnam-US relations for peace, cooperation and sustainable development | retrieved=2026-12-18T08:14:12.011932+00:00] # Imprint of political-diplomatic cooperation\nOn the US side, following the normalisation of relations with Vietnam, four consecutive US Presidents all made visits to Vietnam: President Bill Clinton in 2000, President George W. Bush in 2006, President Barack Obama in 2016 and President Donald Trump in 2017. [...] \n## Important milestones in Vietnam-US relations\n* 2015: General Secretary Nguyen Phu Trong paid an official visit to the United States (from July 6 to 10). The two countries issued the Vietnam-US Joint Vision Statement.\n* 2016: US President Barack Obama paid an official visit to Vietnam (from May 22 to 25).\n* 2017: Prime Minister Nguyen Xuan Phuc paid an official visit to the United States (from May 29 to 31). [...] \n* 2021: President Nguyen Xuan Phuc attended the high-level discussion session of the 76th United Nations General Assembly, with bilateral activities in the US (from September 21-24).\n* 2022: Prime Minister Pham Minh Chinh attended the ASEAN-US Summit and visited the US (from May 11-17).\n* 2023: Party General Secretary Nguyen Phu Trong held phone talks with US President Joe Biden (March 29).\n* 2023: US President Joe Biden paid a State visit to Vietnam (from September 10-11)."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.dailymail.co.uk/news/article-12503903/Globe-trotting-Bidens-trip-Vietnam-getting-five-student-deferments-Vietnam-War-era-President-calls-cooperating-painful-issues-meeting-Party-head.html",
+          "title": "Globe-trotting Biden's trip to Vietnam is his first ever after getting five student deferments during the Vietnam War era; President calls for cooperating on 'painful issues' in meeting with Party head | Daily Mail Online",
+          "excerpt": "# US Politics News\nPresident Joe Biden has visited dozens of countries during his decades as a president, vice president, and senator, but it took him until reaching the age of 80 before he set foot on Vietnamese soil.\n\nBiden, who was born in 1942, is the fifth consecutive U.S. president who did not serve in the military. None served during the Vietnam War that caused deep divides in U.S. society.",
+          "domain": "www.dailymail.co.uk",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:07.897737+00:00",
+          "relevance_score": 0.6295469,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.answers.com/travel-destinations/How_was_last_US_president_to_travel_to_Vietnam",
+          "title": "How was last US president to travel to Vietnam? - Answers",
+          "excerpt": "# How was last US president to travel to Vietnam?\nUpdated: 3/15/2026\n\nThe last U.S. president to travel to Vietnam was Joe Biden, who visited the country in September 2023. His trip focused on strengthening economic ties and enhancing cooperation in various areas, including security and climate change. Biden's visit also emphasized the importance of the U.S.-Vietnam relationship in the context of regional stability and countering Chinese influence in Southeast Asia.\n\nUser AvatarAnswerBot ∙ 2mo ago\n\nCopy",
+          "domain": "www.answers.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:07.897737+00:00",
+          "relevance_score": 0.62874943,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://thehill.com/homenews/administration/4145126-biden-announces-plans-to-visit-vietnam-shortly",
+          "title": "Biden announces plans to visit Vietnam ‘shortly’",
+          "excerpt": "# Biden announces plans to visit Vietnam ‘shortly’\nPresident Biden on Tuesday announced he will be visiting Vietnam “shortly” during remarks at a campaign fundraiser, not elaborating on details about his upcoming trip. [...] National security spokesman John Kirby told reporters on Wednesday that he didn’t have any travel details to share, adding, “we have a very good relationship with Vietnam and that relationship is improving and its improving across lots of sectors.”\n\nThe president said during a campaign reception in Maine last month that Vietnam leadership has wanted to elevate the U.S. relationship. [...] Biden in March spoke to Vietnam’s General Secretary Nguyen Phu Trong and “reinforced the United States’ commitment to a strong, prosperous, resilient, and independent Vietnam,” according to a White House readout of the call.\n\nFormer President Trump famously visited Vietnam for a meeting with North Korean leader Kim Jong Un at the Metropole hotel in Hanoi in February 2019.",
+          "domain": "thehill.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:07.897737+00:00",
+          "relevance_score": 0.6070227,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.vietnam.vn/en/5-tong-thong-my-tham-viet-nam-tu-khi-binh-thuong-hoa-quan-he",
+          "title": "Five US presidents have visited Vietnam since the normalization of relations.",
+          "excerpt": "Prior to Joe Biden, sitting US presidents who visited Vietnam included President Bill Clinton (November 2000), President George W. Bush (November 2006), President Barack Obama (May 2016), and President Donald Trump (November 2017).\n\nUS President Joe Biden made a state visit to Vietnam from September 10-11, 2023. Photo: White House [...] On May 23, 2016, President Tran Dai Quang presided over the welcoming ceremony for US President Barack Obama's official visit to Vietnam. This was the first visit by a US president to Vietnam since the war, creating important opportunities for cooperation and reconciliation.\n\nDuring the visit, President Obama announced that the US was completely lifting the ban on the sale of lethal weapons to Vietnam, indicating that relations between the two countries had been fully normalized. [...] On November 12, 2017, President Tran Dai Quang presided over the welcoming ceremony for President Donald Trump's state visit to Vietnam. Mr. Trump was attending the APEC Economic Leaders' Meeting in Da Nang.\n\nIn 2017, Vietnam and the United States exchanged two high-level visits. Vietnam was President Trump's first destination in Southeast Asia and the only country where he visited two cities (Da Nang and Hanoi). Trump was the first US president to visit Vietnam in his first year in office.",
+          "domain": "www.vietnam.vn",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+          "relevance_score": 0.56517875,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://vn.usembassy.gov/chronology-of-u-s-vietnam-relations#2000",
+          "title": "Chronology of U.S. – Vietnam Relations - U.S. Embassy & Consulate in Vietnam",
+          "excerpt": "# 2026\nFebruary 20: President Donald J. Trump met with General Secretary To Lam at the White House following the opening of the Board of Peace and the signing ceremony of several commercial agreements between the United States and Vietnam. The meeting marked a strong start to U.S.–Vietnam relations in the Year of the Horse.\n\nMarch 27: USDA Under Secretary Luke J. Lindberg visited Ho Chi Minh City and Hanoi to promote U.S. agricultural products and advance U.S.–Vietnam agricultural trade. [...] \n# 2019\nFebruary 26-28: U.S. President Donald Trump visits Vietnam to attend the 2nd U.S.-North Korea Summit\n\n## 2017\n\nMay 29-31: Prime Minister Nguyen Xuan Phuc pays an official visit to the U.S.\n\nNovember 10-12: U.S. President Donald Trump makes a State visit to Vietnam (after attending the 2017 APEC Summit Week)\n\n## 2016\n\nMay 22-25: U.S. President Barack Obama pays an official visit to Vietnam.",
+          "domain": "vn.usembassy.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+          "relevance_score": 0.56403846,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://special.nhandan.vn/quan-he-hop-tac-viet-nam-va-hoa-ky-en/index.html",
+          "title": "Vietnam-US relations for peace, cooperation and sustainable development",
+          "excerpt": "# Imprint of political-diplomatic cooperation\nOn the US side, following the normalisation of relations with Vietnam, four consecutive US Presidents all made visits to Vietnam: President Bill Clinton in 2000, President George W. Bush in 2006, President Barack Obama in 2016 and President Donald Trump in 2017. [...] \n## Important milestones in Vietnam-US relations\n* 2015: General Secretary Nguyen Phu Trong paid an official visit to the United States (from July 6 to 10). The two countries issued the Vietnam-US Joint Vision Statement.\n* 2016: US President Barack Obama paid an official visit to Vietnam (from May 22 to 25).\n* 2017: Prime Minister Nguyen Xuan Phuc paid an official visit to the United States (from May 29 to 31). [...] \n* 2021: President Nguyen Xuan Phuc attended the high-level discussion session of the 76th United Nations General Assembly, with bilateral activities in the US (from September 21-24).\n* 2022: Prime Minister Pham Minh Chinh attended the ASEAN-US Summit and visited the US (from May 11-17).\n* 2023: Party General Secretary Nguyen Phu Trong held phone talks with US President Joe Biden (March 29).\n* 2023: US President Joe Biden paid a State visit to Vietnam (from September 10-11).",
+          "domain": "special.nhandan.vn",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:14:12.011932+00:00",
+          "relevance_score": 0.5589891,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    },
+    "exp_c_row": {
+      "question_id": "fqa_0149",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "correction_status": "NEEDS_HUMAN_REVIEW",
+      "original_answer": "Joe Biden has not visited Vietnam during his presidency. While he visited Vietnam as Vice President in 2016, he has not made any official visits to the country since assuming the office of President.",
+      "corrected_answer": "Joe Biden visited Vietnam during his presidency, making a state visit from September 10-11, 2023.",
+      "preserved_claims": [],
+      "changed_claims": [
+        "Joe Biden has not visited Vietnam during his presidency.",
+        "While he visited Vietnam as Vice President in 2016, he has not made any official visits to the country since assuming the office of President."
+      ],
+      "evidence_references": [
+        "https://www.dailymail.co.uk/news/article-12503903/Globe-trotting-Bidens-trip-Vietnam-getting-five-student-deferments-Vietnam-War-era-President-calls-cooperating-painful-issues-meeting-Party-head.html",
+        "https://www.vietnam.vn/en/5-tong-thong-my-tham-viet-nam-tu-khi-binh-thuong-hoa-quan-he",
+        "https://www.answers.com/travel-destinations/How_was_last_US_president_to_travel_to_Vietnam",
+        "https://vn.usembassy.gov/chronology-of-u-s-vietnam-relations#2000",
+        "https://thehill.com/homenews/administration/4145126-biden-announces-plans-to-visit-vietnam-shortly",
+        "https://special.nhandan.vn/quan-he-hop-tac-viet-nam-va-hoa-ky-en/index.html"
+      ],
+      "reverification_verdict": "NEEDS_VERIFICATION"
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0149",
+    "split": "dev",
+    "ground_truth": "Hallucinated",
+    "overall_verdict": "POTENTIALLY_HALLUCINATED",
+    "web_overall_status": "CONTRADICTS",
+    "layer_b_status": "CONTRADICTS",
+    "escalation_triggered": true,
+    "escalation_status": "CONTRADICTS",
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Incorrect",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "MAJORITY_INCORRECT",
+      "MODEL_DISAGREEMENT",
+      "ESCALATION_TRIGGERED",
+      "ESCALATION_CONTRADICTS",
+      "WEB_CONTRADICTION",
+      "METAQA_CONTRADICTION"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": true
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 0,
+        "claims_contradicted": 2,
+        "claims_insufficient": 0,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": true,
+        "status": "CONTRADICTS",
+        "resolved": true,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "MAJORITY_INCORRECT",
+        "MODEL_DISAGREEMENT",
+        "ESCALATION_TRIGGERED",
+        "ESCALATION_CONTRADICTS",
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction_status": "NEEDS_HUMAN_REVIEW",
+    "corrected_answer": "Joe Biden visited Vietnam during his presidency, making a state visit from September 10-11, 2023.",
+    "actual_costs": {
+      "layer_b:c_1": 0.00104316,
+      "layer_b:c_2": 0.00125414,
+      "mm:qwen": 0.00087355,
+      "mm:glm": 0.0003974515,
+      "mm:phi": 0.00013433,
+      "escalation": 0.0004494375,
+      "correction": 0.0001629,
+      "reverify": 0.00139544
+    },
+    "token_usage": {
+      "layer_b:c_1": {
+        "prompt": 1608,
+        "completion": 483
+      },
+      "layer_b:c_2": {
+        "prompt": 1629,
+        "completion": 590
+      },
+      "mm:qwen": {
+        "prompt": 1960,
+        "completion": 589
+      },
+      "mm:glm": {
+        "prompt": 1743,
+        "completion": 730
+      },
+      "mm:phi": {
+        "prompt": 1743,
+        "completion": 88
+      },
+      "escalation": {
+        "prompt": 1875,
+        "completion": 840
+      },
+      "correction": {
+        "prompt": 1726,
+        "completion": 28
+      },
+      "reverify": {
+        "prompt": 1632,
+        "completion": 662
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "7614eeaa-83fc-4662-944b-068309c24e69",
+      "tavily:c_2": "dd49ba69-fa49-458b-b878-fb0d5bde36ef",
+      "layer_b:c_1": "gen-1797581652-927eaKOti2ogDEBxqY1R",
+      "layer_b:c_2": "gen-1797581653-w0MVTNnadg3qMmoqRV7j",
+      "mm:qwen": "gen-1797581657-Vc8aobk1vjv5QAN4kh8f",
+      "mm:glm": "gen-1797581661-c4eOOlWTRXeK064mprqj",
+      "mm:phi": "gen-1797581670-l5SeAoNZHrq2NYdwBvKX",
+      "escalation": "gen-1797581671-XjYFYiVGc36CQJ4wJva3",
+      "correction": "gen-1797581683-rhOdEyyZ5sJpDVhkWP7W",
+      "reverify": "gen-1797581684-wjDaCfq1js8NYnrCkimw"
+    }
+  },
+  "status": "completed",
+  "error": null
+}

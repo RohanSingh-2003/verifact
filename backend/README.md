@@ -42,7 +42,7 @@ The VeriFact backend is a high-performance Python service built on **FastAPI**, 
   1. **MetaQA Metamorphic Testing**: Mutation generation + multi-model prompt-blind verification.
   2. **Web Evidence Grounding**: Claim extraction + domain classification + 2-pass Tavily search + NLI entailment.
 - **Unified OpenRouter Inference & Sequential Key Pool**: All five LLM roles (generator + four independent verifiers) route over HTTPS to `https://openrouter.ai/api/v1/chat/completions` through `OpenRouterClient` and `SequentialOpenRouterKeyPool` (4 forward-only contributor slots).
-- **Deterministic Mock Mode**: Setting `LLM_MODE=mock` substitutes all external HTTP requests with fast, deterministic fixtures, allowing the backend test suite (`781 passed, 2 skipped`, last verified prior to Task 41) to execute offline without network access or live API credits.
+- **Deterministic Mock Mode**: Setting `LLM_MODE=mock` substitutes all external HTTP requests with fast, deterministic fixtures, allowing the backend test suite (`915 passed, 2 skipped, 1 deselected` via `pytest -m "not live" -q`) to execute offline without network access or live API credits.
 
 ---
 
@@ -113,7 +113,7 @@ backend/
 ├── data/
 │   └── datasets/                       # Benchmark datasets (hallucination_benchmark_frozen.json)
 ├── scripts/                            # Maintenance and dataset preparation scripts
-├── tests/                              # Automated Pytest suite (781 passed, 2 skipped prior to Task 41)
+├── tests/                              # Automated Pytest suite (915 passed, 2 skipped, 1 deselected)
 ├── pyproject.toml                      # Backend dependencies and tool configurations
 ├── requirements.txt                    # Pinned Python package dependencies
 └── README.md                           # Backend developer guide (this file)
@@ -357,7 +357,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 
 ## Running Automated Tests
 
-VeriFact's backend test suite runs offline against deterministic mock clients (`781 passed, 2 skipped` in `pytest -q`, plus `ruff check app/ tests/`, last verified prior to Task 41):
+VeriFact's backend test suite runs offline against deterministic mock clients (`915 passed, 2 skipped, 1 deselected` in `pytest -m "not live" -q`, plus `ruff check app tests scripts`):
 
 ```bash
 # Run the complete test suite

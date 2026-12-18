@@ -1,0 +1,333 @@
+{
+  "question_id": "fqa_0121",
+  "stage": "completed",
+  "input_hash": "2e6ee81802b915d62454c25b86ec9a81e47cfc728774c10a5b01f85d5889fed6",
+  "config_hash": "5037f956eb80db7d51802e7940d8ab69f6a99772ba6b8156807952b6bc851ba7",
+  "completed_calls": [
+    "tavily:c_1",
+    "layer_b:c_1",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "2aef7151-8e52-48ba-8805-a2c370b126f2",
+    "layer_b:c_1": "gen-1797581479-OJ9L3Hk1dJh4JRWdOBEx",
+    "mm:qwen": "gen-1797581481-5tmpw4VjyE0WNOhzqoAv",
+    "mm:glm": "gen-1797581482-vkKnSU2rk9VQ2HW3iGJp",
+    "mm:phi": "gen-1797581492-pZz5aHSou5mSM896oUvv",
+    "correction": "gen-1797581494-ctg7oMJRC8PrSUryGB6b",
+    "reverify": "gen-1797581494-gZQt9cuMDsS4Zu1nPz9l"
+  },
+  "token_usage": {
+    "layer_b:c_1": {
+      "prompt": 1295,
+      "completion": 267
+    },
+    "mm:qwen": {
+      "prompt": 1445,
+      "completion": 211
+    },
+    "mm:glm": {
+      "prompt": 1286,
+      "completion": 674
+    },
+    "mm:phi": {
+      "prompt": 1281,
+      "completion": 80
+    },
+    "correction": {
+      "prompt": 1333,
+      "completion": 23
+    },
+    "reverify": {
+      "prompt": 1305,
+      "completion": 765
+    }
+  },
+  "actual_costs": {
+    "layer_b:c_1": 0.00064926,
+    "mm:qwen": 0.00050026,
+    "mm:glm": 0.000347403,
+    "mm:phi": 0.00010087,
+    "correction": 0.00012618,
+    "reverify": 0.00137025
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://en.wikipedia.org/wiki/German_Wikipedia",
+      "title": "German Wikipedia",
+      "excerpt": "# German Wikipedia\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,160,670 articles, making it the third-largest edition of Wikipedia by number of articles as of 2026, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. [...] It has the second-largest number of edits and of active users behind the English Wikipedia. On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\n\n## History\n\n### Early history\n\nMain Page of the German Wikipedia in May 2004\n\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named deutsche.wikipedia.com. [...] \n### Growth, coverage and popularity\nArticle growth\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles, becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson. In March 2014, 88% of the edition's articles had more than 512 bytes, 57% had more than 2 kilobytes, and the average article size was 4,298 bytes. As of August 2025, the German Wikipedia has nearly 990,000 biographies and 360,000 disambiguation pages.",
+      "domain": "en.wikipedia.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+      "relevance_score": 0.7500039,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://en.wikipedia.org/wiki/en:German_wikipedia",
+      "title": "German Wikipedia - Wikipedia",
+      "excerpt": "# German Wikipedia\nContent license\n\nCreative Commons Attribution/  \n\\\nShare-Alike 4.0 (most text also dual-licensed under GFDL).\n\nMedia licensing varies.\n\nFavicon of Wikipedia German Wikipedia\n\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,172,631 articles, making it the third-largest edition of [...] Wikipedia by number of articles as of 2026[\\[update\\]](), behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia.[\\[1\\]](#cite_note-List1-1)[\\[2\\]](#cite_note-JWales01-2)[\\[3\\]](#cite_note-:0-3) It has the second-largest number of edits and of active users behind the English Wikipedia.[\\[1\\]](#cite_note-List1-1) On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits. [...] \n## History\n### Early history\nAndrew Lih wrote that the hacker culture in Germany and the Verein concept solidified the German Wikipedia's culture. The geography of Europe facilitated face-to-face meetups among German Wikipedians.[\\[7\\]](#cite_note-FOOTNOTELih2009147-7)\n\n### Growth, coverage and popularity\n\n[edit]\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[\\[10\\]](#cite_note-10) becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson.",
+      "domain": "en.wikipedia.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+      "relevance_score": 0.73772544,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0",
+      "title": "https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0",
+      "excerpt": "It has {{NUMBEROF | ARTICLES | de | N}} articles, making it the {{Ordinal to word | {{Wikipedia rank by size | de}}}}-largest edition of Wikipedia by number of articles {{As of | 2026 | lc=y}}, behind the English Wikipedia and the mostly bot-generated . meta.wikimedia.org. [...] On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\\n\\n== History ==\\n\\n=== Early history ===\\n\\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named {{mono | deutsche.wikipedia.com}}. Its creation was announced by  on 16 March 2001. [...] percent | {{AUT}} | Red | 7.0}}\\n{{bar percent | {{CHE}} | Red | 4.1}}\\n{{bar percent | {{ITA}} | Red | 0.6}}\\n{{bar percent | {{USA}} | Red | 0.5}}\\n{{bar percent | Other | Red | 4.4}}\\n}}\\n | }\\n\\n\\n{{clear | left}}\\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[ Statistics] of German Wikipedia (English). ''German Wikipedia''. becoming the second edition, after the , to do so. The millionth article was . In March 2014, 88% of the edition's articles had more than 512",
+      "domain": "en.wikipedia.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+      "relevance_score": 0.67179364,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://en.wikipedia.org/wiki/German_Wikipedia | German Wikipedia | retrieved=2026-12-18T08:11:19.261919+00:00] # German Wikipedia\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,160,670 articles, making it the third-largest edition of Wikipedia by number of articles as of 2026, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. [...] It has the second-largest number of edits and of active users behind the English Wikipedia. On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\n\n## History\n\n### Early history\n\nMain Page of the German Wikipedia in May 2004\n\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named deutsche.wikipedia.com. [...] \n### Growth, coverage and popularity\nArticle growth\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles, becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson. In March 2014, 88% of the edition's articles had more than 512 bytes, 57% had more than 2 kilobytes, and the average article size was 4,298 bytes. As of August 2025, the German Wikipedia has nearly 990,000 biographies and 360,000 disambiguation pages.",
+    "[tavily_2 | https://en.wikipedia.org/wiki/en:German_wikipedia | German Wikipedia - Wikipedia | retrieved=2026-12-18T08:11:19.261919+00:00] # German Wikipedia\nContent license\n\nCreative Commons Attribution/  \n\\\nShare-Alike 4.0 (most text also dual-licensed under GFDL).\n\nMedia licensing varies.\n\nFavicon of Wikipedia German Wikipedia\n\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,172,631 articles, making it the third-largest edition of [...] Wikipedia by number of articles as of 2026[\\[update\\]](), behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia.[\\[1\\]](#cite_note-List1-1)[\\[2\\]](#cite_note-JWales01-2)[\\[3\\]](#cite_note-:0-3) It has the second-largest number of edits and of active users behind the English Wikipedia.[\\[1\\]](#cite_note-List1-1) On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits. [...] \n## History\n### Early history\nAndrew Lih wrote that the hacker culture in Germany and the Verein concept solidified the German Wikipedia's culture. The geography of Europe facilitated face-to-face meetups among German Wikipedians.[\\[7\\]](#cite_note-FOOTNOTELih2009147-7)\n\n### Growth, coverage and popularity\n\n[edit]\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[\\[10\\]](#cite_note-10) becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson.",
+    "[tavily_3 | https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0 | https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0 | retrieved=2026-12-18T08:11:19.261919+00:00] It has {{NUMBEROF | ARTICLES | de | N}} articles, making it the {{Ordinal to word | {{Wikipedia rank by size | de}}}}-largest edition of Wikipedia by number of articles {{As of | 2026 | lc=y}}, behind the English Wikipedia and the mostly bot-generated . meta.wikimedia.org. [...] On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\\n\\n== History ==\\n\\n=== Early history ===\\n\\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named {{mono | deutsche.wikipedia.com}}. Its creation was announced by  on 16 March 2001. [...] percent | {{AUT}} | Red | 7.0}}\\n{{bar percent | {{CHE}} | Red | 4.1}}\\n{{bar percent | {{ITA}} | Red | 0.6}}\\n{{bar percent | {{USA}} | Red | 0.5}}\\n{{bar percent | Other | Red | 4.4}}\\n}}\\n | }\\n\\n\\n{{clear | left}}\\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[ Statistics] of German Wikipedia (English). ''German Wikipedia''. becoming the second edition, after the , to do so. The millionth article was . In March 2014, 88% of the edition's articles had more than 512"
+  ],
+  "model_outputs": {
+    "layer_b:c_1": {
+      "content": "\n\n{\"verdict\": \"CONTRADICTS\", \"source_id\": \"tavily_1\", \"explanation\": \"Both sources explicitly state that the German Wikipedia is the third-largest edition of Wikipedia by number of articles, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. The claim that it is the second-largest is therefore incorrect.\"}",
+      "request_id": "gen-1797581479-OJ9L3Hk1dJh4JRWdOBEx",
+      "cost_usd": 0.00064926
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The evidence clearly states that the German Wikipedia is the **third-largest** edition of Wikipedia by number of articles, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. Therefore, the second largest language edition by article count is the Cebuano Wikipedia, not the German Wikipedia.\"}",
+      "request_id": "gen-1797581481-5tmpw4VjyE0WNOhzqoAv",
+      "cost_usd": 0.00050026
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided evidence states that the German Wikipedia is the third-largest edition of Wikipedia by number of articles as of 2026, behind the English Wikipedia and the Cebuano Wikipedia. Therefore, the claim that it is the second largest is incorrect.\"\n}\n```",
+      "request_id": "gen-1797581482-vkKnSU2rk9VQ2HW3iGJp",
+      "cost_usd": 0.000347403
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"According to the evidence provided, the German Wikipedia is the third-largest edition of Wikipedia by article count as of 2026, behind the English Wikipedia and the Cebuano Wikipedia. Therefore, the second largest language edition of Wikipedia is the Cebuano Wikipedia, not the German Wikipedia.\"\n}\n```",
+      "request_id": "gen-1797581492-pZz5aHSou5mSM896oUvv",
+      "cost_usd": 0.00010087
+    },
+    "correction": {
+      "content": "The third largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*).",
+      "request_id": "gen-1797581494-ctg7oMJRC8PrSUryGB6b",
+      "cost_usd": 0.00012618
+    },
+    "reverify": {
+      "content": "{\"verdict\": \"NEEDS_VERIFICATION\"}",
+      "request_id": "gen-1797581494-gZQt9cuMDsS4Zu1nPz9l",
+      "cost_usd": 0.00137025
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0121",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "queries": [
+        "The second largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*)"
+      ],
+      "sources_raw_count": 3,
+      "sources_independent_count": 3,
+      "overall_status": "CONTRADICTS",
+      "persisted_snippets": [
+        "[tavily_1 | https://en.wikipedia.org/wiki/German_Wikipedia | German Wikipedia | retrieved=2026-12-18T08:11:19.261919+00:00] # German Wikipedia\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,160,670 articles, making it the third-largest edition of Wikipedia by number of articles as of 2026, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. [...] It has the second-largest number of edits and of active users behind the English Wikipedia. On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\n\n## History\n\n### Early history\n\nMain Page of the German Wikipedia in May 2004\n\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named deutsche.wikipedia.com. [...] \n### Growth, coverage and popularity\nArticle growth\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles, becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson. In March 2014, 88% of the edition's articles had more than 512 bytes, 57% had more than 2 kilobytes, and the average article size was 4,298 bytes. As of August 2025, the German Wikipedia has nearly 990,000 biographies and 360,000 disambiguation pages.",
+        "[tavily_2 | https://en.wikipedia.org/wiki/en:German_wikipedia | German Wikipedia - Wikipedia | retrieved=2026-12-18T08:11:19.261919+00:00] # German Wikipedia\nContent license\n\nCreative Commons Attribution/  \n\\\nShare-Alike 4.0 (most text also dual-licensed under GFDL).\n\nMedia licensing varies.\n\nFavicon of Wikipedia German Wikipedia\n\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,172,631 articles, making it the third-largest edition of [...] Wikipedia by number of articles as of 2026[\\[update\\]](), behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia.[\\[1\\]](#cite_note-List1-1)[\\[2\\]](#cite_note-JWales01-2)[\\[3\\]](#cite_note-:0-3) It has the second-largest number of edits and of active users behind the English Wikipedia.[\\[1\\]](#cite_note-List1-1) On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits. [...] \n## History\n### Early history\nAndrew Lih wrote that the hacker culture in Germany and the Verein concept solidified the German Wikipedia's culture. The geography of Europe facilitated face-to-face meetups among German Wikipedians.[\\[7\\]](#cite_note-FOOTNOTELih2009147-7)\n\n### Growth, coverage and popularity\n\n[edit]\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[\\[10\\]](#cite_note-10) becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson.",
+        "[tavily_3 | https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0 | https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0 | retrieved=2026-12-18T08:11:19.261919+00:00] It has {{NUMBEROF | ARTICLES | de | N}} articles, making it the {{Ordinal to word | {{Wikipedia rank by size | de}}}}-largest edition of Wikipedia by number of articles {{As of | 2026 | lc=y}}, behind the English Wikipedia and the mostly bot-generated . meta.wikimedia.org. [...] On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\\n\\n== History ==\\n\\n=== Early history ===\\n\\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named {{mono | deutsche.wikipedia.com}}. Its creation was announced by  on 16 March 2001. [...] percent | {{AUT}} | Red | 7.0}}\\n{{bar percent | {{CHE}} | Red | 4.1}}\\n{{bar percent | {{ITA}} | Red | 0.6}}\\n{{bar percent | {{USA}} | Red | 0.5}}\\n{{bar percent | Other | Red | 4.4}}\\n}}\\n | }\\n\\n\\n{{clear | left}}\\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[ Statistics] of German Wikipedia (English). ''German Wikipedia''. becoming the second edition, after the , to do so. The millionth article was . In March 2014, 88% of the edition's articles had more than 512"
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://en.wikipedia.org/wiki/German_Wikipedia",
+          "title": "German Wikipedia",
+          "excerpt": "# German Wikipedia\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,160,670 articles, making it the third-largest edition of Wikipedia by number of articles as of 2026, behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia. [...] It has the second-largest number of edits and of active users behind the English Wikipedia. On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\n\n## History\n\n### Early history\n\nMain Page of the German Wikipedia in May 2004\n\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named deutsche.wikipedia.com. [...] \n### Growth, coverage and popularity\nArticle growth\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles, becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson. In March 2014, 88% of the edition's articles had more than 512 bytes, 57% had more than 2 kilobytes, and the average article size was 4,298 bytes. As of August 2025, the German Wikipedia has nearly 990,000 biographies and 360,000 disambiguation pages.",
+          "domain": "en.wikipedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+          "relevance_score": 0.7500039,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://en.wikipedia.org/wiki/en:German_wikipedia",
+          "title": "German Wikipedia - Wikipedia",
+          "excerpt": "# German Wikipedia\nContent license\n\nCreative Commons Attribution/  \n\\\nShare-Alike 4.0 (most text also dual-licensed under GFDL).\n\nMedia licensing varies.\n\nFavicon of Wikipedia German Wikipedia\n\nThe German Wikipedia (German: Deutschsprachige Wikipedia) is the German-language edition of Wikipedia, a free and publicly editable online encyclopedia.\n\nFounded on 16 March 2001, it is the second-oldest Wikipedia edition (after the English Wikipedia). It has 3,172,631 articles, making it the third-largest edition of [...] Wikipedia by number of articles as of 2026[\\[update\\]](), behind the English Wikipedia and the mostly bot-generated Cebuano Wikipedia.[\\[1\\]](#cite_note-List1-1)[\\[2\\]](#cite_note-JWales01-2)[\\[3\\]](#cite_note-:0-3) It has the second-largest number of edits and of active users behind the English Wikipedia.[\\[1\\]](#cite_note-List1-1) On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits. [...] \n## History\n### Early history\nAndrew Lih wrote that the hacker culture in Germany and the Verein concept solidified the German Wikipedia's culture. The geography of Europe facilitated face-to-face meetups among German Wikipedians.[\\[7\\]](#cite_note-FOOTNOTELih2009147-7)\n\n### Growth, coverage and popularity\n\n[edit]\n\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[\\[10\\]](#cite_note-10) becoming the second edition, after the English-language Wikipedia, to do so. The millionth article was Ernie Wasson.",
+          "domain": "en.wikipedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+          "relevance_score": 0.73772544,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0",
+          "title": "https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0",
+          "excerpt": "It has {{NUMBEROF | ARTICLES | de | N}} articles, making it the {{Ordinal to word | {{Wikipedia rank by size | de}}}}-largest edition of Wikipedia by number of articles {{As of | 2026 | lc=y}}, behind the English Wikipedia and the mostly bot-generated . meta.wikimedia.org. [...] On 7 November 2011, the German Wikipedia became the second edition of Wikipedia, after the English edition, to exceed 100 million page edits.\\n\\n== History ==\\n\\n=== Early history ===\\n\\nThe German edition of Wikipedia was the first non-English Wikipedia subdomain, and was originally named {{mono | deutsche.wikipedia.com}}. Its creation was announced by  on 16 March 2001. [...] percent | {{AUT}} | Red | 7.0}}\\n{{bar percent | {{CHE}} | Red | 4.1}}\\n{{bar percent | {{ITA}} | Red | 0.6}}\\n{{bar percent | {{USA}} | Red | 0.5}}\\n{{bar percent | Other | Red | 4.4}}\\n}}\\n | }\\n\\n\\n{{clear | left}}\\nOn 27 December 2009, the German Wikipedia exceeded 1,000,000 articles,[ Statistics] of German Wikipedia (English). ''German Wikipedia''. becoming the second edition, after the , to do so. The millionth article was . In March 2014, 88% of the edition's articles had more than 512",
+          "domain": "en.wikipedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:11:19.261919+00:00",
+          "relevance_score": 0.67179364,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    },
+    "exp_c_row": {
+      "question_id": "fqa_0121",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "correction_status": "NEEDS_HUMAN_REVIEW",
+      "original_answer": "The second largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*).",
+      "corrected_answer": "The third largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*).",
+      "preserved_claims": [],
+      "changed_claims": [
+        "The second largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*)."
+      ],
+      "evidence_references": [
+        "https://en.wikipedia.org/wiki/German_Wikipedia",
+        "https://en.wikipedia.org/wiki/en:German_wikipedia",
+        "https://en.wikipedia.org/w/api.php?action=parse&page=German_Wikipedia&prop=wikitext&format=json&formatversion=2&origid=0"
+      ],
+      "reverification_verdict": "NEEDS_VERIFICATION"
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0121",
+    "split": "dev",
+    "ground_truth": "Hallucinated",
+    "overall_verdict": "POTENTIALLY_HALLUCINATED",
+    "web_overall_status": "CONTRADICTS",
+    "layer_b_status": "CONTRADICTS",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Incorrect",
+      "phi": "Incorrect"
+    },
+    "risk_tags": [
+      "HIGH_CONSENSUS_INCORRECT",
+      "WEB_CONTRADICTION",
+      "METAQA_CONTRADICTION"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 1,
+        "claims_supported": 0,
+        "claims_contradicted": 1,
+        "claims_insufficient": 0,
+        "independent_sources": 3,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Incorrect"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Incorrect"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "HIGH_CONSENSUS_INCORRECT",
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction_status": "NEEDS_HUMAN_REVIEW",
+    "corrected_answer": "The third largest language edition of Wikipedia by article count is the German Wikipedia (*de.wikipedia.org*).",
+    "actual_costs": {
+      "layer_b:c_1": 0.00064926,
+      "mm:qwen": 0.00050026,
+      "mm:glm": 0.000347403,
+      "mm:phi": 0.00010087,
+      "correction": 0.00012618,
+      "reverify": 0.00137025
+    },
+    "token_usage": {
+      "layer_b:c_1": {
+        "prompt": 1295,
+        "completion": 267
+      },
+      "mm:qwen": {
+        "prompt": 1445,
+        "completion": 211
+      },
+      "mm:glm": {
+        "prompt": 1286,
+        "completion": 674
+      },
+      "mm:phi": {
+        "prompt": 1281,
+        "completion": 80
+      },
+      "correction": {
+        "prompt": 1333,
+        "completion": 23
+      },
+      "reverify": {
+        "prompt": 1305,
+        "completion": 765
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "2aef7151-8e52-48ba-8805-a2c370b126f2",
+      "layer_b:c_1": "gen-1797581479-OJ9L3Hk1dJh4JRWdOBEx",
+      "mm:qwen": "gen-1797581481-5tmpw4VjyE0WNOhzqoAv",
+      "mm:glm": "gen-1797581482-vkKnSU2rk9VQ2HW3iGJp",
+      "mm:phi": "gen-1797581492-pZz5aHSou5mSM896oUvv",
+      "correction": "gen-1797581494-ctg7oMJRC8PrSUryGB6b",
+      "reverify": "gen-1797581494-gZQt9cuMDsS4Zu1nPz9l"
+    }
+  },
+  "status": "completed",
+  "error": null
+}

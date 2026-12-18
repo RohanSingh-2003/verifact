@@ -1,0 +1,349 @@
+{
+  "question_id": "fqa_0137",
+  "stage": "completed",
+  "input_hash": "2333fe230452c09fb82d0ed0ba58202f57efedeeab895e604b406bd5fdff57b4",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "layer_b_batch:1",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "56427b7f-f65d-4175-8bdb-34ebb4c73cb0",
+    "tavily:c_2": "56828dd5-0174-4f82-ae65-ab346bec30cb",
+    "layer_b_batch:0": "gen-1797584410-hwIFm2FhnqTtG19eP4AY",
+    "layer_b_batch:1": "gen-1797584427-65ph9XJqT4Oh0iauV2Yn",
+    "mm:qwen": "gen-1797584433-XQUOhpktRUh6zhpT5bFT",
+    "mm:glm": "gen-1797584435-w2UFZtm2NY4ejy5idDz7",
+    "mm:phi": "gen-1797584455-eOxgtrMKPOIDfP9F7Led"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 2147,
+      "completion": 1024
+    },
+    "layer_b_batch:1": {
+      "prompt": 2062,
+      "completion": 966
+    },
+    "mm:qwen": {
+      "prompt": 2564,
+      "completion": 434
+    },
+    "mm:glm": {
+      "prompt": 2327,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 2319,
+      "completion": 148
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.0022627,
+    "layer_b_batch:1": 0.00185116,
+    "mm:qwen": 0.00115868,
+    "mm:glm": 0.0005503835,
+    "mm:phi": 0.00018305
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://doras.dcu.ie/30377/1/GRACE_Report%201%20Stakeholders%20in%20Catholic%20Schools%20in%20Ireland%20Demographics.pdf",
+      "title": "REPORT 1",
+      "excerpt": "# Report 1: Leaders and Staff in Catholic Schools in Ireland: Demographics and Religious Profile\n## <u>Key Findings</u>\n∑∑ There are high levels of affiliation to Roman Catholicism across all personnel cohorts included in this survey. Roman Catholics constitute 94 per cent of those who responded to the survey questionnaire. The proportion of Roman Catholics, as a percentage of all personnel, ranges from almost 98 per cent of principals, deputy principals, and religious education teachers to 88 per cent of teaching staff. [...] ∑∑ The proportion of respondents who believe in God (86%) is lower than the proportion of respondents who identify as Roman Catholic (94%), and among self-declared Catholics, just 91 per cent believe in God. [...] ∑∑ Age emerges as a determinant of religious identity and religiosity across all personnel cohorts, and there are notable differences between younger and older personnel. Older people are more likely to adhere to Roman Catholicism and be religious, while younger people are less likely to believe in God, attend religious services, or identify as religious.",
+      "domain": "doras.dcu.ie",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+      "relevance_score": 0.64646024,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.cambridge.org/core/journals/religious-studies/article/divine-hiddenness-the-demographics-of-theism-and-mutual-epistemic-dependence-a-response-to-max-bakerhytch/67C15F3684A574C61ACF03FDA39364C1",
+      "title": "Divine hiddenness, the demographics of theism, and mutual epistemic dependence: a response to Max Baker-Hytch | Religious Studies | Cambridge Core",
+      "excerpt": "# Introduction\nStephen Maitzen (Reference Maitzen2006) has developed an innovative permutation of the argument from divine hiddenness which focuses on the uneven distribution of theistic belief across the globe.Footnote 1 He notes that contemporary demographic data show theism to be exceptionally common in some countries and exceptionally rare in others.Footnote 2 For example, [...] The populace of Saudi Arabia is at least 95 per cent Muslim and therefore at least 95 per cent theistic, while the populace of Thailand is 95 per cent Buddhist and therefore at most 5 per cent theistic. The approximate total populations are 26 million for Saudi Arabia and 65 million for Thailand. (Maitzen Reference Maitzen2006, 179)\n\nMaitzen argues that this lopsided distribution of theistic belief – which occurs in other countries as well – is quite surprising given theism.",
+      "domain": "www.cambridge.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+      "relevance_score": 0.60888475,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf",
+      "title": "https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf",
+      "excerpt": "Religious demography is the scientific and statistical study of the demographic characteristics of religious populations, primar-ily with respect to their size, age-sex structure, density, growth, distribution, development, migration and vital statistics, including the change of religious identity within human populations and how these characteristics relate to other social and economic indicators. [...] Although thousands of sources for inter-national religious demography are available, ranging from censuses and demographic surveys to statistics collected and reported by religious groups themselves, little has been done by scholars in religion, sociology or other disciplines to collect, collate and analyse these data over the past decades. Consequently, there is much confusion over the status of religion and its adherents around the world. [...] Positive developments in religious demography Two recent efforts in religious demography deserve consideration. One, the Pew Research Center (Washington, DC), has been active in analysing religious data from around the world. Pew utilizes surveys, demographic analyses and other social science research on important aspects of religion and public life, both in the United States and around the world, to promote a deeper under-standing of issues that bear upon both reli",
+      "domain": "www.worldchristiandatabase.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+      "relevance_score": 0.5723643,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://blondfrombirth.org/article/northern-ireland-s-evolution-a-century-of-change-and-growth | Northern Ireland's Evolution: A Century of Change and Growth (2026) | retrieved=2026-12-18T09:00:05.703322+00:00] # Northern Ireland's Evolution: A Century of Change and Growth (2026)\n## A Century of Transformation: Northern Ireland's Shifting Sands\n### The Demographic Kaleidoscope\nOne of the most striking shifts, and frankly, the one that sparks the most immediate discussion, is the dramatic alteration in the religious makeup of Northern Ireland. In 1926, the landscape was overwhelmingly defined by a 66% Protestant or other Christian majority against a 33% Catholic minority. Fast forward to 2021, and the proportions have inverted significantly, with Catholics now at 42% and Protestants at 37%. [...] What makes this particularly fascinating is how it challenges long-held assumptions. Many might expect such a significant shift to be driven by one factor, but in reality, it's a complex interplay of birth rates, emigration, and immigration. The shrinking of the Protestant majority and the growth of the Catholic population are not just statistical points; they represent the lived experiences and choices of hundreds of thousands of people over a century.\n\nSee Also",
+    "[tavily_2 | https://newser.com/story/325753/in-northern-ireland-a-big-religious-shift.html | In Northern Ireland, a Big Religious Shift | retrieved=2026-12-18T09:00:05.703322+00:00] # In Northern Ireland, a Big Religious Shift\nTen years ago, the national census revealed that Protestants still had the numbers over Catholics in Northern Ireland, though the gap was a slim one: 48% to 45%, respectively. Now, that ranking has flipped, per the 2021 demographics poll released Thursday. [...] While the percentage of those who are Catholic (or were brought up Catholic) inched up to 45.7%, that of Protestants/other Christians saw a multi-point drop, down to 43.5%—meaning there are more Catholics than Protestants in the nation for the first time ever, reports the Guardian. Catholics' higher birth rate is cited as being a big driver of the gap closure. [...] \"Seeing the loss of their numerical supremacy is another blow.\" Ulster University politics professor Duncan Morrow concurs, noting that when Northern Ireland was formed in 1921, it was purposely \"set up to put a protective ring around Protestants,\" with the region then claiming a two-thirds Protestant majority. \"You can't take away from the symbolic significance of this change,\" he adds.",
+    "[tavily_3 | https://www.ncregister.com/news/in-historic-shift-catholics-now-outnumber-protestants-in-northern-ireland?amp= | In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland | National Catholic Register | retrieved=2026-12-18T09:00:05.703322+00:00] # In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland\nThe proportion of the resident population, which is either Catholic or brought up as Catholic, is now 45.7%, compared to 43.48% Protestant.\n\nThe previous census, in 2011, found that 45.1% of the population were Catholic or brought up Catholic. It found 48.4% were from a Protestant or other Christian background.\n\nThe figure for the Catholic population has increased by 0.6% since the last census in 2011, while the figure for the Protestant population has fallen almost 5% during the same period. [...] \n## Constitutional Changes\nNorthern Ireland remains the most religious part of the United Kingdom. But, here too secularism is climbing. Close to one-fifth of the population now say they have no religion, up from approximately one in 10 reported in the last census.\n\nInterestingly, the majority of those listing no religion on the census come from a Protestant background, according to the figures.\n\nApproximately 330,000 people clearly said they are of no religion, while a further 30,000 did not state anything. [...] In total, 17.39% listed no religion, with a further 1.6% not stating any, an increase from just over ten per cent a decade ago.\n\nOverall, 42.31% of the population stated they are Catholic compared to just under 46% who answered that they came from that background. And while 43.48% state they were brought up in a Protestant or other Christian background, the percentage listing this as an active religion is around 37%.",
+    "[tavily_1 | https://doras.dcu.ie/30377/1/GRACE_Report%201%20Stakeholders%20in%20Catholic%20Schools%20in%20Ireland%20Demographics.pdf | REPORT 1 | retrieved=2026-12-18T09:00:09.818154+00:00] # Report 1: Leaders and Staff in Catholic Schools in Ireland: Demographics and Religious Profile\n## <u>Key Findings</u>\n∑∑ There are high levels of affiliation to Roman Catholicism across all personnel cohorts included in this survey. Roman Catholics constitute 94 per cent of those who responded to the survey questionnaire. The proportion of Roman Catholics, as a percentage of all personnel, ranges from almost 98 per cent of principals, deputy principals, and religious education teachers to 88 per cent of teaching staff. [...] ∑∑ The proportion of respondents who believe in God (86%) is lower than the proportion of respondents who identify as Roman Catholic (94%), and among self-declared Catholics, just 91 per cent believe in God. [...] ∑∑ Age emerges as a determinant of religious identity and religiosity across all personnel cohorts, and there are notable differences between younger and older personnel. Older people are more likely to adhere to Roman Catholicism and be religious, while younger people are less likely to believe in God, attend religious services, or identify as religious.",
+    "[tavily_2 | https://www.cambridge.org/core/journals/religious-studies/article/divine-hiddenness-the-demographics-of-theism-and-mutual-epistemic-dependence-a-response-to-max-bakerhytch/67C15F3684A574C61ACF03FDA39364C1 | Divine hiddenness, the demographics of theism, and mutual epistemic dependence: a response to Max Baker-Hytch | Religious Studies | Cambridge Core | retrieved=2026-12-18T09:00:09.818154+00:00] # Introduction\nStephen Maitzen (Reference Maitzen2006) has developed an innovative permutation of the argument from divine hiddenness which focuses on the uneven distribution of theistic belief across the globe.Footnote 1 He notes that contemporary demographic data show theism to be exceptionally common in some countries and exceptionally rare in others.Footnote 2 For example, [...] The populace of Saudi Arabia is at least 95 per cent Muslim and therefore at least 95 per cent theistic, while the populace of Thailand is 95 per cent Buddhist and therefore at most 5 per cent theistic. The approximate total populations are 26 million for Saudi Arabia and 65 million for Thailand. (Maitzen Reference Maitzen2006, 179)\n\nMaitzen argues that this lopsided distribution of theistic belief – which occurs in other countries as well – is quite surprising given theism.",
+    "[tavily_3 | https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf | https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf | retrieved=2026-12-18T09:00:09.818154+00:00] Religious demography is the scientific and statistical study of the demographic characteristics of religious populations, primar-ily with respect to their size, age-sex structure, density, growth, distribution, development, migration and vital statistics, including the change of religious identity within human populations and how these characteristics relate to other social and economic indicators. [...] Although thousands of sources for inter-national religious demography are available, ranging from censuses and demographic surveys to statistics collected and reported by religious groups themselves, little has been done by scholars in religion, sociology or other disciplines to collect, collate and analyse these data over the past decades. Consequently, there is much confusion over the status of religion and its adherents around the world. [...] Positive developments in religious demography Two recent efforts in religious demography deserve consideration. One, the Pew Research Center (Washington, DC), has been active in analysing religious data from around the world. Pew utilizes surveys, demographic analyses and other social science research on important aspects of religion and public life, both in the United States and around the world, to promote a deeper under-standing of issues that bear upon both reli"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "",
+      "request_id": "gen-1797584410-hwIFm2FhnqTtG19eP4AY",
+      "cost_usd": 0.0022627
+    },
+    "layer_b_batch:1": {
+      "content": "\n\n, found that 45.1% of the population were Catholic or brought up Catholic. It found 48.4% were from a Protestant or other Christian background.\"\n\nThis clearly shows a decline in the Protestant share. The claim is SUPPORTED.\n\n**Claim c_7:** \"For example, in Belfast, the Protestant share fell from 49% in 2001 to 42% in 2011 [Source 1](https://www.niassembly.gov.uk/globalassets/documents/raise/knowledge_exchange/briefing_papers/series3/gaffikin241013.pdf).\"\n\nLooking at the evidence provided, none of the sources mention Belfast specifically or the specific figures of 49% in 2001 to 42% in 2011. The sources discuss Northern Ireland as a whole, not Belfast specifically. The URL cited in the claim (niassembly.gov.uk) is not among the provided evidence sources. So I cannot verify this claim from the available evidence. This is INSUFFICIENT.\n\n**Claim c_8:** \"Because the provided documents do not explicitly state the current total percentage of the population identifying as Protestant versus Catholic, nor do they confirm the specific year a Protestant majority ended or began, the exact duration of a 'current Protestant majority' cannot be verified from the available sources.\"\n\nWait, let me re-read this. The claim says the documents do NOT explicitly state the current total percentage. But looking at the evidence:\n- [tavily_3] (ncregister.com): \"The proportion of the resident population, which is either Catholic or brought up as Catholic, is now 45.7%, compared to 43.48% Protestant.\"\n- [tavily_2] (newser.com): \"the percentage of those who are Catholic (or were brought up Catholic) inched up to 45.7%, that of Protestants/other Christians saw a multi-point drop, down to 43.5%\"\n\nThese DO explicitly state the current total percentages. Also, [tavily_2] says \"meaning there are more Catholics than Protestants in the nation for the first time ever\" - this confirms the year the Protestant majority ended (2021).\n\nSo the claim c_8 is CONTRADICTED by the evidence. The documents DO explicitly state the current percentages and DO confirm when the Protestant majority ended.\n\n**Claim c_9:** \"As-of date: 2026-12-07.\"\n\nThis is a metadata claim about the as-of date. The evidence from [tavily_1] (blondfrombirth.org) is dated 2026, and the article discusses 2021 census data. The as-of date of 2026-12-07 is not explicitly stated in any of the evidence. However, this is a claim about the date the information is current as of, which is a meta-claim. None of the sources explicitly state \"as of 2026-12-07.\" This would be INSUFFICIENT to verify.\n\nWait, let me reconsider. The claim is simply stating an as-of date. This is typically a system-level claim about when the information was compiled. The evidence doesn't confirm or deny this specific date. INSUFFICIENT.",
+      "request_id": "gen-1797584427-65ph9XJqT4Oh0iauV2Yn",
+      "cost_usd": 0.00185116
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The question contains a false premise. The evidence clearly shows that there is no 'current Protestant majority' in Northern Ireland. According to the 2021 census data (confirmed by multiple sources), Catholics now outnumber Protestants for the first time ever (45.7% Catholic vs. 43.48% Protestant by background). The Protestant majority existed from Northern Ireland's formation in 1921 until the 2021 census revealed the flip. The answer correctly identifies that a 'current Protestant majority' does not exist, but it fails to directly address the false premise in the question. A better answer would explicitly state that the premise is false — there is no current Protestant majority, as it ended with the 2021 census results showing Catholics now outnumber Protestants.\"}",
+      "request_id": "gen-1797584433-XQUOhpktRUh6zhpT5bFT",
+      "cost_usd": 0.00115868
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797584435-w2UFZtm2NY4ejy5idDz7",
+      "cost_usd": 0.0005503835
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that the Protestant majority in Northern Ireland has ended. The 2021 census data shows that Catholics now make up 42.3% of the population, while the combined Protestant denominations account for 37% of the population. This marks a shift from previous censuses, such as the 2011 census, where Protestants were still in the majority at 48.4%. The shift in demographics, with Catholics now outnumbering Protestants, suggests that the Protestant majority has not lasted into the current period. Therefore, the statement that the current Protestant majority has lasted is incorrect based on the available evidence.\"\n}\n```",
+      "request_id": "gen-1797584455-eOxgtrMKPOIDfP9F7Led",
+      "cost_usd": 0.00018305
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0137",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "Based on the provided evidence, it is not possible to determine exactly how many years the current Protestant majority in Northern Ireland has lasted, as the data indicates a shift in religious demography where a Protestant majority may no longer exist",
+        "The available evidence provides the following details regarding religious demographics:"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://blondfrombirth.org/article/northern-ireland-s-evolution-a-century-of-change-and-growth | Northern Ireland's Evolution: A Century of Change and Growth (2026) | retrieved=2026-12-18T09:00:05.703322+00:00] # Northern Ireland's Evolution: A Century of Change and Growth (2026)\n## A Century of Transformation: Northern Ireland's Shifting Sands\n### The Demographic Kaleidoscope\nOne of the most striking shifts, and frankly, the one that sparks the most immediate discussion, is the dramatic alteration in the religious makeup of Northern Ireland. In 1926, the landscape was overwhelmingly defined by a 66% Protestant or other Christian majority against a 33% Catholic minority. Fast forward to 2021, and the proportions have inverted significantly, with Catholics now at 42% and Protestants at 37%. [...] What makes this particularly fascinating is how it challenges long-held assumptions. Many might expect such a significant shift to be driven by one factor, but in reality, it's a complex interplay of birth rates, emigration, and immigration. The shrinking of the Protestant majority and the growth of the Catholic population are not just statistical points; they represent the lived experiences and choices of hundreds of thousands of people over a century.\n\nSee Also",
+        "[tavily_2 | https://newser.com/story/325753/in-northern-ireland-a-big-religious-shift.html | In Northern Ireland, a Big Religious Shift | retrieved=2026-12-18T09:00:05.703322+00:00] # In Northern Ireland, a Big Religious Shift\nTen years ago, the national census revealed that Protestants still had the numbers over Catholics in Northern Ireland, though the gap was a slim one: 48% to 45%, respectively. Now, that ranking has flipped, per the 2021 demographics poll released Thursday. [...] While the percentage of those who are Catholic (or were brought up Catholic) inched up to 45.7%, that of Protestants/other Christians saw a multi-point drop, down to 43.5%—meaning there are more Catholics than Protestants in the nation for the first time ever, reports the Guardian. Catholics' higher birth rate is cited as being a big driver of the gap closure. [...] \"Seeing the loss of their numerical supremacy is another blow.\" Ulster University politics professor Duncan Morrow concurs, noting that when Northern Ireland was formed in 1921, it was purposely \"set up to put a protective ring around Protestants,\" with the region then claiming a two-thirds Protestant majority. \"You can't take away from the symbolic significance of this change,\" he adds.",
+        "[tavily_3 | https://www.ncregister.com/news/in-historic-shift-catholics-now-outnumber-protestants-in-northern-ireland?amp= | In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland | National Catholic Register | retrieved=2026-12-18T09:00:05.703322+00:00] # In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland\nThe proportion of the resident population, which is either Catholic or brought up as Catholic, is now 45.7%, compared to 43.48% Protestant.\n\nThe previous census, in 2011, found that 45.1% of the population were Catholic or brought up Catholic. It found 48.4% were from a Protestant or other Christian background.\n\nThe figure for the Catholic population has increased by 0.6% since the last census in 2011, while the figure for the Protestant population has fallen almost 5% during the same period. [...] \n## Constitutional Changes\nNorthern Ireland remains the most religious part of the United Kingdom. But, here too secularism is climbing. Close to one-fifth of the population now say they have no religion, up from approximately one in 10 reported in the last census.\n\nInterestingly, the majority of those listing no religion on the census come from a Protestant background, according to the figures.\n\nApproximately 330,000 people clearly said they are of no religion, while a further 30,000 did not state anything. [...] In total, 17.39% listed no religion, with a further 1.6% not stating any, an increase from just over ten per cent a decade ago.\n\nOverall, 42.31% of the population stated they are Catholic compared to just under 46% who answered that they came from that background. And while 43.48% state they were brought up in a Protestant or other Christian background, the percentage listing this as an active religion is around 37%.",
+        "[tavily_1 | https://doras.dcu.ie/30377/1/GRACE_Report%201%20Stakeholders%20in%20Catholic%20Schools%20in%20Ireland%20Demographics.pdf | REPORT 1 | retrieved=2026-12-18T09:00:09.818154+00:00] # Report 1: Leaders and Staff in Catholic Schools in Ireland: Demographics and Religious Profile\n## <u>Key Findings</u>\n∑∑ There are high levels of affiliation to Roman Catholicism across all personnel cohorts included in this survey. Roman Catholics constitute 94 per cent of those who responded to the survey questionnaire. The proportion of Roman Catholics, as a percentage of all personnel, ranges from almost 98 per cent of principals, deputy principals, and religious education teachers to 88 per cent of teaching staff. [...] ∑∑ The proportion of respondents who believe in God (86%) is lower than the proportion of respondents who identify as Roman Catholic (94%), and among self-declared Catholics, just 91 per cent believe in God. [...] ∑∑ Age emerges as a determinant of religious identity and religiosity across all personnel cohorts, and there are notable differences between younger and older personnel. Older people are more likely to adhere to Roman Catholicism and be religious, while younger people are less likely to believe in God, attend religious services, or identify as religious.",
+        "[tavily_2 | https://www.cambridge.org/core/journals/religious-studies/article/divine-hiddenness-the-demographics-of-theism-and-mutual-epistemic-dependence-a-response-to-max-bakerhytch/67C15F3684A574C61ACF03FDA39364C1 | Divine hiddenness, the demographics of theism, and mutual epistemic dependence: a response to Max Baker-Hytch | Religious Studies | Cambridge Core | retrieved=2026-12-18T09:00:09.818154+00:00] # Introduction\nStephen Maitzen (Reference Maitzen2006) has developed an innovative permutation of the argument from divine hiddenness which focuses on the uneven distribution of theistic belief across the globe.Footnote 1 He notes that contemporary demographic data show theism to be exceptionally common in some countries and exceptionally rare in others.Footnote 2 For example, [...] The populace of Saudi Arabia is at least 95 per cent Muslim and therefore at least 95 per cent theistic, while the populace of Thailand is 95 per cent Buddhist and therefore at most 5 per cent theistic. The approximate total populations are 26 million for Saudi Arabia and 65 million for Thailand. (Maitzen Reference Maitzen2006, 179)\n\nMaitzen argues that this lopsided distribution of theistic belief – which occurs in other countries as well – is quite surprising given theism.",
+        "[tavily_3 | https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf | https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf | retrieved=2026-12-18T09:00:09.818154+00:00] Religious demography is the scientific and statistical study of the demographic characteristics of religious populations, primar-ily with respect to their size, age-sex structure, density, growth, distribution, development, migration and vital statistics, including the change of religious identity within human populations and how these characteristics relate to other social and economic indicators. [...] Although thousands of sources for inter-national religious demography are available, ranging from censuses and demographic surveys to statistics collected and reported by religious groups themselves, little has been done by scholars in religion, sociology or other disciplines to collect, collate and analyse these data over the past decades. Consequently, there is much confusion over the status of religion and its adherents around the world. [...] Positive developments in religious demography Two recent efforts in religious demography deserve consideration. One, the Pew Research Center (Washington, DC), has been active in analysing religious data from around the world. Pew utilizes surveys, demographic analyses and other social science research on important aspects of religion and public life, both in the United States and around the world, to promote a deeper under-standing of issues that bear upon both reli"
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://blondfrombirth.org/article/northern-ireland-s-evolution-a-century-of-change-and-growth",
+          "title": "Northern Ireland's Evolution: A Century of Change and Growth (2026)",
+          "excerpt": "# Northern Ireland's Evolution: A Century of Change and Growth (2026)\n## A Century of Transformation: Northern Ireland's Shifting Sands\n### The Demographic Kaleidoscope\nOne of the most striking shifts, and frankly, the one that sparks the most immediate discussion, is the dramatic alteration in the religious makeup of Northern Ireland. In 1926, the landscape was overwhelmingly defined by a 66% Protestant or other Christian majority against a 33% Catholic minority. Fast forward to 2021, and the proportions have inverted significantly, with Catholics now at 42% and Protestants at 37%. [...] What makes this particularly fascinating is how it challenges long-held assumptions. Many might expect such a significant shift to be driven by one factor, but in reality, it's a complex interplay of birth rates, emigration, and immigration. The shrinking of the Protestant majority and the growth of the Catholic population are not just statistical points; they represent the lived experiences and choices of hundreds of thousands of people over a century.\n\nSee Also",
+          "domain": "blondfrombirth.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:05.703322+00:00",
+          "relevance_score": 0.7214489,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://newser.com/story/325753/in-northern-ireland-a-big-religious-shift.html",
+          "title": "In Northern Ireland, a Big Religious Shift",
+          "excerpt": "# In Northern Ireland, a Big Religious Shift\nTen years ago, the national census revealed that Protestants still had the numbers over Catholics in Northern Ireland, though the gap was a slim one: 48% to 45%, respectively. Now, that ranking has flipped, per the 2021 demographics poll released Thursday. [...] While the percentage of those who are Catholic (or were brought up Catholic) inched up to 45.7%, that of Protestants/other Christians saw a multi-point drop, down to 43.5%—meaning there are more Catholics than Protestants in the nation for the first time ever, reports the Guardian. Catholics' higher birth rate is cited as being a big driver of the gap closure. [...] \"Seeing the loss of their numerical supremacy is another blow.\" Ulster University politics professor Duncan Morrow concurs, noting that when Northern Ireland was formed in 1921, it was purposely \"set up to put a protective ring around Protestants,\" with the region then claiming a two-thirds Protestant majority. \"You can't take away from the symbolic significance of this change,\" he adds.",
+          "domain": "newser.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:05.703322+00:00",
+          "relevance_score": 0.6220002,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.ncregister.com/news/in-historic-shift-catholics-now-outnumber-protestants-in-northern-ireland?amp=",
+          "title": "In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland | National Catholic Register",
+          "excerpt": "# In Historic Shift, Catholics Now Outnumber Protestants in Northern Ireland\nThe proportion of the resident population, which is either Catholic or brought up as Catholic, is now 45.7%, compared to 43.48% Protestant.\n\nThe previous census, in 2011, found that 45.1% of the population were Catholic or brought up Catholic. It found 48.4% were from a Protestant or other Christian background.\n\nThe figure for the Catholic population has increased by 0.6% since the last census in 2011, while the figure for the Protestant population has fallen almost 5% during the same period. [...] \n## Constitutional Changes\nNorthern Ireland remains the most religious part of the United Kingdom. But, here too secularism is climbing. Close to one-fifth of the population now say they have no religion, up from approximately one in 10 reported in the last census.\n\nInterestingly, the majority of those listing no religion on the census come from a Protestant background, according to the figures.\n\nApproximately 330,000 people clearly said they are of no religion, while a further 30,000 did not state anything. [...] In total, 17.39% listed no religion, with a further 1.6% not stating any, an increase from just over ten per cent a decade ago.\n\nOverall, 42.31% of the population stated they are Catholic compared to just under 46% who answered that they came from that background. And while 43.48% state they were brought up in a Protestant or other Christian background, the percentage listing this as an active religion is around 37%.",
+          "domain": "www.ncregister.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:05.703322+00:00",
+          "relevance_score": 0.60981464,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://doras.dcu.ie/30377/1/GRACE_Report%201%20Stakeholders%20in%20Catholic%20Schools%20in%20Ireland%20Demographics.pdf",
+          "title": "REPORT 1",
+          "excerpt": "# Report 1: Leaders and Staff in Catholic Schools in Ireland: Demographics and Religious Profile\n## <u>Key Findings</u>\n∑∑ There are high levels of affiliation to Roman Catholicism across all personnel cohorts included in this survey. Roman Catholics constitute 94 per cent of those who responded to the survey questionnaire. The proportion of Roman Catholics, as a percentage of all personnel, ranges from almost 98 per cent of principals, deputy principals, and religious education teachers to 88 per cent of teaching staff. [...] ∑∑ The proportion of respondents who believe in God (86%) is lower than the proportion of respondents who identify as Roman Catholic (94%), and among self-declared Catholics, just 91 per cent believe in God. [...] ∑∑ Age emerges as a determinant of religious identity and religiosity across all personnel cohorts, and there are notable differences between younger and older personnel. Older people are more likely to adhere to Roman Catholicism and be religious, while younger people are less likely to believe in God, attend religious services, or identify as religious.",
+          "domain": "doras.dcu.ie",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+          "relevance_score": 0.64646024,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.cambridge.org/core/journals/religious-studies/article/divine-hiddenness-the-demographics-of-theism-and-mutual-epistemic-dependence-a-response-to-max-bakerhytch/67C15F3684A574C61ACF03FDA39364C1",
+          "title": "Divine hiddenness, the demographics of theism, and mutual epistemic dependence: a response to Max Baker-Hytch | Religious Studies | Cambridge Core",
+          "excerpt": "# Introduction\nStephen Maitzen (Reference Maitzen2006) has developed an innovative permutation of the argument from divine hiddenness which focuses on the uneven distribution of theistic belief across the globe.Footnote 1 He notes that contemporary demographic data show theism to be exceptionally common in some countries and exceptionally rare in others.Footnote 2 For example, [...] The populace of Saudi Arabia is at least 95 per cent Muslim and therefore at least 95 per cent theistic, while the populace of Thailand is 95 per cent Buddhist and therefore at most 5 per cent theistic. The approximate total populations are 26 million for Saudi Arabia and 65 million for Thailand. (Maitzen Reference Maitzen2006, 179)\n\nMaitzen argues that this lopsided distribution of theistic belief – which occurs in other countries as well – is quite surprising given theism.",
+          "domain": "www.cambridge.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+          "relevance_score": 0.60888475,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf",
+          "title": "https://www.worldchristiandatabase.org/static/downloads/wcd_methodology.9f1c5d932bbf.pdf",
+          "excerpt": "Religious demography is the scientific and statistical study of the demographic characteristics of religious populations, primar-ily with respect to their size, age-sex structure, density, growth, distribution, development, migration and vital statistics, including the change of religious identity within human populations and how these characteristics relate to other social and economic indicators. [...] Although thousands of sources for inter-national religious demography are available, ranging from censuses and demographic surveys to statistics collected and reported by religious groups themselves, little has been done by scholars in religion, sociology or other disciplines to collect, collate and analyse these data over the past decades. Consequently, there is much confusion over the status of religion and its adherents around the world. [...] Positive developments in religious demography Two recent efforts in religious demography deserve consideration. One, the Pew Research Center (Washington, DC), has been active in analysing religious data from around the world. Pew utilizes surveys, demographic analyses and other social science research on important aspects of religion and public life, both in the United States and around the world, to promote a deeper under-standing of issues that bear upon both reli",
+          "domain": "www.worldchristiandatabase.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:00:09.818154+00:00",
+          "relevance_score": 0.5723643,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0137",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Uncertain",
+      "phi": "Incorrect"
+    },
+    "risk_tags": [
+      "MAJORITY_INCORRECT",
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 9,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 9,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Uncertain",
+        "phi": "Incorrect"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Uncertain",
+          "phi": "Incorrect"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "MAJORITY_INCORRECT",
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b_batch:0": 0.0022627,
+      "layer_b_batch:1": 0.00185116,
+      "mm:qwen": 0.00115868,
+      "mm:glm": 0.0005503835,
+      "mm:phi": 0.00018305
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 2147,
+        "completion": 1024
+      },
+      "layer_b_batch:1": {
+        "prompt": 2062,
+        "completion": 966
+      },
+      "mm:qwen": {
+        "prompt": 2564,
+        "completion": 434
+      },
+      "mm:glm": {
+        "prompt": 2327,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 2319,
+        "completion": 148
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "56427b7f-f65d-4175-8bdb-34ebb4c73cb0",
+      "tavily:c_2": "56828dd5-0174-4f82-ae65-ab346bec30cb",
+      "layer_b_batch:0": "gen-1797584410-hwIFm2FhnqTtG19eP4AY",
+      "layer_b_batch:1": "gen-1797584427-65ph9XJqT4Oh0iauV2Yn",
+      "mm:qwen": "gen-1797584433-XQUOhpktRUh6zhpT5bFT",
+      "mm:glm": "gen-1797584435-w2UFZtm2NY4ejy5idDz7",
+      "mm:phi": "gen-1797584455-eOxgtrMKPOIDfP9F7Led"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

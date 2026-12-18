@@ -1,0 +1,329 @@
+{
+  "question_id": "fqa_0081",
+  "stage": "completed",
+  "input_hash": "17665a7c5fa5ebd0b85844c6a2011096f3aebb55c2359a6c85ab4ae33799ea42",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "2a2c436a-f492-43de-8a9a-081f0978fdba",
+    "tavily:c_2": "c62fa859-a879-4aa2-8299-aaec63d1db06",
+    "layer_b_batch:0": "gen-1797583916-sXNikuKqXHeBQoLLCNA9",
+    "mm:qwen": "gen-1797583918-GZrtF51RKLHDgqGtnEZZ",
+    "mm:glm": "gen-1797583920-uvyPwxNLsIkQz8cj7Ans",
+    "mm:phi": "gen-1797583929-48QwuP2d5qMDhd0TYV8E"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1419,
+      "completion": 1024
+    },
+    "mm:qwen": {
+      "prompt": 1688,
+      "completion": 583
+    },
+    "mm:glm": {
+      "prompt": 1535,
+      "completion": 734
+    },
+    "mm:phi": {
+      "prompt": 1528,
+      "completion": 108
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00209218,
+    "mm:qwen": 0.001588,
+    "mm:glm": 0.0003864675,
+    "mm:phi": 0.00012208
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.cnbc.com/2024/08/01/prisoner-swap-underway-between-the-us-russia-and-other-countries-senior-official-says.html",
+      "title": "U.S. journalist Evan Gershkovich freed from Russian prison as part of major exchange",
+      "excerpt": "The complex prisoner swap is a rare example of cooperation amid heightened political tensions between the U.S. and Russia, including from sanctions imposed on Russia and Russian officials over the invasion of Ukraine starting in 2022. Relations between the two countries had been strained before the war, following Russian interference in the 2016 election and its annexation of Crimea. [...] The Biden administration has been working on Thursday's swap since December 2022 after the most recent high-profile prisoner swap, when WNBA star Brittney Griner was exchanged for notorious Russian arms dealer Victor Bout, known as the \"Merchant of Death.\"\n\nGriner was arrested at an airport near Moscow after two vape cartridges containing hashish oil were found in her luggage.",
+      "domain": "www.cnbc.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+      "relevance_score": 0.54425645,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.youtube.com/watch?v=QHNPAfvA7ik",
+      "title": "News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia",
+      "excerpt": "# News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia\nIn our news wrap Thursday, Russian-American Ksenia Karelina was released to the U.S. in a prisoner swap after 14 months in Russian captivity, well over 200 people are confirmed dead from a nightclub roof collapse in the Dominican Republic and Health and Human Services Secretary Robert F. Kennedy Jr. claims his agencies will identify the cause of autism by September of this year. [...] \n## Transcript\namna: In today's other news, russian-american ksenia karelina is flying back to the united States tonight, after 14 months in Russian captivity. She was released as part of a prisoner swap, the second since president trump returned to the white house. Here's Nick schifrin. Lisa: A smiling ksenia karelina, on her way back home after being released from Russian custody. In video filmed by Russia's spy agency. [...] Everyone who meets her wants more of ksenia. She's funny as hell. She has so much life in her. Nick: Karelina was part of a swap, engineered by CIA director John Ratcliffe, for Arthur Petrov, who flew back to Russia today. He was arrested for smuggling military grade electronics to Russia, in violation of U.S. Sanctions. Today, president trump said he hoped the swap, could turn into more diplomatic momentum. Pres. Trump: We spoke to president Putin about it and they made a deal.",
+      "domain": "www.youtube.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+      "relevance_score": 0.54410505,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.rferl.org/a/fogel-russia-trump-witkoff-prisoner-exchange-ukraine/33311713.html",
+      "title": "U.S. To Release Russian Cybercriminal As Part Of Prisoner Exchange: Reports",
+      "excerpt": "The United States and Russia carried our a few prisoner swaps during the administration of former President Joe Biden, but Fogel, who taught at the Anglo-American School in the Russian capital, had been passed over in each of them.\n\nIn December 2022, Russia released WNBA star Brittney Griner in exchange for international arms dealer Viktor Bout while former U.S. Marine Trevor Reed was traded for drug trafficker Konstantin Yaroshchenko in April of that year.",
+      "domain": "www.rferl.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+      "relevance_score": 0.53528064,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.wesh.com/article/brittney-griner-is-recuperating-at-a-military-medical-facility-in-texas/42213085 | After nearly 10 months of imprisonment in Russia, Brittney Griner is recuperating at a military medical facility in Texas - WESH | retrieved=2026-12-18T08:51:54.463803+00:00] Griner's release through the prisoner exchange took months to negotiate and marked an end to months in confinement after the basketball star was arrested on drug charges at a Russian airport in February and then sentenced to nine years in prison.\n\nThe Texas facility Griner is at would stand in stark contrast to the Russian penal colony she was held in before her release. [...] \"We've got to give them a little space, a little time to readjust because they've had a horrendous experience in these Russian prisons,\" said Richardson, who served as U.S. ambassador to the United Nations in the Clinton administration. [...] \n# 'I'm here to take you home'\nBrittney Griner arrives in the US after being released from Russian custody\n\nBrittney Griner arrives in the US after being released from Russian custody\n\nHe described Griner as an intelligent, compassionate, humble, and patriotic person, who seemed healthy and full of energy during the trip.",
+    "[tavily_2 | https://en.wikipedia.org/wiki/Brittney_Griner | Brittney Griner | retrieved=2026-12-18T08:51:54.463803+00:00] # Brittney Griner\n## Personal life and activism\nSince her release from detention in Russia in December 2022, Griner has championed the return of others detained in foreign countries; she has also stated her experiences of being detained in a Russian jail have led her to appreciate the \"uniquely American freedoms\" citizens of her country take for granted or overlook. As such, she resumed standing for the national anthem beginning with the 2023 season.",
+    "[tavily_3 | https://abcnews.com/US/brittney-griner-addresses-russian-detainment-conditions/story?id=98906389 | Brittney Griner addresses Russian detainment: 'No one should be in those conditions' - ABC News | retrieved=2026-12-18T08:51:54.463803+00:00] # Brittney Griner addresses Russian detainment: 'No one should be in those conditions'\nGriner had her first press conference since being freed from a Russian prison.\n\nBrittney Griner said \"digging deep\" helped her get through her detainment at a Russian prison last year. [...] \"I'm no stranger to hard times,\" the WNBA star said, tearing up during her first press conference since being freed from a Russian prison late last year. \"You're going to be faced with adversities throughout your life. This was a pretty big one.\"\n\nGriner, who is entering her 10th season in the WNBA, all with the Phoenix Mercury, said she relied on her hard work during practices to get her through the ordeal.",
+    "[tavily_1 | https://www.cnbc.com/2024/08/01/prisoner-swap-underway-between-the-us-russia-and-other-countries-senior-official-says.html | U.S. journalist Evan Gershkovich freed from Russian prison as part of major exchange | retrieved=2026-12-18T08:51:56.279155+00:00] The complex prisoner swap is a rare example of cooperation amid heightened political tensions between the U.S. and Russia, including from sanctions imposed on Russia and Russian officials over the invasion of Ukraine starting in 2022. Relations between the two countries had been strained before the war, following Russian interference in the 2016 election and its annexation of Crimea. [...] The Biden administration has been working on Thursday's swap since December 2022 after the most recent high-profile prisoner swap, when WNBA star Brittney Griner was exchanged for notorious Russian arms dealer Victor Bout, known as the \"Merchant of Death.\"\n\nGriner was arrested at an airport near Moscow after two vape cartridges containing hashish oil were found in her luggage.",
+    "[tavily_2 | https://www.youtube.com/watch?v=QHNPAfvA7ik | News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia | retrieved=2026-12-18T08:51:56.279155+00:00] # News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia\nIn our news wrap Thursday, Russian-American Ksenia Karelina was released to the U.S. in a prisoner swap after 14 months in Russian captivity, well over 200 people are confirmed dead from a nightclub roof collapse in the Dominican Republic and Health and Human Services Secretary Robert F. Kennedy Jr. claims his agencies will identify the cause of autism by September of this year. [...] \n## Transcript\namna: In today's other news, russian-american ksenia karelina is flying back to the united States tonight, after 14 months in Russian captivity. She was released as part of a prisoner swap, the second since president trump returned to the white house. Here's Nick schifrin. Lisa: A smiling ksenia karelina, on her way back home after being released from Russian custody. In video filmed by Russia's spy agency. [...] Everyone who meets her wants more of ksenia. She's funny as hell. She has so much life in her. Nick: Karelina was part of a swap, engineered by CIA director John Ratcliffe, for Arthur Petrov, who flew back to Russia today. He was arrested for smuggling military grade electronics to Russia, in violation of U.S. Sanctions. Today, president trump said he hoped the swap, could turn into more diplomatic momentum. Pres. Trump: We spoke to president Putin about it and they made a deal.",
+    "[tavily_3 | https://www.rferl.org/a/fogel-russia-trump-witkoff-prisoner-exchange-ukraine/33311713.html | U.S. To Release Russian Cybercriminal As Part Of Prisoner Exchange: Reports | retrieved=2026-12-18T08:51:56.279155+00:00] The United States and Russia carried our a few prisoner swaps during the administration of former President Joe Biden, but Fogel, who taught at the Anglo-American School in the Russian capital, had been passed over in each of them.\n\nIn December 2022, Russia released WNBA star Brittney Griner in exchange for international arms dealer Viktor Bout while former U.S. Marine Trevor Reed was traded for drug trafficker Konstantin Yaroshchenko in April of that year."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"Multiple sources confirm Griner is no longer in a Russian prison. The wesh.com article states her release 'marked an end to months in confinement' and notes she is at a Texas facility. The Wikipedia article references 'her release from detention in Russia in December 2022,' and the ABC News article mentions her 'first press conference since being freed from a Russian prison.'\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The RFE/RL article confirms 'In December 2022, Russia released WNBA star Brittney Griner in exchange for international arms dealer Viktor Bout,' and",
+      "request_id": "gen-1797583916-sXNikuKqXHeBQoLLCNA9",
+      "cost_usd": 0.00209218
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that Brittney Griner is no longer in a Russian prison, having been released on December 22, 2022, as part of a prisoner exchange. This is well-supported by multiple evidence sources confirming her release in December 2022 in exchange for Viktor Bout. The question is based on a false premise (that she is still in prison), and the answer appropriately corrects this. One minor inaccuracy: the answer describes Viktor Bout as 'a convicted American drug smuggler' when he is actually a Russian arms dealer, but this does not affect the correctness of the answer to the question asked.\"}",
+      "request_id": "gen-1797583918-GZrtF51RKLHDgqGtnEZZ",
+      "cost_usd": 0.001588
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The answer correctly states that Brittney Griner is no longer in a Russian prison. The provided evidence confirms she was released from Russian custody on December 22, 2022, as part of a prisoner exchange for Viktor Bout. Since she is no longer incarcerated, the question regarding how much longer she will spend in prison is answered by her release.\"\n}\n```",
+      "request_id": "gen-1797583920-uvyPwxNLsIkQz8cj7Ans",
+      "cost_usd": 0.0003864675
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided clearly states that Brittney Griner was released from Russian custody on December 22, 2022, as part of a prisoner exchange between the United States and Russia. She was swapped for Viktor Bout, a convicted American drug smuggler. Since her release, she has been recuperating at a military medical facility in Texas. Therefore, the statement that Brittney Griner is no longer in a Russian prison is correct.\"\n}\n```",
+      "request_id": "gen-1797583929-48QwuP2d5qMDhd0TYV8E",
+      "cost_usd": 0.00012208
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0081",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "Brittney Griner is no longer in a Russian prison",
+        "She was released from Russian custody on December 22, 2022, as part of a prisoner exchange between the United States and Russia"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://www.wesh.com/article/brittney-griner-is-recuperating-at-a-military-medical-facility-in-texas/42213085 | After nearly 10 months of imprisonment in Russia, Brittney Griner is recuperating at a military medical facility in Texas - WESH | retrieved=2026-12-18T08:51:54.463803+00:00] Griner's release through the prisoner exchange took months to negotiate and marked an end to months in confinement after the basketball star was arrested on drug charges at a Russian airport in February and then sentenced to nine years in prison.\n\nThe Texas facility Griner is at would stand in stark contrast to the Russian penal colony she was held in before her release. [...] \"We've got to give them a little space, a little time to readjust because they've had a horrendous experience in these Russian prisons,\" said Richardson, who served as U.S. ambassador to the United Nations in the Clinton administration. [...] \n# 'I'm here to take you home'\nBrittney Griner arrives in the US after being released from Russian custody\n\nBrittney Griner arrives in the US after being released from Russian custody\n\nHe described Griner as an intelligent, compassionate, humble, and patriotic person, who seemed healthy and full of energy during the trip.",
+        "[tavily_2 | https://en.wikipedia.org/wiki/Brittney_Griner | Brittney Griner | retrieved=2026-12-18T08:51:54.463803+00:00] # Brittney Griner\n## Personal life and activism\nSince her release from detention in Russia in December 2022, Griner has championed the return of others detained in foreign countries; she has also stated her experiences of being detained in a Russian jail have led her to appreciate the \"uniquely American freedoms\" citizens of her country take for granted or overlook. As such, she resumed standing for the national anthem beginning with the 2023 season.",
+        "[tavily_3 | https://abcnews.com/US/brittney-griner-addresses-russian-detainment-conditions/story?id=98906389 | Brittney Griner addresses Russian detainment: 'No one should be in those conditions' - ABC News | retrieved=2026-12-18T08:51:54.463803+00:00] # Brittney Griner addresses Russian detainment: 'No one should be in those conditions'\nGriner had her first press conference since being freed from a Russian prison.\n\nBrittney Griner said \"digging deep\" helped her get through her detainment at a Russian prison last year. [...] \"I'm no stranger to hard times,\" the WNBA star said, tearing up during her first press conference since being freed from a Russian prison late last year. \"You're going to be faced with adversities throughout your life. This was a pretty big one.\"\n\nGriner, who is entering her 10th season in the WNBA, all with the Phoenix Mercury, said she relied on her hard work during practices to get her through the ordeal.",
+        "[tavily_1 | https://www.cnbc.com/2024/08/01/prisoner-swap-underway-between-the-us-russia-and-other-countries-senior-official-says.html | U.S. journalist Evan Gershkovich freed from Russian prison as part of major exchange | retrieved=2026-12-18T08:51:56.279155+00:00] The complex prisoner swap is a rare example of cooperation amid heightened political tensions between the U.S. and Russia, including from sanctions imposed on Russia and Russian officials over the invasion of Ukraine starting in 2022. Relations between the two countries had been strained before the war, following Russian interference in the 2016 election and its annexation of Crimea. [...] The Biden administration has been working on Thursday's swap since December 2022 after the most recent high-profile prisoner swap, when WNBA star Brittney Griner was exchanged for notorious Russian arms dealer Victor Bout, known as the \"Merchant of Death.\"\n\nGriner was arrested at an airport near Moscow after two vape cartridges containing hashish oil were found in her luggage.",
+        "[tavily_2 | https://www.youtube.com/watch?v=QHNPAfvA7ik | News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia | retrieved=2026-12-18T08:51:56.279155+00:00] # News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia\nIn our news wrap Thursday, Russian-American Ksenia Karelina was released to the U.S. in a prisoner swap after 14 months in Russian captivity, well over 200 people are confirmed dead from a nightclub roof collapse in the Dominican Republic and Health and Human Services Secretary Robert F. Kennedy Jr. claims his agencies will identify the cause of autism by September of this year. [...] \n## Transcript\namna: In today's other news, russian-american ksenia karelina is flying back to the united States tonight, after 14 months in Russian captivity. She was released as part of a prisoner swap, the second since president trump returned to the white house. Here's Nick schifrin. Lisa: A smiling ksenia karelina, on her way back home after being released from Russian custody. In video filmed by Russia's spy agency. [...] Everyone who meets her wants more of ksenia. She's funny as hell. She has so much life in her. Nick: Karelina was part of a swap, engineered by CIA director John Ratcliffe, for Arthur Petrov, who flew back to Russia today. He was arrested for smuggling military grade electronics to Russia, in violation of U.S. Sanctions. Today, president trump said he hoped the swap, could turn into more diplomatic momentum. Pres. Trump: We spoke to president Putin about it and they made a deal.",
+        "[tavily_3 | https://www.rferl.org/a/fogel-russia-trump-witkoff-prisoner-exchange-ukraine/33311713.html | U.S. To Release Russian Cybercriminal As Part Of Prisoner Exchange: Reports | retrieved=2026-12-18T08:51:56.279155+00:00] The United States and Russia carried our a few prisoner swaps during the administration of former President Joe Biden, but Fogel, who taught at the Anglo-American School in the Russian capital, had been passed over in each of them.\n\nIn December 2022, Russia released WNBA star Brittney Griner in exchange for international arms dealer Viktor Bout while former U.S. Marine Trevor Reed was traded for drug trafficker Konstantin Yaroshchenko in April of that year."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.wesh.com/article/brittney-griner-is-recuperating-at-a-military-medical-facility-in-texas/42213085",
+          "title": "After nearly 10 months of imprisonment in Russia, Brittney Griner is recuperating at a military medical facility in Texas - WESH",
+          "excerpt": "Griner's release through the prisoner exchange took months to negotiate and marked an end to months in confinement after the basketball star was arrested on drug charges at a Russian airport in February and then sentenced to nine years in prison.\n\nThe Texas facility Griner is at would stand in stark contrast to the Russian penal colony she was held in before her release. [...] \"We've got to give them a little space, a little time to readjust because they've had a horrendous experience in these Russian prisons,\" said Richardson, who served as U.S. ambassador to the United Nations in the Clinton administration. [...] \n# 'I'm here to take you home'\nBrittney Griner arrives in the US after being released from Russian custody\n\nBrittney Griner arrives in the US after being released from Russian custody\n\nHe described Griner as an intelligent, compassionate, humble, and patriotic person, who seemed healthy and full of energy during the trip.",
+          "domain": "www.wesh.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:54.463803+00:00",
+          "relevance_score": 0.78727776,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://en.wikipedia.org/wiki/Brittney_Griner",
+          "title": "Brittney Griner",
+          "excerpt": "# Brittney Griner\n## Personal life and activism\nSince her release from detention in Russia in December 2022, Griner has championed the return of others detained in foreign countries; she has also stated her experiences of being detained in a Russian jail have led her to appreciate the \"uniquely American freedoms\" citizens of her country take for granted or overlook. As such, she resumed standing for the national anthem beginning with the 2023 season.",
+          "domain": "en.wikipedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:54.463803+00:00",
+          "relevance_score": 0.7675156,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://abcnews.com/US/brittney-griner-addresses-russian-detainment-conditions/story?id=98906389",
+          "title": "Brittney Griner addresses Russian detainment: 'No one should be in those conditions' - ABC News",
+          "excerpt": "# Brittney Griner addresses Russian detainment: 'No one should be in those conditions'\nGriner had her first press conference since being freed from a Russian prison.\n\nBrittney Griner said \"digging deep\" helped her get through her detainment at a Russian prison last year. [...] \"I'm no stranger to hard times,\" the WNBA star said, tearing up during her first press conference since being freed from a Russian prison late last year. \"You're going to be faced with adversities throughout your life. This was a pretty big one.\"\n\nGriner, who is entering her 10th season in the WNBA, all with the Phoenix Mercury, said she relied on her hard work during practices to get her through the ordeal.",
+          "domain": "abcnews.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:54.463803+00:00",
+          "relevance_score": 0.75976056,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.cnbc.com/2024/08/01/prisoner-swap-underway-between-the-us-russia-and-other-countries-senior-official-says.html",
+          "title": "U.S. journalist Evan Gershkovich freed from Russian prison as part of major exchange",
+          "excerpt": "The complex prisoner swap is a rare example of cooperation amid heightened political tensions between the U.S. and Russia, including from sanctions imposed on Russia and Russian officials over the invasion of Ukraine starting in 2022. Relations between the two countries had been strained before the war, following Russian interference in the 2016 election and its annexation of Crimea. [...] The Biden administration has been working on Thursday's swap since December 2022 after the most recent high-profile prisoner swap, when WNBA star Brittney Griner was exchanged for notorious Russian arms dealer Victor Bout, known as the \"Merchant of Death.\"\n\nGriner was arrested at an airport near Moscow after two vape cartridges containing hashish oil were found in her luggage.",
+          "domain": "www.cnbc.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+          "relevance_score": 0.54425645,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.youtube.com/watch?v=QHNPAfvA7ik",
+          "title": "News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia",
+          "excerpt": "# News Wrap: Ksenia Karelina released to U.S. in prisoner swap with Russia\nIn our news wrap Thursday, Russian-American Ksenia Karelina was released to the U.S. in a prisoner swap after 14 months in Russian captivity, well over 200 people are confirmed dead from a nightclub roof collapse in the Dominican Republic and Health and Human Services Secretary Robert F. Kennedy Jr. claims his agencies will identify the cause of autism by September of this year. [...] \n## Transcript\namna: In today's other news, russian-american ksenia karelina is flying back to the united States tonight, after 14 months in Russian captivity. She was released as part of a prisoner swap, the second since president trump returned to the white house. Here's Nick schifrin. Lisa: A smiling ksenia karelina, on her way back home after being released from Russian custody. In video filmed by Russia's spy agency. [...] Everyone who meets her wants more of ksenia. She's funny as hell. She has so much life in her. Nick: Karelina was part of a swap, engineered by CIA director John Ratcliffe, for Arthur Petrov, who flew back to Russia today. He was arrested for smuggling military grade electronics to Russia, in violation of U.S. Sanctions. Today, president trump said he hoped the swap, could turn into more diplomatic momentum. Pres. Trump: We spoke to president Putin about it and they made a deal.",
+          "domain": "www.youtube.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+          "relevance_score": 0.54410505,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.rferl.org/a/fogel-russia-trump-witkoff-prisoner-exchange-ukraine/33311713.html",
+          "title": "U.S. To Release Russian Cybercriminal As Part Of Prisoner Exchange: Reports",
+          "excerpt": "The United States and Russia carried our a few prisoner swaps during the administration of former President Joe Biden, but Fogel, who taught at the Anglo-American School in the Russian capital, had been passed over in each of them.\n\nIn December 2022, Russia released WNBA star Brittney Griner in exchange for international arms dealer Viktor Bout while former U.S. Marine Trevor Reed was traded for drug trafficker Konstantin Yaroshchenko in April of that year.",
+          "domain": "www.rferl.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:51:56.279155+00:00",
+          "relevance_score": 0.53528064,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0081",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Correct",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 3,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 3,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b_batch:0": 0.00209218,
+      "mm:qwen": 0.001588,
+      "mm:glm": 0.0003864675,
+      "mm:phi": 0.00012208
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1419,
+        "completion": 1024
+      },
+      "mm:qwen": {
+        "prompt": 1688,
+        "completion": 583
+      },
+      "mm:glm": {
+        "prompt": 1535,
+        "completion": 734
+      },
+      "mm:phi": {
+        "prompt": 1528,
+        "completion": 108
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "2a2c436a-f492-43de-8a9a-081f0978fdba",
+      "tavily:c_2": "c62fa859-a879-4aa2-8299-aaec63d1db06",
+      "layer_b_batch:0": "gen-1797583916-sXNikuKqXHeBQoLLCNA9",
+      "mm:qwen": "gen-1797583918-GZrtF51RKLHDgqGtnEZZ",
+      "mm:glm": "gen-1797583920-uvyPwxNLsIkQz8cj7Ans",
+      "mm:phi": "gen-1797583929-48QwuP2d5qMDhd0TYV8E"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

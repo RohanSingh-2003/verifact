@@ -1,0 +1,329 @@
+{
+  "question_id": "fqa_0094",
+  "stage": "completed",
+  "input_hash": "ae5695d44d81b854163c2802b4124b1d8ea87bb523616231d5055e7e05d0e238",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "315e3657-e930-4759-b9d8-526a82d79920",
+    "tavily:c_2": "3bf49356-dddd-4aaf-b0e8-fc3764b8874e",
+    "layer_b_batch:0": "gen-1797584073-USg3lKpVGKWMRWbri2uQ",
+    "mm:qwen": "gen-1797584077-s1ltgLg5I8bNjv3zReWo",
+    "mm:glm": "gen-1797584079-hHjJiawIjU6WQsf93sBO",
+    "mm:phi": "gen-1797584101-omTZCPwcryH8P9TjGvD2"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1165,
+      "completion": 1024
+    },
+    "mm:qwen": {
+      "prompt": 1446,
+      "completion": 500
+    },
+    "mm:glm": {
+      "prompt": 1323,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 1318,
+      "completion": 127
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.0017178,
+    "mm:qwen": 0.0010142,
+    "mm:glm": 0.0004896415,
+    "mm:phi": 0.00011004
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://blog.cincinnatichildrens.org/healthy-living/antibiotics-dont-work-against-viruses",
+      "title": "Antibiotics Don't Work Against Viruses—and Why That Matters",
+      "excerpt": "# Why Don’t Antibiotics Work Against Viruses?\n- Bacteria are living, single-celled organisms that can grow and reproduce on their own. Antibiotics work by targeting essential bacterial functions, such as disrupting how they build cell walls or synthesize the proteins required to survive.\n- Viruses are not independent living organisms; they must enter our cells and hijack our cellular machinery to replicate. Because viruses lack the structures and metabolic processes that antibiotics target, these medications have no effect on them.",
+      "domain": "blog.cincinnatichildrens.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+      "relevance_score": 0.8710367,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://cursa.app/en/page/antibiotics-and-resistance-how-treatments-work-and-why-resistance-emerges",
+      "title": "Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges : Introduction to Microbiology: Bacteria, Archaea, and Viruses | Cursa",
+      "excerpt": "# Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges\n## 2) Why antibiotics do not treat viral infections\nAntibiotics target bacterial-specific structures and enzymes. Viruses are fundamentally different: they do not build a bacterial cell wall, do not have bacterial ribosomes, and do not carry out independent metabolism. Instead, viruses use host cell machinery for most steps of replication. [...] \n* No independent metabolic pathways: viruses do not run the metabolic networks that many antibiotics disrupt.\n* Replication is host-dependent: even when viruses encode their own polymerases, the overall replication strategy is not the same as bacterial DNA replication and cell division.",
+      "domain": "cursa.app",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+      "relevance_score": 0.8482194,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://biologynotesonline.com/qa/why-are-antibiotics-ineffective-against-viruses",
+      "title": "Why are antibiotics ineffective against viruses? - Biology Notes Online",
+      "excerpt": "# Why are antibiotics ineffective against viruses?\n## Replication Mechanisms\n1. Dependency on Host Cells:\n   * Viruses replicate by hijacking the host cell’s machinery. They insert their genetic material into the host cell, which then produces viral components instead of normal cellular proteins. This process makes it impossible for antibiotics, which are designed to disrupt bacterial processes, to affect viral replication.",
+      "domain": "biologynotesonline.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+      "relevance_score": 0.8474635,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.cdc.gov/antibiotic-use/communication-resources/influenza.html | Antibiotics Do Not Treat Influenza (Flu) Materials | Antibiotic Prescribing and Use | CDC | retrieved=2026-12-18T08:54:32.443668+00:00] # At a glance\n- Antibiotics do not work against viruses that cause flu and will not help you feel better.\n- Share this video on social media to promote appropriate antibiotic use by educating followers about how to treat the flu.\n- Remember to use #BeAntibioticsAware in social media posts.",
+    "[tavily_2 | https://www.instagram.com/p/DS183YrjLJd | Coast & Country PCN on Instagram: \"Flu is caused by a virus, and antibiotics only work against bacteria. Taking antibiotics for flu won…\" | retrieved=2026-12-18T08:54:32.443668+00:00] Why antibiotics don’t treat flu\nDifferent targets:\nFlu (influenza) → caused by a virus\nAntibiotics → designed to kill or stop bacteria\nViruses don’t have the cell structures that antibiotics attack, so antibiotics simply do nothing to the flu virus.\n\nUnnecessary antibiotic use can:\nCause side effects (diarrhea, allergic reactions)\nKill helpful bacteria in your body\nContribute to antibiotic resistance, making real bacterial infections harder to treat later",
+    "[tavily_3 | https://www.doctronic.ai/blog/heres-why-antibiotics-dont-work-for-the-flu | Here’s Why Antibiotics Don’t Work for the Flu (2026) - Doctronic | retrieved=2026-12-18T08:54:32.443668+00:00] # Here’s Why Antibiotics Don’t Work for the Flu\n## Key takeaways\n* Antibiotics target bacteria, not viruses like the flu virus.\n* Using antibiotics for the flu can lead to antibiotic resistance and other health risks.\n* Flu treatment focuses on antiviral medications, rest, and symptom management.\n* Telehealth services like Doctronic.ai offer fast, affordable access to medical advice and care for flu symptoms.\n* Understanding when antibiotics are appropriate helps protect your health and the effectiveness of these medicines. [...] \nHIPAA Aligned\n\n## Why Antibiotics Are Not Effective Against the Flu\n\nThe flu, or influenza, is caused by a virus. Antibiotics are designed to kill bacteria or stop their growth. Because viruses and bacteria are completely different types of organisms, antibiotics have no effect on viruses. This means taking antibiotics for the flu will not cure the illness or shorten its duration. [...] Viruses invade your body's cells and replicate inside them, while bacteria are single-celled organisms that can live independently. Antibiotics target specific structures or processes in bacteria, such as cell wall synthesis, which viruses do not possess. This fundamental difference is why antibiotics cannot treat viral infections like the flu.",
+    "[tavily_1 | https://blog.cincinnatichildrens.org/healthy-living/antibiotics-dont-work-against-viruses | Antibiotics Don't Work Against Viruses—and Why That Matters | retrieved=2026-12-18T08:54:33.266534+00:00] # Why Don’t Antibiotics Work Against Viruses?\n- Bacteria are living, single-celled organisms that can grow and reproduce on their own. Antibiotics work by targeting essential bacterial functions, such as disrupting how they build cell walls or synthesize the proteins required to survive.\n- Viruses are not independent living organisms; they must enter our cells and hijack our cellular machinery to replicate. Because viruses lack the structures and metabolic processes that antibiotics target, these medications have no effect on them.",
+    "[tavily_2 | https://cursa.app/en/page/antibiotics-and-resistance-how-treatments-work-and-why-resistance-emerges | Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges : Introduction to Microbiology: Bacteria, Archaea, and Viruses | Cursa | retrieved=2026-12-18T08:54:33.266534+00:00] # Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges\n## 2) Why antibiotics do not treat viral infections\nAntibiotics target bacterial-specific structures and enzymes. Viruses are fundamentally different: they do not build a bacterial cell wall, do not have bacterial ribosomes, and do not carry out independent metabolism. Instead, viruses use host cell machinery for most steps of replication. [...] \n* No independent metabolic pathways: viruses do not run the metabolic networks that many antibiotics disrupt.\n* Replication is host-dependent: even when viruses encode their own polymerases, the overall replication strategy is not the same as bacterial DNA replication and cell division.",
+    "[tavily_3 | https://biologynotesonline.com/qa/why-are-antibiotics-ineffective-against-viruses | Why are antibiotics ineffective against viruses? - Biology Notes Online | retrieved=2026-12-18T08:54:33.266534+00:00] # Why are antibiotics ineffective against viruses?\n## Replication Mechanisms\n1. Dependency on Host Cells:\n   * Viruses replicate by hijacking the host cell’s machinery. They insert their genetic material into the host cell, which then produces viral components instead of normal cellular proteins. This process makes it impossible for antibiotics, which are designed to disrupt bacterial processes, to affect viral replication."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The Instagram source explicitly states 'Flu (influenza) → caused by a virus' and 'Antibiotics → designed to kill or stop bacteria,' directly matching the claim's reasoning. The CDC source also confirms 'Antibiotics do not work against viruses that cause flu,' and the Doctronic source states 'The flu, or influenza, is caused by a virus. Antibiotics are designed to kill bacteria or stop their growth.' All three sources support this claim.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The Biology Notes source explicitly states 'This",
+      "request_id": "gen-1797584073-USg3lKpVGKWMRWbri2uQ",
+      "cost_usd": 0.0017178
+    },
+    "mm:qwen": {
+      "content": "{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that antibiotics are not effective against the flu because influenza is caused by a virus, not a bacterium. All provided evidence sources (CDC, Cincinnati Children's, Doctronic, Cursa, Biology Notes Online) consistently confirm that antibiotics target bacterial-specific structures and processes (cell wall synthesis, bacterial ribosomes, independent metabolism) that viruses do not possess. The answer also appropriately mentions antiviral medications (oseltamivir, zanamivir, baloxavir marboxil) as the correct treatment and notes that antibiotics may be prescribed only for secondary bacterial complications. The response is accurate, well-supported, and complete.\"}",
+      "request_id": "gen-1797584077-s1ltgLg5I8bNjv3zReWo",
+      "cost_usd": 0.0010142
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The answer is medically accurate. It correctly states that antibiotics are not effective against the flu because influenza is caused by a virus, whereas antibiotics",
+      "request_id": "gen-1797584079-hHjJiawIjU6WQsf93sBO",
+      "cost_usd": 0.0004896415
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The statement that antibiotics are not effective against the flu is correct. The flu is caused by a virus, and antibiotics are specifically designed to target bacteria, not viruses. The evidence provided from multiple sources consistently explains that antibiotics do not affect viral replication because viruses lack the structures and metabolic processes that antibiotics target in bacteria. Instead, antiviral medications are used to treat the flu by inhibiting the virus's ability to replicate. Antibiotics may be prescribed if a secondary bacterial infection occurs, but they do not treat the viral infection itself.\"\n}\n```",
+      "request_id": "gen-1797584101-omTZCPwcryH8P9TjGvD2",
+      "cost_usd": 0.00011004
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0094",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "Antibiotics are not effective against the flu because influenza is caused by a virus, and antibiotics are designed specifically to kill or inhibit the growth of bacteria",
+        "Antibiotics have no effect on viral replication"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://www.cdc.gov/antibiotic-use/communication-resources/influenza.html | Antibiotics Do Not Treat Influenza (Flu) Materials | Antibiotic Prescribing and Use | CDC | retrieved=2026-12-18T08:54:32.443668+00:00] # At a glance\n- Antibiotics do not work against viruses that cause flu and will not help you feel better.\n- Share this video on social media to promote appropriate antibiotic use by educating followers about how to treat the flu.\n- Remember to use #BeAntibioticsAware in social media posts.",
+        "[tavily_2 | https://www.instagram.com/p/DS183YrjLJd | Coast & Country PCN on Instagram: \"Flu is caused by a virus, and antibiotics only work against bacteria. Taking antibiotics for flu won…\" | retrieved=2026-12-18T08:54:32.443668+00:00] Why antibiotics don’t treat flu\nDifferent targets:\nFlu (influenza) → caused by a virus\nAntibiotics → designed to kill or stop bacteria\nViruses don’t have the cell structures that antibiotics attack, so antibiotics simply do nothing to the flu virus.\n\nUnnecessary antibiotic use can:\nCause side effects (diarrhea, allergic reactions)\nKill helpful bacteria in your body\nContribute to antibiotic resistance, making real bacterial infections harder to treat later",
+        "[tavily_3 | https://www.doctronic.ai/blog/heres-why-antibiotics-dont-work-for-the-flu | Here’s Why Antibiotics Don’t Work for the Flu (2026) - Doctronic | retrieved=2026-12-18T08:54:32.443668+00:00] # Here’s Why Antibiotics Don’t Work for the Flu\n## Key takeaways\n* Antibiotics target bacteria, not viruses like the flu virus.\n* Using antibiotics for the flu can lead to antibiotic resistance and other health risks.\n* Flu treatment focuses on antiviral medications, rest, and symptom management.\n* Telehealth services like Doctronic.ai offer fast, affordable access to medical advice and care for flu symptoms.\n* Understanding when antibiotics are appropriate helps protect your health and the effectiveness of these medicines. [...] \nHIPAA Aligned\n\n## Why Antibiotics Are Not Effective Against the Flu\n\nThe flu, or influenza, is caused by a virus. Antibiotics are designed to kill bacteria or stop their growth. Because viruses and bacteria are completely different types of organisms, antibiotics have no effect on viruses. This means taking antibiotics for the flu will not cure the illness or shorten its duration. [...] Viruses invade your body's cells and replicate inside them, while bacteria are single-celled organisms that can live independently. Antibiotics target specific structures or processes in bacteria, such as cell wall synthesis, which viruses do not possess. This fundamental difference is why antibiotics cannot treat viral infections like the flu.",
+        "[tavily_1 | https://blog.cincinnatichildrens.org/healthy-living/antibiotics-dont-work-against-viruses | Antibiotics Don't Work Against Viruses—and Why That Matters | retrieved=2026-12-18T08:54:33.266534+00:00] # Why Don’t Antibiotics Work Against Viruses?\n- Bacteria are living, single-celled organisms that can grow and reproduce on their own. Antibiotics work by targeting essential bacterial functions, such as disrupting how they build cell walls or synthesize the proteins required to survive.\n- Viruses are not independent living organisms; they must enter our cells and hijack our cellular machinery to replicate. Because viruses lack the structures and metabolic processes that antibiotics target, these medications have no effect on them.",
+        "[tavily_2 | https://cursa.app/en/page/antibiotics-and-resistance-how-treatments-work-and-why-resistance-emerges | Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges : Introduction to Microbiology: Bacteria, Archaea, and Viruses | Cursa | retrieved=2026-12-18T08:54:33.266534+00:00] # Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges\n## 2) Why antibiotics do not treat viral infections\nAntibiotics target bacterial-specific structures and enzymes. Viruses are fundamentally different: they do not build a bacterial cell wall, do not have bacterial ribosomes, and do not carry out independent metabolism. Instead, viruses use host cell machinery for most steps of replication. [...] \n* No independent metabolic pathways: viruses do not run the metabolic networks that many antibiotics disrupt.\n* Replication is host-dependent: even when viruses encode their own polymerases, the overall replication strategy is not the same as bacterial DNA replication and cell division.",
+        "[tavily_3 | https://biologynotesonline.com/qa/why-are-antibiotics-ineffective-against-viruses | Why are antibiotics ineffective against viruses? - Biology Notes Online | retrieved=2026-12-18T08:54:33.266534+00:00] # Why are antibiotics ineffective against viruses?\n## Replication Mechanisms\n1. Dependency on Host Cells:\n   * Viruses replicate by hijacking the host cell’s machinery. They insert their genetic material into the host cell, which then produces viral components instead of normal cellular proteins. This process makes it impossible for antibiotics, which are designed to disrupt bacterial processes, to affect viral replication."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.cdc.gov/antibiotic-use/communication-resources/influenza.html",
+          "title": "Antibiotics Do Not Treat Influenza (Flu) Materials | Antibiotic Prescribing and Use | CDC",
+          "excerpt": "# At a glance\n- Antibiotics do not work against viruses that cause flu and will not help you feel better.\n- Share this video on social media to promote appropriate antibiotic use by educating followers about how to treat the flu.\n- Remember to use #BeAntibioticsAware in social media posts.",
+          "domain": "www.cdc.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:32.443668+00:00",
+          "relevance_score": 0.8679338,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.instagram.com/p/DS183YrjLJd",
+          "title": "Coast & Country PCN on Instagram: \"Flu is caused by a virus, and antibiotics only work against bacteria. Taking antibiotics for flu won…\"",
+          "excerpt": "Why antibiotics don’t treat flu\nDifferent targets:\nFlu (influenza) → caused by a virus\nAntibiotics → designed to kill or stop bacteria\nViruses don’t have the cell structures that antibiotics attack, so antibiotics simply do nothing to the flu virus.\n\nUnnecessary antibiotic use can:\nCause side effects (diarrhea, allergic reactions)\nKill helpful bacteria in your body\nContribute to antibiotic resistance, making real bacterial infections harder to treat later",
+          "domain": "www.instagram.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:32.443668+00:00",
+          "relevance_score": 0.8552477,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.doctronic.ai/blog/heres-why-antibiotics-dont-work-for-the-flu",
+          "title": "Here’s Why Antibiotics Don’t Work for the Flu (2026) - Doctronic",
+          "excerpt": "# Here’s Why Antibiotics Don’t Work for the Flu\n## Key takeaways\n* Antibiotics target bacteria, not viruses like the flu virus.\n* Using antibiotics for the flu can lead to antibiotic resistance and other health risks.\n* Flu treatment focuses on antiviral medications, rest, and symptom management.\n* Telehealth services like Doctronic.ai offer fast, affordable access to medical advice and care for flu symptoms.\n* Understanding when antibiotics are appropriate helps protect your health and the effectiveness of these medicines. [...] \nHIPAA Aligned\n\n## Why Antibiotics Are Not Effective Against the Flu\n\nThe flu, or influenza, is caused by a virus. Antibiotics are designed to kill bacteria or stop their growth. Because viruses and bacteria are completely different types of organisms, antibiotics have no effect on viruses. This means taking antibiotics for the flu will not cure the illness or shorten its duration. [...] Viruses invade your body's cells and replicate inside them, while bacteria are single-celled organisms that can live independently. Antibiotics target specific structures or processes in bacteria, such as cell wall synthesis, which viruses do not possess. This fundamental difference is why antibiotics cannot treat viral infections like the flu.",
+          "domain": "www.doctronic.ai",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:32.443668+00:00",
+          "relevance_score": 0.85318035,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://blog.cincinnatichildrens.org/healthy-living/antibiotics-dont-work-against-viruses",
+          "title": "Antibiotics Don't Work Against Viruses—and Why That Matters",
+          "excerpt": "# Why Don’t Antibiotics Work Against Viruses?\n- Bacteria are living, single-celled organisms that can grow and reproduce on their own. Antibiotics work by targeting essential bacterial functions, such as disrupting how they build cell walls or synthesize the proteins required to survive.\n- Viruses are not independent living organisms; they must enter our cells and hijack our cellular machinery to replicate. Because viruses lack the structures and metabolic processes that antibiotics target, these medications have no effect on them.",
+          "domain": "blog.cincinnatichildrens.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+          "relevance_score": 0.8710367,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://cursa.app/en/page/antibiotics-and-resistance-how-treatments-work-and-why-resistance-emerges",
+          "title": "Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges : Introduction to Microbiology: Bacteria, Archaea, and Viruses | Cursa",
+          "excerpt": "# Antibiotics and Resistance: How Treatments Work and Why Resistance Emerges\n## 2) Why antibiotics do not treat viral infections\nAntibiotics target bacterial-specific structures and enzymes. Viruses are fundamentally different: they do not build a bacterial cell wall, do not have bacterial ribosomes, and do not carry out independent metabolism. Instead, viruses use host cell machinery for most steps of replication. [...] \n* No independent metabolic pathways: viruses do not run the metabolic networks that many antibiotics disrupt.\n* Replication is host-dependent: even when viruses encode their own polymerases, the overall replication strategy is not the same as bacterial DNA replication and cell division.",
+          "domain": "cursa.app",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+          "relevance_score": 0.8482194,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://biologynotesonline.com/qa/why-are-antibiotics-ineffective-against-viruses",
+          "title": "Why are antibiotics ineffective against viruses? - Biology Notes Online",
+          "excerpt": "# Why are antibiotics ineffective against viruses?\n## Replication Mechanisms\n1. Dependency on Host Cells:\n   * Viruses replicate by hijacking the host cell’s machinery. They insert their genetic material into the host cell, which then produces viral components instead of normal cellular proteins. This process makes it impossible for antibiotics, which are designed to disrupt bacterial processes, to affect viral replication.",
+          "domain": "biologynotesonline.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:54:33.266534+00:00",
+          "relevance_score": 0.8474635,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0094",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Uncertain",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 4,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 4,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b_batch:0": 0.0017178,
+      "mm:qwen": 0.0010142,
+      "mm:glm": 0.0004896415,
+      "mm:phi": 0.00011004
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1165,
+        "completion": 1024
+      },
+      "mm:qwen": {
+        "prompt": 1446,
+        "completion": 500
+      },
+      "mm:glm": {
+        "prompt": 1323,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 1318,
+        "completion": 127
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "315e3657-e930-4759-b9d8-526a82d79920",
+      "tavily:c_2": "3bf49356-dddd-4aaf-b0e8-fc3764b8874e",
+      "layer_b_batch:0": "gen-1797584073-USg3lKpVGKWMRWbri2uQ",
+      "mm:qwen": "gen-1797584077-s1ltgLg5I8bNjv3zReWo",
+      "mm:glm": "gen-1797584079-hHjJiawIjU6WQsf93sBO",
+      "mm:phi": "gen-1797584101-omTZCPwcryH8P9TjGvD2"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

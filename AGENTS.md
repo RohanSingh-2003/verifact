@@ -27,6 +27,7 @@ This document establishes operational rules, security constraints, and safety gu
 2. **Protected Analysis Outputs**: Do not overwrite or delete generated charts, figures, and CSV tables in `analysis/output/`.
 3. **Protected Benchmark Datasets**: Do not alter formal evaluation datasets (`backend/data/datasets/hallucination_benchmark.json`, `hallucination_benchmark.manifest.json`, `hallucination_benchmark_frozen.json`, and `hallucination_benchmark_frozen.manifest.json`). Note: the legacy 40-question `pilot.json` dataset was permanently retired in Task 3.1.1.
 4. **Documentation Locks**: Preserve research audit documentation in `docs/final_results_lock.md` and related evaluation specifications.
+5. **Protected Final Manuscript & Frozen v1.2 Artifacts**: Never modify, overwrite, or delete `docs/research/final_paper/**`, `docs/research/gate2_generations_v1.0_frozen.json`, `docs/research/gate4/**`, `docs/research/gate5/**`, or the frozen v1.2 implementation (`backend/app/v1_2/**`, `backend/app/api/routes_v1_2.py`, `backend/scripts/run_v1_2_live_validation.py`, commit `1ce0032`) without explicit user approval. Never pool Gate 4 (`440/386`), v1.1 (`144`), v1.2 (`144/143`), and Gate 5 (`110/102`) cohorts.
 
 ---
 
@@ -52,6 +53,6 @@ This document establishes operational rules, security constraints, and safety gu
 
 ## 7. Post-Implementation Verification & Reporting
 1. **Run Relevant Automated Tests**: After every code modification, execute existing test suites:
-   - Backend: `pytest` in `backend/`
-   - Frontend: `npm test` and `npm run build` in `frontend/`
+   - Backend: `pytest -m "not live" -q` and `ruff check app tests scripts` in `backend/`
+   - Frontend: `npm test -- --run` and `npm run build` in `frontend/`
 2. **Accurate Reporting**: Report every file modified or created, all checks performed, and any warnings or failures. Never claim an issue is fixed or secure without verification.

@@ -61,7 +61,7 @@ LLMs produce fluent, authoritative responses that frequently contain fabricated 
 
 ## 7. Non-Functional Requirements
 
-- **NFR-01 (Offline Testability)**: All backend (`781 passed, 2 skipped`) and frontend (`32 passed`) unit tests must run offline using `LLM_MODE=mock` without paid API calls.
+- **NFR-01 (Offline Testability)**: All backend (`915 passed, 2 skipped, 1 deselected`) and frontend (`38 passed`) unit tests must run offline using `LLM_MODE=mock` without paid API calls.
 - **NFR-02 (Single-Worker Concurrency Safety)**: Production/non-reload Uvicorn must run with `--workers 1` to preserve `SequentialOpenRouterKeyPool` in-process `asyncio.Lock` guarantees.
 - **NFR-03 (Secret Redaction)**: Never expose API keys, credentials, or contributor tokens in logs, API responses, UI payloads, or JSON exports.
 - **NFR-04 (Database Compatibility)**: SQLite WAL mode with additive schema initialization and immutability triggers (`database/immutability.py`).
@@ -152,8 +152,7 @@ LLMs produce fluent, authoritative responses that frequently contain fabricated 
 
 - Single-node SQLite & single-worker Uvicorn (`--workers 1`) deployment constraint.
 - Lexical token-overlap relevance filter ($\ge 0.20$) may miss semantic paraphrases.
-- `AnswerModelSelector.tsx` remains unused UI code.
-- Pending human annotation/adjudication and unverified FreshQA raw-text public redistribution terms.
+- Unverified FreshQA raw-text public redistribution terms (separate from VeriFact's MIT code license).
 - `microsoft/phi-4` codebase retirement notice (`2026-12-31`, not live-verified).
 
 ---
@@ -166,7 +165,7 @@ LLMs produce fluent, authoritative responses that frequently contain fabricated 
 
 ## 19. Acceptance Criteria
 
-- [x] All backend (`781 passed, 2 skipped`), Ruff (`ruff check .`), frontend (`32 passed`), and build (`tsc -b && vite build`) checks pass in CI.
+- [x] All backend (`915 passed, 2 skipped, 1 deselected`), Ruff (`ruff check app tests scripts`), frontend (`38 passed`), and build (`tsc -b && vite build`) checks pass.
 - [x] Canonical `v1.0-frozen` benchmark hashes remain intact and unmodified.
 - [x] Zero secrets, databases, or raw `.csv` datasets tracked in Git.
-- [ ] Offline `.docx` human annotation and adjudication completed for the 475 primary benchmark items *(Pending Research Task)*.
+- [x] Offline `.docx` human annotation and adjudication completed across all 550 benchmark items (`386` dev + `102` test binary-eligible); consolidated manuscript in `docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx`.

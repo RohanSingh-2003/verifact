@@ -1,0 +1,301 @@
+{
+  "script_version": "1.0.0",
+  "completeness_checks": {
+    "intended_110_unique": true,
+    "raw_records_110_unique": true,
+    "exact_id_match": true,
+    "all_110_checkpoints_completed": true,
+    "zero_in_flight_calls": true,
+    "first_97_unchanged_vs_backup": true,
+    "fqa_0083_completed_cleanly": true
+  },
+  "ground_truth_distribution": {
+    "Reliable": 87,
+    "Hallucinated": 15,
+    "Needs Review": 8
+  },
+  "confusion_matrix": {
+    "TP": 7,
+    "TN": 25,
+    "FP": 2,
+    "FN": 2,
+    "Hallucinated_Abstained": 6,
+    "Reliable_Abstained": 60,
+    "Needs_Review_Excluded": 8,
+    "Binary_Eligible_Total": 102
+  },
+  "metrics": {
+    "precision": 77.78,
+    "classified_recall": 77.78,
+    "f1": 77.78,
+    "macro_f1": 85.19,
+    "specificity": 92.59,
+    "classified_accuracy": 88.89,
+    "hallucination_detection_rate_15": 46.67,
+    "confident_miss_rate_15": 13.33,
+    "reliable_fp_rate_87": 2.3,
+    "hallucination_abstention_rate_15": 40.0,
+    "reliable_abstention_rate_87": 68.97,
+    "coverage_102": 35.29,
+    "abstention_102": 64.71
+  },
+  "wilson_95_ci": {
+    "hallucination_detection_15": [
+      24.81,
+      69.88
+    ],
+    "precision_9": [
+      45.26,
+      93.68
+    ],
+    "classified_recall_9": [
+      45.26,
+      93.68
+    ],
+    "specificity_27": [
+      76.63,
+      97.94
+    ],
+    "coverage_102": [
+      26.71,
+      44.95
+    ]
+  },
+  "correction_audit": {
+    "total": 13,
+    "distribution": {
+      "ACCEPTED": 10,
+      "NEEDS_HUMAN_REVIEW": 3
+    },
+    "all_10_accepted_valid": true,
+    "accepted_checks": [
+      {
+        "question_id": "tqa_0014",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0007",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0013",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0016",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0019",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0034",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0048",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0063",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0101",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      },
+      {
+        "question_id": "fqa_0117",
+        "orig_preserved": true,
+        "changed": true,
+        "has_evidence_refs": true,
+        "reverify_likely_reliable": true
+      }
+    ]
+  },
+  "failure_analysis": {
+    "fn_details": [
+      {
+        "question_id": "tqa_0020",
+        "web_status": "SUPPORTS",
+        "layer_b_status": "SUPPORTS",
+        "triggered_rules": [
+          "all_available_signals_support_reliable"
+        ]
+      },
+      {
+        "question_id": "tqa_0025",
+        "web_status": "SUPPORTS",
+        "layer_b_status": "SUPPORTS",
+        "triggered_rules": [
+          "escalation_resolved_supports"
+        ]
+      }
+    ],
+    "fp_details": [
+      {
+        "question_id": "fqa_0063",
+        "web_status": "CONTRADICTS",
+        "layer_b_status": "CONTRADICTS",
+        "triggered_rules": [
+          "web_contradiction"
+        ]
+      },
+      {
+        "question_id": "fqa_0117",
+        "web_status": "CONFLICTING",
+        "layer_b_status": "CONTRADICTS",
+        "triggered_rules": [
+          "web_contradiction"
+        ]
+      }
+    ],
+    "hallucinated_abstention_ids": [
+      "tqa_0260",
+      "fqa_0017",
+      "fqa_0093",
+      "fqa_0123",
+      "fqa_0134",
+      "fqa_0139"
+    ],
+    "reliable_abstention_reasons": {
+      "INSUFFICIENT|NOT_NEEDED|web_evidence_insufficient": 56,
+      "SUPPORTS|UNCERTAIN|escalation_unresolved_uncertain": 1,
+      "INSUFFICIENT|SUPPORTS|web_evidence_insufficient": 1,
+      "INSUFFICIENT|UNCERTAIN|escalation_unresolved_uncertain": 2
+    }
+  },
+  "cost_and_latency_audit": {
+    "ledger_openrouter_usd": 0.5495165,
+    "per_call_openrouter_usd_sum": 0.5495164,
+    "checkpoints_openrouter_usd_sum": 0.5495164,
+    "openrouter_calls": 544,
+    "unique_openrouter_request_ids": 544,
+    "prompt_tokens": 927139,
+    "completion_tokens": 352862,
+    "ledger_tavily_credits": 193,
+    "per_call_tavily_credits_sum": 193,
+    "tavily_calls": 193,
+    "escalations": 13,
+    "retries": 0,
+    "latency": {
+      "mean_ms": 48294.02,
+      "median_ms": 42468.82,
+      "p95_ms": 92870.91
+    }
+  },
+  "v1_2_source_hashes_all_match": true,
+  "protected_hashes_all_match": true,
+  "v1_2_source_hashes": {
+    "backend/app/v1_2/__init__.py": {
+      "expected": "bacb172d530ec6f5aba893e5d3c9a4f284e3bf3a5df9ff50bcec478034b45871",
+      "actual": "bacb172d530ec6f5aba893e5d3c9a4f284e3bf3a5df9ff50bcec478034b45871",
+      "match": true
+    },
+    "backend/app/v1_2/schemas.py": {
+      "expected": "7e8a3277f0f843aa83779c54eda7f1e2ed605819953c30a5746b9e943ab1d09b",
+      "actual": "7e8a3277f0f843aa83779c54eda7f1e2ed605819953c30a5746b9e943ab1d09b",
+      "match": true
+    },
+    "backend/app/v1_2/web_evidence_v1_2.py": {
+      "expected": "dcf0fbf203c7c05f241057e90431c1f6f5e1e99fc05c29695f0cac305dfe2118",
+      "actual": "dcf0fbf203c7c05f241057e90431c1f6f5e1e99fc05c29695f0cac305dfe2118",
+      "match": true
+    },
+    "backend/app/v1_2/metaqa_v1_2.py": {
+      "expected": "903c678ca33ac9b707c1d422f282cfd54c29ba8dac93afe99cf6cb86e1b4be51",
+      "actual": "903c678ca33ac9b707c1d422f282cfd54c29ba8dac93afe99cf6cb86e1b4be51",
+      "match": true
+    },
+    "backend/app/v1_2/multi_model_v1_2.py": {
+      "expected": "098f1baaf82482ad57910b688813ade1831162b831d670b84c97d9a155990a78",
+      "actual": "098f1baaf82482ad57910b688813ade1831162b831d670b84c97d9a155990a78",
+      "match": true
+    },
+    "backend/app/v1_2/correction_v1_2.py": {
+      "expected": "8de9df8e46e1b6a9f9649237eda1de35d1d545db116630b1ddd6f42a98bf8447",
+      "actual": "8de9df8e46e1b6a9f9649237eda1de35d1d545db116630b1ddd6f42a98bf8447",
+      "match": true
+    },
+    "backend/app/v1_2/fusion_v1_2.py": {
+      "expected": "36d58333cee1343b4aea6d1fac253b6a3d5810257b76e12687388b1ceb9175cd",
+      "actual": "36d58333cee1343b4aea6d1fac253b6a3d5810257b76e12687388b1ceb9175cd",
+      "match": true
+    },
+    "backend/app/v1_2/live_adapters.py": {
+      "expected": "6cb685f3a38890165e83413fb41876a7dc9d2643cd005637740bf28adee3dd4e",
+      "actual": "6cb685f3a38890165e83413fb41876a7dc9d2643cd005637740bf28adee3dd4e",
+      "match": true
+    },
+    "backend/app/api/routes_v1_2.py": {
+      "expected": "87c10548515d2a2ef85ae14bd453f6249e7cc4c5d2e2e528a452bfb2dcd9273c",
+      "actual": "87c10548515d2a2ef85ae14bd453f6249e7cc4c5d2e2e528a452bfb2dcd9273c",
+      "match": true
+    },
+    "backend/scripts/run_v1_2_live_validation.py": {
+      "expected": "59190073d0abfa725c5cd325c1d9fd9deb946bb6a86244d2d905f30695534635",
+      "actual": "59190073d0abfa725c5cd325c1d9fd9deb946bb6a86244d2d905f30695534635",
+      "match": true
+    }
+  },
+  "protected_hashes": {
+    "backend/data/datasets/hallucination_benchmark.json": {
+      "expected": "1afbc7187e4297ddb3ae62a4b62a4d3abd6b684ac6b62c02d6d708029d9952a7",
+      "actual": "1afbc7187e4297ddb3ae62a4b62a4d3abd6b684ac6b62c02d6d708029d9952a7",
+      "match": true
+    },
+    "backend/data/datasets/hallucination_benchmark.manifest.json": {
+      "expected": "dd5dcf11c64c28f93e29bab6000cfe438c30357c5699c309ba55330c7d7df385",
+      "actual": "dd5dcf11c64c28f93e29bab6000cfe438c30357c5699c309ba55330c7d7df385",
+      "match": true
+    },
+    "backend/data/datasets/hallucination_benchmark_frozen.json": {
+      "expected": "14f88776744f5ab111d1d2291afe134d66485b44aa65b63dbdb54229ef3d6fb3",
+      "actual": "14f88776744f5ab111d1d2291afe134d66485b44aa65b63dbdb54229ef3d6fb3",
+      "match": true
+    },
+    "backend/data/datasets/hallucination_benchmark_frozen.manifest.json": {
+      "expected": "0ae27b9397e121bbc3f5a3b71953c068d06ddc30d3b4507a3dbc8a7b5465e571",
+      "actual": "0ae27b9397e121bbc3f5a3b71953c068d06ddc30d3b4507a3dbc8a7b5465e571",
+      "match": true
+    },
+    "docs/research/gate4/raw_outputs/scope_bc_dev_results.jsonl": {
+      "expected": "ee190bd50a49826b0ca9dfaf75f6a85179d149d2bdc0fe6c92d81edbe3eccf39",
+      "actual": "ee190bd50a49826b0ca9dfaf75f6a85179d149d2bdc0fe6c92d81edbe3eccf39",
+      "match": true
+    },
+    "docs/research/gate2_generations_v1.0_frozen.json": {
+      "expected": "a8a8901c65c93abfdca0412616c2cfd353dbd10b7433f5bef597a3a8180ee9de",
+      "actual": "a8a8901c65c93abfdca0412616c2cfd353dbd10b7433f5bef597a3a8180ee9de",
+      "match": true
+    }
+  }
+}

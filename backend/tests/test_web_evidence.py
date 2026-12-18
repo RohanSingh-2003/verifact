@@ -1416,6 +1416,7 @@ def test_13_tavily_failures_do_not_invalidate_entire_detection_run() -> None:
         app.dependency_overrides.clear()
 
 
+@pytest.mark.live
 async def test_14_live_tavily_australian_government_source_retrieval() -> None:
     """14. Live Tavily integration test verifying official Australian government sources."""
     from pathlib import Path

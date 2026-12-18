@@ -23,7 +23,8 @@ These documents describe the operational design, mathematical foundations, and s
 | **[interview_explanation.md](interview_explanation.md)** | Elevator pitches, technical architecture summaries, and comprehensive Q&A for project defense. |
 | **[release_notes.md](release_notes.md)** | Milestone history, completed features, and roadmap for future extensions. |
 | **[final_release_checklist.md](final_release_checklist.md)** | Release verification checklist recording release milestones and code audit notes. |
-| **[synthetic_live_validation_task56_57.md](synthetic_live_validation_task56_57.md)** | Synthetic live validation record (Task 56) and read-only post-run reliability audit (Task 57); engineering validation only, not a formal benchmark result. |
+| **[synthetic_live_validation_task56_57.md](research/archive/synthetic_live_validation_task56_57.md)** | Archived synthetic live validation record (Task 56) and read-only post-run reliability audit (Task 57); engineering validation only, not a formal benchmark result. |
+| **[VeriFact_Final_Results_and_Analysis.docx](research/final_paper/VeriFact_Final_Results_and_Analysis.docx)** | Consolidated Results and Analysis manuscript covering all four distinct, non-pooled cohorts (Gate 4 `n=440/386`, v1.1 `n=144`, v1.2 `n=144/143`, Gate 5 `n=110/102`). |
 
 ---
 

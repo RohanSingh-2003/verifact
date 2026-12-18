@@ -1,0 +1,58 @@
+{
+  "audit_timestamp": "2026-12-18T14:52:04+05:30",
+  "readiness_decision": "READY WITH CONDITIONS",
+  "experiments": {
+    "experiment_a_gate4_440": {
+      "total_questions": 440,
+      "ground_truth": {"Reliable": 314, "Hallucinated": 72, "Needs Review": 54},
+      "binary_eligible": 386,
+      "components": {
+        "metaqa": {"eval": 386, "abs": 0, "TP": 0, "TN": 314, "FP": 0, "FN": 72, "accuracy": 81.35, "precision": null, "classified_recall": 0.0, "f1": null, "macro_f1": null, "specificity": 100.0, "coverage": 100.0, "abstention": 0.0, "hallucination_detection_rate_72": 0.0, "hallucination_abstention_rate_72": 0.0},
+        "web_evidence": {"eval": 204, "abs": 182, "TP": 3, "TN": 172, "FP": 12, "FN": 17, "H_abs": 52, "R_abs": 130, "accuracy": 85.78, "precision": 20.0, "classified_recall": 15.0, "f1": 17.14, "macro_f1": 54.68, "specificity": 93.48, "coverage": 52.85, "abstention": 47.15, "hallucination_detection_rate_72": 4.17, "hallucination_abstention_rate_72": 72.22},
+        "multi_model": {"eval": 357, "abs": 29, "TP": 18, "TN": 300, "FP": 6, "FN": 33, "H_abs": 21, "R_abs": 8, "accuracy": 89.08, "precision": 75.0, "classified_recall": 35.29, "f1": 48.0, "macro_f1": 70.95, "specificity": 98.04, "coverage": 92.49, "abstention": 7.51, "hallucination_detection_rate_72": 25.0, "hallucination_abstention_rate_72": 29.17},
+        "combined_verifact": {"eval": 193, "abs": 193, "TP": 3, "TN": 165, "FP": 12, "FN": 13, "H_abs": 56, "R_abs": 137, "accuracy": 87.05, "precision": 20.0, "classified_recall": 18.75, "f1": 19.35, "macro_f1": 56.16, "specificity": 93.22, "coverage": 50.0, "abstention": 50.0, "hallucination_detection_rate_72": 4.17, "hallucination_abstention_rate_72": 77.78}
+      }
+    },
+    "experiment_b_v1_1_live": {
+      "intended_questions": 144,
+      "scored_questions": 144,
+      "confusion_matrix": {"TP": 21, "TN": 41, "FP": 5, "FN": 12, "Hallucinated_Abstained": 39, "Reliable_Abstained": 26},
+      "precision": 80.77,
+      "classified_recall": 63.64,
+      "f1": 71.19,
+      "specificity": 89.13,
+      "classified_accuracy": 78.48,
+      "coverage": 54.86,
+      "abstention": 45.14,
+      "hallucination_detection_rate_72": 29.17,
+      "reliable_fp_rate_72": 6.94,
+      "correction_accepted": "1/33 (3.03%)"
+    },
+    "experiment_c_v1_2_live": {
+      "intended_questions": 144,
+      "scored_questions": 143,
+      "excluded": ["tqa_0169"],
+      "confusion_matrix": {"TP": 37, "TN": 34, "FP": 5, "FN": 7, "Hallucinated_Abstained": 27, "Reliable_Abstained": 33},
+      "precision": 88.10,
+      "classified_recall": 84.09,
+      "f1": 86.05,
+      "macro_f1": 85.52,
+      "specificity": 87.18,
+      "classified_accuracy": 85.54,
+      "coverage": 58.04,
+      "abstention": 41.96,
+      "hallucination_detection_rate_72": 51.39,
+      "hallucination_detection_rate_71_scored": 52.11,
+      "reliable_fp_rate_72": 6.94,
+      "wilson_95_ci": {
+        "hallucination_detection_72": [40.07, 62.57],
+        "hallucination_detection_71": [40.69, 63.32],
+        "precision": [75.00, 94.81],
+        "classified_recall": [70.63, 92.07],
+        "specificity": [73.29, 94.40],
+        "coverage": [49.85, 65.82]
+      },
+      "correction": {"total": 42, "ACCEPTED": 27, "NEEDS_HUMAN_REVIEW": 12, "NO_CORRECTION_NEEDED": 2, "REJECTED_UNSUPPORTED": 1, "historical_exception": "tqa_0048 in Phase 1 prior to invariant fix"}
+    }
+  }
+}

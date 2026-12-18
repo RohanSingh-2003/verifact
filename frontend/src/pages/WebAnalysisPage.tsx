@@ -757,10 +757,10 @@ export function WebAnalysisPage() {
               </li>
             </ol>
             <p className="text-[11px] text-ink-muted border-t border-line/60 pt-2">
-              <strong>Source Files:</strong> [routes_detect.py](file:///c:/Users/Rohan/Desktop/mini-project/verifact/backend/app/api/routes_detect.py),{' '}
-              [multi_verifier.py](file:///c:/Users/Rohan/Desktop/mini-project/verifact/backend/app/metaqa/multi_verifier.py),{' '}
-              [independent_verifiers.py](file:///c:/Users/Rohan/Desktop/mini-project/verifact/backend/app/services/independent_verifiers.py),{' '}
-              and [pipeline.py](file:///c:/Users/Rohan/Desktop/mini-project/verifact/backend/app/web_evidence/pipeline.py).
+              <strong>Source Files:</strong> <code>backend/app/api/routes_detect.py</code>,{' '}
+              <code>backend/app/metaqa/multi_verifier.py</code>,{' '}
+              <code>backend/app/services/independent_verifiers.py</code>,{' '}
+              and <code>backend/app/web_evidence/pipeline.py</code>.
             </p>
           </div>
         </div>
