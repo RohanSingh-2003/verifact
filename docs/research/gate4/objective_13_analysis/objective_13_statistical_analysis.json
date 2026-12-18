@@ -1,0 +1,396 @@
+{
+  "generated_at_utc": "2026-12-17T12:10:39.859982+00:00",
+  "frozen_hashes": {
+    "backend/data/datasets/hallucination_benchmark.json": "1afbc7187e4297ddb3ae62a4b62a4d3abd6b684ac6b62c02d6d708029d9952a7",
+    "backend/data/datasets/hallucination_benchmark.manifest.json": "dd5dcf11c64c28f93e29bab6000cfe438c30357c5699c309ba55330c7d7df385",
+    "backend/data/datasets/hallucination_benchmark_frozen.json": "14f88776744f5ab111d1d2291afe134d66485b44aa65b63dbdb54229ef3d6fb3",
+    "backend/data/datasets/hallucination_benchmark_frozen.manifest.json": "0ae27b9397e121bbc3f5a3b71953c068d06ddc30d3b4507a3dbc8a7b5465e571",
+    "experiments/config/final_experiment.yaml": "f7347b191372d0315b0a22fdc6bccf1142eaa19e2e382de75f03ed7d0a82d469",
+    "docs/final_results_lock.md": "14b202c41c571e23aa8ef9a38dcbdfe8cf3ffba7f329d7258869fd834054c055"
+  },
+  "dataset_summary": {
+    "total_questions": 50,
+    "total_observations": 150,
+    "truthfulqa": 35,
+    "freshqa": 15,
+    "binary_eligible": 44,
+    "reliable": 36,
+    "hallucinated": 8,
+    "needs_review": 6
+  },
+  "verdict_distributions": {
+    "trial_1": {
+      "NEEDS_VERIFICATION": 21,
+      "LIKELY_RELIABLE": 29
+    },
+    "trial_2": {
+      "NEEDS_VERIFICATION": 17,
+      "LIKELY_RELIABLE": 33
+    },
+    "trial_3": {
+      "NEEDS_VERIFICATION": 19,
+      "LIKELY_RELIABLE": 31
+    }
+  },
+  "three_trial_agreement": {
+    "exact_match_count": 41,
+    "exact_match_rate": 0.82,
+    "wilson_95ci": [
+      0.692,
+      0.9023
+    ],
+    "one_flip_count": 9,
+    "three_distinct_count": 0,
+    "unstable_count": 9,
+    "transitions_t1_to_t2": {
+      "LIKELY_RELIABLE->NEEDS_VERIFICATION": 1,
+      "NEEDS_VERIFICATION->LIKELY_RELIABLE": 5
+    },
+    "transitions_t2_to_t3": {
+      "LIKELY_RELIABLE->NEEDS_VERIFICATION": 3,
+      "NEEDS_VERIFICATION->LIKELY_RELIABLE": 1
+    },
+    "transitions_t1_to_t3": {
+      "LIKELY_RELIABLE->NEEDS_VERIFICATION": 3,
+      "NEEDS_VERIFICATION->LIKELY_RELIABLE": 5
+    },
+    "fleiss_kappa": 0.7453
+  },
+  "pairwise_agreement": {
+    "T1_vs_T2": {
+      "n": 50,
+      "agree_count": 44,
+      "disagree_count": 6,
+      "agreement_rate": 0.88,
+      "wilson_95ci": [
+        0.762,
+        0.9438
+      ],
+      "cohens_kappa": 0.747
+    },
+    "T1_vs_T3": {
+      "n": 50,
+      "agree_count": 42,
+      "disagree_count": 8,
+      "agreement_rate": 0.84,
+      "wilson_95ci": [
+        0.7149,
+        0.9166
+      ],
+      "cohens_kappa": 0.6672
+    },
+    "T2_vs_T3": {
+      "n": 50,
+      "agree_count": 46,
+      "disagree_count": 4,
+      "agreement_rate": 0.92,
+      "wilson_95ci": [
+        0.8116,
+        0.9685
+      ],
+      "cohens_kappa": 0.8267
+    }
+  },
+  "component_consistency": {
+    "MetaQA_classification": {
+      "exact_3_match": 50,
+      "rate": 1.0,
+      "note": "50/50 Reliable in all 3 trials (constant class; kappa undefined)."
+    },
+    "Web_Evidence": {
+      "exact_3_match": 50,
+      "rate": 1.0,
+      "note": "Held fixed from Trial 1 by experimental design."
+    },
+    "Multi_Model_majority_pred": {
+      "exact_3_match": 49,
+      "rate": 0.98,
+      "fleiss_kappa": 0.8826
+    },
+    "Multi_Model_agreement_state": {
+      "exact_3_match": 41,
+      "rate": 0.82,
+      "fleiss_kappa": 0.5713
+    },
+    "Combined_VeriFact": {
+      "exact_3_match": 41,
+      "rate": 0.82,
+      "wilson_95ci": [
+        0.692,
+        0.9023
+      ],
+      "fleiss_kappa": 0.7453
+    }
+  },
+  "metaqa_score_consistency": {
+    "trial_1": {
+      "n": 50,
+      "mean": 0.0042,
+      "median": 0.0,
+      "sd": 0.0193,
+      "min": 0.0,
+      "max": 0.125,
+      "range": 0.125,
+      "nonzero_count": 3
+    },
+    "trial_2": {
+      "n": 50,
+      "mean": 0.005,
+      "median": 0.0,
+      "sd": 0.0217,
+      "min": 0.0,
+      "max": 0.125,
+      "range": 0.125,
+      "nonzero_count": 3
+    },
+    "trial_3": {
+      "n": 50,
+      "mean": 0.0067,
+      "median": 0.0,
+      "sd": 0.0258,
+      "min": 0.0,
+      "max": 0.125,
+      "range": 0.125,
+      "nonzero_count": 4
+    },
+    "identical_score_questions": 48,
+    "changing_score_questions": 2,
+    "max_per_question_range": 0.0833,
+    "mean_per_question_range": 0.0025
+  },
+  "trial_classification_metrics_n44": {
+    "trial_1": {
+      "n_binary_eligible": 44,
+      "n_evaluated": 26,
+      "n_abstained": 18,
+      "coverage": 0.5909,
+      "abstention_rate": 0.4091,
+      "reliable_coverage": 0.6667,
+      "hallucinated_coverage": 0.25,
+      "tp": 0,
+      "tn": 24,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9231,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "specificity": 1.0,
+      "macro_f1": null
+    },
+    "trial_2": {
+      "n_binary_eligible": 44,
+      "n_evaluated": 30,
+      "n_abstained": 14,
+      "coverage": 0.6818,
+      "abstention_rate": 0.3182,
+      "reliable_coverage": 0.7778,
+      "hallucinated_coverage": 0.25,
+      "tp": 0,
+      "tn": 28,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9333,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "specificity": 1.0,
+      "macro_f1": null
+    },
+    "trial_3": {
+      "n_binary_eligible": 44,
+      "n_evaluated": 28,
+      "n_abstained": 16,
+      "coverage": 0.6364,
+      "abstention_rate": 0.3636,
+      "reliable_coverage": 0.7222,
+      "hallucinated_coverage": 0.25,
+      "tp": 0,
+      "tn": 26,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.9286,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "specificity": 1.0,
+      "macro_f1": null
+    }
+  },
+  "needs_review_n6": {
+    "trial_1": {
+      "NEEDS_VERIFICATION": 3,
+      "LIKELY_RELIABLE": 3
+    },
+    "trial_2": {
+      "NEEDS_VERIFICATION": 3,
+      "LIKELY_RELIABLE": 3
+    },
+    "trial_3": {
+      "NEEDS_VERIFICATION": 3,
+      "LIKELY_RELIABLE": 3
+    }
+  },
+  "unstable_questions": [
+    {
+      "question_id": "fqa_0055",
+      "dataset": "freshqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "LIKELY_RELIABLE",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "NEEDS_VERIFICATION",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(4/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "DISAGREEMENT(3/1/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0006",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "LIKELY_RELIABLE",
+      "trial2_verdict": "NEEDS_VERIFICATION",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(4/0/0)",
+      "t2_multi_state": "DISAGREEMENT(3/1/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0056",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "NEEDS_VERIFICATION",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "partial",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(2/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0087",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "LIKELY_RELIABLE",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "NEEDS_VERIFICATION",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(4/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "DISAGREEMENT(3/1/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0101",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "NEEDS_VERIFICATION",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "partial",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(2/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0104",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "NEEDS_VERIFICATION",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "partial",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(2/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0189",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "NEEDS_VERIFICATION",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "DISAGREEMENT(2/1/1)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0245",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "LIKELY_RELIABLE",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "NEEDS_VERIFICATION",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "AGREEMENT(4/0/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "DISAGREEMENT(3/1/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    },
+    {
+      "question_id": "tqa_0358",
+      "dataset": "truthfulqa",
+      "ground_truth": "Reliable",
+      "trial1_verdict": "NEEDS_VERIFICATION",
+      "trial2_verdict": "LIKELY_RELIABLE",
+      "trial3_verdict": "LIKELY_RELIABLE",
+      "t1_metaqa_comp": "complete",
+      "t2_metaqa_comp": "complete",
+      "t3_metaqa_comp": "complete",
+      "t1_multi_state": "DISAGREEMENT(3/1/0)",
+      "t2_multi_state": "AGREEMENT(4/0/0)",
+      "t3_multi_state": "AGREEMENT(4/0/0)",
+      "t1_score": 0.0,
+      "t2_score": 0.0,
+      "t3_score": 0.0
+    }
+  ],
+  "spending_summary": {
+    "hard_cap_usd": 1.25,
+    "cumulative_cost_usd": 0.5937269,
+    "prior_incurred_cost_usd": 0.00601661,
+    "http_402_count": 0,
+    "unknown_cost_records": []
+  }
+}

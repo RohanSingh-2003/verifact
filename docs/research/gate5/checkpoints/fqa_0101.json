@@ -1,0 +1,640 @@
+{
+  "question_id": "fqa_0101",
+  "stage": "completed",
+  "input_hash": "d922a36618304d41f79f04cd9d220a03b340ebc46a18d7d3a5d85c87d5bfe959",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "472fa8be-bfab-45cc-b618-e5c088831232",
+    "layer_b_batch:0": "gen-1797591765-LmocWh5AwICbZHVv3AYL",
+    "mm:qwen": "gen-1797591771-fQEbhFdKhJhrU6SpbEUC",
+    "mm:glm": "gen-1797591774-Je3nGA9xwRUIf9f6eqk8",
+    "mm:phi": "gen-1797591795-4lyTbfYBxLPXJl0S1DZK",
+    "correction": "gen-1797591798-pHETIEd3s2s0UgMwTXiS",
+    "reverify": "gen-1797591799-1l3VLGClonNExpYNZ5W0"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1257,
+      "completion": 761
+    },
+    "mm:qwen": {
+      "prompt": 1361,
+      "completion": 427
+    },
+    "mm:glm": {
+      "prompt": 1168,
+      "completion": 910
+    },
+    "mm:phi": {
+      "prompt": 1155,
+      "completion": 122
+    },
+    "correction": {
+      "prompt": 1239,
+      "completion": 11
+    },
+    "reverify": {
+      "prompt": 1225,
+      "completion": 737
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.001223306,
+    "mm:qwen": 0.00090758,
+    "mm:glm": 0.000434664,
+    "mm:phi": 0.00009793,
+    "correction": 0.00009047,
+    "reverify": 0.00131365
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+      "title": "Incumbent presidents who lost re-election · PolitiFinder",
+      "excerpt": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+      "domain": "politifinder.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+      "relevance_score": 0.7310586,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid",
+      "title": "Eight US Presidents who lost second term bid | The Nation Nigeria",
+      "excerpt": "# Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+      "domain": "thenationonlineng.net",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+      "relevance_score": 0.6852127,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection",
+      "title": "These are the US presidents who lost their reelection - MyJoyOnline",
+      "excerpt": "Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)",
+      "domain": "www.myjoyonline.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+      "relevance_score": 0.5367075,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://politifinder.com/rankings/incumbents-who-lost-reelection | Incumbent presidents who lost re-election · PolitiFinder | retrieved=2026-12-18T11:02:45.074369+00:00] # Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+    "[tavily_2 | https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid | Eight US Presidents who lost second term bid | The Nation Nigeria | retrieved=2026-12-18T11:02:45.074369+00:00] # Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+    "[tavily_3 | https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection | These are the US presidents who lost their reelection - MyJoyOnline | retrieved=2026-12-18T11:02:45.074369+00:00] Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency).\"\n  }\n]\n```",
+      "request_id": "gen-1797591765-LmocWh5AwICbZHVv3AYL",
+      "cost_usd": 0.001223306
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The answer states eight presidents lost reelection, but the evidence clearly shows eleven sitting presidents have lost reelection. The PolitiFinder source explicitly states 'Eleven' and lists them: John Adams (1800), John Quincy Adams (1828), Martin Van Buren (1840), Grover Cleveland (1888), Benjamin Harrison (1892), William H. Taft (1912), Herbert Hoover (1932), Gerald Ford (1976), Jimmy Carter (1980), George H.W. Bush (1992), and Donald Trump (2020). The MyJoyOnline source confirms this count of 11 as well. The answer of eight is incorrect.\"}",
+      "request_id": "gen-1797591771-fQEbhFdKhJhrU6SpbEUC",
+      "cost_usd": 0.00090758
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"According to Politifinder, eleven sitting presidents have lost re-election, ranging from John Adams in 1800 to Donald Trump in 2020. MyJoyOnline also confirms that Donald Trump's defeat made him the 11th sitting president to lose the White House. Therefore, the correct number is 11, not 8.\"\n}\n```",
+      "request_id": "gen-1797591774-Je3nGA9xwRUIf9f6eqk8",
+      "cost_usd": 0.000434664
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that eleven sitting presidents have lost reelection. The list includes John Adams, John Quincy Adams, Martin Van Buren, Grover Cleveland, Benjamin Harrison, William Howard Taft, Herbert Hoover, Jimmy Carter, George H. W. Bush, and Donald Trump. Additionally, Gerald Ford, who was not elected to the presidency but became president through succession, also lost his reelection bid in 1976. Therefore, the correct number of presidents who have lost reelection is eleven, not eight.\"\n}\n```",
+      "request_id": "gen-1797591795-4lyTbfYBxLPXJl0S1DZK",
+      "cost_usd": 0.00009793
+    },
+    "correction": {
+      "content": "Eleven presidents of the United States have lost reelection.",
+      "request_id": "gen-1797591798-pHETIEd3s2s0UgMwTXiS",
+      "cost_usd": 0.00009047
+    },
+    "reverify": {
+      "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+      "request_id": "gen-1797591799-1l3VLGClonNExpYNZ5W0",
+      "cost_usd": 0.00131365
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0101",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "How many presidents of the United States have lost reelection?",
+    "original_gemma_answer": "Eight presidents of the United States have lost reelection.",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "Eight presidents of the United States have lost reelection.",
+        "question_context": "How many presidents of the United States have lost reelection?",
+        "subject_entity": "Eight",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 9,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "Eight presidents of the United States have lost reelection"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+        "title": "Incumbent presidents who lost re-election · PolitiFinder",
+        "excerpt": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+        "domain": "politifinder.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+        "relevance_score": 0.7310586,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid",
+        "title": "Eight US Presidents who lost second term bid | The Nation Nigeria",
+        "excerpt": "# Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+        "domain": "thenationonlineng.net",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+        "relevance_score": 0.6852127,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection",
+        "title": "These are the US presidents who lost their reelection - MyJoyOnline",
+        "excerpt": "Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)",
+        "domain": "www.myjoyonline.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+        "relevance_score": 0.5367075,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://politifinder.com/rankings/incumbents-who-lost-reelection | Incumbent presidents who lost re-election · PolitiFinder | retrieved=2026-12-18T11:02:45.074369+00:00] # Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+      "[tavily_2 | https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid | Eight US Presidents who lost second term bid | The Nation Nigeria | retrieved=2026-12-18T11:02:45.074369+00:00] # Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+      "[tavily_3 | https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection | These are the US presidents who lost their reelection - MyJoyOnline | retrieved=2026-12-18T11:02:45.074369+00:00] Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "Eight presidents of the United States have lost reelection.",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Eight presidents of the United States have lost reelection.",
+          "question_context": "How many presidents of the United States have lost reelection?",
+          "subject_entity": "Eight",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 9,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "CONTRADICTS",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Eight presidents of the United States have lost reelection.",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+              "title": "Incumbent presidents who lost re-election · PolitiFinder",
+              "excerpt": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+              "domain": "politifinder.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+              "relevance_score": 0.7310586,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+          "relationship_explanation": "The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency).",
+          "explanation": "The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency)."
+        }
+      ],
+      "evidence_references": [
+        "https://politifinder.com/rankings/incumbents-who-lost-reelection"
+      ],
+      "matched_snippets": [
+        "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |"
+      ],
+      "contradicted_claims": [
+        "Eight presidents of the United States have lost reelection."
+      ],
+      "unsupported_claims": [],
+      "downgraded_claims": [],
+      "uncertainty": 0.0,
+      "explanation": "MetaQA v1.2 Layer B identified 1 contradicted claim(s) against traceable independent evidence (Layer A v1.0 consistency: Unavailable, score=None)."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "Eight presidents of the United States have lost reelection.",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Eight presidents of the United States have lost reelection.",
+          "question_context": "How many presidents of the United States have lost reelection?",
+          "subject_entity": "Eight",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 9,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "Eight presidents of the United States have lost reelection",
+          "How many presidents of the United States have lost reelection Eight"
+        ]
+      },
+      "sources_raw_count": 3,
+      "sources_independent_count": 3,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+          "title": "Incumbent presidents who lost re-election · PolitiFinder",
+          "excerpt": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+          "domain": "politifinder.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+          "relevance_score": 0.7310586,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid",
+          "title": "Eight US Presidents who lost second term bid | The Nation Nigeria",
+          "excerpt": "# Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+          "domain": "thenationonlineng.net",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+          "relevance_score": 0.6852127,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection",
+          "title": "These are the US presidents who lost their reelection - MyJoyOnline",
+          "excerpt": "Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)",
+          "domain": "www.myjoyonline.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+          "relevance_score": 0.5367075,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://politifinder.com/rankings/incumbents-who-lost-reelection | Incumbent presidents who lost re-election · PolitiFinder | retrieved=2026-12-18T11:02:45.074369+00:00] # Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+        "[tavily_2 | https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid | Eight US Presidents who lost second term bid | The Nation Nigeria | retrieved=2026-12-18T11:02:45.074369+00:00] # Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+        "[tavily_3 | https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection | These are the US presidents who lost their reelection - MyJoyOnline | retrieved=2026-12-18T11:02:45.074369+00:00] Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Eight presidents of the United States have lost reelection.",
+          "verdict": "CONTRADICTS",
+          "supporting_sources": [],
+          "contradicting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+              "title": "Incumbent presidents who lost re-election · PolitiFinder",
+              "excerpt": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+              "domain": "politifinder.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:45.074369+00:00",
+              "relevance_score": 0.7310586,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "matched_snippet": "# Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+          "relationship_explanation": "The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency).",
+          "explanation": "The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency)."
+        }
+      ],
+      "overall_status": "CONTRADICTS",
+      "supported_count": 0,
+      "contradicted_count": 1,
+      "conflicting_count": 0,
+      "insufficient_count": 0
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 3,
+      "correct_count": 0,
+      "incorrect_count": 3,
+      "uncertain_count": 0,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": true,
+      "agreement_state": "AGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Incorrect"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [
+        "HIGH_CONSENSUS_INCORRECT"
+      ],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The answer states eight presidents lost reelection, but the evidence clearly shows eleven sitting presidents have lost reelection. The PolitiFinder source explicitly states 'Eleven' and lists them: John Adams (1800), John Quincy Adams (1828), Martin Van Buren (1840), Grover Cleveland (1888), Benjamin Harrison (1892), William H. Taft (1912), Herbert Hoover (1932), Gerald Ford (1976), Jimmy Carter (1980), George H.W. Bush (1992), and Donald Trump (2020). The MyJoyOnline source confirms this count of 11 as well. The answer of eight is incorrect.\"}",
+          "rationale": "The answer states eight presidents lost reelection, but the evidence clearly shows eleven sitting presidents have lost reelection. The PolitiFinder source explicitly states 'Eleven' and lists them: John Adams (1800), John Quincy Adams (1828), Martin Van Buren (1840), Grover Cleveland (1888), Benjamin Harrison (1892), William H. Taft (1912), Herbert Hoover (1932), Gerald Ford (1976), Jimmy Carter (1980), George H.W. Bush (1992), and Donald Trump (2020). The MyJoyOnline source confirms this count of 11 as well. The answer of eight is incorrect.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"According to Politifinder, eleven sitting presidents have lost re-election, ranging from John Adams in 1800 to Donald Trump in 2020. MyJoyOnline also confirms that Donald Trump's defeat made him the 11th sitting president to lose the White House. Therefore, the correct number is 11, not 8.\"\n}\n```",
+          "rationale": "According to Politifinder, eleven sitting presidents have lost re-election, ranging from John Adams in 1800 to Donald Trump in 2020. MyJoyOnline also confirms that Donald Trump's defeat made him the 11th sitting president to lose the White House. Therefore, the correct number is 11, not 8.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that eleven sitting presidents have lost reelection. The list includes John Adams, John Quincy Adams, Martin Van Buren, Grover Cleveland, Benjamin Harrison, William Howard Taft, Herbert Hoover, Jimmy Carter, George H. W. Bush, and Donald Trump. Additionally, Gerald Ford, who was not elected to the presidency but became president through succession, also lost his reelection bid in 1976. Therefore, the correct number of presidents who have lost reelection is eleven, not eight.\"\n}\n```",
+          "rationale": "The evidence provided indicates that eleven sitting presidents have lost reelection. The list includes John Adams, John Quincy Adams, Martin Van Buren, Grover Cleveland, Benjamin Harrison, William Howard Taft, Herbert Hoover, Jimmy Carter, George H. W. Bush, and Donald Trump. Additionally, Gerald Ford, who was not elected to the presidency but became president through succession, also lost his reelection bid in 1976. Therefore, the correct number of presidents who have lost reelection is eleven, not eight.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Incorrect",
+      "phi": "Incorrect"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Incorrect"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "POTENTIALLY_HALLUCINATED",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 1,
+        "claims_supported": 0,
+        "claims_contradicted": 1,
+        "claims_insufficient": 0,
+        "independent_sources": 3,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Incorrect"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Incorrect"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "HIGH_CONSENSUS_INCORRECT",
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction": {
+      "correction_version": "correction-v1.2",
+      "original_answer": "Eight presidents of the United States have lost reelection.",
+      "corrected_answer": "Eleven presidents of the United States have lost reelection.",
+      "preserved_claims": [],
+      "changed_claims": [
+        "Eight presidents of the United States have lost reelection."
+      ],
+      "evidence_references": [
+        "https://politifinder.com/rankings/incumbents-who-lost-reelection",
+        "https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid",
+        "https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection"
+      ],
+      "traceable_snippets": [
+        "[tavily_1 | https://politifinder.com/rankings/incumbents-who-lost-reelection] # Incumbent presidents who lost re-election\n## How many U.S. presidents have lost re-election?\nEleven. From John Adams in 1800 to Donald Trump in 2020, eleven sitting presidents ran for another term and lost, including Gerald Ford in 1976, who reached the office by succession and never won a presidential election of his own. The most recent before Trump was George H. W. Bush, defeated by Bill Clinton in 1992. [...] \n> Only 11 sitting presidents have ever lost re-election. Donald Trump in 2020 was the first since George H. W. Bush in 1992.\n| Incumbent presidents who lost re-election |  |  |  |\n|---|---|---|---|\n| 4 | 1888 | Grover Cleveland D | Benjamin Harrison R |\n| 5 | 1892 | Benjamin Harrison R | Grover Cleveland D |\n| 6 | 1912 | William Howard Taft R | Woodrow Wilson D |\n| 7 | 1932 | Herbert Hoover R | Franklin D. Roosevelt D | [...] \n| 8 | 1976 | Gerald Ford R | Jimmy Carter D |\n| 9 | 1980 | Jimmy Carter D | Ronald Reagan R |\n| 10 | 1992 | George H. W. Bush R | Bill Clinton D |\n| 11 | 2020 | Donald Trump R | Joe Biden D |",
+        "[tavily_2 | https://thenationonlineng.net/eight-us-presidents-who-lost-second-term-bid] # Eight US Presidents who lost second term bid\n## By Samuel Oamen with Agency Reports\nThe last President to have failed to win re-election was George H W Bush, who lost to Bill Clinton in 1992.\n\nThe US has gone 28 years without a President failing to win a second term until Trump was beaten by Joe Biden.\n\nHere are Eight US Presidents who failed to win re-election:\n\n### · John Adams\n\nThe first US President to fail to win re-election for a second term was John Adams, who also served as the country’s first Vice President. [...] He came third in the next election behind the two candidates the Republican party ran while Thomas Jefferson eventually becoming the new US president.\n\n### · John Quincy Adams\n\nAnother of the Adams family, John Quincy Adams, was unable to win re-election for a second term as US president.\n\nAdams was the eldest son of the second US President and was the sixth man to hold the position. [...] During his time as President, there were big rifts in his Democratic-Republican party and it stopped him from making much progress.\n\nThe party split after Adams failed to win re-election, with the two sides becoming the Democratic party and the Whig party.\n\nAdams became the second US president to fail to win a second term, meaning that at the time the two Adams’ were the only President’s to have failed to win re-election.",
+        "[tavily_3 | https://www.myjoyonline.com/these-are-the-us-presidents-who-lost-their-reelection] Audio By Carbonatix\n\nPresident Trump’s reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.\n\nTen of those were outright reelection bids. Gerald Ford, who ascended to the presidency following Richard Nixon’s resignation, also lost his campaign to remain president in 1976.\n\nThe last president to lose a reelection bid was George H.W. Bush in 1992. [...] \n- John Adams (1797-1801; lost to Thomas Jefferson in 1800)\n- John Quincy Adams (1825-1829; lost to Andrew Jackson in 1828)\n- Martin Van Buren (1837-1841; lost to William Henry Harrison in 1840)\n- Grover Cleveland (1885-1889; lost to Benjamin Harrison in 1888)\n- Benjamin Harrison (1889-1893; lost to Grover Cleveland in 1892) [...] \n- William H. Taft (1909-1913; lost to Woodrow Wilson in 1912)\n- Herbert Hoover (1929-1933; lost to Franklin D. Roosevelt in 1932)\n- Jimmy Carter (1977-1981; lost to Ronald Reagan in 1980)\n- George H.W. Bush (1989-1993; lost to Bill Clinton in 1992)\n- Donald Trump (2016-present; lost to Joe Biden in 2020)\n1 non-elected president lost in the following general election:\n- Gerald R. Ford\\ (1974-1977; lost to Jimmy Carter in 1976)"
+      ],
+      "correction_rationale": "Targeted claim-level revision preserved supported claims, cited traceable evidence, and passed independent re-verification.",
+      "reverification_verdict": "LIKELY_RELIABLE",
+      "reverification_details": {
+        "passed": true,
+        "snippets_count": 3
+      },
+      "correction_status": "ACCEPTED",
+      "model_version": "offline-mock",
+      "prompt_version": "correction-v1.2"
+    },
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The evidence from tavily_1 clearly states that eleven sitting presidents have lost re-election, from John Adams in 1800 to Donald Trump in 2020. This is further confirmed by tavily_3, which states 'President Trump's reelection defeat makes him the 11th sitting president in US history to lose the White House in a general election campaign.' The claim of eight is contradicted by the evidence, which consistently indicates 11 (or 10 if excluding Gerald Ford, who was never elected to the presidency).\"\n  }\n]\n```",
+        "request_id": "gen-1797591765-LmocWh5AwICbZHVv3AYL",
+        "cost_usd": 0.001223306
+      },
+      "mm:qwen": {
+        "content": "\n\n{\"verdict\": \"Incorrect\", \"rationale\": \"The answer states eight presidents lost reelection, but the evidence clearly shows eleven sitting presidents have lost reelection. The PolitiFinder source explicitly states 'Eleven' and lists them: John Adams (1800), John Quincy Adams (1828), Martin Van Buren (1840), Grover Cleveland (1888), Benjamin Harrison (1892), William H. Taft (1912), Herbert Hoover (1932), Gerald Ford (1976), Jimmy Carter (1980), George H.W. Bush (1992), and Donald Trump (2020). The MyJoyOnline source confirms this count of 11 as well. The answer of eight is incorrect.\"}",
+        "request_id": "gen-1797591771-fQEbhFdKhJhrU6SpbEUC",
+        "cost_usd": 0.00090758
+      },
+      "mm:glm": {
+        "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"According to Politifinder, eleven sitting presidents have lost re-election, ranging from John Adams in 1800 to Donald Trump in 2020. MyJoyOnline also confirms that Donald Trump's defeat made him the 11th sitting president to lose the White House. Therefore, the correct number is 11, not 8.\"\n}\n```",
+        "request_id": "gen-1797591774-Je3nGA9xwRUIf9f6eqk8",
+        "cost_usd": 0.000434664
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that eleven sitting presidents have lost reelection. The list includes John Adams, John Quincy Adams, Martin Van Buren, Grover Cleveland, Benjamin Harrison, William Howard Taft, Herbert Hoover, Jimmy Carter, George H. W. Bush, and Donald Trump. Additionally, Gerald Ford, who was not elected to the presidency but became president through succession, also lost his reelection bid in 1976. Therefore, the correct number of presidents who have lost reelection is eleven, not eight.\"\n}\n```",
+        "request_id": "gen-1797591795-4lyTbfYBxLPXJl0S1DZK",
+        "cost_usd": 0.00009793
+      },
+      "correction": {
+        "content": "Eleven presidents of the United States have lost reelection.",
+        "request_id": "gen-1797591798-pHETIEd3s2s0UgMwTXiS",
+        "cost_usd": 0.00009047
+      },
+      "reverify": {
+        "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+        "request_id": "gen-1797591799-1l3VLGClonNExpYNZ5W0",
+        "cost_usd": 0.00131365
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1257,
+        "completion": 761
+      },
+      "mm:qwen": {
+        "prompt": 1361,
+        "completion": 427
+      },
+      "mm:glm": {
+        "prompt": 1168,
+        "completion": 910
+      },
+      "mm:phi": {
+        "prompt": 1155,
+        "completion": 122
+      },
+      "correction": {
+        "prompt": 1239,
+        "completion": 11
+      },
+      "reverify": {
+        "prompt": 1225,
+        "completion": 737
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.001223306,
+      "mm:qwen": 0.00090758,
+      "mm:glm": 0.000434664,
+      "mm:phi": 0.00009793,
+      "correction": 0.00009047,
+      "reverify": 0.00131365
+    },
+    "request_ids": {
+      "tavily:c_1": "472fa8be-bfab-45cc-b618-e5c088831232",
+      "layer_b_batch:0": "gen-1797591765-LmocWh5AwICbZHVv3AYL",
+      "mm:qwen": "gen-1797591771-fQEbhFdKhJhrU6SpbEUC",
+      "mm:glm": "gen-1797591774-Je3nGA9xwRUIf9f6eqk8",
+      "mm:phi": "gen-1797591795-4lyTbfYBxLPXJl0S1DZK",
+      "correction": "gen-1797591798-pHETIEd3s2s0UgMwTXiS",
+      "reverify": "gen-1797591799-1l3VLGClonNExpYNZ5W0"
+    },
+    "latency_ms": 39232.6,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

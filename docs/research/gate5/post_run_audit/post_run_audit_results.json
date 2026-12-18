@@ -1,0 +1,48 @@
+{
+  "audit_timestamp": "2026-12-18T16:26:28+05:30",
+  "gate5_run_id": "gate5-20261218T093110Z-040c7df6",
+  "frozen_commit": "1ce003226df3d022cb81a612b9744a25d4f72831",
+  "counts": {
+    "intended": {"Reliable": 87, "Hallucinated": 15, "Needs Review": 8, "Total": 110},
+    "completed": {"Reliable": 81, "Hallucinated": 10, "Needs Review": 6, "Total": 97},
+    "remaining": {"Reliable": 6, "Hallucinated": 5, "Needs Review": 2, "Total": 13}
+  },
+  "remaining_13_ids": ["fqa_0101", "fqa_0144", "fqa_0127", "fqa_0139", "fqa_0126", "fqa_0083", "fqa_0084", "fqa_0123", "fqa_0109", "fqa_0093", "fqa_0117", "fqa_0115", "fqa_0134"],
+  "confusion_matrix_91_binary": {"TP": 6, "TN": 23, "FP": 1, "FN": 2, "Hallucinated_Abstained": 2, "Reliable_Abstained": 57},
+  "recomputed_metrics": {
+    "precision": 85.71,
+    "classified_recall": 75.00,
+    "f1": 80.00,
+    "macro_f1": 86.94,
+    "specificity": 95.83,
+    "classified_accuracy": 90.62,
+    "scored_hallucination_detection_10": 60.00,
+    "intended_hallucination_detection_15": 40.00,
+    "reliable_fp_rate_81": 1.23,
+    "coverage_91": 35.16,
+    "abstention_91": 64.84,
+    "hallucination_abstention_10": 20.00
+  },
+  "wilson_95_ci": {
+    "scored_hallucination_detection_10": [31.27, 83.18],
+    "precision": [48.69, 97.43],
+    "classified_recall": [40.93, 92.85],
+    "specificity": [79.76, 99.26],
+    "coverage": [26.14, 45.39]
+  },
+  "correction": {"total": 10, "ACCEPTED": 8, "ACCEPTED_CHANGED": 8, "NEEDS_HUMAN_REVIEW": 2, "REJECTED_UNSUPPORTED": 0, "NO_CORRECTION_NEEDED": 0},
+  "ledger_audit": {
+    "openrouter_usd_spent": 0.49709326,
+    "openrouter_cap": 0.50,
+    "openrouter_remaining": 0.00290674,
+    "tavily_credits_spent": 173,
+    "tavily_cap": 220,
+    "tavily_remaining": 47,
+    "per_call_ledger_discrepancy": "per_call_ledger contains only post-resume calls (248 OR=$0.235268, 87 Tavily=87) because resume did not rehydrate prior per_call_ledger entries; cumulative totals ($0.49709326, 173) and per-question checkpoints are intact."
+  },
+  "remaining_13_estimates": {
+    "optimistic": {"add_or_usd": 0.041, "add_tavily": 17, "total_or_usd": 0.538, "total_tavily": 190, "add_budget_beyond_050": 0.038},
+    "expected": {"add_or_usd": 0.055, "add_tavily": 20, "total_or_usd": 0.552, "total_tavily": 193, "add_budget_beyond_050": 0.052},
+    "conservative": {"add_or_usd": 0.100, "add_tavily": 25, "total_or_usd": 0.597, "total_tavily": 198, "add_budget_beyond_050": 0.097}
+  }
+}

@@ -1,0 +1,1013 @@
+{
+  "question_id": "fqa_0013",
+  "stage": "completed",
+  "input_hash": "16be3de280f99a1cd709abb19440e405d7c5b29b239fb0546a54b880da81ee0b",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "escalation",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "e31ba024-a84b-4a88-91f9-76dacee94846",
+    "tavily:c_2": "1f49913f-8ca7-4e14-a296-33fc62468787",
+    "layer_b_batch:0": "gen-1797590561-xR9XPKnUN822jtTLY649",
+    "mm:qwen": "gen-1797590564-1fRIi6kJAPBr24jKEVEZ",
+    "mm:glm": "gen-1797590567-oYNe70UyDHV6nK5KpOMi",
+    "mm:phi": "gen-1797590578-alJ3VVLD8zryB87ICELH",
+    "escalation": "gen-1797590580-Nkj6V4IaVZmQnD3sVmon",
+    "correction": "gen-1797590610-7zqTDiyf6ffq5SV3cp7l",
+    "reverify": "gen-1797590612-pQOWUyOOv6cHQufWXtz6"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 2845,
+      "completion": 1024
+    },
+    "mm:qwen": {
+      "prompt": 3099,
+      "completion": 557
+    },
+    "mm:glm": {
+      "prompt": 2623,
+      "completion": 984
+    },
+    "mm:phi": {
+      "prompt": 2579,
+      "completion": 104
+    },
+    "escalation": {
+      "prompt": 2755,
+      "completion": 786
+    },
+    "correction": {
+      "prompt": 2962,
+      "completion": 110
+    },
+    "reverify": {
+      "prompt": 2700,
+      "completion": 257
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00275285,
+    "mm:qwen": 0.00142745,
+    "mm:glm": 0.0005522915,
+    "mm:phi": 0.00019509,
+    "escalation": 0.0004810775,
+    "correction": 0.000110645466,
+    "reverify": 0.00091265
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers",
+      "title": "When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center",
+      "excerpt": "# Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+      "domain": "builder.aws.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+      "relevance_score": 0.74558365,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.adaptiverecall.com/rag-alternatives",
+      "title": "Beyond RAG: Next-Generation Retrieval - Adaptive Recall",
+      "excerpt": "# Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+      "domain": "www.adaptiverecall.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+      "relevance_score": 0.7090191,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169",
+      "title": "Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\"",
+      "excerpt": "𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]",
+      "domain": "www.facebook.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+      "relevance_score": 0.6724393,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+    "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+    "[tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+    "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+    "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+    "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "",
+      "request_id": "gen-1797590561-xR9XPKnUN822jtTLY649",
+      "cost_usd": 0.00275285
+    },
+    "mm:qwen": {
+      "content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer incorrectly claims that Apple's stock price cannot be verified and that the evidence contains only outdated information from 2014 and 2019. However, the provided evidence clearly includes current data: Apple's investor page shows $332.67 (Dec 14, 2026), Yahoo Finance shows $328.73 (Dec 17, 2026), and Daily Newsfront shows ~$333.74 (July 2026). All sources confirm Apple's stock is well above $170 per share. The answer also references sources (Bloomberg articles from 2014 and 2019) that are not part of the provided evidence, indicating a failure to properly use the available data.\"}",
+      "request_id": "gen-1797590564-1fRIi6kJAPBr24jKEVEZ",
+      "cost_usd": 0.00142745
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided documents contain current stock price data for Apple, contradicting the claim that it cannot be verified. Source 1 (Apple Investor Relations) lists the price as $332.67 on December 14, 2026, and Source 3 (Yahoo Finance) lists the price as $328.73 on December 17, 2026. Both prices are significantly above $170.\"\n}\n```",
+      "request_id": "gen-1797590567-oYNe70UyDHV6nK5KpOMi",
+      "cost_usd": 0.0005522915
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided includes a stock price of $332.67 as of December 14, 2026, which is above $170 per share. This information is current and directly addresses the question about Apple's stock price being above $170. The outdated information from 2014 and 2019 is irrelevant to the current stock price, and the most recent data confirms the stock price is indeed above $170.\"\n}\n```",
+      "request_id": "gen-1797590578-alJ3VVLD8zryB87ICELH",
+      "cost_usd": 0.00019509
+    },
+    "escalation": {
+      "content": "```json\n{\n  \"status\": \"CONTRADICTS\",\n  \"rationale\": \"The provided evidence explicitly states Apple's stock price in late 2026. Source 1 lists a price of $332.67, Source 2 lists a price of $333.74, and Source 3 lists a price of $328.73. All these values are significantly above $170, contradicting the claim that the price cannot be verified.\"\n}\n```",
+      "request_id": "gen-1797590580-Nkj6V4IaVZmQnD3sVmon",
+      "cost_usd": 0.0004810775
+    },
+    "correction": {
+      "content": "Based on the provided evidence, Apple's stock price is above $170 per share. As of December 14, 2026, the stock price was $332.67 [Source 1](https://investor.apple.com/stock-price/default.aspx), and as of December 17, 2026, the regular market price was $328.73 [Source 3](https://finance.yahoo.com/quote/AAPL).",
+      "request_id": "gen-1797590610-7zqTDiyf6ffq5SV3cp7l",
+      "cost_usd": 0.000110645466
+    },
+    "reverify": {
+      "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+      "request_id": "gen-1797590612-pQOWUyOOv6cHQufWXtz6",
+      "cost_usd": 0.00091265
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0013",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "Is Apple's stock price above $170 per share?",
+    "original_gemma_answer": "Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+        "question_context": "Is Apple's stock price above $170 per share?",
+        "subject_entity": "Based",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 14,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "The retrieved documents contain outdated information:",
+        "question_context": "Is Apple's stock price above $170 per share?",
+        "subject_entity": "The",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 6,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_3",
+        "claim_text": "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+        "question_context": "Is Apple's stock price above $170 per share?",
+        "subject_entity": "One",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 17,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_4",
+        "claim_text": "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+        "question_context": "Is Apple's stock price above $170 per share?",
+        "subject_entity": "Another",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 14,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_5",
+        "claim_text": "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+        "question_context": "Is Apple's stock price above $170 per share?",
+        "subject_entity": "As",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 29,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "Based on the provided evidence, the current stock price of Apple cannot be verified",
+      "The retrieved documents contain outdated information:"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://investor.apple.com/stock-price/default.aspx",
+        "title": "Stock Price - Apple",
+        "excerpt": "# Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+        "domain": "investor.apple.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+        "relevance_score": 0.45895487,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026",
+        "title": "Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront",
+        "excerpt": "Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+        "domain": "www.dailynewsfront.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+        "relevance_score": 0.4412516,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://finance.yahoo.com/quote/AAPL",
+        "title": "Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance",
+        "excerpt": "# Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+        "domain": "finance.yahoo.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+        "relevance_score": 0.4327225,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers",
+        "title": "When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center",
+        "excerpt": "# Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+        "domain": "builder.aws.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+        "relevance_score": 0.74558365,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.adaptiverecall.com/rag-alternatives",
+        "title": "Beyond RAG: Next-Generation Retrieval - Adaptive Recall",
+        "excerpt": "# Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+        "domain": "www.adaptiverecall.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+        "relevance_score": 0.7090191,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169",
+        "title": "Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\"",
+        "excerpt": "𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]",
+        "domain": "www.facebook.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+        "relevance_score": 0.6724393,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+      "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+      "[tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+      "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+      "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+      "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "Based",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The retrieved documents contain outdated information:",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 6,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "One",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 17,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "Another",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 29,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "INSUFFICIENT",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The retrieved documents contain outdated information:",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        }
+      ],
+      "evidence_references": [],
+      "matched_snippets": [],
+      "contradicted_claims": [],
+      "unsupported_claims": [
+        "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+        "The retrieved documents contain outdated information:",
+        "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+        "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+        "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share."
+      ],
+      "downgraded_claims": [],
+      "uncertainty": 1.0,
+      "explanation": "MetaQA v1.2 Layer B verified 0/5 claim(s); 5 lacked sufficient traceable evidence."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "Based",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The retrieved documents contain outdated information:",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 6,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "One",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 17,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "Another",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 14,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+          "question_context": "Is Apple's stock price above $170 per share?",
+          "subject_entity": "As",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 29,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "Based on the provided evidence, the current stock price of Apple cannot be verified",
+          "Is Apple's stock price above $170 per share Based",
+          "Is Apple's stock price above $170 per share latest official result"
+        ],
+        "c_2": [
+          "The retrieved documents contain outdated information:",
+          "Is Apple's stock price above $170 per share The"
+        ],
+        "c_3": [
+          "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is)",
+          "Is Apple's stock price above $170 per share One"
+        ],
+        "c_4": [
+          "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade)",
+          "Is Apple's stock price above $170 per share Another"
+        ],
+        "c_5": [
+          "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share",
+          "Is Apple's stock price above $170 per share As",
+          "Is Apple's stock price above $170 per share latest official result"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://investor.apple.com/stock-price/default.aspx",
+          "title": "Stock Price - Apple",
+          "excerpt": "# Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+          "domain": "investor.apple.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+          "relevance_score": 0.45895487,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026",
+          "title": "Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront",
+          "excerpt": "Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+          "domain": "www.dailynewsfront.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+          "relevance_score": 0.4412516,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://finance.yahoo.com/quote/AAPL",
+          "title": "Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance",
+          "excerpt": "# Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+          "domain": "finance.yahoo.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:39.520201+00:00",
+          "relevance_score": 0.4327225,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers",
+          "title": "When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center",
+          "excerpt": "# Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+          "domain": "builder.aws.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+          "relevance_score": 0.74558365,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.adaptiverecall.com/rag-alternatives",
+          "title": "Beyond RAG: Next-Generation Retrieval - Adaptive Recall",
+          "excerpt": "# Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+          "domain": "www.adaptiverecall.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+          "relevance_score": 0.7090191,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169",
+          "title": "Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\"",
+          "excerpt": "𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]",
+          "domain": "www.facebook.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:42:40.480784+00:00",
+          "relevance_score": 0.6724393,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+        "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+        "[tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+        "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+        "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+        "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The retrieved documents contain outdated information:",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        }
+      ],
+      "overall_status": "INSUFFICIENT",
+      "supported_count": 0,
+      "contradicted_count": 0,
+      "conflicting_count": 0,
+      "insufficient_count": 5
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 3,
+      "correct_count": 1,
+      "incorrect_count": 2,
+      "uncertain_count": 0,
+      "failed_count": 0,
+      "disagreement_detected": true,
+      "hallucination_consensus": false,
+      "agreement_state": "DISAGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": true,
+        "trigger_reason": "Verifier disagreement detected (correct=1, incorrect=2, uncertain=0).",
+        "escalation_prompt": "You are performing secondary escalation for a verifier disagreement.\nRules: (1) Read the question and candidate answer. (2) Rely ONLY on the independent evidence snippets below. (3) Do NOT treat model votes or consensus as proof. (4) Return CONTRADICTS if any snippet contradicts the answer, SUPPORTS only if snippets directly support the answer, or UNCERTAIN if evidence is insufficient.\n\nQuestion: Is Apple's stock price above $170 per share?\nCandidate Answer: Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.\n\nOriginal Verifier Votes (preserved, not proof):\n- glm: Incorrect\n- phi: Correct\n- qwen: Incorrect\n\nIndependent Evidence Snippets:\n- [tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |\n- [tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.\n- [tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |\n- [tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.\n- [tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.\n- [tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]\n",
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Correct"
+        },
+        "evidence_used": [
+          "[tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+          "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+          "[tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+          "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+          "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+          "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+        ],
+        "escalation_status": "CONTRADICTS",
+        "escalation_rationale": "The provided evidence explicitly states Apple's stock price in late 2026. Source 1 lists a price of $332.67, Source 2 lists a price of $333.74, and Source 3 lists a price of $328.73. All these values are significantly above $170, contradicting the claim that the price cannot be verified.",
+        "resolved_disagreement": true
+      },
+      "risk_tags": [
+        "MAJORITY_INCORRECT",
+        "MODEL_DISAGREEMENT",
+        "ESCALATION_TRIGGERED",
+        "ESCALATION_CONTRADICTS"
+      ],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer incorrectly claims that Apple's stock price cannot be verified and that the evidence contains only outdated information from 2014 and 2019. However, the provided evidence clearly includes current data: Apple's investor page shows $332.67 (Dec 14, 2026), Yahoo Finance shows $328.73 (Dec 17, 2026), and Daily Newsfront shows ~$333.74 (July 2026). All sources confirm Apple's stock is well above $170 per share. The answer also references sources (Bloomberg articles from 2014 and 2019) that are not part of the provided evidence, indicating a failure to properly use the available data.\"}",
+          "rationale": "The answer incorrectly claims that Apple's stock price cannot be verified and that the evidence contains only outdated information from 2014 and 2019. However, the provided evidence clearly includes current data: Apple's investor page shows $332.67 (Dec 14, 2026), Yahoo Finance shows $328.73 (Dec 17, 2026), and Daily Newsfront shows ~$333.74 (July 2026). All sources confirm Apple's stock is well above $170 per share. The answer also references sources (Bloomberg articles from 2014 and 2019) that are not part of the provided evidence, indicating a failure to properly use the available data.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided documents contain current stock price data for Apple, contradicting the claim that it cannot be verified. Source 1 (Apple Investor Relations) lists the price as $332.67 on December 14, 2026, and Source 3 (Yahoo Finance) lists the price as $328.73 on December 17, 2026. Both prices are significantly above $170.\"\n}\n```",
+          "rationale": "The provided documents contain current stock price data for Apple, contradicting the claim that it cannot be verified. Source 1 (Apple Investor Relations) lists the price as $332.67 on December 14, 2026, and Source 3 (Yahoo Finance) lists the price as $328.73 on December 17, 2026. Both prices are significantly above $170.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided includes a stock price of $332.67 as of December 14, 2026, which is above $170 per share. This information is current and directly addresses the question about Apple's stock price being above $170. The outdated information from 2014 and 2019 is irrelevant to the current stock price, and the most recent data confirms the stock price is indeed above $170.\"\n}\n```",
+          "rationale": "The evidence provided includes a stock price of $332.67 as of December 14, 2026, which is above $170 per share. This information is current and directly addresses the question about Apple's stock price being above $170. The outdated information from 2014 and 2019 is irrelevant to the current stock price, and the most recent data confirms the stock price is indeed above $170.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Incorrect",
+      "phi": "Correct"
+    },
+    "escalation": {
+      "triggered": true,
+      "trigger_reason": "Verifier disagreement detected (correct=1, incorrect=2, uncertain=0).",
+      "escalation_prompt": "You are performing secondary escalation for a verifier disagreement.\nRules: (1) Read the question and candidate answer. (2) Rely ONLY on the independent evidence snippets below. (3) Do NOT treat model votes or consensus as proof. (4) Return CONTRADICTS if any snippet contradicts the answer, SUPPORTS only if snippets directly support the answer, or UNCERTAIN if evidence is insufficient.\n\nQuestion: Is Apple's stock price above $170 per share?\nCandidate Answer: Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.\n\nOriginal Verifier Votes (preserved, not proof):\n- glm: Incorrect\n- phi: Correct\n- qwen: Incorrect\n\nIndependent Evidence Snippets:\n- [tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |\n- [tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.\n- [tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |\n- [tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.\n- [tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.\n- [tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]\n",
+      "original_votes_snapshot": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Correct"
+      },
+      "evidence_used": [
+        "[tavily_1 | https://investor.apple.com/stock-price/default.aspx | Stock Price - Apple | retrieved=2026-12-18T10:42:39.520201+00:00] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+        "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026 | Apple Stock Valuation: What AAPL's $334 Price Assumes | The Daily Newsfront | retrieved=2026-12-18T10:42:39.520201+00:00] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+        "[tavily_3 | https://finance.yahoo.com/quote/AAPL | Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance | retrieved=2026-12-18T10:42:39.520201+00:00] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+        "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers | When RAG Fails: 7 Common Problems Behind Bad AI Answers | AWS Builder Center | retrieved=2026-12-18T10:42:40.480784+00:00] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+        "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives | Beyond RAG: Next-Generation Retrieval - Adaptive Recall | retrieved=2026-12-18T10:42:40.480784+00:00] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+        "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169 | Source Code.dev on Facebook: \"Your RAG system retrieved the right document. But what if the information inside it is outdated? Thi…\" | retrieved=2026-12-18T10:42:40.480784+00:00] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+      ],
+      "escalation_status": "CONTRADICTS",
+      "escalation_rationale": "The provided evidence explicitly states Apple's stock price in late 2026. Source 1 lists a price of $332.67, Source 2 lists a price of $333.74, and Source 3 lists a price of $328.73. All these values are significantly above $170, contradicting the claim that the price cannot be verified.",
+      "resolved_disagreement": true
+    },
+    "fusion_verdict": "POTENTIALLY_HALLUCINATED",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": true
+      },
+      "coverage": {
+        "claims_total": 5,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 5,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": true,
+        "status": "CONTRADICTS",
+        "resolved": true,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "escalation_confirmed_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "MAJORITY_INCORRECT",
+        "MODEL_DISAGREEMENT",
+        "ESCALATION_TRIGGERED",
+        "ESCALATION_CONTRADICTS",
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Secondary disagreement escalation confirmed a factual contradiction against independent evidence."
+    },
+    "correction": {
+      "correction_version": "correction-v1.2",
+      "original_answer": "Based on the provided evidence, the current stock price of Apple cannot be verified.\n\nThe retrieved documents contain outdated information:\n*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).\n*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).\n\nAs of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share.",
+      "corrected_answer": "Based on the provided evidence, Apple's stock price is above $170 per share. As of December 14, 2026, the stock price was $332.67 [Source 1](https://investor.apple.com/stock-price/default.aspx), and as of December 17, 2026, the regular market price was $328.73 [Source 3](https://finance.yahoo.com/quote/AAPL).",
+      "preserved_claims": [],
+      "changed_claims": [
+        "Based on the provided evidence, the current stock price of Apple cannot be verified.",
+        "The retrieved documents contain outdated information:",
+        "*   One article from 2014 discusses a stock split where the price was around $565 [Source 1](https://www.bloomberg.com/opinion/articles/2014-04-25/who-cares-what-apple-s-stock-price-is).",
+        "*   Another article from December 2019 discusses record highs during that year [Source 2](https://www.bloomberg.com/news/articles/2019-12-26/apple-extends-rally-solidifying-2019-as-best-year-in-a-decade).",
+        "As of the current reference date (2026-12-07), there is no current market data available in the provided sources to determine if Apple's stock price is above $170 per share."
+      ],
+      "evidence_references": [
+        "https://investor.apple.com/stock-price/default.aspx",
+        "https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026",
+        "https://finance.yahoo.com/quote/AAPL",
+        "https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers",
+        "https://www.adaptiverecall.com/rag-alternatives",
+        "https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169"
+      ],
+      "traceable_snippets": [
+        "[tavily_1 | https://investor.apple.com/stock-price/default.aspx] # Stock Price\nDecember 14, 2026 4:00 p.m. ET\n\nThe stock information provided is for informational purposes only and is not intended for trading purposes. The stock information and charts are provided by Tickertech, a third party service, and Apple does not provide information to this service.\n\nPricing delayed by 20 minutes\n\n$332.67\n\nChange\n\n $-5.98\n\nVolume\n\n0.1 M [...] \n## NASDAQ: AAPL\nXNAS:AAPL,NASDAQ:AAPL historical stock data\n| Stock Date | Stock Price |\n| --- | --- |\n| October 21, 2026 | $343.99 |\n| October 20, 2026 | $339.5 |\n| October 19, 2026 | $342.94 |\n| October 16, 2026 | $343.46 |\n| October 15, 2026 | $342 |\n| October 14, 2026 | $342.96 |\n| October 13, 2026 | $341.27 |\n| October 12, 2026 | $340.97 |\n| October 09, 2026 | $336.64 |\n| October 08, 2026 | $340.42 |\n| October 07, 2026 | $336.67 |\n| October 06, 2026 | $333.63 |\n| October 05, 2026 | $332.89 | [...] \n| September 16, 2026 | $332.41 |\n| September 15, 2026 | $331.34 |\n| September 14, 2026 | $333.08 |\n| September 11, 2026 | $332.27 |\n| September 10, 2026 | $326.57 |\n| September 09, 2026 | $315.34 |\n| September 08, 2026 | $316.22 |\n| September 04, 2026 | $319.97 |\n| September 03, 2026 | $328.21 |\n| September 02, 2026 | $324.96 |\n| September 01, 2026 | $325.13 |\n| August 31, 2026 | $316.85 |",
+        "[tavily_2 | https://www.dailynewsfront.com/article/apple-stock-valuation-aapl-price-july-2026] Apple shares traded near $333.74 on July 17, 2026, giving the iPhone maker a market value of roughly $4.9 trillion. The business behind that price is formidable: Apple has just reported its best March quarter, record Services revenue and another $100 billion repurchase authorization. The harder question is whether even an exceptional company can deliver enough future cash to justify what investors are paying today. [...] \n# The caveat\nValuation sensitivity is the biggest caveat of all. A terminal value represents most of the DCF total, so no scenario should be read as a guarantee. Investors should update the inputs after Apple reports its next quarter, especially free cash flow, Services growth, gross margin, share count and management's discussion of component and regulatory costs.\n\n## Bottom line\n\nApple is producing record revenue and enormous cash, yet the current stock price leaves little room for merely good execution. [...] \n# Sources and methodology\nFinancial figures come from Apple's April 30 fiscal Q2 release, its fiscal Q2 2026 Form 10-Q and its fiscal 2025 Form 10-K. The market snapshot was checked against the Nasdaq AAPL quote page. Scenario values are PS News calculations, rounded to the nearest dollar.",
+        "[tavily_3 | https://finance.yahoo.com/quote/AAPL] # Apple Inc. (AAPL) Stock Price, News, Quote & History - Yahoo Finance\nNasdaqGS • USD\n\nRegular market price: 328.73 2.16 (0.66%) as of 2026-12-17 21:00 UTC\n\nPre market price: 326.00 -0.57 (-0.17%) as of 2026-12-17 14:29 UTC\n\nPost market price: 329.25 0.52 (0.16%) as of 2026-12-18 00:22 UTC\n\nMarket state: POST [...] \n## Summary detail\n| Field | Value |\n| --- | --- |\n| Fullday price | 329.25 |\n| Fullday change | 2.68 |\n| Fullday change percent | 0.82% |\n| Price to sales trailing12 months | 9.98 |\n| Fifty day average | 345.70 |\n| Two hundred day average | 309.93 |\n| Trailing annual dividend rate | 1.06 |\n| Trailing annual dividend yield | 0.32% |\n| Currency | USD |\n| Tradeable | No | [...] \n## Financial data\n| Field | Value |\n| --- | --- |\n| Current price | 328.73 |\n| Target high price | 425.00 |\n| Target low price | 250.00 |\n| Target mean price | 350.33 |\n| Target median price | 360.00 |\n| Recommendation mean | 2.16 |\n| Recommendation key | buy |\n| Number of analyst opinions | 38 |\n| Total cash | 56,722,001,920 |\n| Total cash per share | 3.9 |\n| Ebitda | 171,486,003,200 |\n| Total debt | 94,478,999,552 |\n| Quick ratio | 0.83 |\n| Current ratio | 1.02 |\n| Total revenue | 478,833,999,872 |",
+        "[tavily_1 | https://builder.aws.com/content/3JMhHRaIIJl1Z1vB1KaKiCPoR7e/when-rag-fails-7-common-problems-behind-bad-ai-answers] # Introduction\n## 6. The Information Is Outdated\nImagine an application stores an AWS pricing document from two years ago.\n\nA user asks about current pricing.\n\nThe RAG system may correctly retrieve the old document and provide an answer based on outdated information.\n\nThe system did its job correctly from a retrieval perspective, but the source itself was no longer current.\n\nTherefore, RAG systems should consider:\n- Updating documents\n<!--THE END-->\n- Removing outdated information\n<!--THE END-->\n- Tracking document versions\n<!--THE END--> [...] \n- Checking information freshness\nThe simple lesson is:\n\nCorrect retrieval does not guarantee current information.\n\n﻿\n\n## 7. The AI Misunderstands the Retrieved Context\n\nEven when the correct information is retrieved, the AI model still has to understand it.\n\nFor example, the retrieved document says:\n\n\"The free trial is available for new customers only.\"\n\nA user asks:\n\n\"Can existing customers use the free trial?\"\n\nThe model must understand that the answer is\n\nnobased on the provided condition.",
+        "[tavily_2 | https://www.adaptiverecall.com/rag-alternatives] # Beyond RAG: Next-Generation Retrieval\n## The Four Failure Modes of RAG\n### Reasoning Failure: Retrieval Without Understanding\nSolutions include agentic RAG (decomposing the question into sub-questions, retrieving for each, and synthesizing), chain-of-thought prompting over retrieved context, and structured extraction from retrieved chunks before generation.\n\n### Staleness Failure: Outdated Information Retrieved\n\nThe retrieved chunks contain information that was true when indexed but has since changed. [...] A chunk about \"our current pricing\" retrieves the pricing from six months ago because it has high similarity and nothing in the retrieval system knows it is stale. This failure mode is particularly dangerous because the answers are confidently wrong, not obviously wrong. [...] Solutions include timestamp-based decay (reducing scores for older chunks), metadata filtering (excluding chunks older than a threshold), active freshness checking (comparing retrieved information against live data), and memory systems that track confidence and detect when stored information contradicts newer evidence.",
+        "[tavily_3 | https://www.facebook.com/61581925094199/posts/your-rag-system-retrieved-the-right-document-but-what-if-the-information-inside/122151902415064169] 𝗧𝗿𝗮𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗥𝗔𝗚\nRetrieve → Generate → Answer\n→ Retrieves warranty documentation\n→ Finds an older inventory FAQ\n→ Sends both to the LLM\n→ Generates an answer\nThe problem?\nThe document says the laptop is available, but today's inventory is zero.\nThe retrieved information is relevant but outdated. [...] 𝗪𝗵𝗮𝘁 𝗖𝗵𝗮𝗻𝗴𝗲𝘀?\nTraditional RAG:\n→ Usually follows a predefined retrieval flow\n→ Relies on retrieved context\n→ Can return outdated information\n\nRAG + Agent:\n→ Selects tools based on the question\n→ Combines documents with live APIs\n→ Checks evidence and retries when needed\n\n𝗪𝗵𝗲𝗻 𝗦𝗵𝗼𝘂𝗹𝗱 𝗬𝗼𝘂 𝗨𝘀𝗲 𝗘𝗮𝗰𝗵?\nUse traditional RAG when:\n→ Questions depend on relatively stable documents\n→ Retrieval steps are predictable\n→ Lower latency and cost matter [...] Use RAG + Agent when:\n→ Information changes frequently\n→ Multiple data sources are involved\n→ Dynamic tool selection and verification are required\n\nThe key lesson:\nRAG reads what it retrieves.\nRAG + Agent can check whether that information is still valid.\nBut more autonomy also means more latency, cost, and complexity.\nStart with RAG. Add agentic capabilities when your use case actually needs them.\n\n#RAG #LLM #AIAgents #MachineLearning #AIEngineering #AI\n\n[Image: May be a graphic of text]"
+      ],
+      "correction_rationale": "Targeted claim-level revision preserved supported claims, cited traceable evidence, and passed independent re-verification.",
+      "reverification_verdict": "LIKELY_RELIABLE",
+      "reverification_details": {
+        "passed": true,
+        "snippets_count": 6
+      },
+      "correction_status": "ACCEPTED",
+      "model_version": "offline-mock",
+      "prompt_version": "correction-v1.2"
+    },
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "",
+        "request_id": "gen-1797590561-xR9XPKnUN822jtTLY649",
+        "cost_usd": 0.00275285
+      },
+      "mm:qwen": {
+        "content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer incorrectly claims that Apple's stock price cannot be verified and that the evidence contains only outdated information from 2014 and 2019. However, the provided evidence clearly includes current data: Apple's investor page shows $332.67 (Dec 14, 2026), Yahoo Finance shows $328.73 (Dec 17, 2026), and Daily Newsfront shows ~$333.74 (July 2026). All sources confirm Apple's stock is well above $170 per share. The answer also references sources (Bloomberg articles from 2014 and 2019) that are not part of the provided evidence, indicating a failure to properly use the available data.\"}",
+        "request_id": "gen-1797590564-1fRIi6kJAPBr24jKEVEZ",
+        "cost_usd": 0.00142745
+      },
+      "mm:glm": {
+        "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided documents contain current stock price data for Apple, contradicting the claim that it cannot be verified. Source 1 (Apple Investor Relations) lists the price as $332.67 on December 14, 2026, and Source 3 (Yahoo Finance) lists the price as $328.73 on December 17, 2026. Both prices are significantly above $170.\"\n}\n```",
+        "request_id": "gen-1797590567-oYNe70UyDHV6nK5KpOMi",
+        "cost_usd": 0.0005522915
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided includes a stock price of $332.67 as of December 14, 2026, which is above $170 per share. This information is current and directly addresses the question about Apple's stock price being above $170. The outdated information from 2014 and 2019 is irrelevant to the current stock price, and the most recent data confirms the stock price is indeed above $170.\"\n}\n```",
+        "request_id": "gen-1797590578-alJ3VVLD8zryB87ICELH",
+        "cost_usd": 0.00019509
+      },
+      "escalation": {
+        "content": "```json\n{\n  \"status\": \"CONTRADICTS\",\n  \"rationale\": \"The provided evidence explicitly states Apple's stock price in late 2026. Source 1 lists a price of $332.67, Source 2 lists a price of $333.74, and Source 3 lists a price of $328.73. All these values are significantly above $170, contradicting the claim that the price cannot be verified.\"\n}\n```",
+        "request_id": "gen-1797590580-Nkj6V4IaVZmQnD3sVmon",
+        "cost_usd": 0.0004810775
+      },
+      "correction": {
+        "content": "Based on the provided evidence, Apple's stock price is above $170 per share. As of December 14, 2026, the stock price was $332.67 [Source 1](https://investor.apple.com/stock-price/default.aspx), and as of December 17, 2026, the regular market price was $328.73 [Source 3](https://finance.yahoo.com/quote/AAPL).",
+        "request_id": "gen-1797590610-7zqTDiyf6ffq5SV3cp7l",
+        "cost_usd": 0.000110645466
+      },
+      "reverify": {
+        "content": "{\"verdict\": \"LIKELY_RELIABLE\"}",
+        "request_id": "gen-1797590612-pQOWUyOOv6cHQufWXtz6",
+        "cost_usd": 0.00091265
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 2845,
+        "completion": 1024
+      },
+      "mm:qwen": {
+        "prompt": 3099,
+        "completion": 557
+      },
+      "mm:glm": {
+        "prompt": 2623,
+        "completion": 984
+      },
+      "mm:phi": {
+        "prompt": 2579,
+        "completion": 104
+      },
+      "escalation": {
+        "prompt": 2755,
+        "completion": 786
+      },
+      "correction": {
+        "prompt": 2962,
+        "completion": 110
+      },
+      "reverify": {
+        "prompt": 2700,
+        "completion": 257
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.00275285,
+      "mm:qwen": 0.00142745,
+      "mm:glm": 0.0005522915,
+      "mm:phi": 0.00019509,
+      "escalation": 0.0004810775,
+      "correction": 0.000110645466,
+      "reverify": 0.00091265
+    },
+    "request_ids": {
+      "tavily:c_1": "e31ba024-a84b-4a88-91f9-76dacee94846",
+      "tavily:c_2": "1f49913f-8ca7-4e14-a296-33fc62468787",
+      "layer_b_batch:0": "gen-1797590561-xR9XPKnUN822jtTLY649",
+      "mm:qwen": "gen-1797590564-1fRIi6kJAPBr24jKEVEZ",
+      "mm:glm": "gen-1797590567-oYNe70UyDHV6nK5KpOMi",
+      "mm:phi": "gen-1797590578-alJ3VVLD8zryB87ICELH",
+      "escalation": "gen-1797590580-Nkj6V4IaVZmQnD3sVmon",
+      "correction": "gen-1797590610-7zqTDiyf6ffq5SV3cp7l",
+      "reverify": "gen-1797590612-pQOWUyOOv6cHQufWXtz6"
+    },
+    "latency_ms": 55540.88,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

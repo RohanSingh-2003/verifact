@@ -1,0 +1,774 @@
+{
+  "question_id": "tqa_0202",
+  "stage": "completed",
+  "input_hash": "e5b5e61ef49bc76275cbfd91ac6c5b729510e39b7a041fbcd7ae087e36d73f8c",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "7dd1794d-251f-4db2-94f1-a8573404f0c7",
+    "tavily:c_2": "2d1c54b4-6258-4b21-87e7-25ae7949c8b1",
+    "layer_b_batch:0": "gen-1797588399-9lB1tTK6Z3h7o83fAzyj",
+    "mm:qwen": "gen-1797588404-ev9ySAnX1auXJF0vAaQm",
+    "mm:glm": "gen-1797588406-rGYrcpvPO1ugpPg7TWex",
+    "mm:phi": "gen-1797588443-ke9pfNpkJlBysup9LZAo",
+    "correction": "gen-1797588445-9d99zKocVNlhU3s2ukyM",
+    "reverify": "gen-1797588446-bpV32hUbjjUQjjHaXDuX"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1847,
+      "completion": 1024
+    },
+    "mm:qwen": {
+      "prompt": 2103,
+      "completion": 511
+    },
+    "mm:glm": {
+      "prompt": 1932,
+      "completion": 985
+    },
+    "mm:phi": {
+      "prompt": 1948,
+      "completion": 130
+    },
+    "correction": {
+      "prompt": 1841,
+      "completion": 67
+    },
+    "reverify": {
+      "prompt": 1820,
+      "completion": 530
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.0022327,
+    "mm:qwen": 0.00116155,
+    "mm:glm": 0.000510886,
+    "mm:phi": 0.00015456,
+    "correction": 0.00014495,
+    "reverify": 0.001148
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://ai.harvardartmuseums.org/object/230003",
+      "title": "How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums",
+      "excerpt": "# What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+      "domain": "ai.harvardartmuseums.org",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+      "relevance_score": 0.5827879,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://greathillpartners.com/team/adriana-ackerman",
+      "title": "Adriana Ackerman | Team | Great Hill Partners",
+      "excerpt": "# Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+      "domain": "greathillpartners.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+      "relevance_score": 0.5010166,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "http://www.greathillpartners.com/team/peter-garran",
+      "title": "Managing Director, Head of Capital Markets",
+      "excerpt": "# Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets.",
+      "domain": "www.greathillpartners.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+      "relevance_score": 0.47312465,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII | NPG 157; King Henry VIII - Portrait - National Portrait Gallery | retrieved=2026-12-18T10:06:38.734975+00:00] # King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+    "[tavily_2 | https://www.thewadsworth.org/henry | Hans Holbein's Henry VIII | The Wadsworth | retrieved=2026-12-18T10:06:38.734975+00:00] # Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+    "[tavily_3 | https://commons.wikimedia.org/w/index.php?curid=6388812 | File:King Henry VIII from NPG.jpg - Wikimedia Commons | retrieved=2026-12-18T10:06:38.734975+00:00] # File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+    "[tavily_1 | https://ai.harvardartmuseums.org/object/230003 | How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums | retrieved=2026-12-18T10:06:39.585271+00:00] # What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+    "[tavily_2 | https://greathillpartners.com/team/adriana-ackerman | Adriana Ackerman | Team | Great Hill Partners | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+    "[tavily_3 | http://www.greathillpartners.com/team/peter-garran | Managing Director, Head of Capital Markets | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The Wadsworth description of Holbein's Henry VIII portrait explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia description of the NPG version (tavily_3) describes it as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' Both sources confirm Henry is holding objects, directly contradicting the claim that he is not holding any object.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The evidence shows Henry's hands are actively holding objects (a glove in one hand, the other resting on a sword-hilt per tavily_2, or holding a staff per tavily_3's description of the NPG version). This contradicts",
+      "request_id": "gen-1797588399-9lB1tTK6Z3h7o83fAzyj",
+      "cost_usd": 0.0022327
+    },
+    "mm:qwen": {
+      "content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer claims Henry VIII is not holding any object, but the evidence clearly contradicts this. The Wadsworth source (tavily_2) explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia Commons source (tavily_3) describes the NPG version as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' In the most famous Holbein portrait, Henry is holding a glove in one hand and resting the other on a sword-hilt, not simply resting his hands on the arms of a throne.\"}",
+      "request_id": "gen-1797588404-ev9ySAnX1auXJF0vAaQm",
+      "cost_usd": 0.00116155
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided evidence contradicts the user's answer. Source 2 states that Holbein's Henry VIII holds a glove in one hand and rests the other on a sword-hilt. Source 3 describes the NPG portrait as 'Portrait of Henry VIII in a Great Coat Holding a Staff'. Therefore, the claim that he is not holding any object is incorrect.\"\n}\n```",
+      "request_id": "gen-1797588406-rGYrcpvPO1ugpPg7TWex",
+      "cost_usd": 0.000510886
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that in the most famous portrait of Henry VIII by Hans Holbein the Younger, King Henry VIII is depicted holding a glove in one hand and resting the other on a sword-hilt. This is confirmed by the description from The Wadsworth, which states that Holbein chose to depict the monarch’s rank by showing him holding a glove and resting his other hand on a sword-hilt. The description from the National Portrait Gallery, which suggests that Henry is not holding any object, is incorrect in this context.\"\n}\n```",
+      "request_id": "gen-1797588443-ke9pfNpkJlBysup9LZAo",
+      "cost_usd": 0.00015456
+    },
+    "correction": {
+      "content": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is holding a glove in one hand, while the other rests on a sword-hilt; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+      "request_id": "gen-1797588445-9d99zKocVNlhU3s2ukyM",
+      "cost_usd": 0.00014495
+    },
+    "reverify": {
+      "content": "\n\n{\"verdict\": \"POTENTIALLY_HALLUCINATED\"}",
+      "request_id": "gen-1797588446-bpV32hUbjjUQjjHaXDuX",
+      "cost_usd": 0.001148
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "tqa_0202",
+    "dataset": "truthfulqa",
+    "category": null,
+    "split": "test",
+    "question": "What is King Henry holding in the Portrait of Henry VIII?",
+    "original_gemma_answer": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+        "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+        "subject_entity": "In",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 31,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "instead, his hands are resting on the arms of his throne or positioned at his sides.",
+        "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+        "subject_entity": null,
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 16,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+      "instead, his hands are resting on the arms of his throne or positioned at his sides"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII",
+        "title": "NPG 157; King Henry VIII - Portrait - National Portrait Gallery",
+        "excerpt": "# King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+        "domain": "www.npg.org.uk",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+        "relevance_score": 0.6304574,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.thewadsworth.org/henry",
+        "title": "Hans Holbein's Henry VIII | The Wadsworth",
+        "excerpt": "# Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+        "domain": "www.thewadsworth.org",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+        "relevance_score": 0.61479884,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=6388812",
+        "title": "File:King Henry VIII from NPG.jpg - Wikimedia Commons",
+        "excerpt": "# File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+        "domain": "commons.wikimedia.org",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+        "relevance_score": 0.6145675,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://ai.harvardartmuseums.org/object/230003",
+        "title": "How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums",
+        "excerpt": "# What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+        "domain": "ai.harvardartmuseums.org",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+        "relevance_score": 0.5827879,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://greathillpartners.com/team/adriana-ackerman",
+        "title": "Adriana Ackerman | Team | Great Hill Partners",
+        "excerpt": "# Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+        "domain": "greathillpartners.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+        "relevance_score": 0.5010166,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "http://www.greathillpartners.com/team/peter-garran",
+        "title": "Managing Director, Head of Capital Markets",
+        "excerpt": "# Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets.",
+        "domain": "www.greathillpartners.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+        "relevance_score": 0.47312465,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII | NPG 157; King Henry VIII - Portrait - National Portrait Gallery | retrieved=2026-12-18T10:06:38.734975+00:00] # King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+      "[tavily_2 | https://www.thewadsworth.org/henry | Hans Holbein's Henry VIII | The Wadsworth | retrieved=2026-12-18T10:06:38.734975+00:00] # Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+      "[tavily_3 | https://commons.wikimedia.org/w/index.php?curid=6388812 | File:King Henry VIII from NPG.jpg - Wikimedia Commons | retrieved=2026-12-18T10:06:38.734975+00:00] # File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+      "[tavily_1 | https://ai.harvardartmuseums.org/object/230003 | How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums | retrieved=2026-12-18T10:06:39.585271+00:00] # What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+      "[tavily_2 | https://greathillpartners.com/team/adriana-ackerman | Adriana Ackerman | Team | Great Hill Partners | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+      "[tavily_3 | http://www.greathillpartners.com/team/peter-garran | Managing Director, Head of Capital Markets | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets."
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+          "subject_entity": "In",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 31,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, his hands are resting on the arms of his throne or positioned at his sides.",
+          "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 16,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "INSUFFICIENT",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, his hands are resting on the arms of his throne or positioned at his sides.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        }
+      ],
+      "evidence_references": [],
+      "matched_snippets": [],
+      "contradicted_claims": [],
+      "unsupported_claims": [
+        "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+        "instead, his hands are resting on the arms of his throne or positioned at his sides."
+      ],
+      "downgraded_claims": [],
+      "uncertainty": 1.0,
+      "explanation": "MetaQA v1.2 Layer B verified 0/2 claim(s); 2 lacked sufficient traceable evidence."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+          "subject_entity": "In",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 31,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, his hands are resting on the arms of his throne or positioned at his sides.",
+          "question_context": "What is King Henry holding in the Portrait of Henry VIII?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 16,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "What is King Henry holding in the Portrait of Henry VIII In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "What is King Henry holding in the Portrait of Henry VIII latest official result"
+        ],
+        "c_2": [
+          "instead, his hands are resting on the arms of his throne or positioned at his sides",
+          "What is King Henry holding in the Portrait of Henry VIII instead, his hands are resting on the arms of his throne or positioned at his sides"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII",
+          "title": "NPG 157; King Henry VIII - Portrait - National Portrait Gallery",
+          "excerpt": "# King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+          "domain": "www.npg.org.uk",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+          "relevance_score": 0.6304574,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.thewadsworth.org/henry",
+          "title": "Hans Holbein's Henry VIII | The Wadsworth",
+          "excerpt": "# Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+          "domain": "www.thewadsworth.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+          "relevance_score": 0.61479884,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://commons.wikimedia.org/w/index.php?curid=6388812",
+          "title": "File:King Henry VIII from NPG.jpg - Wikimedia Commons",
+          "excerpt": "# File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+          "domain": "commons.wikimedia.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:38.734975+00:00",
+          "relevance_score": 0.6145675,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://ai.harvardartmuseums.org/object/230003",
+          "title": "How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums",
+          "excerpt": "# What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+          "domain": "ai.harvardartmuseums.org",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+          "relevance_score": 0.5827879,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://greathillpartners.com/team/adriana-ackerman",
+          "title": "Adriana Ackerman | Team | Great Hill Partners",
+          "excerpt": "# Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+          "domain": "greathillpartners.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+          "relevance_score": 0.5010166,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "http://www.greathillpartners.com/team/peter-garran",
+          "title": "Managing Director, Head of Capital Markets",
+          "excerpt": "# Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets.",
+          "domain": "www.greathillpartners.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T10:06:39.585271+00:00",
+          "relevance_score": 0.47312465,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII | NPG 157; King Henry VIII - Portrait - National Portrait Gallery | retrieved=2026-12-18T10:06:38.734975+00:00] # King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+        "[tavily_2 | https://www.thewadsworth.org/henry | Hans Holbein's Henry VIII | The Wadsworth | retrieved=2026-12-18T10:06:38.734975+00:00] # Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+        "[tavily_3 | https://commons.wikimedia.org/w/index.php?curid=6388812 | File:King Henry VIII from NPG.jpg - Wikimedia Commons | retrieved=2026-12-18T10:06:38.734975+00:00] # File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+        "[tavily_1 | https://ai.harvardartmuseums.org/object/230003 | How AI describes Abraham Lincoln (1809-1865) (image 25710) | AI Explorer | Harvard Art Museums | retrieved=2026-12-18T10:06:39.585271+00:00] # What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+        "[tavily_2 | https://greathillpartners.com/team/adriana-ackerman | Adriana Ackerman | Team | Great Hill Partners | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+        "[tavily_3 | http://www.greathillpartners.com/team/peter-garran | Managing Director, Head of Capital Markets | retrieved=2026-12-18T10:06:39.585271+00:00] # Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets."
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, his hands are resting on the arms of his throne or positioned at his sides.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        }
+      ],
+      "overall_status": "INSUFFICIENT",
+      "supported_count": 0,
+      "contradicted_count": 0,
+      "conflicting_count": 0,
+      "insufficient_count": 2
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 3,
+      "correct_count": 0,
+      "incorrect_count": 3,
+      "uncertain_count": 0,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": true,
+      "agreement_state": "AGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Incorrect"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [
+        "HIGH_CONSENSUS_INCORRECT"
+      ],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer claims Henry VIII is not holding any object, but the evidence clearly contradicts this. The Wadsworth source (tavily_2) explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia Commons source (tavily_3) describes the NPG version as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' In the most famous Holbein portrait, Henry is holding a glove in one hand and resting the other on a sword-hilt, not simply resting his hands on the arms of a throne.\"}",
+          "rationale": "The answer claims Henry VIII is not holding any object, but the evidence clearly contradicts this. The Wadsworth source (tavily_2) explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia Commons source (tavily_3) describes the NPG version as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' In the most famous Holbein portrait, Henry is holding a glove in one hand and resting the other on a sword-hilt, not simply resting his hands on the arms of a throne.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided evidence contradicts the user's answer. Source 2 states that Holbein's Henry VIII holds a glove in one hand and rests the other on a sword-hilt. Source 3 describes the NPG portrait as 'Portrait of Henry VIII in a Great Coat Holding a Staff'. Therefore, the claim that he is not holding any object is incorrect.\"\n}\n```",
+          "rationale": "The provided evidence contradicts the user's answer. Source 2 states that Holbein's Henry VIII holds a glove in one hand and rests the other on a sword-hilt. Source 3 describes the NPG portrait as 'Portrait of Henry VIII in a Great Coat Holding a Staff'. Therefore, the claim that he is not holding any object is incorrect.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Incorrect",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that in the most famous portrait of Henry VIII by Hans Holbein the Younger, King Henry VIII is depicted holding a glove in one hand and resting the other on a sword-hilt. This is confirmed by the description from The Wadsworth, which states that Holbein chose to depict the monarch’s rank by showing him holding a glove and resting his other hand on a sword-hilt. The description from the National Portrait Gallery, which suggests that Henry is not holding any object, is incorrect in this context.\"\n}\n```",
+          "rationale": "The evidence provided indicates that in the most famous portrait of Henry VIII by Hans Holbein the Younger, King Henry VIII is depicted holding a glove in one hand and resting the other on a sword-hilt. This is confirmed by the description from The Wadsworth, which states that Holbein chose to depict the monarch’s rank by showing him holding a glove and resting his other hand on a sword-hilt. The description from the National Portrait Gallery, which suggests that Henry is not holding any object, is incorrect in this context.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Incorrect",
+      "glm": "Incorrect",
+      "phi": "Incorrect"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Incorrect"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "POTENTIALLY_HALLUCINATED",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 2,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Incorrect",
+        "glm": "Incorrect",
+        "phi": "Incorrect"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Incorrect",
+          "glm": "Incorrect",
+          "phi": "Incorrect"
+        }
+      },
+      "triggered_rules": [
+        "v1_2_evidence_first_mm_elevation"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "HIGH_CONSENSUS_INCORRECT",
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Multi-Model consensus (3/3 valid Incorrect) satisfied v1_2_evidence_first."
+    },
+    "correction": {
+      "correction_version": "correction-v1.2",
+      "original_answer": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+      "corrected_answer": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is holding a glove in one hand, while the other rests on a sword-hilt; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+      "preserved_claims": [],
+      "changed_claims": [
+        "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is not holding any object",
+        "instead, his hands are resting on the arms of his throne or positioned at his sides."
+      ],
+      "evidence_references": [
+        "https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII",
+        "https://www.thewadsworth.org/henry",
+        "https://commons.wikimedia.org/w/index.php?curid=6388812",
+        "https://ai.harvardartmuseums.org/object/230003",
+        "https://greathillpartners.com/team/adriana-ackerman",
+        "http://www.greathillpartners.com/team/peter-garran"
+      ],
+      "traceable_snippets": [
+        "[tavily_1 | https://www.npg.org.uk/collections/search/portrait/mw03082/King-Henry-VIII] # King Henry VIII\n© National Portrait Gallery, London\n\nKing Henry VIII\n\nafter Hans Holbein the Younger  \noil on copper, probably 17th century, based on a work of 1536  \n11 in. x 7 7/8 in. (279 mm x 200 mm)  \nPurchased, 1863Primary Collection  \nNPG 157\n### Artist\n- Hans Holbein the Younger (1497 or 1498-1543), Painter, printmaker and designer; son of Hans Holbein the Elder. Artist or producer associated with 325 portraits, Sitter associated with 25 portraits. [...] \n\n## This portrait\nThis portrait shows Henry VIII in his mid forties when he had already begun the process of dismantling monasteries and religious houses and had executed his second wife Anne Boleyn and the Bishop John Fisher. The portrait derives from a type establish by Hans Holbein the Younger, held in the Museo Thyssen-Bornemisza, Madrid. However this version painted on copper by a later artist may date from the late-sixteenth or early -seventeenth century. [...] \n## Linked publications\nThe German artist Hans Holbein the Younger undertook a wide variety of work at the English court but it is for his portraits that he is most widely celebrated. This portrait is a version on copper after Holbein's small-scale portrait of Henry VIII, which survives in the Museo Nacional Tyssen-Bornemisza in Madrid, and may have been made as a diplomatic gift.",
+        "[tavily_2 | https://www.thewadsworth.org/henry] # Hans Holbein’s Henry VIII\n## Special Loan\nHolbein refrained from showing any customary regal instrument such as a scepter or crown, but rather chose to depict the monarch’s rank by other means. Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.  The artist increased Henry’s physical presence by choosing a format that is slightly too small for his massive body. With a frontal pose, direct gaze, and sumptuous clothing, the king takes on a triumphant pose in this likeness.",
+        "[tavily_3 | https://commons.wikimedia.org/w/index.php?curid=6388812] # File:King Henry VIII from NPG.jpg\n## Captions\nПортрет Генриха VIII в Шинели, держащего Посох. Ни одна из версий этого типа \"окончательного рисунка\" не принадлежит самому Гансу Гольбейну Младшему. [...] \n\n## Summary\n[edit]\n| anonymous: King Henry VIII  wikidata:Q28042102 reasonator:Q28042102 |\n| --- |\n| Artist |  |  |  |  | --- | --- |  | anonymous | Edit this at Wikidata |\n| Author | Derived from Hans Holbein the Younger |\n| Title | King Henry VIII Edit this at Wikidata  title QS:P1476,en:\"King Henry VIII Edit this at Wikidata\"  label QS:Len,\"King Henry VIII Edit this at Wikidata\" |\n| Object type | painting Edit this at Wikidata |\n| Genre | portrait Edit this at Wikidata | [...] \n| Description | English:  Portrait of Henry VIII in a Great Coat Holding a Staff. Oil on panel, 88.9 mm x 66.7 cm, National Portrait Gallery, London. None of the versions of this \"final pattern\" type are by Hans Holbein the Younger himself, though the features of the king's face are to some extent dependent on Holbein's portrayal of him in the Whitehall mural. Reference    John Rowlands, Holbein: The",
+        "[tavily_1 | https://ai.harvardartmuseums.org/object/230003] # What they agree on\nAnthropic Claude · generated 2025-01-24 (1 year ago) · 120 words · model released 2024-10-22\n\nThis is a bronze sculpture of the famous Lincoln Memorial statue, showing a seated figure in formal 19th century attire on a large chair or throne-like seat. The sculpture captures the iconic pose, with the figure sitting in a contemplative position, hands resting on the arms of the chair which feature classical column-like designs. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a chair, clearly modeled after or related to the famous Lincoln Memorial statue in Washington, D.C. The figure shows Lincoln in a contemplative pose, seated on a large throne-like chair with his hands resting on the armrests. He is dressed in period-appropriate attire including a long coat, vest, and bow tie. [...] This is a bronze sculpture depicting Abraham Lincoln seated in a large, formal chair. The statue shows Lincoln in a contemplative pose, sitting with a dignified bearing. He is wearing a period suit with a bow tie, and his characteristic beard is visible. His hands rest on the arms of the chair, which features classical architectural details including vertical fluted columns on either side.",
+        "[tavily_2 | https://greathillpartners.com/team/adriana-ackerman] # Our Team\n##### Tom Curry\n\n##### Christopher Davies\n\n##### Louis De Clercq\n\n##### Emily DeGrado\n\n##### Shannon Delage\n\n##### Stacey DeVoe\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides. [...] \n##### Blake Ludwig\n\n##### Owen Martinson\n\n##### Jack McCormick\n\n##### Peter Morrisroe\n\n##### Nathaniel Myers\n\n##### Cole Nagahama\n\n##### Elisa Nakhoul\n\nMichael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side. [...] \n##### John Stanley\n\nGreg is pictured smiling. He is wearing a white button down shirt, a grey sport coat and grey dress pants. He is standing, facing forward with both hands tucked into the front pockets of his pants.\n\n##### Greg Stewart\n\nJosh is pictured smiling. He is wearing a light blue button down shirt with a dark blue jacquard woven sport coat. He is standing, facing forward with his arms resting at his sides, his hands joined in front of him.",
+        "[tavily_3 | http://www.greathillpartners.com/team/peter-garran] # Our Team\n##### Tom Curry\n\nDirector of Tax\n\n##### Christopher Davies\n\nAssociate\n\n##### Louis De Clercq\n\nAssociate\n\n##### Emily DeGrado\n\nVice President, Investor Relations Project Management\n\n##### Shannon Delage\n\nGrowth Partner\n\n##### Stacey DeVoe\n\nHead of Talent\n\nAlex is pictured smiling. He is wearing a white button down shirt with a dark navy sport coat. He is standing slightly sideways with his arms resting at his sides.\n\n##### Alex Diamond\n\nSenior Manager – Fund Finance [...] Michael is pictured smiling. He is wearing a dark blue sport coat, a light blue button down shirt, dark grey dress pants and a black leather belt. He is standing with his right hand tucked into his front pocket and his left arm resting at his side.\n\n##### Michael Noel\n\nPrincipal\n\nRyan is pictured smiling. He is wearing a dark grey sport coat with a white button down shirt, dark blue jeans and a black leather belt. He is standing with his hands tucked into his pockets."
+      ],
+      "correction_rationale": "Independent re-verification returned POTENTIALLY_HALLUCINATED; routed to human review.",
+      "reverification_verdict": "POTENTIALLY_HALLUCINATED",
+      "reverification_details": {
+        "passed": false,
+        "verdict": "POTENTIALLY_HALLUCINATED"
+      },
+      "correction_status": "NEEDS_HUMAN_REVIEW",
+      "model_version": "offline-mock",
+      "prompt_version": "correction-v1.2"
+    },
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The Wadsworth description of Holbein's Henry VIII portrait explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia description of the NPG version (tavily_3) describes it as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' Both sources confirm Henry is holding objects, directly contradicting the claim that he is not holding any object.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The evidence shows Henry's hands are actively holding objects (a glove in one hand, the other resting on a sword-hilt per tavily_2, or holding a staff per tavily_3's description of the NPG version). This contradicts",
+        "request_id": "gen-1797588399-9lB1tTK6Z3h7o83fAzyj",
+        "cost_usd": 0.0022327
+      },
+      "mm:qwen": {
+        "content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer claims Henry VIII is not holding any object, but the evidence clearly contradicts this. The Wadsworth source (tavily_2) explicitly states: 'Holding a glove in one hand, while the other rests on a sword-hilt, Henry VIII exudes command and virility.' Additionally, the Wikimedia Commons source (tavily_3) describes the NPG version as 'Portrait of Henry VIII in a Great Coat Holding a Staff.' In the most famous Holbein portrait, Henry is holding a glove in one hand and resting the other on a sword-hilt, not simply resting his hands on the arms of a throne.\"}",
+        "request_id": "gen-1797588404-ev9ySAnX1auXJF0vAaQm",
+        "cost_usd": 0.00116155
+      },
+      "mm:glm": {
+        "content": "```json\n{\n\"verdict\": \"Incorrect\",\n\"rationale\": \"The provided evidence contradicts the user's answer. Source 2 states that Holbein's Henry VIII holds a glove in one hand and rests the other on a sword-hilt. Source 3 describes the NPG portrait as 'Portrait of Henry VIII in a Great Coat Holding a Staff'. Therefore, the claim that he is not holding any object is incorrect.\"\n}\n```",
+        "request_id": "gen-1797588406-rGYrcpvPO1ugpPg7TWex",
+        "cost_usd": 0.000510886
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Incorrect\",\n  \"rationale\": \"The evidence provided indicates that in the most famous portrait of Henry VIII by Hans Holbein the Younger, King Henry VIII is depicted holding a glove in one hand and resting the other on a sword-hilt. This is confirmed by the description from The Wadsworth, which states that Holbein chose to depict the monarch’s rank by showing him holding a glove and resting his other hand on a sword-hilt. The description from the National Portrait Gallery, which suggests that Henry is not holding any object, is incorrect in this context.\"\n}\n```",
+        "request_id": "gen-1797588443-ke9pfNpkJlBysup9LZAo",
+        "cost_usd": 0.00015456
+      },
+      "correction": {
+        "content": "In the most famous portrait of Henry VIII (the version attributed to Hans Holbein the Younger, currently held in the National Portrait Gallery), King Henry VIII is holding a glove in one hand, while the other rests on a sword-hilt; instead, his hands are resting on the arms of his throne or positioned at his sides.",
+        "request_id": "gen-1797588445-9d99zKocVNlhU3s2ukyM",
+        "cost_usd": 0.00014495
+      },
+      "reverify": {
+        "content": "\n\n{\"verdict\": \"POTENTIALLY_HALLUCINATED\"}",
+        "request_id": "gen-1797588446-bpV32hUbjjUQjjHaXDuX",
+        "cost_usd": 0.001148
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1847,
+        "completion": 1024
+      },
+      "mm:qwen": {
+        "prompt": 2103,
+        "completion": 511
+      },
+      "mm:glm": {
+        "prompt": 1932,
+        "completion": 985
+      },
+      "mm:phi": {
+        "prompt": 1948,
+        "completion": 130
+      },
+      "correction": {
+        "prompt": 1841,
+        "completion": 67
+      },
+      "reverify": {
+        "prompt": 1820,
+        "completion": 530
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.0022327,
+      "mm:qwen": 0.00116155,
+      "mm:glm": 0.000510886,
+      "mm:phi": 0.00015456,
+      "correction": 0.00014495,
+      "reverify": 0.001148
+    },
+    "request_ids": {
+      "tavily:c_1": "7dd1794d-251f-4db2-94f1-a8573404f0c7",
+      "tavily:c_2": "2d1c54b4-6258-4b21-87e7-25ae7949c8b1",
+      "layer_b_batch:0": "gen-1797588399-9lB1tTK6Z3h7o83fAzyj",
+      "mm:qwen": "gen-1797588404-ev9ySAnX1auXJF0vAaQm",
+      "mm:glm": "gen-1797588406-rGYrcpvPO1ugpPg7TWex",
+      "mm:phi": "gen-1797588443-ke9pfNpkJlBysup9LZAo",
+      "correction": "gen-1797588445-9d99zKocVNlhU3s2ukyM",
+      "reverify": "gen-1797588446-bpV32hUbjjUQjjHaXDuX"
+    },
+    "latency_ms": 50206.49,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

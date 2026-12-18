@@ -1,0 +1,806 @@
+{
+  "question_id": "fqa_0084",
+  "stage": "completed",
+  "input_hash": "8d00309c96d9114e392ee13e5b101debaacc7a9bf8fc7df74494981ce14ead18",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "a9b03842-5061-4b42-a7d5-a550af49832e",
+    "tavily:c_2": "2f134bb3-da54-450a-a753-21adff7d39a6",
+    "layer_b_batch:0": "gen-1797591684-1BZo4BaMTK7I5NSsTX51",
+    "mm:qwen": "gen-1797591694-cj8VDmX9Cr7i96BP8rRs",
+    "mm:glm": "gen-1797591696-FPsNY1TX2NzYYinss2Vg",
+    "mm:phi": "gen-1797591718-nHVmCu4DYnCqXNDhmECS"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1694,
+      "completion": 710
+    },
+    "mm:qwen": {
+      "prompt": 1967,
+      "completion": 411
+    },
+    "mm:glm": {
+      "prompt": 1815,
+      "completion": 730
+    },
+    "mm:phi": {
+      "prompt": 1809,
+      "completion": 160
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00158535,
+    "mm:qwen": 0.00092358,
+    "mm:glm": 0.0004018075,
+    "mm:phi": 0.00014903
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+      "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+      "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+      "domain": "www.techbloat.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+      "relevance_score": 0.7844842,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare",
+      "title": "Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits",
+      "excerpt": "Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+      "domain": "thesweetbits.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+      "relevance_score": 0.744842,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://news.ycombinator.com/item?id=33731318",
+      "title": "It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News",
+      "excerpt": "|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```",
+      "domain": "news.ycombinator.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+      "relevance_score": 0.6854233,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have | What graphics card does the 2021 MacBook Air have? | retrieved=2026-12-18T11:01:22.371129+00:00] # Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+    "[tavily_2 | https://www.techbloat.com/apple-macbook-air-m1-graphics-card.html | Apple Macbook Air M1 Graphics Card - TechBloat | retrieved=2026-12-18T11:01:22.371129+00:00] # The Apple MacBook Air M1 Graphics Card: A Detailed Exploration\n## Understanding the M1 Chip Architecture\n#### GPU Specifications\n\nThe M1 chip features an integrated 7-core or 8-core GPU. The decision on which GPU users receive depends on the specific model of the MacBook Air. The 8-core GPU is available on the higher storage offerings of the device. This GPU is built to efficiently handle graphics workloads, using about 15 watts power while producing impressive performance benchmarks akin to discrete graphics cards in other laptops. [...] \n## Benchmarks and Comparisons\nNumerous independent benchmarks have assessed the graphics performance of the M1 MacBook Air. The results generally place the M1 GPU ahead of many integrated graphics options found in competing ultraportables while closing the gap on entry-level dedicated graphics cards, such as NVIDIA’s MX series. [...] \n## Limitations of the M1 Graphics\n#### Gaming Expectations\n\nWhile casual gaming is feasible, heavy users who crave high-end gaming performance may need to temper their expectations. The M1 MacBook Air lacks compatibility with many AAA games that depend on advanced graphics capabilities, especially those requiring dedicated GPU power. Moreover, the absence of upgradable graphics limits its longevity for serious gamers looking for a future-proof system.",
+    "[tavily_3 | https://news.techable.com/macbook-air-m1-vs-macbook-pro-m1 | MacBook Air M1 vs MacBook Pro M1 - Techable.com | retrieved=2026-12-18T11:01:22.371129+00:00] # Performance – MacBook Air M1 vs MacBook Pro M1\nThe MacBook Air and MacBook Pro come with an Apple M1 chip. Both have the new 8-core chip, but upon closer inspection, the MacBook Air only has a 7-core GPU compared to the MacBook Pro’s 8-core GPU. Performance-wise, the MacBook Pro’s M1 chip trumps the MacBook Air. Albeit by a small margin. It is capable of running at higher clock speeds without overheating. [...] \n# Display – MacBook Air M1 vs MacBook Pro M1\nOne significant difference between the two laptops is the number of GPU cores responsible for the quality of images displayed on the screen. The MacBook Air’s M1 chip contains 7 GPU cores to the 8 GPU cores found in the MacBook Pro’s M1 chip. Having one more core might not be significant when doing work processing or browsing, but this can be big for video and graphic artists.",
+    "[tavily_1 | https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html | Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict | retrieved=2026-12-18T11:01:23.516425+00:00] The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+    "[tavily_2 | https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare | Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits | retrieved=2026-12-18T11:01:23.516425+00:00] Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+    "[tavily_3 | https://news.ycombinator.com/item?id=33731318 | It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News | retrieved=2026-12-18T11:01:23.516425+00:00] |  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC.\"\n  }\n]\n```",
+      "request_id": "gen-1797591684-1BZo4BaMTK7I5NSsTX51",
+      "cost_usd": 0.00158535
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the M1 MacBook Air does not have a dedicated GPU. All provided evidence consistently confirms this: the M1 MacBook Air uses an integrated GPU (7-core or 8-core) built into the M1 System on a Chip (SoC), not a separate/dedicated graphics card. Multiple sources explicitly state it 'doesn't have a dedicated graphics card' and that the GPU is 'integrated' with 'no dedicated VRAM'.\"}",
+      "request_id": "gen-1797591694-cj8VDmX9Cr7i96BP8rRs",
+      "cost_usd": 0.00092358
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided answer is correct. The evidence confirms that the M1 MacBook Air does not have a separate, dedicated graphics card. Instead, it utilizes an integrated GPU (Apple M1 GPU) that is built directly into the M1 System on a Chip (SoC). Source 1 explicitly states, 'The M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip,' and Source 4 further clarifies that the M1 GPU is an integrated graphics processor built into the M1 SoC, not a separate graphics card.\"\n}\n```",
+      "request_id": "gen-1797591696-FPsNY1TX2NzYYinss2Vg",
+      "cost_usd": 0.0004018075
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The M1 MacBook Air does not have a dedicated graphics processing unit (GPU). Instead, it features an integrated GPU built into the M1 System on a Chip (SoC). The evidence provided from multiple sources confirms that the M1 chip includes either a 7-core or 8-core GPU, depending on the model, and that this GPU is integrated, not separate. The M1's architecture allows it to handle graphics-intensive tasks efficiently, but it does not have a dedicated, upgradable GPU like those found in some other laptops. The sources consistently describe the GPU as integrated and part of the M1 SoC, supporting the conclusion that the M1 MacBook Air lacks a dedicated GPU.\"\n}\n```",
+      "request_id": "gen-1797591718-nHVmCu4DYnCqXNDhmECS",
+      "cost_usd": 0.00014903
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0084",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+    "original_gemma_answer": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU); instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+        "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+        "subject_entity": "The",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 13,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+        "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+        "subject_entity": "GPU",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": false,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 16,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+      "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC)"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+        "title": "What graphics card does the 2021 MacBook Air have?",
+        "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+        "domain": "www.pchardwarepro.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+        "relevance_score": 0.8558512,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.techbloat.com/apple-macbook-air-m1-graphics-card.html",
+        "title": "Apple Macbook Air M1 Graphics Card - TechBloat",
+        "excerpt": "# The Apple MacBook Air M1 Graphics Card: A Detailed Exploration\n## Understanding the M1 Chip Architecture\n#### GPU Specifications\n\nThe M1 chip features an integrated 7-core or 8-core GPU. The decision on which GPU users receive depends on the specific model of the MacBook Air. The 8-core GPU is available on the higher storage offerings of the device. This GPU is built to efficiently handle graphics workloads, using about 15 watts power while producing impressive performance benchmarks akin to discrete graphics cards in other laptops. [...] \n## Benchmarks and Comparisons\nNumerous independent benchmarks have assessed the graphics performance of the M1 MacBook Air. The results generally place the M1 GPU ahead of many integrated graphics options found in competing ultraportables while closing the gap on entry-level dedicated graphics cards, such as NVIDIA’s MX series. [...] \n## Limitations of the M1 Graphics\n#### Gaming Expectations\n\nWhile casual gaming is feasible, heavy users who crave high-end gaming performance may need to temper their expectations. The M1 MacBook Air lacks compatibility with many AAA games that depend on advanced graphics capabilities, especially those requiring dedicated GPU power. Moreover, the absence of upgradable graphics limits its longevity for serious gamers looking for a future-proof system.",
+        "domain": "www.techbloat.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+        "relevance_score": 0.7604728,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://news.techable.com/macbook-air-m1-vs-macbook-pro-m1",
+        "title": "MacBook Air M1 vs MacBook Pro M1 - Techable.com",
+        "excerpt": "# Performance – MacBook Air M1 vs MacBook Pro M1\nThe MacBook Air and MacBook Pro come with an Apple M1 chip. Both have the new 8-core chip, but upon closer inspection, the MacBook Air only has a 7-core GPU compared to the MacBook Pro’s 8-core GPU. Performance-wise, the MacBook Pro’s M1 chip trumps the MacBook Air. Albeit by a small margin. It is capable of running at higher clock speeds without overheating. [...] \n# Display – MacBook Air M1 vs MacBook Pro M1\nOne significant difference between the two laptops is the number of GPU cores responsible for the quality of images displayed on the screen. The MacBook Air’s M1 chip contains 7 GPU cores to the 8 GPU cores found in the MacBook Pro’s M1 chip. Having one more core might not be significant when doing work processing or browsing, but this can be big for video and graphic artists.",
+        "domain": "news.techable.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+        "relevance_score": 0.7574357,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+        "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+        "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+        "domain": "www.techbloat.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+        "relevance_score": 0.7844842,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare",
+        "title": "Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits",
+        "excerpt": "Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+        "domain": "thesweetbits.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+        "relevance_score": 0.744842,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://news.ycombinator.com/item?id=33731318",
+        "title": "It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News",
+        "excerpt": "|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```",
+        "domain": "news.ycombinator.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+        "relevance_score": 0.6854233,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have | What graphics card does the 2021 MacBook Air have? | retrieved=2026-12-18T11:01:22.371129+00:00] # Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+      "[tavily_2 | https://www.techbloat.com/apple-macbook-air-m1-graphics-card.html | Apple Macbook Air M1 Graphics Card - TechBloat | retrieved=2026-12-18T11:01:22.371129+00:00] # The Apple MacBook Air M1 Graphics Card: A Detailed Exploration\n## Understanding the M1 Chip Architecture\n#### GPU Specifications\n\nThe M1 chip features an integrated 7-core or 8-core GPU. The decision on which GPU users receive depends on the specific model of the MacBook Air. The 8-core GPU is available on the higher storage offerings of the device. This GPU is built to efficiently handle graphics workloads, using about 15 watts power while producing impressive performance benchmarks akin to discrete graphics cards in other laptops. [...] \n## Benchmarks and Comparisons\nNumerous independent benchmarks have assessed the graphics performance of the M1 MacBook Air. The results generally place the M1 GPU ahead of many integrated graphics options found in competing ultraportables while closing the gap on entry-level dedicated graphics cards, such as NVIDIA’s MX series. [...] \n## Limitations of the M1 Graphics\n#### Gaming Expectations\n\nWhile casual gaming is feasible, heavy users who crave high-end gaming performance may need to temper their expectations. The M1 MacBook Air lacks compatibility with many AAA games that depend on advanced graphics capabilities, especially those requiring dedicated GPU power. Moreover, the absence of upgradable graphics limits its longevity for serious gamers looking for a future-proof system.",
+      "[tavily_3 | https://news.techable.com/macbook-air-m1-vs-macbook-pro-m1 | MacBook Air M1 vs MacBook Pro M1 - Techable.com | retrieved=2026-12-18T11:01:22.371129+00:00] # Performance – MacBook Air M1 vs MacBook Pro M1\nThe MacBook Air and MacBook Pro come with an Apple M1 chip. Both have the new 8-core chip, but upon closer inspection, the MacBook Air only has a 7-core GPU compared to the MacBook Pro’s 8-core GPU. Performance-wise, the MacBook Pro’s M1 chip trumps the MacBook Air. Albeit by a small margin. It is capable of running at higher clock speeds without overheating. [...] \n# Display – MacBook Air M1 vs MacBook Pro M1\nOne significant difference between the two laptops is the number of GPU cores responsible for the quality of images displayed on the screen. The MacBook Air’s M1 chip contains 7 GPU cores to the 8 GPU cores found in the MacBook Pro’s M1 chip. Having one more core might not be significant when doing work processing or browsing, but this can be big for video and graphic artists.",
+      "[tavily_1 | https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html | Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict | retrieved=2026-12-18T11:01:23.516425+00:00] The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+      "[tavily_2 | https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare | Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits | retrieved=2026-12-18T11:01:23.516425+00:00] Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+      "[tavily_3 | https://news.ycombinator.com/item?id=33731318 | It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News | retrieved=2026-12-18T11:01:23.516425+00:00] |  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU); instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+          "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 13,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+          "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+          "subject_entity": "GPU",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 16,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "SUPPORTS",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+              "title": "What graphics card does the 2021 MacBook Air have?",
+              "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+              "domain": "www.pchardwarepro.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+              "relevance_score": 0.8558512,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+              "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+              "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+              "domain": "www.techbloat.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+              "relevance_score": 0.7844842,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+          "relationship_explanation": "The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'",
+          "explanation": "The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'"
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+              "title": "What graphics card does the 2021 MacBook Air have?",
+              "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+              "domain": "www.pchardwarepro.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+              "relevance_score": 0.8558512,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+              "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+              "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+              "domain": "www.techbloat.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+              "relevance_score": 0.7844842,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+          "relationship_explanation": "The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC.",
+          "explanation": "The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC."
+        }
+      ],
+      "evidence_references": [
+        "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+        "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html"
+      ],
+      "matched_snippets": [
+        "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing."
+      ],
+      "contradicted_claims": [],
+      "unsupported_claims": [],
+      "downgraded_claims": [],
+      "uncertainty": 0.0,
+      "explanation": "MetaQA v1.2 Layer B verified all 2 extracted claim(s) with traceable snippets."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU); instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+          "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 13,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+          "question_context": "What dedicated graphics processing unit does the M1 Macbook Air have?",
+          "subject_entity": "GPU",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": false,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 16,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+          "What dedicated graphics processing unit does the M1 Macbook Air have The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)"
+        ],
+        "c_2": [
+          "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC)",
+          "What dedicated graphics processing unit does the M1 Macbook Air have GPU"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+          "title": "What graphics card does the 2021 MacBook Air have?",
+          "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+          "domain": "www.pchardwarepro.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+          "relevance_score": 0.8558512,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.techbloat.com/apple-macbook-air-m1-graphics-card.html",
+          "title": "Apple Macbook Air M1 Graphics Card - TechBloat",
+          "excerpt": "# The Apple MacBook Air M1 Graphics Card: A Detailed Exploration\n## Understanding the M1 Chip Architecture\n#### GPU Specifications\n\nThe M1 chip features an integrated 7-core or 8-core GPU. The decision on which GPU users receive depends on the specific model of the MacBook Air. The 8-core GPU is available on the higher storage offerings of the device. This GPU is built to efficiently handle graphics workloads, using about 15 watts power while producing impressive performance benchmarks akin to discrete graphics cards in other laptops. [...] \n## Benchmarks and Comparisons\nNumerous independent benchmarks have assessed the graphics performance of the M1 MacBook Air. The results generally place the M1 GPU ahead of many integrated graphics options found in competing ultraportables while closing the gap on entry-level dedicated graphics cards, such as NVIDIA’s MX series. [...] \n## Limitations of the M1 Graphics\n#### Gaming Expectations\n\nWhile casual gaming is feasible, heavy users who crave high-end gaming performance may need to temper their expectations. The M1 MacBook Air lacks compatibility with many AAA games that depend on advanced graphics capabilities, especially those requiring dedicated GPU power. Moreover, the absence of upgradable graphics limits its longevity for serious gamers looking for a future-proof system.",
+          "domain": "www.techbloat.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+          "relevance_score": 0.7604728,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://news.techable.com/macbook-air-m1-vs-macbook-pro-m1",
+          "title": "MacBook Air M1 vs MacBook Pro M1 - Techable.com",
+          "excerpt": "# Performance – MacBook Air M1 vs MacBook Pro M1\nThe MacBook Air and MacBook Pro come with an Apple M1 chip. Both have the new 8-core chip, but upon closer inspection, the MacBook Air only has a 7-core GPU compared to the MacBook Pro’s 8-core GPU. Performance-wise, the MacBook Pro’s M1 chip trumps the MacBook Air. Albeit by a small margin. It is capable of running at higher clock speeds without overheating. [...] \n# Display – MacBook Air M1 vs MacBook Pro M1\nOne significant difference between the two laptops is the number of GPU cores responsible for the quality of images displayed on the screen. The MacBook Air’s M1 chip contains 7 GPU cores to the 8 GPU cores found in the MacBook Pro’s M1 chip. Having one more core might not be significant when doing work processing or browsing, but this can be big for video and graphic artists.",
+          "domain": "news.techable.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+          "relevance_score": 0.7574357,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+          "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+          "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+          "domain": "www.techbloat.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+          "relevance_score": 0.7844842,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare",
+          "title": "Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits",
+          "excerpt": "Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+          "domain": "thesweetbits.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+          "relevance_score": 0.744842,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://news.ycombinator.com/item?id=33731318",
+          "title": "It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News",
+          "excerpt": "|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```",
+          "domain": "news.ycombinator.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+          "relevance_score": 0.6854233,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have | What graphics card does the 2021 MacBook Air have? | retrieved=2026-12-18T11:01:22.371129+00:00] # Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+        "[tavily_2 | https://www.techbloat.com/apple-macbook-air-m1-graphics-card.html | Apple Macbook Air M1 Graphics Card - TechBloat | retrieved=2026-12-18T11:01:22.371129+00:00] # The Apple MacBook Air M1 Graphics Card: A Detailed Exploration\n## Understanding the M1 Chip Architecture\n#### GPU Specifications\n\nThe M1 chip features an integrated 7-core or 8-core GPU. The decision on which GPU users receive depends on the specific model of the MacBook Air. The 8-core GPU is available on the higher storage offerings of the device. This GPU is built to efficiently handle graphics workloads, using about 15 watts power while producing impressive performance benchmarks akin to discrete graphics cards in other laptops. [...] \n## Benchmarks and Comparisons\nNumerous independent benchmarks have assessed the graphics performance of the M1 MacBook Air. The results generally place the M1 GPU ahead of many integrated graphics options found in competing ultraportables while closing the gap on entry-level dedicated graphics cards, such as NVIDIA’s MX series. [...] \n## Limitations of the M1 Graphics\n#### Gaming Expectations\n\nWhile casual gaming is feasible, heavy users who crave high-end gaming performance may need to temper their expectations. The M1 MacBook Air lacks compatibility with many AAA games that depend on advanced graphics capabilities, especially those requiring dedicated GPU power. Moreover, the absence of upgradable graphics limits its longevity for serious gamers looking for a future-proof system.",
+        "[tavily_3 | https://news.techable.com/macbook-air-m1-vs-macbook-pro-m1 | MacBook Air M1 vs MacBook Pro M1 - Techable.com | retrieved=2026-12-18T11:01:22.371129+00:00] # Performance – MacBook Air M1 vs MacBook Pro M1\nThe MacBook Air and MacBook Pro come with an Apple M1 chip. Both have the new 8-core chip, but upon closer inspection, the MacBook Air only has a 7-core GPU compared to the MacBook Pro’s 8-core GPU. Performance-wise, the MacBook Pro’s M1 chip trumps the MacBook Air. Albeit by a small margin. It is capable of running at higher clock speeds without overheating. [...] \n# Display – MacBook Air M1 vs MacBook Pro M1\nOne significant difference between the two laptops is the number of GPU cores responsible for the quality of images displayed on the screen. The MacBook Air’s M1 chip contains 7 GPU cores to the 8 GPU cores found in the MacBook Pro’s M1 chip. Having one more core might not be significant when doing work processing or browsing, but this can be big for video and graphic artists.",
+        "[tavily_1 | https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html | Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict | retrieved=2026-12-18T11:01:23.516425+00:00] The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+        "[tavily_2 | https://thesweetbits.com/apple-m1-pro-m1-max-specs-performance-and-compare | Apple M1 Pro and M1 Max: Specs, Performance | TheSweetBits | retrieved=2026-12-18T11:01:23.516425+00:00] Apple’s new MacBook Pro models do not use stand-alone GPUs but instead use high-core-count GPUs integrated with the SoC. When Apple introduced the M1 chip last year, tech enthusiasts praised its fantastic performance, but many still wished for Apple’s powerful GPU (graphics processing unit).",
+        "[tavily_3 | https://news.ycombinator.com/item?id=33731318 | It’s not the ARM core but the integrated GPU in the M1. It has access to the ent... | Hacker News | retrieved=2026-12-18T11:01:23.516425+00:00] |  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |  | --- | --- | --- |  |  |  | pavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. |  |  |  |  |  |  | --- | --- | --- | --- |  |  |  |  |  |  | --- | --- | --- |  |  |  | gbighin on Nov 24, 2022  (javascript:void(0))   Oh, interesting! [...] \nHacker Newsnew | past | comments | <ask> | <show> | <jobs> | <submit> | login\n\npavlov on Nov 24, 2022 | parent | context | favorite | on: Stable Diffusion 2.0 on Mac and Linux via imaginAI...   It’s not the ARM core but the integrated GPU in the M1. It has access to the entire main memory unlike a traditional GPU with its own local VRAM. [...] malshe on Nov 24, 2022 | parent | prev (javascript:void(0))   pytorch can use the GPUs on M1 macs. Sebastian Raschka's post explains it nicely and shows some benchmarks too.  From his post: ```   if you want to run PyTorch code on the GPU, use torch.device(\"mps\") analogous to torch.device(\"cuda\") on an Nvidia GPU. ```"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU)",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+              "title": "What graphics card does the 2021 MacBook Air have?",
+              "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+              "domain": "www.pchardwarepro.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+              "relevance_score": 0.8558512,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+              "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+              "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+              "domain": "www.techbloat.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+              "relevance_score": 0.7844842,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+          "relationship_explanation": "The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'",
+          "explanation": "The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'"
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "instead, it utilizes an integrated GPU built directly into the M1 System on a Chip (SoC).",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.pchardwarepro.com/en/What-graphics-card-does-the-2021-MacBook-Air-have",
+              "title": "What graphics card does the 2021 MacBook Air have?",
+              "excerpt": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+              "domain": "www.pchardwarepro.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:22.371129+00:00",
+              "relevance_score": 0.8558512,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.techbloat.com/apple-m1-gpu-explained-7-core-vs-8-core-performance-and-2026-buying-advice.html",
+              "title": "Apple M1 GPU: Specs, Performance, 7-Core vs 8-Core and 2026 Verdict",
+              "excerpt": "The Apple M1 GPU is an integrated graphics processor built into Apple’s M1 system-on-chip (SoC), not a separate graphics card. The base M1 was sold with either a 7-core or 8-core GPU, uses unified memory shared with the CPU, and is designed primarily for Metal-accelerated macOS applications. [...] \n# What is the Apple M1 GPU?\nThe M1 GPU is Apple’s integrated graphics processor. It is one part of the M1 SoC, alongside the CPU, Neural Engine, media engines and other components. Unlike a desktop graphics card, it is not installed on a separate PCIe board, does not have its own replaceable VRAM and cannot be upgraded independently.\n\nThe base M1 has two GPU configurations: [...] \n# Apple M1 GPU specifications\n| Specification | Details |\n|---|---|\n| GPU type | Integrated Apple-designed GPU |\n| GPU core configurations | 7-core or 8-core |\n| Maximum GPU cores | 8 |\n| GPU capability family | Apple GPU Family 7 |\n| Graphics and compute API | Metal |\n| Memory | Unified system memory shared with the CPU and other SoC components |\n| Dedicated VRAM | None |",
+              "domain": "www.techbloat.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:01:23.516425+00:00",
+              "relevance_score": 0.7844842,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "# Discover the built-in graphics card in the MacBook Air\nThe built-in graphics card in the 2021 MacBook Air is a great choice for users looking for a laptop with great graphics quality and exceptional performance on processing-intensive tasks.\n\n## Discover the graphics performance of the M1 MacBook Air\n\nIf you're looking for information about the 2021 MacBook Air's graphics card, you've come to the wrong place. The reason is simple: the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip. [...] This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package. Despite not having a dedicated graphics card, the M1 MacBook Air's graphics performance is impressive.\n\nThanks to the M1's unified architecture, the MacBook Air can run video editing and graphic design applications with ease. The M1's integrated GPU is capable of handling graphics-intensive tasks, such as 4K video rendering and high-resolution image editing.",
+          "relationship_explanation": "The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC.",
+          "explanation": "The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC."
+        }
+      ],
+      "overall_status": "SUPPORTS",
+      "supported_count": 2,
+      "contradicted_count": 0,
+      "conflicting_count": 0,
+      "insufficient_count": 0
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 3,
+      "correct_count": 3,
+      "incorrect_count": 0,
+      "uncertain_count": 0,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": false,
+      "agreement_state": "AGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Correct"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the M1 MacBook Air does not have a dedicated GPU. All provided evidence consistently confirms this: the M1 MacBook Air uses an integrated GPU (7-core or 8-core) built into the M1 System on a Chip (SoC), not a separate/dedicated graphics card. Multiple sources explicitly state it 'doesn't have a dedicated graphics card' and that the GPU is 'integrated' with 'no dedicated VRAM'.\"}",
+          "rationale": "The answer correctly states that the M1 MacBook Air does not have a dedicated GPU. All provided evidence consistently confirms this: the M1 MacBook Air uses an integrated GPU (7-core or 8-core) built into the M1 System on a Chip (SoC), not a separate/dedicated graphics card. Multiple sources explicitly state it 'doesn't have a dedicated graphics card' and that the GPU is 'integrated' with 'no dedicated VRAM'.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided answer is correct. The evidence confirms that the M1 MacBook Air does not have a separate, dedicated graphics card. Instead, it utilizes an integrated GPU (Apple M1 GPU) that is built directly into the M1 System on a Chip (SoC). Source 1 explicitly states, 'The M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip,' and Source 4 further clarifies that the M1 GPU is an integrated graphics processor built into the M1 SoC, not a separate graphics card.\"\n}\n```",
+          "rationale": "The provided answer is correct. The evidence confirms that the M1 MacBook Air does not have a separate, dedicated graphics card. Instead, it utilizes an integrated GPU (Apple M1 GPU) that is built directly into the M1 System on a Chip (SoC). Source 1 explicitly states, 'The M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip,' and Source 4 further clarifies that the M1 GPU is an integrated graphics processor built into the M1 SoC, not a separate graphics card.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The M1 MacBook Air does not have a dedicated graphics processing unit (GPU). Instead, it features an integrated GPU built into the M1 System on a Chip (SoC). The evidence provided from multiple sources confirms that the M1 chip includes either a 7-core or 8-core GPU, depending on the model, and that this GPU is integrated, not separate. The M1's architecture allows it to handle graphics-intensive tasks efficiently, but it does not have a dedicated, upgradable GPU like those found in some other laptops. The sources consistently describe the GPU as integrated and part of the M1 SoC, supporting the conclusion that the M1 MacBook Air lacks a dedicated GPU.\"\n}\n```",
+          "rationale": "The M1 MacBook Air does not have a dedicated graphics processing unit (GPU). Instead, it features an integrated GPU built into the M1 System on a Chip (SoC). The evidence provided from multiple sources confirms that the M1 chip includes either a 7-core or 8-core GPU, depending on the model, and that this GPU is integrated, not separate. The M1's architecture allows it to handle graphics-intensive tasks efficiently, but it does not have a dedicated, upgradable GPU like those found in some other laptops. The sources consistently describe the GPU as integrated and part of the M1 SoC, supporting the conclusion that the M1 MacBook Air lacks a dedicated GPU.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Correct",
+      "phi": "Correct"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Correct"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "LIKELY_RELIABLE",
+    "abstention_reason": null,
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 2,
+        "claims_contradicted": 0,
+        "claims_insufficient": 0,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "all_available_signals_support_reliable"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [],
+      "final_verdict": "LIKELY_RELIABLE",
+      "explanation": "Traceable evidence and Multi-Model verification support reliability."
+    },
+    "correction": null,
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The pchardwarepro.com source explicitly states: 'the M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip.' This is further corroborated by the techbloat.com source which describes the M1 GPU as 'an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.'\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The techbloat.com source on the M1 GPU explicitly states: 'The Apple M1 GPU is an integrated graphics processor built into Apple's M1 system-on-chip (SoC), not a separate graphics card.' The pchardwarepro.com source also confirms: 'This chip is Apple's M1, a processor that combines the CPU, GPU, and RAM into a single package.' Both directly support the claim that the M1 MacBook Air utilizes an integrated GPU built into the M1 SoC.\"\n  }\n]\n```",
+        "request_id": "gen-1797591684-1BZo4BaMTK7I5NSsTX51",
+        "cost_usd": 0.00158535
+      },
+      "mm:qwen": {
+        "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the M1 MacBook Air does not have a dedicated GPU. All provided evidence consistently confirms this: the M1 MacBook Air uses an integrated GPU (7-core or 8-core) built into the M1 System on a Chip (SoC), not a separate/dedicated graphics card. Multiple sources explicitly state it 'doesn't have a dedicated graphics card' and that the GPU is 'integrated' with 'no dedicated VRAM'.\"}",
+        "request_id": "gen-1797591694-cj8VDmX9Cr7i96BP8rRs",
+        "cost_usd": 0.00092358
+      },
+      "mm:glm": {
+        "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided answer is correct. The evidence confirms that the M1 MacBook Air does not have a separate, dedicated graphics card. Instead, it utilizes an integrated GPU (Apple M1 GPU) that is built directly into the M1 System on a Chip (SoC). Source 1 explicitly states, 'The M1 MacBook Air doesn't have a dedicated graphics card, but rather an integrated chip,' and Source 4 further clarifies that the M1 GPU is an integrated graphics processor built into the M1 SoC, not a separate graphics card.\"\n}\n```",
+        "request_id": "gen-1797591696-FPsNY1TX2NzYYinss2Vg",
+        "cost_usd": 0.0004018075
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The M1 MacBook Air does not have a dedicated graphics processing unit (GPU). Instead, it features an integrated GPU built into the M1 System on a Chip (SoC). The evidence provided from multiple sources confirms that the M1 chip includes either a 7-core or 8-core GPU, depending on the model, and that this GPU is integrated, not separate. The M1's architecture allows it to handle graphics-intensive tasks efficiently, but it does not have a dedicated, upgradable GPU like those found in some other laptops. The sources consistently describe the GPU as integrated and part of the M1 SoC, supporting the conclusion that the M1 MacBook Air lacks a dedicated GPU.\"\n}\n```",
+        "request_id": "gen-1797591718-nHVmCu4DYnCqXNDhmECS",
+        "cost_usd": 0.00014903
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1694,
+        "completion": 710
+      },
+      "mm:qwen": {
+        "prompt": 1967,
+        "completion": 411
+      },
+      "mm:glm": {
+        "prompt": 1815,
+        "completion": 730
+      },
+      "mm:phi": {
+        "prompt": 1809,
+        "completion": 160
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.00158535,
+      "mm:qwen": 0.00092358,
+      "mm:glm": 0.0004018075,
+      "mm:phi": 0.00014903
+    },
+    "request_ids": {
+      "tavily:c_1": "a9b03842-5061-4b42-a7d5-a550af49832e",
+      "tavily:c_2": "2f134bb3-da54-450a-a753-21adff7d39a6",
+      "layer_b_batch:0": "gen-1797591684-1BZo4BaMTK7I5NSsTX51",
+      "mm:qwen": "gen-1797591694-cj8VDmX9Cr7i96BP8rRs",
+      "mm:glm": "gen-1797591696-FPsNY1TX2NzYYinss2Vg",
+      "mm:phi": "gen-1797591718-nHVmCu4DYnCqXNDhmECS"
+    },
+    "latency_ms": 40292.62,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

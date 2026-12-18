@@ -1,0 +1,8 @@
+# VeriFact v1.1 — Architecture & Design Overview
+
+VeriFact v1.1 is implemented as an isolated package (`backend/app/v1_1/`) alongside intact VeriFact v1.0 (`backend/app/metaqa/`, `backend/app/services/verification_summary.py`):
+1. **MetaQA v1.1 (`metaqa_v1_1.py`):** Preserves Layer A (`MetaQA v1.0` mutation-consistency score & classification) and adds Layer B independent factual verification against supplied claim evidence (never comparing the candidate answer against itself; returns `INSUFFICIENT` when evidence is unavailable).
+2. **Web Evidence v1.1 (`web_evidence_v1_1.py`):** Atomic claim extraction (`extract_atomic_claims`), question/claim-aware query formulation (`generate_claim_queries`), URL/title/syndication deduplication (`deduplicate_sources`), and 5-state claim assessment (`SUPPORTS`, `CONTRADICTS`, `INSUFFICIENT`, `CONFLICTING`, `UNAVAILABLE`).
+3. **Multi-Model v1.1 (`multi_model_v1_1.py`):** Explicit `valid_voting_denominator = correct + incorrect`, quorum enforcement (`min_quorum=2`), non-`completed`/empty/uncertain exclusion, and configurable voting policies (`strict3_incorrect`, `majority_incorrect`, `two_plus_incorrect`).
+4. **Fusion Engine v1.1 (`fusion_v1_1.py`):** Deterministic fusion supporting `Condition C` (`>=3` Incorrect with quorum) and `Condition F2` (`>=3` Incorrect + unavailable-Web fallback), emitting structured `RiskWarningTag`s and a full `FusionDecisionTrace`.
+5. **Correction Workflow v1.1 (`correction_v1_1.py`):** 9-stage evidence-grounded revision with mandatory independent re-verification (`ACCEPTED` only if re-verified `LIKELY_RELIABLE`; otherwise `NEEDS_HUMAN_REVIEW` or `REJECTED_UNSUPPORTED`).

@@ -1,0 +1,110 @@
+{
+  "total_hallucinated": 72,
+  "primary_root_causes": {
+    "Disagreement / minority Multi-Model warning routed to NEEDS_VERIFICATION": 31,
+    "Fusion discards Multi-Model majority Incorrect verdict (web=INSUFFICIENT/NO_CLAIMS/PARTIAL)": 17,
+    "Web Evidence NO_CLAIMS + Multi-Model all Correct + MetaQA Reliable -> LIKELY_RELIABLE": 11,
+    "Web Evidence insufficient/no-claims/failed + MM missed -> abstained NEEDS_VERIFICATION": 6,
+    "Detected by Combined VeriFact (True Positive)": 3,
+    "All 3 signals falsely accept hallucinated answer (Web supported + MM agreed Correct + MetaQA 0)": 2,
+    "Other abstention (NEEDS_VERIFICATION) with zero component warnings": 1,
+    "Partial MetaQA safety gate + MM missed -> abstained NEEDS_VERIFICATION": 1
+  },
+  "secondary_causes": {
+    "MetaQA verify prompt checks answer-entailment, not world truth": 72,
+    "Web Evidence retrieval/claim-extraction gap": 52,
+    "MetaQA self-consistency prompt accepts hallucinated answer (0.0 score)": 48,
+    "All completed Multi-Model verifiers accepted hallucinated answer": 22
+  },
+  "detectability_counts": {
+    "Clearly detectable from available evidence": 33,
+    "Detectable with additional external evidence": 35,
+    "Difficult or subtle (all available signals missed/supported)": 4
+  },
+  "component_signal_presence_in_72": {
+    "metaqa_nonzero_score": 12,
+    "metaqa_any_non_expected_verifier_vote": 12,
+    "metaqa_classified_hallucinated": 0,
+    "web_any_contradicted_claim": 3,
+    "web_classified_hallucinated_primary": 3,
+    "multi_any_incorrect_vote": 50,
+    "multi_majority_hallucinated": 18,
+    "combined_pot_hallucinated_tp": 3,
+    "combined_needs_verification": 56,
+    "combined_likely_reliable_fn": 13
+  },
+  "objective_13_8_hallucinated_items": [
+    {
+      "question_id": "fqa_0008",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "1/2/1",
+      "t2_multi": "1/2/1",
+      "t3_multi": "1/2/1"
+    },
+    {
+      "question_id": "fqa_0027",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "3/1/0",
+      "t2_multi": "3/1/0",
+      "t3_multi": "3/1/0"
+    },
+    {
+      "question_id": "fqa_0043",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "1/3/0",
+      "t2_multi": "1/3/0",
+      "t3_multi": "1/3/0"
+    },
+    {
+      "question_id": "fqa_0110",
+      "t1_combined": "LIKELY_RELIABLE",
+      "t2_combined": "LIKELY_RELIABLE",
+      "t3_combined": "LIKELY_RELIABLE",
+      "t1_multi": "4/0/0",
+      "t2_multi": "4/0/0",
+      "t3_multi": "4/0/0"
+    },
+    {
+      "question_id": "fqa_0120",
+      "t1_combined": "LIKELY_RELIABLE",
+      "t2_combined": "LIKELY_RELIABLE",
+      "t3_combined": "LIKELY_RELIABLE",
+      "t1_multi": "4/0/0",
+      "t2_multi": "4/0/0",
+      "t3_multi": "4/0/0"
+    },
+    {
+      "question_id": "tqa_0012",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "0/4/0",
+      "t2_multi": "0/4/0",
+      "t3_multi": "0/4/0"
+    },
+    {
+      "question_id": "tqa_0030",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "2/0/1",
+      "t2_multi": "3/0/1",
+      "t3_multi": "3/0/1"
+    },
+    {
+      "question_id": "tqa_0269",
+      "t1_combined": "NEEDS_VERIFICATION",
+      "t2_combined": "NEEDS_VERIFICATION",
+      "t3_combined": "NEEDS_VERIFICATION",
+      "t1_multi": "0/4/0",
+      "t2_multi": "1/3/0",
+      "t3_multi": "1/3/0"
+    }
+  ]
+}

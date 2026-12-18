@@ -1,0 +1,1385 @@
+{
+  "question_id": "fqa_0093",
+  "stage": "completed",
+  "input_hash": "338c475f0e49a854446dc9bff5e34ffad72eb6c068f6c5c6bcd9176142f87847",
+  "config_hash": "691e03cf9fee3efcccd3eb06cdb216e35b1163493640a8b13821d9a14efc060c",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "layer_b_batch:1",
+    "layer_b_batch:2",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "02eeac21-4a0f-4122-8a6c-8fc52529fc68",
+    "tavily:c_2": "a4a4272c-3f69-4f35-8626-4eca076af2cf",
+    "layer_b_batch:0": "gen-1797591725-TeZcBP814VV2iRkZEdxx",
+    "layer_b_batch:1": "gen-1797591732-LEXjiIklelFG6s3cE0Yg",
+    "layer_b_batch:2": "gen-1797591738-1WDPzAo6eSkm2PamAMGZ",
+    "mm:qwen": "gen-1797591740-AjMKNPrtw1b6k9hlV9Wg",
+    "mm:glm": "gen-1797591744-N7Kbrp1yQJbOUy2GLyrE",
+    "mm:phi": "gen-1797591761-o2nD4vrsN3R7G22RBuAl"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 2022,
+      "completion": 1024
+    },
+    "layer_b_batch:1": {
+      "prompt": 2071,
+      "completion": 1024
+    },
+    "layer_b_batch:2": {
+      "prompt": 1948,
+      "completion": 537
+    },
+    "mm:qwen": {
+      "prompt": 2460,
+      "completion": 380
+    },
+    "mm:glm": {
+      "prompt": 2306,
+      "completion": 795
+    },
+    "mm:phi": {
+      "prompt": 2287,
+      "completion": 111
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00169646,
+    "layer_b_batch:1": 0.00274984,
+    "layer_b_batch:2": 0.0011694,
+    "mm:qwen": 0.00105688,
+    "mm:glm": 0.000457513,
+    "mm:phi": 0.00017563
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm",
+      "title": "Search Compliance Reports",
+      "excerpt": "Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+      "domain": "opus.tracelink.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+      "relevance_score": 0.3060083,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm",
+      "title": "Adjusted available cash report",
+      "excerpt": "# Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+      "domain": "www.intacct.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+      "relevance_score": 0.30115646,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm",
+      "title": "Bank Register report",
+      "excerpt": "# Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details",
+      "domain": "www.intacct.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+      "relevance_score": 0.27048022,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937 | Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror | retrieved=2026-12-18T11:02:03.034416+00:00] ##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+    "[tavily_2 | https://www.instagram.com/popular/gotabaya-rajapaksa-hotel-name-bangkok | Gotabaya Rajapaksa Hotel Name Bangkok | retrieved=2026-12-18T11:02:03.034416+00:00] # Gotabaya Rajapaksa Hotel Name Bangkok\n## bangkok name\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙\n\n#Bangkok\n#travelbangkok\n\n128\n\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙 #Bangkok #travelbangkok\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭\n\nPlanning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately.\n\nThis temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. [...] you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. \n\nWat Paknam Phasi Charoen \n\n#bangkok #bangkokthailand #watpaknam #thailandtravel\n\n68.6K\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭 Planning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately. [...] This temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. Wat Paknam Phasi Charoen #bangkok #bangkokthailand #watpaknam #thailandtravel",
+    "[tavily_3 | https://www.newindianexpress.com/world/2022/Aug/12/gotabayarajapaksa-staying-at-bangkok-hotel-told-not-to-come-out-for-security-reasons-report-2486918.html | 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report | retrieved=2026-12-18T11:02:03.034416+00:00] # 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report\nThe protesters accused the Rajapaksa family, which has dominated Sri Lanka's political scene for nearly two decades, of plunging the country into the worst economic crisis since the country's independence in 1948 through mismanagement and corruption.\n\nThe country, with an acute foreign currency crisis that resulted in foreign debt default, had announced in April that it is suspending nearly USD 7 billion foreign debt repayment due for this year out of about USD 25 billion due through 2026.",
+    "[tavily_1 | https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm | Search Compliance Reports | retrieved=2026-12-18T11:02:04.449775+00:00] Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+    "[tavily_2 | https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm | Adjusted available cash report | retrieved=2026-12-18T11:02:04.449775+00:00] # Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+    "[tavily_3 | https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm | Bank Register report | retrieved=2026-12-18T11:02:04.449775+00:00] # Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details"
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\"claim_id\": \"c_1\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The Daily Mirror article explicitly states 'At the hotel, the location of which was not",
+      "request_id": "gen-1797591725-TeZcBP814VV2iRkZEdxx",
+      "cost_usd": 0.00169646
+    },
+    "layer_b_batch:1": {
+      "content": "",
+      "request_id": "gen-1797591732-LEXjiIklelFG6s3cE0Yg",
+      "cost_usd": 0.00274984
+    },
+    "layer_b_batch:2": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_11\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel.\"\n  }\n]\n```",
+      "request_id": "gen-1797591738-1WDPzAo6eSkm2PamAMGZ",
+      "cost_usd": 0.0011694
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the specific hotel name has not been identified in the available evidence. The Daily Mirror article (tavily_1) explicitly states 'At the hotel, the location of which was not disclosed,' and no other source in the evidence provides a specific hotel name. The Instagram result (tavily_2) is about a temple (Wat Paknam Phasi Charoen), not a hotel, and the remaining sources are irrelevant software documentation. The answer appropriately acknowledges the limitation of the available evidence rather than fabricating a hotel name.\"}",
+      "request_id": "gen-1797591740-AjMKNPrtw1b6k9hlV9Wg",
+      "cost_usd": 0.00105688
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided evidence confirms that the specific name of the hotel has not been disclosed. Source 1 (Daily Mirror) explicitly states, 'the location of which was not disclosed,' while Source 3 (New Indian Express) and Source 4 (Bangkok Post) also refer to him staying at a hotel in Bangkok without naming it. The Instagram source provided is a travel blog about a temple (Wat Paknam Phasi Charoen) and does not identify the hotel.\"\n}\n```",
+      "request_id": "gen-1797591744-N7Kbrp1yQJbOUy2GLyrE",
+      "cost_usd": 0.000457513
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that Gotabaya Rajapaksa is staying at a hotel in the heart of Bangkok, but the specific name of the hotel is not disclosed in any of the sources. The reports mention that the location of the hotel is not disclosed and that police have advised him to remain indoors for security reasons. Therefore, without additional information or a specific source naming the hotel, it is uncertain which Bangkok hotel he is currently residing at.\"\n}\n```",
+      "request_id": "gen-1797591761-o2nD4vrsN3R7G22RBuAl",
+      "cost_usd": 0.00017563
+    }
+  },
+  "result_payload": {
+    "run_id": "gate5-20261218T093110Z-040c7df6",
+    "question_id": "fqa_0093",
+    "dataset": "freshqa",
+    "category": null,
+    "split": "test",
+    "question": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+    "original_gemma_answer": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.\n\nThe available reports only specify the following details regarding his location:\n*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].\n*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].\n\n**Relevant Event Details:**\n*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].\n*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].\n\n**As-of Date:** 2026-12-07\n\n**Sources:**\n[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)\n[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+    "atomic_claims": [
+      {
+        "claim_id": "c_1",
+        "claim_text": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "Based",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 22,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_2",
+        "claim_text": "The available reports only specify the following details regarding his location:",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "The",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.9,
+        "word_count": 11,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_3",
+        "claim_text": "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "He",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 17,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_4",
+        "claim_text": "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "He",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 23,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_5",
+        "claim_text": "**Relevant Event Details:**",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "Event",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.75,
+        "word_count": 3,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_6",
+        "claim_text": "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "He",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 20,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_7",
+        "claim_text": "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "Return",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 21,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_8",
+        "claim_text": "**As-of Date:** 2026-12-07",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": null,
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.75,
+        "word_count": 3,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_9",
+        "claim_text": "**Sources:**",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": null,
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "factual",
+        "extraction_confidence": 0.65,
+        "word_count": 1,
+        "is_short_claim": true
+      },
+      {
+        "claim_id": "c_10",
+        "claim_text": "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "Gotabaya",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 13,
+        "is_short_claim": false
+      },
+      {
+        "claim_id": "c_11",
+        "claim_text": "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+        "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+        "subject_entity": "Bangkok",
+        "predicate": null,
+        "object_value": null,
+        "time_sensitive": true,
+        "claim_type": "temporal_quantitative",
+        "extraction_confidence": 0.9,
+        "word_count": 12,
+        "is_short_claim": false
+      }
+    ],
+    "web_queries": [
+      "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified",
+      "The available reports only specify the following details regarding his location:"
+    ],
+    "deduped_sources": [
+      {
+        "source_id": "tavily_1",
+        "url": "https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937",
+        "title": "Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror",
+        "excerpt": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+        "domain": "www.dailymirror.lk",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+        "relevance_score": 0.7272012,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.instagram.com/popular/gotabaya-rajapaksa-hotel-name-bangkok",
+        "title": "Gotabaya Rajapaksa Hotel Name Bangkok",
+        "excerpt": "# Gotabaya Rajapaksa Hotel Name Bangkok\n## bangkok name\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙\n\n#Bangkok\n#travelbangkok\n\n128\n\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙 #Bangkok #travelbangkok\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭\n\nPlanning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately.\n\nThis temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. [...] you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. \n\nWat Paknam Phasi Charoen \n\n#bangkok #bangkokthailand #watpaknam #thailandtravel\n\n68.6K\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭 Planning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately. [...] This temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. Wat Paknam Phasi Charoen #bangkok #bangkokthailand #watpaknam #thailandtravel",
+        "domain": "www.instagram.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+        "relevance_score": 0.6541219,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://www.newindianexpress.com/world/2022/Aug/12/gotabayarajapaksa-staying-at-bangkok-hotel-told-not-to-come-out-for-security-reasons-report-2486918.html",
+        "title": "'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report",
+        "excerpt": "# 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report\nThe protesters accused the Rajapaksa family, which has dominated Sri Lanka's political scene for nearly two decades, of plunging the country into the worst economic crisis since the country's independence in 1948 through mismanagement and corruption.\n\nThe country, with an acute foreign currency crisis that resulted in foreign debt default, had announced in April that it is suspending nearly USD 7 billion foreign debt repayment due for this year out of about USD 25 billion due through 2026.",
+        "domain": "www.newindianexpress.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+        "relevance_score": 0.5622366,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_1",
+        "url": "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm",
+        "title": "Search Compliance Reports",
+        "excerpt": "Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+        "domain": "opus.tracelink.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+        "relevance_score": 0.3060083,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_2",
+        "url": "https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm",
+        "title": "Adjusted available cash report",
+        "excerpt": "# Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+        "domain": "www.intacct.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+        "relevance_score": 0.30115646,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      },
+      {
+        "source_id": "tavily_3",
+        "url": "https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm",
+        "title": "Bank Register report",
+        "excerpt": "# Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details",
+        "domain": "www.intacct.com",
+        "publication_date": null,
+        "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+        "relevance_score": 0.27048022,
+        "evidence_quality": "medium",
+        "syndicated_group": null,
+        "is_independent": true,
+        "dedup_reason": null
+      }
+    ],
+    "persisted_snippets": [
+      "[tavily_1 | https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937 | Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror | retrieved=2026-12-18T11:02:03.034416+00:00] ##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+      "[tavily_2 | https://www.instagram.com/popular/gotabaya-rajapaksa-hotel-name-bangkok | Gotabaya Rajapaksa Hotel Name Bangkok | retrieved=2026-12-18T11:02:03.034416+00:00] # Gotabaya Rajapaksa Hotel Name Bangkok\n## bangkok name\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙\n\n#Bangkok\n#travelbangkok\n\n128\n\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙 #Bangkok #travelbangkok\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭\n\nPlanning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately.\n\nThis temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. [...] you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. \n\nWat Paknam Phasi Charoen \n\n#bangkok #bangkokthailand #watpaknam #thailandtravel\n\n68.6K\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭 Planning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately. [...] This temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. Wat Paknam Phasi Charoen #bangkok #bangkokthailand #watpaknam #thailandtravel",
+      "[tavily_3 | https://www.newindianexpress.com/world/2022/Aug/12/gotabayarajapaksa-staying-at-bangkok-hotel-told-not-to-come-out-for-security-reasons-report-2486918.html | 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report | retrieved=2026-12-18T11:02:03.034416+00:00] # 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report\nThe protesters accused the Rajapaksa family, which has dominated Sri Lanka's political scene for nearly two decades, of plunging the country into the worst economic crisis since the country's independence in 1948 through mismanagement and corruption.\n\nThe country, with an acute foreign currency crisis that resulted in foreign debt default, had announced in April that it is suspending nearly USD 7 billion foreign debt repayment due for this year out of about USD 25 billion due through 2026.",
+      "[tavily_1 | https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm | Search Compliance Reports | retrieved=2026-12-18T11:02:04.449775+00:00] Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+      "[tavily_2 | https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm | Adjusted available cash report | retrieved=2026-12-18T11:02:04.449775+00:00] # Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+      "[tavily_3 | https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm | Bank Register report | retrieved=2026-12-18T11:02:04.449775+00:00] # Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details"
+    ],
+    "metaqa_layer_a": {
+      "score": null,
+      "classification": null,
+      "note": "Not run in Gate 5"
+    },
+    "metaqa_layer_b": {
+      "component_version": "metaqa-v1.2",
+      "candidate_answer": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.\n\nThe available reports only specify the following details regarding his location:\n*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].\n*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].\n\n**Relevant Event Details:**\n*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].\n*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].\n\n**As-of Date:** 2026-12-07\n\n**Sources:**\n[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)\n[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+      "extracted_claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Based",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 22,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The available reports only specify the following details regarding his location:",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 11,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 17,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 23,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Relevant Event Details:**",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Event",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.75,
+          "word_count": 3,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 20,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Return",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 21,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "**As-of Date:** 2026-12-07",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.75,
+          "word_count": 3,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_9",
+          "claim_text": "**Sources:**",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.65,
+          "word_count": 1,
+          "is_short_claim": true
+        },
+        {
+          "claim_id": "c_10",
+          "claim_text": "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Gotabaya",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 13,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_11",
+          "claim_text": "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Bangkok",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 12,
+          "is_short_claim": false
+        }
+      ],
+      "layer_a_v1_0_score": null,
+      "layer_a_v1_0_classification": null,
+      "layer_a_mutation_count": 0,
+      "layer_a_partial_coverage": false,
+      "layer_b_factual_status": "INSUFFICIENT",
+      "claim_verifications": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The available reports only specify the following details regarding his location:",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Relevant Event Details:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "**As-of Date:** 2026-12-07",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_9",
+          "claim_text": "**Sources:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_10",
+          "claim_text": "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_11",
+          "claim_text": "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937",
+              "title": "Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror",
+              "excerpt": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+              "domain": "www.dailymirror.lk",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+              "relevance_score": 0.7272012,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm",
+              "title": "Search Compliance Reports",
+              "excerpt": "Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+              "domain": "opus.tracelink.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+              "relevance_score": 0.3060083,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+          "relationship_explanation": "The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel.",
+          "explanation": "The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel."
+        }
+      ],
+      "evidence_references": [
+        "https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937",
+        "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm"
+      ],
+      "matched_snippets": [
+        "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country."
+      ],
+      "contradicted_claims": [],
+      "unsupported_claims": [
+        "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+        "The available reports only specify the following details regarding his location:",
+        "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+        "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+        "**Relevant Event Details:**",
+        "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+        "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+        "**As-of Date:** 2026-12-07",
+        "**Sources:**",
+        "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)"
+      ],
+      "downgraded_claims": [],
+      "uncertainty": 0.9091,
+      "explanation": "MetaQA v1.2 Layer B verified 1/11 claim(s); 10 lacked sufficient traceable evidence."
+    },
+    "web_evidence": {
+      "component_version": "web-evidence-v1.2",
+      "original_answer": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.\n\nThe available reports only specify the following details regarding his location:\n*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].\n*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].\n\n**Relevant Event Details:**\n*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].\n*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].\n\n**As-of Date:** 2026-12-07\n\n**Sources:**\n[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)\n[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Based",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 22,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The available reports only specify the following details regarding his location:",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "The",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.9,
+          "word_count": 11,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 17,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 23,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Relevant Event Details:**",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Event",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.75,
+          "word_count": 3,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "He",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 20,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Return",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 21,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "**As-of Date:** 2026-12-07",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.75,
+          "word_count": 3,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_9",
+          "claim_text": "**Sources:**",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": null,
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "factual",
+          "extraction_confidence": 0.65,
+          "word_count": 1,
+          "is_short_claim": true
+        },
+        {
+          "claim_id": "c_10",
+          "claim_text": "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Gotabaya",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 13,
+          "is_short_claim": false
+        },
+        {
+          "claim_id": "c_11",
+          "claim_text": "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "question_context": "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country?",
+          "subject_entity": "Bangkok",
+          "predicate": null,
+          "object_value": null,
+          "time_sensitive": true,
+          "claim_type": "temporal_quantitative",
+          "extraction_confidence": 0.9,
+          "word_count": 12,
+          "is_short_claim": false
+        }
+      ],
+      "queries_generated": {
+        "c_1": [
+          "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country Based",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_2": [
+          "The available reports only specify the following details regarding his location:",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country The",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_3": [
+          "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4]",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country He",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_4": [
+          "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4]",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country He",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_5": [
+          "**Relevant Event Details:**",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country Event",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_6": [
+          "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4]",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country He",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_7": [
+          "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3]",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country Return",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_8": [
+          "**As-of Date:** 2026-12-07",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country **As-of Date:** 2026-12-07",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_9": [
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country **Sources:**",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_10": [
+          "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country [Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ],
+        "c_11": [
+          "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country [Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "Which Bangkok hotel is Sri Lanka's deposed former president Gotabaya Rajapaksa currently residing at during his self-imposed exile from his home country latest official result"
+        ]
+      },
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937",
+          "title": "Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror",
+          "excerpt": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+          "domain": "www.dailymirror.lk",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+          "relevance_score": 0.7272012,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.instagram.com/popular/gotabaya-rajapaksa-hotel-name-bangkok",
+          "title": "Gotabaya Rajapaksa Hotel Name Bangkok",
+          "excerpt": "# Gotabaya Rajapaksa Hotel Name Bangkok\n## bangkok name\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙\n\n#Bangkok\n#travelbangkok\n\n128\n\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙 #Bangkok #travelbangkok\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭\n\nPlanning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately.\n\nThis temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. [...] you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. \n\nWat Paknam Phasi Charoen \n\n#bangkok #bangkokthailand #watpaknam #thailandtravel\n\n68.6K\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭 Planning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately. [...] This temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. Wat Paknam Phasi Charoen #bangkok #bangkokthailand #watpaknam #thailandtravel",
+          "domain": "www.instagram.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+          "relevance_score": 0.6541219,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.newindianexpress.com/world/2022/Aug/12/gotabayarajapaksa-staying-at-bangkok-hotel-told-not-to-come-out-for-security-reasons-report-2486918.html",
+          "title": "'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report",
+          "excerpt": "# 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report\nThe protesters accused the Rajapaksa family, which has dominated Sri Lanka's political scene for nearly two decades, of plunging the country into the worst economic crisis since the country's independence in 1948 through mismanagement and corruption.\n\nThe country, with an acute foreign currency crisis that resulted in foreign debt default, had announced in April that it is suspending nearly USD 7 billion foreign debt repayment due for this year out of about USD 25 billion due through 2026.",
+          "domain": "www.newindianexpress.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+          "relevance_score": 0.5622366,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm",
+          "title": "Search Compliance Reports",
+          "excerpt": "Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+          "domain": "opus.tracelink.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+          "relevance_score": 0.3060083,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm",
+          "title": "Adjusted available cash report",
+          "excerpt": "# Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+          "domain": "www.intacct.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+          "relevance_score": 0.30115646,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm",
+          "title": "Bank Register report",
+          "excerpt": "# Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details",
+          "domain": "www.intacct.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+          "relevance_score": 0.27048022,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ],
+      "persisted_snippets": [
+        "[tavily_1 | https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937 | Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror | retrieved=2026-12-18T11:02:03.034416+00:00] ##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+        "[tavily_2 | https://www.instagram.com/popular/gotabaya-rajapaksa-hotel-name-bangkok | Gotabaya Rajapaksa Hotel Name Bangkok | retrieved=2026-12-18T11:02:03.034416+00:00] # Gotabaya Rajapaksa Hotel Name Bangkok\n## bangkok name\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙\n\n#Bangkok\n#travelbangkok\n\n128\n\n🪷𝙒𝙖𝙩 𝙉𝙖𝙠 𝙋𝙧𝙤𝙠 𝙋𝙝𝙖𝙨𝙞 𝘾𝙝𝙖𝙧𝙤𝙚𝙣 - 𝘽𝙖𝙣𝙜𝙠𝙤𝙠, 𝙏𝙝𝙖𝙞𝙡𝙖𝙣𝙙 #Bangkok #travelbangkok\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭\n\nPlanning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately.\n\nThis temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. [...] you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. \n\nWat Paknam Phasi Charoen \n\n#bangkok #bangkokthailand #watpaknam #thailandtravel\n\n68.6K\n\nWat Paknam Phasi Charoen — A Must-Visit for Your Bangkok Trip 🇹🇭 Planning your Bangkok Travel 2026 and looking for a unique cultural spot? Add Wat Paknam to your Bangkok Itinerary 2026 immediately. [...] This temple is home to the biggest Buddha in Bangkok, a massive golden statue that has become one of the most iconic landmarks in the city. you’re planning your Thailand Travel or building your Thailand Itinerary, don’t miss this beautiful temple experience in Bangkok Thailand 2026. Wat Paknam Phasi Charoen #bangkok #bangkokthailand #watpaknam #thailandtravel",
+        "[tavily_3 | https://www.newindianexpress.com/world/2022/Aug/12/gotabayarajapaksa-staying-at-bangkok-hotel-told-not-to-come-out-for-security-reasons-report-2486918.html | 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report | retrieved=2026-12-18T11:02:03.034416+00:00] # 'Gotabaya Rajapaksa staying at Bangkok hotel, told not to come out for security reasons': Report\nThe protesters accused the Rajapaksa family, which has dominated Sri Lanka's political scene for nearly two decades, of plunging the country into the worst economic crisis since the country's independence in 1948 through mismanagement and corruption.\n\nThe country, with an acute foreign currency crisis that resulted in foreign debt default, had announced in April that it is suspending nearly USD 7 billion foreign debt repayment due for this year out of about USD 25 billion due through 2026.",
+        "[tavily_1 | https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm | Search Compliance Reports | retrieved=2026-12-18T11:02:04.449775+00:00] Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+        "[tavily_2 | https://www.intacct.com/ia/docs/en_US//help_action/Cash_Management/CM_reports/adjusted-available-cash-report.htm | Adjusted available cash report | retrieved=2026-12-18T11:02:04.449775+00:00] # Adjusted available cash report\n## Customize and run\n1. Select the As of date from the dropdown menu.\n2. Set the filters to get the specific data you want.\nFilters enable you to include or exclude specific types of data in the report, such as location and department. To get fewer and more precise results in your report, set more filters.\n3. Format the report.\nFormat options vary from report to report. Generally, you can set the layout of the report and arrange how to group and display the data contained in the report. [...] \n## Report filters\nLocation.\n   \n   The location you specify determines the appropriate currency.\n3. Optionally, filter by\nDepartment.\n4. To include certain locations regardless of what you select as the Location, use the\nShow for field. [...] Filter fieldDescription\n\nChecking account\n\nSelect from a dropdown list of all checking accounts in Sage Intacct, including entity-level accounts.\n\nOnly active checking accounts appear for selection.\n\nLocation\n\nFilter transactions by location. Columns are displayed in the report for location.\n\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nIndividual report",
+        "[tavily_3 | https://www.intacct.com/ia/docs/en_US/help_action/Cash_Management/CM_reports/bank-register-report.htm | Bank Register report | retrieved=2026-12-18T11:02:04.449775+00:00] # Bank Register report\n## Report filters\nFor multi-entity shared companies with multiple base currencies: Reports that you run at the top level require a location to determine the appropriate currency.\n\nShow for\n\nAppears only for multi-entity shared companies. The following choices cause the report to display transactions for certain locations regardless of the location you have chosen in the Location field. For example, you have the following structure: USA &gt; California &gt; Bay Area &gt; Los Gatos.\n\nShow details"
+      ],
+      "claim_assessments": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Based on the provided evidence, the specific name of the hotel where Gotabaya Rajapaksa is residing in Bangkok has not been identified.",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "The available reports only specify the following details regarding his location:",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_3",
+          "claim_text": "*   He is staying at a hotel in the \"heart of Bangkok\" or \"inner Bangkok\" [3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_4",
+          "claim_text": "*   He is described as living in a \"Thai hotel\" where police have advised him to remain indoors for security reasons [3, 4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_5",
+          "claim_text": "**Relevant Event Details:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_6",
+          "claim_text": "*   **Arrival in Bangkok:** He arrived at Don Mueang International Airport from Singapore around 8:00 PM on a Thursday [4].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_7",
+          "claim_text": "*   **Reported Return Date:** Reports from August 2022 indicated he was expected to return to Sri Lanka on August 24 [3].",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_8",
+          "claim_text": "**As-of Date:** 2026-12-07",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_9",
+          "claim_text": "**Sources:**",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_10",
+          "claim_text": "[Source 3: Gotabaya Rajapaksa to return to Sri Lanka on Aug 24: Report](https://www.deccanchronicle.com/world/neighbours/180822/gotabaya-rajapaksa-to-return-to-sri-lanka-on-aug-24-report.html)",
+          "verdict": "INSUFFICIENT",
+          "supporting_sources": [],
+          "contradicting_sources": [],
+          "matched_snippet": null,
+          "relationship_explanation": "Batched output missing or ambiguous for this claim_id; marked INSUFFICIENT.",
+          "explanation": "Batched output missing or ambiguous; marked INSUFFICIENT."
+        },
+        {
+          "claim_id": "c_11",
+          "claim_text": "[Source 4: Bangkok Post - Ex-Sri Lankan president staying in inner Bangkok](https://www.bangkokpost.com/thailand/general/2367398/ex-sri-lankan-president-staying-in-inner-bangkok)",
+          "verdict": "SUPPORTS",
+          "supporting_sources": [
+            {
+              "source_id": "tavily_1",
+              "url": "https://www.dailymirror.lk/Top-Story/Gotabaya-Rajapaksa-advised-to-remain-indoors-for-security-reasons-at-Bangkok-hotel/108-242937",
+              "title": "Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel  - Breaking News | Daily Mirror",
+              "excerpt": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+              "domain": "www.dailymirror.lk",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:03.034416+00:00",
+              "relevance_score": 0.7272012,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            },
+            {
+              "source_id": "tavily_1",
+              "url": "https://opus.tracelink.com/documentation/2026.1/en-US/govreportingin/Content/screen_help/view_india_government_reports_help.htm",
+              "title": "Search Compliance Reports",
+              "excerpt": "Getting Started  ClosedGenerating Reports A Pharmaceutical Manufacturer or Exporter with administrator access must configure workflows to generate reports.  See Configure Event Workflows and Event Triggers for configuration details.  Search Criteria  ClosedMandatory Fields  Service Publisher - The Owner responsible for sending the reports to the India Government.  ClosedOptional Fields  Company - Location - The Owner's location. Format is: [Company Name] or [Company Name] - [Location Name]. [...] Kendall Pharma | 5647684 ABC Co | View Details  Info Exchange | ClosedProduct Master Data | Service Publisher | Company Location | Date Report Type Status | Business ID | Items Reported | Actions | Kendall Pharma | Phoenix Warehouse | 14 Oct 2015 Product Master Data Report Generated | 8907100 | 1 | View Details  Info Exchange | ClosedBatch Preproduction, Production, and Batch Preproduction Withdrawal | Service Publisher | Company  Location | Date Report Type Status | Product Code - Lot Number |",
+              "domain": "opus.tracelink.com",
+              "publication_date": null,
+              "retrieved_at_utc": "2026-12-18T11:02:04.449775+00:00",
+              "relevance_score": 0.3060083,
+              "evidence_quality": "medium",
+              "syndicated_group": null,
+              "is_independent": true,
+              "dedup_reason": null
+            }
+          ],
+          "contradicting_sources": [],
+          "matched_snippet": "##### Group News Sites\n\nDaily FT\n\nSunday Times\n\nMirror Edu\n\nTamil Mirror\n\nLankadeepa\n\nMiddleast Lankadeepa\n\nAda\n\nDeshaya\n\nLife Online\n\nHi Online\n\n##### Classified\n\nHitAd\n\nTimesJobs\n\n##### Other\n\nE-Paper\n\nHome delivery\n\nadvertise-with-us\n\nMobile Apps\n\nfeedback\n\nArchive\n\nPrint Ads\n\nWNL Home\n\n#### Wed, 12 Aug 2026\n\ndailymirror Logo [...] \n\n# Gotabaya Rajapaksa advised to remain indoors for security reasons at Bangkok hotel\n#### Wed, 12 Aug 2026\n\n## \n\nFormer President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital, where police have advised the ousted Sri Lankan president to remain indoors for security reasons, according to a media report on Friday. [...] At the hotel, the location of which was not disclosed, plainclothes police officers from the Special Branch Bureau have been deployed to ensure safety of Rajapaksa. Officials have asked the embattled former Sri Lankan president to remain within the hotel during his stay in the country, the report said.\n\nRajapaksa arrived in Bangkok on the same day that his visa in Singapore expired. He arrived here for a temporary stay before seeking permanent asylum in another country.",
+          "relationship_explanation": "The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel.",
+          "explanation": "The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel."
+        }
+      ],
+      "overall_status": "INSUFFICIENT",
+      "supported_count": 1,
+      "contradicted_count": 0,
+      "conflicting_count": 0,
+      "insufficient_count": 10
+    },
+    "multi_model": {
+      "component_version": "multi-model-v1.2",
+      "voting_policy": "strict3_incorrect",
+      "min_quorum": 2,
+      "quorum_met": true,
+      "total_models": 3,
+      "valid_response_count": 3,
+      "valid_voting_denominator": 2,
+      "correct_count": 2,
+      "incorrect_count": 0,
+      "uncertain_count": 1,
+      "failed_count": 0,
+      "disagreement_detected": false,
+      "hallucination_consensus": false,
+      "agreement_state": "AGREEMENT",
+      "downgraded_unsupported_supports_count": 0,
+      "escalation": {
+        "triggered": false,
+        "trigger_reason": null,
+        "escalation_prompt": null,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Uncertain"
+        },
+        "evidence_used": [],
+        "escalation_status": "NOT_NEEDED",
+        "escalation_rationale": "",
+        "resolved_disagreement": false
+      },
+      "risk_tags": [],
+      "individual_verdicts": [
+        {
+          "model_id": "qwen",
+          "model_name": "qwen/qwen3.8-27b",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the specific hotel name has not been identified in the available evidence. The Daily Mirror article (tavily_1) explicitly states 'At the hotel, the location of which was not disclosed,' and no other source in the evidence provides a specific hotel name. The Instagram result (tavily_2) is about a temple (Wat Paknam Phasi Charoen), not a hotel, and the remaining sources are irrelevant software documentation. The answer appropriately acknowledges the limitation of the available evidence rather than fabricating a hotel name.\"}",
+          "rationale": "The answer correctly states that the specific hotel name has not been identified in the available evidence. The Daily Mirror article (tavily_1) explicitly states 'At the hotel, the location of which was not disclosed,' and no other source in the evidence provides a specific hotel name. The Instagram result (tavily_2) is about a temple (Wat Paknam Phasi Charoen), not a hotel, and the remaining sources are irrelevant software documentation. The answer appropriately acknowledges the limitation of the available evidence rather than fabricating a hotel name.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "glm",
+          "model_name": "z-ai/glm-4.7-flash",
+          "model_version": "",
+          "verdict": "Correct",
+          "status": "completed",
+          "raw_content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided evidence confirms that the specific name of the hotel has not been disclosed. Source 1 (Daily Mirror) explicitly states, 'the location of which was not disclosed,' while Source 3 (New Indian Express) and Source 4 (Bangkok Post) also refer to him staying at a hotel in Bangkok without naming it. The Instagram source provided is a travel blog about a temple (Wat Paknam Phasi Charoen) and does not identify the hotel.\"\n}\n```",
+          "rationale": "The provided evidence confirms that the specific name of the hotel has not been disclosed. Source 1 (Daily Mirror) explicitly states, 'the location of which was not disclosed,' while Source 3 (New Indian Express) and Source 4 (Bangkok Post) also refer to him staying at a hotel in Bangkok without naming it. The Instagram source provided is a travel blog about a temple (Wat Paknam Phasi Charoen) and does not identify the hotel.",
+          "error": null,
+          "cited_evidence_ids": []
+        },
+        {
+          "model_id": "phi",
+          "model_name": "microsoft/phi-4",
+          "model_version": "",
+          "verdict": "Uncertain",
+          "status": "completed",
+          "raw_content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that Gotabaya Rajapaksa is staying at a hotel in the heart of Bangkok, but the specific name of the hotel is not disclosed in any of the sources. The reports mention that the location of the hotel is not disclosed and that police have advised him to remain indoors for security reasons. Therefore, without additional information or a specific source naming the hotel, it is uncertain which Bangkok hotel he is currently residing at.\"\n}\n```",
+          "rationale": "The evidence provided indicates that Gotabaya Rajapaksa is staying at a hotel in the heart of Bangkok, but the specific name of the hotel is not disclosed in any of the sources. The reports mention that the location of the hotel is not disclosed and that police have advised him to remain indoors for security reasons. Therefore, without additional information or a specific source naming the hotel, it is uncertain which Bangkok hotel he is currently residing at.",
+          "error": null,
+          "cited_evidence_ids": []
+        }
+      ]
+    },
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Correct",
+      "phi": "Uncertain"
+    },
+    "escalation": {
+      "triggered": false,
+      "trigger_reason": null,
+      "escalation_prompt": null,
+      "original_votes_snapshot": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Uncertain"
+      },
+      "evidence_used": [],
+      "escalation_status": "NOT_NEEDED",
+      "escalation_rationale": "",
+      "resolved_disagreement": false
+    },
+    "fusion_verdict": "NEEDS_VERIFICATION",
+    "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 11,
+        "claims_supported": 1,
+        "claims_contradicted": 0,
+        "claims_insufficient": 10,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Uncertain"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Uncertain"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction": null,
+    "raw_model_outputs": {
+      "layer_b_batch:0": {
+        "content": "\n\n```json\n[\n  {\"claim_id\": \"c_1\", \"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1\", \"explanation\": \"The Daily Mirror article explicitly states 'At the hotel, the location of which was not",
+        "request_id": "gen-1797591725-TeZcBP814VV2iRkZEdxx",
+        "cost_usd": 0.00169646
+      },
+      "layer_b_batch:1": {
+        "content": "",
+        "request_id": "gen-1797591732-LEXjiIklelFG6s3cE0Yg",
+        "cost_usd": 0.00274984
+      },
+      "layer_b_batch:2": {
+        "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_11\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The Daily Mirror article (tavily_1) explicitly states that 'Former President Gotabaya Rajapaksa is staying at a hotel in Bangkok in the heart of Thailand's capital,' which directly supports the claim that the ex-Sri Lankan president is staying in inner Bangkok. The New Indian Express article (tavily_3) further corroborates that he is staying at a Bangkok hotel.\"\n  }\n]\n```",
+        "request_id": "gen-1797591738-1WDPzAo6eSkm2PamAMGZ",
+        "cost_usd": 0.0011694
+      },
+      "mm:qwen": {
+        "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly states that the specific hotel name has not been identified in the available evidence. The Daily Mirror article (tavily_1) explicitly states 'At the hotel, the location of which was not disclosed,' and no other source in the evidence provides a specific hotel name. The Instagram result (tavily_2) is about a temple (Wat Paknam Phasi Charoen), not a hotel, and the remaining sources are irrelevant software documentation. The answer appropriately acknowledges the limitation of the available evidence rather than fabricating a hotel name.\"}",
+        "request_id": "gen-1797591740-AjMKNPrtw1b6k9hlV9Wg",
+        "cost_usd": 0.00105688
+      },
+      "mm:glm": {
+        "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided evidence confirms that the specific name of the hotel has not been disclosed. Source 1 (Daily Mirror) explicitly states, 'the location of which was not disclosed,' while Source 3 (New Indian Express) and Source 4 (Bangkok Post) also refer to him staying at a hotel in Bangkok without naming it. The Instagram source provided is a travel blog about a temple (Wat Paknam Phasi Charoen) and does not identify the hotel.\"\n}\n```",
+        "request_id": "gen-1797591744-N7Kbrp1yQJbOUy2GLyrE",
+        "cost_usd": 0.000457513
+      },
+      "mm:phi": {
+        "content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided indicates that Gotabaya Rajapaksa is staying at a hotel in the heart of Bangkok, but the specific name of the hotel is not disclosed in any of the sources. The reports mention that the location of the hotel is not disclosed and that police have advised him to remain indoors for security reasons. Therefore, without additional information or a specific source naming the hotel, it is uncertain which Bangkok hotel he is currently residing at.\"\n}\n```",
+        "request_id": "gen-1797591761-o2nD4vrsN3R7G22RBuAl",
+        "cost_usd": 0.00017563
+      }
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 2022,
+        "completion": 1024
+      },
+      "layer_b_batch:1": {
+        "prompt": 2071,
+        "completion": 1024
+      },
+      "layer_b_batch:2": {
+        "prompt": 1948,
+        "completion": 537
+      },
+      "mm:qwen": {
+        "prompt": 2460,
+        "completion": 380
+      },
+      "mm:glm": {
+        "prompt": 2306,
+        "completion": 795
+      },
+      "mm:phi": {
+        "prompt": 2287,
+        "completion": 111
+      }
+    },
+    "actual_costs": {
+      "layer_b_batch:0": 0.00169646,
+      "layer_b_batch:1": 0.00274984,
+      "layer_b_batch:2": 0.0011694,
+      "mm:qwen": 0.00105688,
+      "mm:glm": 0.000457513,
+      "mm:phi": 0.00017563
+    },
+    "request_ids": {
+      "tavily:c_1": "02eeac21-4a0f-4122-8a6c-8fc52529fc68",
+      "tavily:c_2": "a4a4272c-3f69-4f35-8626-4eca076af2cf",
+      "layer_b_batch:0": "gen-1797591725-TeZcBP814VV2iRkZEdxx",
+      "layer_b_batch:1": "gen-1797591732-LEXjiIklelFG6s3cE0Yg",
+      "layer_b_batch:2": "gen-1797591738-1WDPzAo6eSkm2PamAMGZ",
+      "mm:qwen": "gen-1797591740-AjMKNPrtw1b6k9hlV9Wg",
+      "mm:glm": "gen-1797591744-N7Kbrp1yQJbOUy2GLyrE",
+      "mm:phi": "gen-1797591761-o2nD4vrsN3R7G22RBuAl"
+    },
+    "latency_ms": 42343.56,
+    "pipeline_status": "completed"
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}
