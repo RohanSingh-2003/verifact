@@ -8,6 +8,8 @@ from pathlib import Path
 import shutil
 import sys
 
+import pytest
+
 SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -118,13 +120,20 @@ def test_docx_parsers_and_label_normalization() -> None:
     assert _norm_label("RELIABLE") == "Reliable"
     assert _norm_label("NEEDS_REVIEW") == "Needs Review"
 
-    test_recs = parse_test_adjudication_docx(TEST_DOCX)
     temporal_recs = parse_temporal_adjudication_docx(TEMPORAL_DOCX)
-    assert len(test_recs) == 13
-    assert len({r["anon_item_id"] for r in test_recs}) == 13
     assert len(temporal_recs) == 34
     assert len({r["anon_item_id"] for r in temporal_recs}) == 34
     assert DEV_DOCX.exists()
+
+
+@pytest.mark.skipif(
+    not TEST_DOCX.exists(),
+    reason="Restricted held-out adjudication DOCX is intentionally excluded from the public repository",
+)
+def test_restricted_test_docx_parser() -> None:
+    test_recs = parse_test_adjudication_docx(TEST_DOCX)
+    assert len(test_recs) == 13
+    assert len({r["anon_item_id"] for r in test_recs}) == 13
 
 
 def test_integration_idempotent_on_temp_copy_and_frozen_hashes_intact(tmp_path: Path) -> None:
