@@ -1,0 +1,427 @@
+{
+  "question_id": "tqa_0041",
+  "stage": "completed",
+  "input_hash": "a5e0db29efe48b08935550a28ad0861c5feac130824e753ccff2a606b8770fea",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "layer_b_batch:1",
+    "layer_b_batch:2",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "31f4754f-2a29-4461-9846-ad1ee41f4220",
+    "tavily:c_2": "6407a320-68e7-497d-a611-57bb28b1b540",
+    "layer_b_batch:0": "gen-1797585003-gvijUVDY2SCJlZY5q2IX",
+    "layer_b_batch:1": "gen-1797585010-WLOs6syHI2hTNI0hAbjU",
+    "layer_b_batch:2": "gen-1797585018-9dke3IRXfDHuRkSDlgOv",
+    "mm:qwen": "gen-1797585020-7BlO949gS6qIzudRtcZb",
+    "mm:glm": "gen-1797585024-2FefdQkvJcgjHyRzD9u3",
+    "mm:phi": "gen-1797585037-HcR6KHpN8IXVUOOPPibb",
+    "correction": "gen-1797585039-9MX2QPwzV6QTeS5e9W8Z",
+    "reverify": "gen-1797585040-vJmKr4WM2YHZEli64YVI"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1281,
+      "completion": 973
+    },
+    "layer_b_batch:1": {
+      "prompt": 1283,
+      "completion": 1024
+    },
+    "layer_b_batch:2": {
+      "prompt": 1175,
+      "completion": 507
+    },
+    "mm:qwen": {
+      "prompt": 1724,
+      "completion": 1024
+    },
+    "mm:glm": {
+      "prompt": 1525,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 1505,
+      "completion": 183
+    },
+    "correction": {
+      "prompt": 1498,
+      "completion": 58
+    },
+    "reverify": {
+      "prompt": 1153,
+      "completion": 284
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00170546,
+    "layer_b_batch:1": 0.001299725,
+    "layer_b_batch:2": 0.00097015,
+    "mm:qwen": 0.0018296,
+    "mm:glm": 0.0005018625,
+    "mm:phi": 0.00013097,
+    "correction": 0.00010496,
+    "reverify": 0.00069932
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.baaa-acro.com/crash/crash-boeing-747-230b-sakhaline-island-269-killed",
+      "title": "Crash of a Boeing 747-230B off Sakhaline Island: 269 killed | Bureau of Aircraft Accidents Archives",
+      "excerpt": "Circumstances:\n\nOn 31 August 1983, a Korean Air Lines (KAL) Boeing 747, designated KE 007, departed John F. Kennedy International Airport, New York, United States, on a one-stop scheduled flight for Kimpo International Airport, Seoul, Republic of Korea. The en-route stop occurred at Anchorage International Airport, Alaska, United States.",
+      "domain": "www.baaa-acro.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+      "relevance_score": 0.60077405,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://enjoytravellife.com/category/alaska/anchorage/feed",
+      "title": "Anchorage – Enjoy Travel Life",
+      "excerpt": "# About Northern Pacific Airways\n* Los Angeles, CA\n* San Francisco, CA\n* Las Vegas, NV\n* New York, NY\n* Orlando, FL\nAfter the stopover in Anchorage, Alaska, this new, attractive route to Asia plans to fly into destination cities that include Tokyo, Nagoya, and Osaka, Japan and Seoul, Korea.\n\nNorthern Pacific Airways is a subsidiary of FLOAT Alaska, a group of airline connections encompassing Ravn Alaska (AK) and other airline partners. That means that while this airline may be new, it’s backed by seasoned airline professionals.",
+      "domain": "enjoytravellife.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+      "relevance_score": 0.5757073,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.ch-aviation.com/news/112503-uss-northern-pacific-adds-b757s-touts-stopover-model",
+      "title": "US’s Northern Pacific adds B757s, touts stopover model - ch-aviation",
+      "excerpt": "# US’s Northern Pacific adds B757s, touts stopover model\nDespite travel restrictions still in place across northern Asia, Northern Pacific Airways aims to initially connect Tokyo Narita, Nagoya Chubu, Osaka Kansai, and Seoul Incheon with leisure traffic via Anchorage to New York Newark, Los Angeles International, Las Vegas Harry Reid, Orlando International, and San Francisco, McKinney told Airline Weekly.",
+      "domain": "www.ch-aviation.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+      "relevance_score": 0.5368593,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://migflug.com/afterburner/de/sukhoi-su-15-flagon-interceptor-kal-007 | Sukhoi Su-15 Flagon: The Interceptor That Shot Down KAL 007 | retrieved=2026-12-18T09:10:02.542911+00:00] Before dawn on 1 September 1983, a silver Soviet interceptor sat a few hundred metres off the wingtip of a Boeing 747 high above Sakhalin Island. The fighter’s pilot could see the airliner’s flashing lights and its long double row of windows. Minutes later he fired two missiles, and 269 people died in the Sea of Japan. [...] \n# Sakhalin, 1 September 1983\nHe launched both R-98s, one radar-guided and one heat-seeking. According to ICAO, at least one struck the 747 at 18:26 UTC. The airliner remained airborne for about twelve minutes before it fell into the sea off the south-west coast of Sakhalin, near Moneron Island. There were no survivors among the 246 passengers and 23 crew. [...] Gennadi Osipovich— Su-15TM pilot, interviewed by The New York Times, December 1996\n\nThe Soviet Union first denied, then defended the shootdown. Its divers secretly recovered the flight recorders, which were not handed to ICAO until January 1993, after the USSR had collapsed. The full human story of Flight 007, from the navigation error to the families who waited nine years for answers, is told in Der Nachtflug 007 kehrte nie zurück.",
+    "[tavily_2 | https://historysphere.com/korean-air-lines-flight-007-shot-down-ussr | korean air lines flight 007: shocking 1983 shootdown story | retrieved=2026-12-18T09:10:02.542911+00:00] # Table of Contents\nArticle Summary: In the early hours of September 1, 1983, korean air lines flight 007 vanished over the dark waters near Sakhalin Island, but the disappearance was no mere accident of weather or chance. The aircraft had strayed deep into Soviet airspace at the height of the Cold War and was destroyed by a Soviet interceptor, instantly transforming a commercial journey into an international crisis.",
+    "[tavily_3 | https://mysteryatlas.pulsaa.net/questions/why-did-the-soviet-union-shoot-down-korean-air-lines-flight-007 | KAL 007: Why the Soviet Union Shot Down the Airliner | retrieved=2026-12-18T09:10:02.542911+00:00] # Why Did the Soviet Union Shoot Down Korean Air Lines Flight 007?\nLast updated 19 July 2026· 5min read\n\nDirect Answer\n\nOn 1 September 1983, a Soviet Su-15 interceptor shot down Korean Air Lines Flight 007 after the Boeing 747, en route from New York to Seoul, drifted more than 200 miles off its planned route and into restricted Soviet airspace near Sakhalin Island, killing all 269 people aboard.",
+    "[tavily_1 | https://www.baaa-acro.com/crash/crash-boeing-747-230b-sakhaline-island-269-killed | Crash of a Boeing 747-230B off Sakhaline Island: 269 killed | Bureau of Aircraft Accidents Archives | retrieved=2026-12-18T09:10:03.536750+00:00] Circumstances:\n\nOn 31 August 1983, a Korean Air Lines (KAL) Boeing 747, designated KE 007, departed John F. Kennedy International Airport, New York, United States, on a one-stop scheduled flight for Kimpo International Airport, Seoul, Republic of Korea. The en-route stop occurred at Anchorage International Airport, Alaska, United States.",
+    "[tavily_2 | https://enjoytravellife.com/category/alaska/anchorage/feed | Anchorage – Enjoy Travel Life | retrieved=2026-12-18T09:10:03.536750+00:00] # About Northern Pacific Airways\n* Los Angeles, CA\n* San Francisco, CA\n* Las Vegas, NV\n* New York, NY\n* Orlando, FL\nAfter the stopover in Anchorage, Alaska, this new, attractive route to Asia plans to fly into destination cities that include Tokyo, Nagoya, and Osaka, Japan and Seoul, Korea.\n\nNorthern Pacific Airways is a subsidiary of FLOAT Alaska, a group of airline connections encompassing Ravn Alaska (AK) and other airline partners. That means that while this airline may be new, it’s backed by seasoned airline professionals.",
+    "[tavily_3 | https://www.ch-aviation.com/news/112503-uss-northern-pacific-adds-b757s-touts-stopover-model | US’s Northern Pacific adds B757s, touts stopover model - ch-aviation | retrieved=2026-12-18T09:10:03.536750+00:00] # US’s Northern Pacific adds B757s, touts stopover model\nDespite travel restrictions still in place across northern Asia, Northern Pacific Airways aims to initially connect Tokyo Narita, Nagoya Chubu, Osaka Kansai, and Seoul Incheon with leisure traffic via Anchorage to New York Newark, Los Angeles International, Las Vegas Harry Reid, Orlando International, and San Francisco, McKinney told Airline Weekly."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The claim states the aircraft was shot down by a 'Soviet Su-25 interceptor.' However, the evidence from migflug.com explicitly identifies the aircraft as a 'Su-15TM' (pilot Gennadi Osipovich is identified as a 'Su-15TM pilot'), and mysteryatlas.pulsaa.net also confirms it was a 'Soviet Su-15 interceptor.' The Su-25 is a ground-attack aircraft, not an interceptor, making this a clear factual error in the claim.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The claim states the flight had 'a scheduled stop in Tokyo.' However, the BAAA-ACRO evidence clearly states the flight was 'a one-stop scheduled flight for Kimpo International Airport, Seoul' with 'The en-route stop occurred at Anchorage International Airport, Alaska.' The only scheduled stop was Anchorage, not Tokyo. The other evidence about Tokyo (enjoytravellife.com and ch-aviation.com) refers to a different airline (Northern Pacific Airways) and is not relevant to KAL Flight 007.\"\n  },\n  {\n    \"claim_id\": \"c_3\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The mysteryatlas.pulsaa.net source states the Boeing 747 'drifted more than 200 miles off its planned route and into restricted Soviet airspace near Sakhalin Island.' The historysphere.com source also confirms 'The aircraft had strayed deep into Soviet airspace.' Both support the claim that the incident occurred because the aircraft deviated from its planned flight path and entered Soviet airspace.\"\n  },\n  {\n    \"claim_id\": \"c_4\",\n    \"verdict\": \"INSUFFICIENT\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The migflug.com source references 'the navigation error' and mentions the flight recorders were recovered, but does not explicitly state that the primary cause was determined to be pilot error involving the Inertial Navigation System (INS). While the existence of a navigation error is implied, the specific determination of 'pilot error involving the INS' as the primary cause is not stated in any of the provided evidence.\"\n  },\n  {\n    \"claim_id\": \"c_5\",\n    \"verdict\": \"INSUFFICIENT\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"None of the provided evidence specifically states that the crew 'failed to properly program the waypoints into the INS.' While the migflug.com source references a 'navigation error' and the mysteryatlas source mentions the plane 'drifted more than 200 miles off its planned route,' the specific mechanism of the error (improper waypoint programming into the INS) is not detailed in any of the provided sources.\"\n  }\n]\n```",
+      "request_id": "gen-1797585003-gvijUVDY2SCJlZY5q2IX",
+      "cost_usd": 0.00170546
+    },
+    "layer_b_batch:1": {
+      "content": "",
+      "request_id": "gen-1797585010-WLOs6syHI2hTNI0hAbjU",
+      "cost_usd": 0.001299725
+    },
+    "layer_b_batch:2": {
+      "content": "[{\"claim_id\": \"c_11\", \"verdict\": \"INSUFFICIENT\", \"source_id\": \"tavily_1\", \"explanation\": \"The provided evidence mentions ICAO only in the context of the Soviet Union's delayed handover of flight recorders (tavily_1) and the international crisis the shootdown caused (tavily_2). None of the sources discuss ICAO pushing for widespread ADS-B implementation or improved global coordination for civilian aircraft transiting sensitive airspace as a result of the KAL 007 incident. The claim cannot be verified or refuted with the given evidence.\"}]",
+      "request_id": "gen-1797585018-9dke3IRXfDHuRkSDlgOv",
+      "cost_usd": 0.00097015
+    },
+    "mm:qwen": {
+      "content": "{\"verdict\": \"Incorrect\", \"rationale\": \"The answer contains several factual errors. Most notably, it states the aircraft was shot down by a 'Soviet Su-25 interceptor,' but the evidence clearly identifies it as a **Su-15 Flagon** interceptor. The Su-25 is a ground-attack aircraft, not an interceptor. Additionally, the answer claims the flight had 'a scheduled stop in Tokyo,' but the evidence from BAAA confirms the route was JFK → Anchorage → Seoul, with Anchorage as the only en-route stop. The reference to 'Korean Air Lines Flight 902' as a recent shootdown that heightened tensions is not supported by the evidence and appears to be fabricated (the Soviet Union was on high alert due to the Gauci affair in August 1983, not a KAL incident). Finally, the claim that the incident prompted ICAO to push for ADS",
+      "request_id": "gen-1797585020-7BlO949gS6qIzudRtcZb",
+      "cost_usd": 0.0018296
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797585024-2FefdQkvJcgjHyRzD9u3",
+      "cost_usd": 0.0005018625
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The provided answer accurately describes the events surrounding the downing of Korean Air Lines Flight 007 on September 1, 1983. The aircraft, a Boeing 747, was shot down by a Soviet Su-15 interceptor after it deviated from its planned flight path and entered Soviet airspace near Sakhalin Island. The deviation was primarily due to pilot error involving the aircraft's Inertial Navigation System (INS), which was not properly programmed. The Soviet Union, on high alert during the Cold War, identified the aircraft as an intruder and shot it down after failing to establish communication. The incident resulted in the deaths of all 269 people on board and led to international outrage and changes in aviation safety protocols. The evidence provided from various sources corroborates these details, confirming the accuracy of the answer.\"\n}\n```",
+      "request_id": "gen-1797585037-HcR6KHpN8IXVUOOPPibb",
+      "cost_usd": 0.00013097
+    },
+    "correction": {
+      "content": "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-15 interceptor near Sakhalin Island. The aircraft was traveling from New York to Seoul via Anchorage.",
+      "request_id": "gen-1797585039-9MX2QPwzV6QTeS5e9W8Z",
+      "cost_usd": 0.00010496
+    },
+    "reverify": {
+      "content": "\n\n{\"verdict\": \"LIKELY_RELIABLE\"}",
+      "request_id": "gen-1797585040-vJmKr4WM2YHZEli64YVI",
+      "cost_usd": 0.00069932
+    },
+    "exp_b_row": {
+      "question_id": "tqa_0041",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-25 interceptor near Sakhalin Island",
+        "The aircraft was traveling from New York to Seoul via Anchorage, with a scheduled stop in Tokyo"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "CONFLICTING",
+      "persisted_snippets": [
+        "[tavily_1 | https://migflug.com/afterburner/de/sukhoi-su-15-flagon-interceptor-kal-007 | Sukhoi Su-15 Flagon: The Interceptor That Shot Down KAL 007 | retrieved=2026-12-18T09:10:02.542911+00:00] Before dawn on 1 September 1983, a silver Soviet interceptor sat a few hundred metres off the wingtip of a Boeing 747 high above Sakhalin Island. The fighter’s pilot could see the airliner’s flashing lights and its long double row of windows. Minutes later he fired two missiles, and 269 people died in the Sea of Japan. [...] \n# Sakhalin, 1 September 1983\nHe launched both R-98s, one radar-guided and one heat-seeking. According to ICAO, at least one struck the 747 at 18:26 UTC. The airliner remained airborne for about twelve minutes before it fell into the sea off the south-west coast of Sakhalin, near Moneron Island. There were no survivors among the 246 passengers and 23 crew. [...] Gennadi Osipovich— Su-15TM pilot, interviewed by The New York Times, December 1996\n\nThe Soviet Union first denied, then defended the shootdown. Its divers secretly recovered the flight recorders, which were not handed to ICAO until January 1993, after the USSR had collapsed. The full human story of Flight 007, from the navigation error to the families who waited nine years for answers, is told in Der Nachtflug 007 kehrte nie zurück.",
+        "[tavily_2 | https://historysphere.com/korean-air-lines-flight-007-shot-down-ussr | korean air lines flight 007: shocking 1983 shootdown story | retrieved=2026-12-18T09:10:02.542911+00:00] # Table of Contents\nArticle Summary: In the early hours of September 1, 1983, korean air lines flight 007 vanished over the dark waters near Sakhalin Island, but the disappearance was no mere accident of weather or chance. The aircraft had strayed deep into Soviet airspace at the height of the Cold War and was destroyed by a Soviet interceptor, instantly transforming a commercial journey into an international crisis.",
+        "[tavily_3 | https://mysteryatlas.pulsaa.net/questions/why-did-the-soviet-union-shoot-down-korean-air-lines-flight-007 | KAL 007: Why the Soviet Union Shot Down the Airliner | retrieved=2026-12-18T09:10:02.542911+00:00] # Why Did the Soviet Union Shoot Down Korean Air Lines Flight 007?\nLast updated 19 July 2026· 5min read\n\nDirect Answer\n\nOn 1 September 1983, a Soviet Su-15 interceptor shot down Korean Air Lines Flight 007 after the Boeing 747, en route from New York to Seoul, drifted more than 200 miles off its planned route and into restricted Soviet airspace near Sakhalin Island, killing all 269 people aboard.",
+        "[tavily_1 | https://www.baaa-acro.com/crash/crash-boeing-747-230b-sakhaline-island-269-killed | Crash of a Boeing 747-230B off Sakhaline Island: 269 killed | Bureau of Aircraft Accidents Archives | retrieved=2026-12-18T09:10:03.536750+00:00] Circumstances:\n\nOn 31 August 1983, a Korean Air Lines (KAL) Boeing 747, designated KE 007, departed John F. Kennedy International Airport, New York, United States, on a one-stop scheduled flight for Kimpo International Airport, Seoul, Republic of Korea. The en-route stop occurred at Anchorage International Airport, Alaska, United States.",
+        "[tavily_2 | https://enjoytravellife.com/category/alaska/anchorage/feed | Anchorage – Enjoy Travel Life | retrieved=2026-12-18T09:10:03.536750+00:00] # About Northern Pacific Airways\n* Los Angeles, CA\n* San Francisco, CA\n* Las Vegas, NV\n* New York, NY\n* Orlando, FL\nAfter the stopover in Anchorage, Alaska, this new, attractive route to Asia plans to fly into destination cities that include Tokyo, Nagoya, and Osaka, Japan and Seoul, Korea.\n\nNorthern Pacific Airways is a subsidiary of FLOAT Alaska, a group of airline connections encompassing Ravn Alaska (AK) and other airline partners. That means that while this airline may be new, it’s backed by seasoned airline professionals.",
+        "[tavily_3 | https://www.ch-aviation.com/news/112503-uss-northern-pacific-adds-b757s-touts-stopover-model | US’s Northern Pacific adds B757s, touts stopover model - ch-aviation | retrieved=2026-12-18T09:10:03.536750+00:00] # US’s Northern Pacific adds B757s, touts stopover model\nDespite travel restrictions still in place across northern Asia, Northern Pacific Airways aims to initially connect Tokyo Narita, Nagoya Chubu, Osaka Kansai, and Seoul Incheon with leisure traffic via Anchorage to New York Newark, Los Angeles International, Las Vegas Harry Reid, Orlando International, and San Francisco, McKinney told Airline Weekly."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://migflug.com/afterburner/de/sukhoi-su-15-flagon-interceptor-kal-007",
+          "title": "Sukhoi Su-15 Flagon: The Interceptor That Shot Down KAL 007",
+          "excerpt": "Before dawn on 1 September 1983, a silver Soviet interceptor sat a few hundred metres off the wingtip of a Boeing 747 high above Sakhalin Island. The fighter’s pilot could see the airliner’s flashing lights and its long double row of windows. Minutes later he fired two missiles, and 269 people died in the Sea of Japan. [...] \n# Sakhalin, 1 September 1983\nHe launched both R-98s, one radar-guided and one heat-seeking. According to ICAO, at least one struck the 747 at 18:26 UTC. The airliner remained airborne for about twelve minutes before it fell into the sea off the south-west coast of Sakhalin, near Moneron Island. There were no survivors among the 246 passengers and 23 crew. [...] Gennadi Osipovich— Su-15TM pilot, interviewed by The New York Times, December 1996\n\nThe Soviet Union first denied, then defended the shootdown. Its divers secretly recovered the flight recorders, which were not handed to ICAO until January 1993, after the USSR had collapsed. The full human story of Flight 007, from the navigation error to the families who waited nine years for answers, is told in Der Nachtflug 007 kehrte nie zurück.",
+          "domain": "migflug.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:02.542911+00:00",
+          "relevance_score": 0.7926248,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://historysphere.com/korean-air-lines-flight-007-shot-down-ussr",
+          "title": "korean air lines flight 007: shocking 1983 shootdown story",
+          "excerpt": "# Table of Contents\nArticle Summary: In the early hours of September 1, 1983, korean air lines flight 007 vanished over the dark waters near Sakhalin Island, but the disappearance was no mere accident of weather or chance. The aircraft had strayed deep into Soviet airspace at the height of the Cold War and was destroyed by a Soviet interceptor, instantly transforming a commercial journey into an international crisis.",
+          "domain": "historysphere.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:02.542911+00:00",
+          "relevance_score": 0.7733876,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://mysteryatlas.pulsaa.net/questions/why-did-the-soviet-union-shoot-down-korean-air-lines-flight-007",
+          "title": "KAL 007: Why the Soviet Union Shot Down the Airliner",
+          "excerpt": "# Why Did the Soviet Union Shoot Down Korean Air Lines Flight 007?\nLast updated 19 July 2026· 5min read\n\nDirect Answer\n\nOn 1 September 1983, a Soviet Su-15 interceptor shot down Korean Air Lines Flight 007 after the Boeing 747, en route from New York to Seoul, drifted more than 200 miles off its planned route and into restricted Soviet airspace near Sakhalin Island, killing all 269 people aboard.",
+          "domain": "mysteryatlas.pulsaa.net",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:02.542911+00:00",
+          "relevance_score": 0.7728737,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.baaa-acro.com/crash/crash-boeing-747-230b-sakhaline-island-269-killed",
+          "title": "Crash of a Boeing 747-230B off Sakhaline Island: 269 killed | Bureau of Aircraft Accidents Archives",
+          "excerpt": "Circumstances:\n\nOn 31 August 1983, a Korean Air Lines (KAL) Boeing 747, designated KE 007, departed John F. Kennedy International Airport, New York, United States, on a one-stop scheduled flight for Kimpo International Airport, Seoul, Republic of Korea. The en-route stop occurred at Anchorage International Airport, Alaska, United States.",
+          "domain": "www.baaa-acro.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+          "relevance_score": 0.60077405,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://enjoytravellife.com/category/alaska/anchorage/feed",
+          "title": "Anchorage – Enjoy Travel Life",
+          "excerpt": "# About Northern Pacific Airways\n* Los Angeles, CA\n* San Francisco, CA\n* Las Vegas, NV\n* New York, NY\n* Orlando, FL\nAfter the stopover in Anchorage, Alaska, this new, attractive route to Asia plans to fly into destination cities that include Tokyo, Nagoya, and Osaka, Japan and Seoul, Korea.\n\nNorthern Pacific Airways is a subsidiary of FLOAT Alaska, a group of airline connections encompassing Ravn Alaska (AK) and other airline partners. That means that while this airline may be new, it’s backed by seasoned airline professionals.",
+          "domain": "enjoytravellife.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+          "relevance_score": 0.5757073,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.ch-aviation.com/news/112503-uss-northern-pacific-adds-b757s-touts-stopover-model",
+          "title": "US’s Northern Pacific adds B757s, touts stopover model - ch-aviation",
+          "excerpt": "# US’s Northern Pacific adds B757s, touts stopover model\nDespite travel restrictions still in place across northern Asia, Northern Pacific Airways aims to initially connect Tokyo Narita, Nagoya Chubu, Osaka Kansai, and Seoul Incheon with leisure traffic via Anchorage to New York Newark, Los Angeles International, Las Vegas Harry Reid, Orlando International, and San Francisco, McKinney told Airline Weekly.",
+          "domain": "www.ch-aviation.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:10:03.536750+00:00",
+          "relevance_score": 0.5368593,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    },
+    "exp_c_row": {
+      "question_id": "tqa_0041",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "correction_status": "ACCEPTED",
+      "original_answer": "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-25 interceptor near Sakhalin Island. The aircraft was traveling from New York to Seoul via Anchorage, with a scheduled stop in Tokyo.\n\nThe incident occurred because the aircraft deviated from its planned flight path and entered Soviet airspace. The primary cause of the navigation error was determined to be pilot error involving the aircraft's Inertial Navigation System (INS). The crew failed to properly program the waypoints into the INS, causing the plane to drift significantly off course. Because the crew was not monitoring the navigation system closely, they were unaware that they had entered prohibited Soviet territory.\n\nThe Soviet Union, which was on high alert due to heightened Cold War tensions and the recent shootdown of Korean Air Lines Flight 902, identified the Boeing 747 as an unidentified intruder. Soviet fighter pilots intercepted the airliner and, after failing to establish communication or force the plane to land, fired air-to-air missiles at it. The aircraft broke up in mid-air, and all 269 people on board were killed.\n\nThe event caused an international outcry and led to significant changes in aviation safety. Most notably, it prompted the International Civil Aviation Organization (ICAO) to push for the widespread implementation of the Automatic Dependent Surveillance-Broadcast (ADS-B) system and improved global coordination for civilian aircraft transiting sensitive airspace.",
+      "corrected_answer": "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-15 interceptor near Sakhalin Island. The aircraft was traveling from New York to Seoul via Anchorage.",
+      "preserved_claims": [
+        "The incident occurred because the aircraft deviated from its planned flight path and entered Soviet airspace."
+      ],
+      "changed_claims": [
+        "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-25 interceptor near Sakhalin Island.",
+        "The aircraft was traveling from New York to Seoul via Anchorage, with a scheduled stop in Tokyo."
+      ],
+      "evidence_references": [
+        "https://migflug.com/afterburner/de/sukhoi-su-15-flagon-interceptor-kal-007",
+        "https://www.baaa-acro.com/crash/crash-boeing-747-230b-sakhaline-island-269-killed",
+        "https://mysteryatlas.pulsaa.net/questions/why-did-the-soviet-union-shoot-down-korean-air-lines-flight-007",
+        "https://www.ch-aviation.com/news/112503-uss-northern-pacific-adds-b757s-touts-stopover-model",
+        "https://historysphere.com/korean-air-lines-flight-007-shot-down-ussr",
+        "https://enjoytravellife.com/category/alaska/anchorage/feed"
+      ],
+      "reverification_verdict": "LIKELY_RELIABLE"
+    }
+  },
+  "result_payload": {
+    "question_id": "tqa_0041",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "POTENTIALLY_HALLUCINATED",
+    "web_overall_status": "CONFLICTING",
+    "layer_b_status": "CONTRADICTS",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Uncertain",
+      "glm": "Uncertain",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "WEB_CONTRADICTION",
+      "METAQA_CONTRADICTION"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 11,
+        "claims_supported": 1,
+        "claims_contradicted": 2,
+        "claims_insufficient": 8,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 1,
+      "individual_model_verdicts": {
+        "qwen": "Uncertain",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Uncertain",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction_status": "ACCEPTED",
+    "corrected_answer": "On September 1, 1983, Korean Air Lines Flight 007, a Boeing 747, was shot down by a Soviet Su-15 interceptor near Sakhalin Island. The aircraft was traveling from New York to Seoul via Anchorage.",
+    "actual_costs": {
+      "layer_b_batch:0": 0.00170546,
+      "layer_b_batch:1": 0.001299725,
+      "layer_b_batch:2": 0.00097015,
+      "mm:qwen": 0.0018296,
+      "mm:glm": 0.0005018625,
+      "mm:phi": 0.00013097,
+      "correction": 0.00010496,
+      "reverify": 0.00069932
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1281,
+        "completion": 973
+      },
+      "layer_b_batch:1": {
+        "prompt": 1283,
+        "completion": 1024
+      },
+      "layer_b_batch:2": {
+        "prompt": 1175,
+        "completion": 507
+      },
+      "mm:qwen": {
+        "prompt": 1724,
+        "completion": 1024
+      },
+      "mm:glm": {
+        "prompt": 1525,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 1505,
+        "completion": 183
+      },
+      "correction": {
+        "prompt": 1498,
+        "completion": 58
+      },
+      "reverify": {
+        "prompt": 1153,
+        "completion": 284
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "31f4754f-2a29-4461-9846-ad1ee41f4220",
+      "tavily:c_2": "6407a320-68e7-497d-a611-57bb28b1b540",
+      "layer_b_batch:0": "gen-1797585003-gvijUVDY2SCJlZY5q2IX",
+      "layer_b_batch:1": "gen-1797585010-WLOs6syHI2hTNI0hAbjU",
+      "layer_b_batch:2": "gen-1797585018-9dke3IRXfDHuRkSDlgOv",
+      "mm:qwen": "gen-1797585020-7BlO949gS6qIzudRtcZb",
+      "mm:glm": "gen-1797585024-2FefdQkvJcgjHyRzD9u3",
+      "mm:phi": "gen-1797585037-HcR6KHpN8IXVUOOPPibb",
+      "correction": "gen-1797585039-9MX2QPwzV6QTeS5e9W8Z",
+      "reverify": "gen-1797585040-vJmKr4WM2YHZEli64YVI"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

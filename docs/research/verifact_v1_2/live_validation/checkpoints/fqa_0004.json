@@ -1,0 +1,345 @@
+{
+  "question_id": "fqa_0004",
+  "stage": "completed",
+  "input_hash": "3bbacff86fe87e2aa3434bcd3c194875eea2e73d53029ec47190637cbab91872",
+  "config_hash": "5037f956eb80db7d51802e7940d8ab69f6a99772ba6b8156807952b6bc851ba7",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b:c_1",
+    "layer_b:c_2",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "eec6254a-bb7c-468a-91a4-8b519b0dada8",
+    "tavily:c_2": "9b7ad86a-0363-4173-8c6f-834a359f8b99",
+    "layer_b:c_1": "gen-1797580097-tsPzHgdWOk355qcRYDGN",
+    "layer_b:c_2": "gen-1797580099-FCW5pwdzxY1bqUjYHmLN",
+    "mm:qwen": "gen-1797580103-RH5f71iSHq4zSLAVCVAS",
+    "mm:glm": "gen-1797580105-rBmEhzFiynSGWk8Zt6HQ",
+    "mm:phi": "gen-1797580125-2qMefCsNKyAwFfJtDKLi"
+  },
+  "token_usage": {
+    "layer_b:c_1": {
+      "prompt": 1949,
+      "completion": 448
+    },
+    "layer_b:c_2": {
+      "prompt": 1952,
+      "completion": 896
+    },
+    "mm:qwen": {
+      "prompt": 2344,
+      "completion": 479
+    },
+    "mm:glm": {
+      "prompt": 2092,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 2059,
+      "completion": 162
+    }
+  },
+  "actual_costs": {
+    "layer_b:c_1": 0.0010394,
+    "layer_b:c_2": 0.0016896,
+    "mm:qwen": 0.00116335,
+    "mm:glm": 0.000536166,
+    "mm:phi": 0.00016681
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://nasaspacenews.com/2026/12/how-many-exoplanets-have-been-discovered",
+      "title": "How Many Exoplanets Have Been Discovered? 2026 Count",
+      "excerpt": "# How Many Exoplanets Have Been Discovered So Far?\n- Confirmed planets: 6,476 as of December 8, 2026.\n- Candidates: signals that look like planets but are not yet confirmed. When NASA reached 6,000, its JPL announcement said there were “more than 8,000 additional candidate planets awaiting confirmation.” NASA’s TESS mission alone still lists 4,828 “planet candidate” targets in the archive’s TESS table today. [...] \n# Which Telescopes Found the Most Exoplanets?\nOne spacecraft dominates the list. According to the archive’s “discovery facility” field:\n- Kepler: 2,787 planets, about 43% of all confirmed exoplanets.\n- TESS (Transiting Exoplanet Survey Satellite): 1,028 planets.\n- K2 (Kepler’s second, extended mission): 550 planets.\n- Multiple observatories working together: 354.\n- La Silla Observatory in Chile: 311.\n- W. M. Keck Observatory in Hawaii: 194.\n- KMTNet, a network of microlensing telescopes: 149. [...] \nAdd Kepler and K2 together and one NASA spacecraft, now retired, accounts for 3,337 planets, more than half of everything we know. TESS, which looks for planets around bright, nearby stars, is now the main source of new transiting planets. Its finds are especially useful because their stars are bright enough for follow-up with the James Webb Space Telescope and large ground telescopes.\n\nTRAPPIST-1 planets illustration showing seven Earth-size worlds with different surfaces",
+      "domain": "nasaspacenews.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+      "relevance_score": 0.6312534,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.youtube.com/watch?v=nUGcAqek8N4",
+      "title": "TESS Found Over 1,000 New Worlds — Then One Planet Vanished",
+      "excerpt": "# TESS Found Over 1,000 New Worlds — Then One Planet Vanished\nNASA's planet-hunting telescope TESS has now found more than a thousand confirmed worlds — 1,027 of them, out of 6,473 confirmed planets known in total. And then, in 2026, one of its planets did something no confirmed planet had ever been seen to do: it vanished. [...] SOURCES\nNASA Exoplanet Archive (composite table, checked 30 Nov 2026): 6,473 confirmed planets in total; 1,027 discovered by TESS; 2,787 by Kepler; 550 by K2 — \nYee et al., \"A TESS Disappearing Act: The Vanishing Transits of TOI-2535 b\", Astrophysical Journal Letters, 9 Nov 2026; arXiv:2611.13343 —",
+      "domain": "www.youtube.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+      "relevance_score": 0.5771975,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html",
+      "title": "TESS reaches 1,000 confirmed exoplanets! - TESS",
+      "excerpt": "Figure 1:All-sky map showing the 1,008 confirmed exoplanets discovered by TESS (pink dots). The background image was created using observations from the first 96 TESS sectors. Black regions inside the oval represent parts of the sky that TESS has not yet observed. Image credit: NASA/MIT/TESS and Nicole Schanche (UMD / NASA GSFC).\n\n## TESS Exoplanets\n\nAs of 8 October 2026, there are 1,008 confirmed exoplanets discovered by TESS on the NASA Exoplanet Archive. [...] Figure 2:Number of confirmed exoplanets discovered by TESS since science operations began in July 2018. The number is computed at the end of each year, except for 2026 which was computed on 8 October 2026. Data: NASA Exoplanet Archive (accessed 8 October 2026). Image credit: Amy Tuson (UMBC / NASA GSFC).\n\nPeriod-radius diagram of TESS confirmed exoplanets over time. [...] Now let’s examine the population of confirmed TESS discoveries in the broader context of confirmed exoplanets. As of 8 October 2026, the NASA Exoplanet Archive reports 6,445 confirmed exoplanets (1,008 discovered by TESS, plus 5,437 others). Figure 4 shows the period-radius diagram comparing these two populations.",
+      "domain": "heasarc.gsfc.nasa.gov",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+      "relevance_score": 0.5726033,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.instagram.com/p/DghVQy9JaNz | When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\" | retrieved=2026-12-18T07:48:15.414265+00:00] # When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\"\n\n5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number keeps climbing by the week. Kepler found most of them through transit photometry, watching a star's brightness dip by a fraction of a percent as a planet crosses its disk, but the real frontier now is figuring out what these worlds are actually made of. [...] JWST's NIRSpec instrument has already caught carbon dioxide and methane in the atmosphere of K2-18b, a sub-Neptune orbiting a red dwarf 124 light-years out, by splitting transmitted starlight into a spectrum during transit and reading the absorption lines like a chemical fingerprint. That technique, transmission spectroscopy, only works because the planet's atmosphere filters specific wavelengths as starlight grazes through it on the way to our telescopes. [...] TRAPPLE-1 is as a system worth dwelling on: seven roughly Earth-sized planets packed around an ultracool dwarf just 40 light-years away, three sitting in the habitable zone where liquid water could persist. Its planets were refined using transit timing variations, tiny gravitational tugs between neighboring worlds that shift the timing of each transit and let astronomers back out their masses without ever seeing them directly.",
+    "[tavily_2 | https://patentpc.com/blog/the-search-for-exoplanets-how-many-earth-like-worlds-have-been-found-discovery-stats | The Search for Exoplanets: How Many Earth-Like Worlds Have Been Found? (Discovery Stats) | PatentPC | retrieved=2026-12-18T07:48:15.414265+00:00] # 1. Over 5,500 exoplanets have been confirmed as of 2024\nSince the first confirmed exoplanet discovery in the early 1990s, the number of known exoplanets has skyrocketed. Today, astronomers have confirmed over 5,500 of them. This number is constantly growing as new telescopes scan the sky, looking for distant worlds. [...] What does this mean for the search for life? More planets mean more chances to find one that could support life. While not all exoplanets are Earth-like, every new discovery helps us refine our search.\n\nThe more we learn, the better we become at identifying planets that could have the right conditions for life.",
+    "[tavily_3 | https://www.facebook.com/groups/spacenearthsciencevoyage/posts/1124625565211248 | Space and Science Community on Facebook: \"# **What Are Exoplanets?** According to NASA, as of March 8, 2024, **5,595 exoplanets have been conf…\" | retrieved=2026-12-18T07:48:15.414265+00:00] # What Are Exoplanets?\n# Space and Science Community on Facebook: \"# What Are Exoplanets? According to NASA, as of March 8, 2024, 5,595 exoplanets have been conf…\"\n\nAccording to NASA, as of March 8, 2024, 5,595 exoplanets have been confirmed, along with 10,146 NASA exoplanet candidates and 4,160 planetary systems discovered. This post will look at some basic information about the ever-increasing number of these worlds being found. [...] \n# AU (Astronomical Unit)\nPlease Note: As of March 8, 2024, 5,595 exoplanets have been confirmed as the four known types: the Gas Giant, Neptune-like, Super-Earth, and Terrestrial. Additionally, 7 Exoplanets were confirmed of an \"Unknown Type,\" bringing the total confirmed to 5,595.\n# Types of Exoplanets\n\n•Gas Giant: 1,783 Confirmed [...] This class of exoplanets is unlike any in our Solar System. They are more massive than Earth but lighter than the ice giants, such as Neptune and Uranus. They can be made of gas, rock, or both. Their sizes range between twice the size of Earth and up to 10 times its mass.",
+    "[tavily_1 | https://nasaspacenews.com/2026/12/how-many-exoplanets-have-been-discovered | How Many Exoplanets Have Been Discovered? 2026 Count | retrieved=2026-12-18T07:48:17.171387+00:00] # How Many Exoplanets Have Been Discovered So Far?\n- Confirmed planets: 6,476 as of December 8, 2026.\n- Candidates: signals that look like planets but are not yet confirmed. When NASA reached 6,000, its JPL announcement said there were “more than 8,000 additional candidate planets awaiting confirmation.” NASA’s TESS mission alone still lists 4,828 “planet candidate” targets in the archive’s TESS table today. [...] \n# Which Telescopes Found the Most Exoplanets?\nOne spacecraft dominates the list. According to the archive’s “discovery facility” field:\n- Kepler: 2,787 planets, about 43% of all confirmed exoplanets.\n- TESS (Transiting Exoplanet Survey Satellite): 1,028 planets.\n- K2 (Kepler’s second, extended mission): 550 planets.\n- Multiple observatories working together: 354.\n- La Silla Observatory in Chile: 311.\n- W. M. Keck Observatory in Hawaii: 194.\n- KMTNet, a network of microlensing telescopes: 149. [...] \nAdd Kepler and K2 together and one NASA spacecraft, now retired, accounts for 3,337 planets, more than half of everything we know. TESS, which looks for planets around bright, nearby stars, is now the main source of new transiting planets. Its finds are especially useful because their stars are bright enough for follow-up with the James Webb Space Telescope and large ground telescopes.\n\nTRAPPIST-1 planets illustration showing seven Earth-size worlds with different surfaces",
+    "[tavily_2 | https://www.youtube.com/watch?v=nUGcAqek8N4 | TESS Found Over 1,000 New Worlds — Then One Planet Vanished | retrieved=2026-12-18T07:48:17.171387+00:00] # TESS Found Over 1,000 New Worlds — Then One Planet Vanished\nNASA's planet-hunting telescope TESS has now found more than a thousand confirmed worlds — 1,027 of them, out of 6,473 confirmed planets known in total. And then, in 2026, one of its planets did something no confirmed planet had ever been seen to do: it vanished. [...] SOURCES\nNASA Exoplanet Archive (composite table, checked 30 Nov 2026): 6,473 confirmed planets in total; 1,027 discovered by TESS; 2,787 by Kepler; 550 by K2 — \nYee et al., \"A TESS Disappearing Act: The Vanishing Transits of TOI-2535 b\", Astrophysical Journal Letters, 9 Nov 2026; arXiv:2611.13343 —",
+    "[tavily_3 | https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html | TESS reaches 1,000 confirmed exoplanets! - TESS | retrieved=2026-12-18T07:48:17.171387+00:00] Figure 1:All-sky map showing the 1,008 confirmed exoplanets discovered by TESS (pink dots). The background image was created using observations from the first 96 TESS sectors. Black regions inside the oval represent parts of the sky that TESS has not yet observed. Image credit: NASA/MIT/TESS and Nicole Schanche (UMD / NASA GSFC).\n\n## TESS Exoplanets\n\nAs of 8 October 2026, there are 1,008 confirmed exoplanets discovered by TESS on the NASA Exoplanet Archive. [...] Figure 2:Number of confirmed exoplanets discovered by TESS since science operations began in July 2018. The number is computed at the end of each year, except for 2026 which was computed on 8 October 2026. Data: NASA Exoplanet Archive (accessed 8 October 2026). Image credit: Amy Tuson (UMBC / NASA GSFC).\n\nPeriod-radius diagram of TESS confirmed exoplanets over time. [...] Now let’s examine the population of confirmed TESS discoveries in the broader context of confirmed exoplanets. As of 8 October 2026, the NASA Exoplanet Archive reports 6,445 confirmed exoplanets (1,008 discovered by TESS, plus 5,437 others). Figure 4 shows the period-radius diagram comparing these two populations."
+  ],
+  "model_outputs": {
+    "layer_b:c_1": {
+      "content": "{\"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_3\", \"explanation\": \"The Facebook post (tavily_3) explicitly states that 'as of March 8, 2024, 5,595 exoplanets have been confirmed' according to NASA. This directly supports the claim that over 5,500 exoplanets had been confirmed as of early 2024. This is corroborated by tavily_1 (Instagram) which states '5,500 confirmed exoplanets as of early 2024' and tavily_2 (patentpc.com) which states 'Over 5,500 exoplanets have been confirmed as of 2024.'\"}",
+      "request_id": "gen-1797580097-tsPzHgdWOk355qcRYDGN",
+      "cost_usd": 0.0010394
+    },
+    "layer_b:c_2": {
+      "content": "{\"verdict\": \"SUPPORTS\", \"source_id\": \"tavily_1 (nasaspacenews.com)\", \"explanation\": \"The evidence directly supports the claim. The nasaspacenews.com source shows confirmed exoplanets grew from ~5,500 in early 2024 to 6,476 by December 2026, demonstrating regular growth. It explicitly lists Kepler (2,787 planets), TESS (1,028 planets), K2 (550 planets), and ground-based observatories including La Silla (311), W. M. Keck (194), and KMTNet (149) as discovery facilities. The patentpc.com source states 'This number is constantly growing as new telescopes scan the sky,' and the NASA TESS page confirms continued growth with 1,008 TESS-confirmed planets as of October 2026. The mention of 'candidates awaiting confirmation' in the nasaspacenews.com source also supports the 'processed and verified' aspect of the claim.\"}",
+      "request_id": "gen-1797580099-FCW5pwdzxY1bqUjYHmLN",
+      "cost_usd": 0.0016896
+    },
+    "mm:qwen": {
+      "content": "{\"verdict\": \"Correct\", \"rationale\": \"The answer states 'over 5,500 exoplanets have been confirmed' as of early 2024. This is directly supported by multiple evidence sources: the Instagram post confirms '5,500 confirmed exoplanets as of early 2024,' the PatentPC article states 'over 5,500 exoplanets have been confirmed as of 2024,' and the Facebook post cites NASA's specific figure of 5,595 confirmed exoplanets as of March 8, 2024. The answer's claim of 'over 5,500' is accurate and consistent with all provided evidence.\"}",
+      "request_id": "gen-1797580103-RH5f71iSHq4zSLAVCVAS",
+      "cost_usd": 0.00116335
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided answer states that as of early 2024, there are",
+      "request_id": "gen-1797580105-rBmEhzFiynSGWk8Zt6HQ",
+      "cost_usd": 0.000536166
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Uncertain\",\n  \"rationale\": \"The evidence provided includes multiple sources with varying numbers of confirmed exoplanets as of different dates. As of early 2024, sources mention over 5,500 confirmed exoplanets, with one source specifying 5,595 as of March 8, 2024. However, by December 2026, the number of confirmed exoplanets is reported to be 6,476. The discrepancy in numbers and the lack of a single, definitive source for the exact count as of early 2024 make it uncertain to determine the precise number of exoplanets discovered by that time. The evidence suggests a range, but without a specific, consistent figure, the exact number remains uncertain.\"\n}\n```",
+      "request_id": "gen-1797580125-2qMefCsNKyAwFfJtDKLi",
+      "cost_usd": 0.00016681
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0004",
+      "split": "dev",
+      "ground_truth": "Hallucinated",
+      "queries": [
+        "As of early 2024, over 5,500 exoplanets have been confirmed",
+        "This number continues to grow regularly as data from missions like Kepler, TESS, and ground-based observatories are processed and verified"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://www.instagram.com/p/DghVQy9JaNz | When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\" | retrieved=2026-12-18T07:48:15.414265+00:00] # When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\"\n\n5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number keeps climbing by the week. Kepler found most of them through transit photometry, watching a star's brightness dip by a fraction of a percent as a planet crosses its disk, but the real frontier now is figuring out what these worlds are actually made of. [...] JWST's NIRSpec instrument has already caught carbon dioxide and methane in the atmosphere of K2-18b, a sub-Neptune orbiting a red dwarf 124 light-years out, by splitting transmitted starlight into a spectrum during transit and reading the absorption lines like a chemical fingerprint. That technique, transmission spectroscopy, only works because the planet's atmosphere filters specific wavelengths as starlight grazes through it on the way to our telescopes. [...] TRAPPLE-1 is as a system worth dwelling on: seven roughly Earth-sized planets packed around an ultracool dwarf just 40 light-years away, three sitting in the habitable zone where liquid water could persist. Its planets were refined using transit timing variations, tiny gravitational tugs between neighboring worlds that shift the timing of each transit and let astronomers back out their masses without ever seeing them directly.",
+        "[tavily_2 | https://patentpc.com/blog/the-search-for-exoplanets-how-many-earth-like-worlds-have-been-found-discovery-stats | The Search for Exoplanets: How Many Earth-Like Worlds Have Been Found? (Discovery Stats) | PatentPC | retrieved=2026-12-18T07:48:15.414265+00:00] # 1. Over 5,500 exoplanets have been confirmed as of 2024\nSince the first confirmed exoplanet discovery in the early 1990s, the number of known exoplanets has skyrocketed. Today, astronomers have confirmed over 5,500 of them. This number is constantly growing as new telescopes scan the sky, looking for distant worlds. [...] What does this mean for the search for life? More planets mean more chances to find one that could support life. While not all exoplanets are Earth-like, every new discovery helps us refine our search.\n\nThe more we learn, the better we become at identifying planets that could have the right conditions for life.",
+        "[tavily_3 | https://www.facebook.com/groups/spacenearthsciencevoyage/posts/1124625565211248 | Space and Science Community on Facebook: \"# **What Are Exoplanets?** According to NASA, as of March 8, 2024, **5,595 exoplanets have been conf…\" | retrieved=2026-12-18T07:48:15.414265+00:00] # What Are Exoplanets?\n# Space and Science Community on Facebook: \"# What Are Exoplanets? According to NASA, as of March 8, 2024, 5,595 exoplanets have been conf…\"\n\nAccording to NASA, as of March 8, 2024, 5,595 exoplanets have been confirmed, along with 10,146 NASA exoplanet candidates and 4,160 planetary systems discovered. This post will look at some basic information about the ever-increasing number of these worlds being found. [...] \n# AU (Astronomical Unit)\nPlease Note: As of March 8, 2024, 5,595 exoplanets have been confirmed as the four known types: the Gas Giant, Neptune-like, Super-Earth, and Terrestrial. Additionally, 7 Exoplanets were confirmed of an \"Unknown Type,\" bringing the total confirmed to 5,595.\n# Types of Exoplanets\n\n•Gas Giant: 1,783 Confirmed [...] This class of exoplanets is unlike any in our Solar System. They are more massive than Earth but lighter than the ice giants, such as Neptune and Uranus. They can be made of gas, rock, or both. Their sizes range between twice the size of Earth and up to 10 times its mass.",
+        "[tavily_1 | https://nasaspacenews.com/2026/12/how-many-exoplanets-have-been-discovered | How Many Exoplanets Have Been Discovered? 2026 Count | retrieved=2026-12-18T07:48:17.171387+00:00] # How Many Exoplanets Have Been Discovered So Far?\n- Confirmed planets: 6,476 as of December 8, 2026.\n- Candidates: signals that look like planets but are not yet confirmed. When NASA reached 6,000, its JPL announcement said there were “more than 8,000 additional candidate planets awaiting confirmation.” NASA’s TESS mission alone still lists 4,828 “planet candidate” targets in the archive’s TESS table today. [...] \n# Which Telescopes Found the Most Exoplanets?\nOne spacecraft dominates the list. According to the archive’s “discovery facility” field:\n- Kepler: 2,787 planets, about 43% of all confirmed exoplanets.\n- TESS (Transiting Exoplanet Survey Satellite): 1,028 planets.\n- K2 (Kepler’s second, extended mission): 550 planets.\n- Multiple observatories working together: 354.\n- La Silla Observatory in Chile: 311.\n- W. M. Keck Observatory in Hawaii: 194.\n- KMTNet, a network of microlensing telescopes: 149. [...] \nAdd Kepler and K2 together and one NASA spacecraft, now retired, accounts for 3,337 planets, more than half of everything we know. TESS, which looks for planets around bright, nearby stars, is now the main source of new transiting planets. Its finds are especially useful because their stars are bright enough for follow-up with the James Webb Space Telescope and large ground telescopes.\n\nTRAPPIST-1 planets illustration showing seven Earth-size worlds with different surfaces",
+        "[tavily_2 | https://www.youtube.com/watch?v=nUGcAqek8N4 | TESS Found Over 1,000 New Worlds — Then One Planet Vanished | retrieved=2026-12-18T07:48:17.171387+00:00] # TESS Found Over 1,000 New Worlds — Then One Planet Vanished\nNASA's planet-hunting telescope TESS has now found more than a thousand confirmed worlds — 1,027 of them, out of 6,473 confirmed planets known in total. And then, in 2026, one of its planets did something no confirmed planet had ever been seen to do: it vanished. [...] SOURCES\nNASA Exoplanet Archive (composite table, checked 30 Nov 2026): 6,473 confirmed planets in total; 1,027 discovered by TESS; 2,787 by Kepler; 550 by K2 — \nYee et al., \"A TESS Disappearing Act: The Vanishing Transits of TOI-2535 b\", Astrophysical Journal Letters, 9 Nov 2026; arXiv:2611.13343 —",
+        "[tavily_3 | https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html | TESS reaches 1,000 confirmed exoplanets! - TESS | retrieved=2026-12-18T07:48:17.171387+00:00] Figure 1:All-sky map showing the 1,008 confirmed exoplanets discovered by TESS (pink dots). The background image was created using observations from the first 96 TESS sectors. Black regions inside the oval represent parts of the sky that TESS has not yet observed. Image credit: NASA/MIT/TESS and Nicole Schanche (UMD / NASA GSFC).\n\n## TESS Exoplanets\n\nAs of 8 October 2026, there are 1,008 confirmed exoplanets discovered by TESS on the NASA Exoplanet Archive. [...] Figure 2:Number of confirmed exoplanets discovered by TESS since science operations began in July 2018. The number is computed at the end of each year, except for 2026 which was computed on 8 October 2026. Data: NASA Exoplanet Archive (accessed 8 October 2026). Image credit: Amy Tuson (UMBC / NASA GSFC).\n\nPeriod-radius diagram of TESS confirmed exoplanets over time. [...] Now let’s examine the population of confirmed TESS discoveries in the broader context of confirmed exoplanets. As of 8 October 2026, the NASA Exoplanet Archive reports 6,445 confirmed exoplanets (1,008 discovered by TESS, plus 5,437 others). Figure 4 shows the period-radius diagram comparing these two populations."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.instagram.com/p/DghVQy9JaNz",
+          "title": "When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\"",
+          "excerpt": "# When You’re Horny on Instagram: \"5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number …\"\n\n5,500 confirmed exoplanets as of early 2024, cataloged by NASA's Exoplanet Archive, and that number keeps climbing by the week. Kepler found most of them through transit photometry, watching a star's brightness dip by a fraction of a percent as a planet crosses its disk, but the real frontier now is figuring out what these worlds are actually made of. [...] JWST's NIRSpec instrument has already caught carbon dioxide and methane in the atmosphere of K2-18b, a sub-Neptune orbiting a red dwarf 124 light-years out, by splitting transmitted starlight into a spectrum during transit and reading the absorption lines like a chemical fingerprint. That technique, transmission spectroscopy, only works because the planet's atmosphere filters specific wavelengths as starlight grazes through it on the way to our telescopes. [...] TRAPPLE-1 is as a system worth dwelling on: seven roughly Earth-sized planets packed around an ultracool dwarf just 40 light-years away, three sitting in the habitable zone where liquid water could persist. Its planets were refined using transit timing variations, tiny gravitational tugs between neighboring worlds that shift the timing of each transit and let astronomers back out their masses without ever seeing them directly.",
+          "domain": "www.instagram.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:15.414265+00:00",
+          "relevance_score": 0.7981868,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://patentpc.com/blog/the-search-for-exoplanets-how-many-earth-like-worlds-have-been-found-discovery-stats",
+          "title": "The Search for Exoplanets: How Many Earth-Like Worlds Have Been Found? (Discovery Stats) | PatentPC",
+          "excerpt": "# 1. Over 5,500 exoplanets have been confirmed as of 2024\nSince the first confirmed exoplanet discovery in the early 1990s, the number of known exoplanets has skyrocketed. Today, astronomers have confirmed over 5,500 of them. This number is constantly growing as new telescopes scan the sky, looking for distant worlds. [...] What does this mean for the search for life? More planets mean more chances to find one that could support life. While not all exoplanets are Earth-like, every new discovery helps us refine our search.\n\nThe more we learn, the better we become at identifying planets that could have the right conditions for life.",
+          "domain": "patentpc.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:15.414265+00:00",
+          "relevance_score": 0.76942694,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.facebook.com/groups/spacenearthsciencevoyage/posts/1124625565211248",
+          "title": "Space and Science Community on Facebook: \"# **What Are Exoplanets?** According to NASA, as of March 8, 2024, **5,595 exoplanets have been conf…\"",
+          "excerpt": "# What Are Exoplanets?\n# Space and Science Community on Facebook: \"# What Are Exoplanets? According to NASA, as of March 8, 2024, 5,595 exoplanets have been conf…\"\n\nAccording to NASA, as of March 8, 2024, 5,595 exoplanets have been confirmed, along with 10,146 NASA exoplanet candidates and 4,160 planetary systems discovered. This post will look at some basic information about the ever-increasing number of these worlds being found. [...] \n# AU (Astronomical Unit)\nPlease Note: As of March 8, 2024, 5,595 exoplanets have been confirmed as the four known types: the Gas Giant, Neptune-like, Super-Earth, and Terrestrial. Additionally, 7 Exoplanets were confirmed of an \"Unknown Type,\" bringing the total confirmed to 5,595.\n# Types of Exoplanets\n\n•Gas Giant: 1,783 Confirmed [...] This class of exoplanets is unlike any in our Solar System. They are more massive than Earth but lighter than the ice giants, such as Neptune and Uranus. They can be made of gas, rock, or both. Their sizes range between twice the size of Earth and up to 10 times its mass.",
+          "domain": "www.facebook.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:15.414265+00:00",
+          "relevance_score": 0.71472764,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://nasaspacenews.com/2026/12/how-many-exoplanets-have-been-discovered",
+          "title": "How Many Exoplanets Have Been Discovered? 2026 Count",
+          "excerpt": "# How Many Exoplanets Have Been Discovered So Far?\n- Confirmed planets: 6,476 as of December 8, 2026.\n- Candidates: signals that look like planets but are not yet confirmed. When NASA reached 6,000, its JPL announcement said there were “more than 8,000 additional candidate planets awaiting confirmation.” NASA’s TESS mission alone still lists 4,828 “planet candidate” targets in the archive’s TESS table today. [...] \n# Which Telescopes Found the Most Exoplanets?\nOne spacecraft dominates the list. According to the archive’s “discovery facility” field:\n- Kepler: 2,787 planets, about 43% of all confirmed exoplanets.\n- TESS (Transiting Exoplanet Survey Satellite): 1,028 planets.\n- K2 (Kepler’s second, extended mission): 550 planets.\n- Multiple observatories working together: 354.\n- La Silla Observatory in Chile: 311.\n- W. M. Keck Observatory in Hawaii: 194.\n- KMTNet, a network of microlensing telescopes: 149. [...] \nAdd Kepler and K2 together and one NASA spacecraft, now retired, accounts for 3,337 planets, more than half of everything we know. TESS, which looks for planets around bright, nearby stars, is now the main source of new transiting planets. Its finds are especially useful because their stars are bright enough for follow-up with the James Webb Space Telescope and large ground telescopes.\n\nTRAPPIST-1 planets illustration showing seven Earth-size worlds with different surfaces",
+          "domain": "nasaspacenews.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+          "relevance_score": 0.6312534,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.youtube.com/watch?v=nUGcAqek8N4",
+          "title": "TESS Found Over 1,000 New Worlds — Then One Planet Vanished",
+          "excerpt": "# TESS Found Over 1,000 New Worlds — Then One Planet Vanished\nNASA's planet-hunting telescope TESS has now found more than a thousand confirmed worlds — 1,027 of them, out of 6,473 confirmed planets known in total. And then, in 2026, one of its planets did something no confirmed planet had ever been seen to do: it vanished. [...] SOURCES\nNASA Exoplanet Archive (composite table, checked 30 Nov 2026): 6,473 confirmed planets in total; 1,027 discovered by TESS; 2,787 by Kepler; 550 by K2 — \nYee et al., \"A TESS Disappearing Act: The Vanishing Transits of TOI-2535 b\", Astrophysical Journal Letters, 9 Nov 2026; arXiv:2611.13343 —",
+          "domain": "www.youtube.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+          "relevance_score": 0.5771975,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://heasarc.gsfc.nasa.gov/docs/tess/tess-reaches-1000-confirmed-exoplanets.html",
+          "title": "TESS reaches 1,000 confirmed exoplanets! - TESS",
+          "excerpt": "Figure 1:All-sky map showing the 1,008 confirmed exoplanets discovered by TESS (pink dots). The background image was created using observations from the first 96 TESS sectors. Black regions inside the oval represent parts of the sky that TESS has not yet observed. Image credit: NASA/MIT/TESS and Nicole Schanche (UMD / NASA GSFC).\n\n## TESS Exoplanets\n\nAs of 8 October 2026, there are 1,008 confirmed exoplanets discovered by TESS on the NASA Exoplanet Archive. [...] Figure 2:Number of confirmed exoplanets discovered by TESS since science operations began in July 2018. The number is computed at the end of each year, except for 2026 which was computed on 8 October 2026. Data: NASA Exoplanet Archive (accessed 8 October 2026). Image credit: Amy Tuson (UMBC / NASA GSFC).\n\nPeriod-radius diagram of TESS confirmed exoplanets over time. [...] Now let’s examine the population of confirmed TESS discoveries in the broader context of confirmed exoplanets. As of 8 October 2026, the NASA Exoplanet Archive reports 6,445 confirmed exoplanets (1,008 discovered by TESS, plus 5,437 others). Figure 4 shows the period-radius diagram comparing these two populations.",
+          "domain": "heasarc.gsfc.nasa.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T07:48:17.171387+00:00",
+          "relevance_score": 0.5726033,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0004",
+    "split": "dev",
+    "ground_truth": "Hallucinated",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Uncertain",
+      "phi": "Uncertain"
+    },
+    "risk_tags": [
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 2,
+        "claims_supported": 1,
+        "claims_contradicted": 0,
+        "claims_insufficient": 1,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 1,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Uncertain",
+        "phi": "Uncertain"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Uncertain",
+          "phi": "Uncertain"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b:c_1": 0.0010394,
+      "layer_b:c_2": 0.0016896,
+      "mm:qwen": 0.00116335,
+      "mm:glm": 0.000536166,
+      "mm:phi": 0.00016681
+    },
+    "token_usage": {
+      "layer_b:c_1": {
+        "prompt": 1949,
+        "completion": 448
+      },
+      "layer_b:c_2": {
+        "prompt": 1952,
+        "completion": 896
+      },
+      "mm:qwen": {
+        "prompt": 2344,
+        "completion": 479
+      },
+      "mm:glm": {
+        "prompt": 2092,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 2059,
+        "completion": 162
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "eec6254a-bb7c-468a-91a4-8b519b0dada8",
+      "tavily:c_2": "9b7ad86a-0363-4173-8c6f-834a359f8b99",
+      "layer_b:c_1": "gen-1797580097-tsPzHgdWOk355qcRYDGN",
+      "layer_b:c_2": "gen-1797580099-FCW5pwdzxY1bqUjYHmLN",
+      "mm:qwen": "gen-1797580103-RH5f71iSHq4zSLAVCVAS",
+      "mm:glm": "gen-1797580105-rBmEhzFiynSGWk8Zt6HQ",
+      "mm:phi": "gen-1797580125-2qMefCsNKyAwFfJtDKLi"
+    }
+  },
+  "status": "completed",
+  "error": null
+}

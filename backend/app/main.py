@@ -13,6 +13,8 @@ from app.api.routes_review import router as review_router
 from app.api.routes_health import router as health_router
 from app.api.routes_runs import router as runs_router
 from app.api.routes_settings import router as settings_router
+from app.api.routes_v1_1 import router as v1_1_router
+from app.api.routes_v1_2 import router as v1_2_router
 from app.config import get_settings
 from app.database.db import init_db
 from app.evaluation.coordinator import get_coordinator  # noqa: F401
@@ -95,6 +97,8 @@ def create_app() -> FastAPI:
     application.include_router(evaluation_router)
     application.include_router(annotations_router)
     application.include_router(review_router)
+    application.include_router(v1_1_router)
+    application.include_router(v1_2_router)
     return application
 
 

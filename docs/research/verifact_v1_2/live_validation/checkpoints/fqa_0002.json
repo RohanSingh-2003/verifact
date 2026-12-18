@@ -1,0 +1,391 @@
+{
+  "question_id": "fqa_0002",
+  "stage": "completed",
+  "input_hash": "aa11bbe65fd4455f2dd0824a3fffc3de9a21b65014876c798ce2f02a0ba9bd5d",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi",
+    "correction",
+    "reverify"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "77484d4d-f96d-47d9-b596-41fe8f97ff23",
+    "tavily:c_2": "e729cb09-5102-4a39-91ff-ce96203b4ffe",
+    "layer_b_batch:0": "gen-1797583321-zLfqhjUP1lLAdesif7o3",
+    "mm:qwen": "gen-1797583325-BiLCGjucuS0jJ5cWDCYF",
+    "mm:glm": "gen-1797583327-NtKLXBBy0PPUID1zczrm",
+    "mm:phi": "gen-1797583375-aZ2OuQTsDO17etC7Rrca",
+    "correction": "gen-1797583377-FCE4LaChqothIEeGrcme",
+    "reverify": "gen-1797583378-rXCf9BHHd5emj4PKBh7g"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1814,
+      "completion": 728
+    },
+    "mm:qwen": {
+      "prompt": 2140,
+      "completion": 707
+    },
+    "mm:glm": {
+      "prompt": 1933,
+      "completion": 1024
+    },
+    "mm:phi": {
+      "prompt": 1923,
+      "completion": 122
+    },
+    "correction": {
+      "prompt": 1896,
+      "completion": 41
+    },
+    "reverify": {
+      "prompt": 1712,
+      "completion": 945
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.00144456,
+    "mm:qwen": 0.001949,
+    "mm:glm": 0.0005265465,
+    "mm:phi": 0.00015169,
+    "correction": 0.0002019,
+    "reverify": 0.00152365
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm",
+      "title": "Volcanic Eruptions - Volcanoes, Craters & Lava Flows (U.S. National Park Service)",
+      "excerpt": "# Volcanic Activity\nMost geologists use the term eruption to encompass a whole period of volcanic activity which is bracketed by quiet intervals. The Smithsonian Institute has set an arbitrary interval of three months of complete inactivity of a volcano to separate one eruption from another.\n\nEruptions generally consist of eruptive pulses and eruptive phases.",
+      "domain": "www.nps.gov",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+      "relevance_score": 0.32348695,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://www.facebook.com/USGSVolcanoes/posts/four-years-later-remembering-mauna-loas-2022-eruption-four-years-ago-this-week-m/1585927833581679",
+      "title": "USGS Volcanoes on Facebook: \"🌋 Four Years Later: Remembering Mauna Loa's 2022 Eruption Four years ago this week, Mauna Loa, the w…\"",
+      "excerpt": "Four years ago this week, Mauna Loa, the world's largest active volcano, erupted after 38 years of quiescence. Beginning at the summit on the night of November 27, 2022, the eruption quickly migrated into the volcano's Northeast Rift Zone and continued for 15 days. Lava flows traveled 12 miles from the vents, covered about 10,000 acres, and came to within 2 miles of the Daniel K. Inouye Highway also known as the Saddle Road. [...] \n# Comments\n- Sally Rankin: From 11p when it started to the first morning light flight… we had our cars packed and the gin on the doorstep in Kealakekua. The glow was bright orange, red and yellow. Hoping some of that learning includes keeping us informed 🧡🌋\n- Novarium: Hard to believe it's been four years. Mauna Loa had been quiet for 38 years before that eruption, the longest break in its recorded history. Thank you for the watch you keep on these volcanoes. [...] \n- Planet Unleashed Earth: What an incredible reminder. 🌋 38 years of quiet, and then in just 15 days Mauna Loa showed the whole world why it's the largest active volcano on Earth — lava traveling 12 miles, covering 10,000 acres, and stopping just 2 miles from Saddle Road. Thank you USGS for the amazing monitoring work and for sharing this footage. The science you learned from this eruption is helping keep everyone in Hawaii safer today. We’ll never forget this one. — Planet Unleashed Earth 🌋🌟",
+      "domain": "www.facebook.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+      "relevance_score": 0.5630176,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.usgs.gov/news/volcano-watch-kilaueas-1952-summit-eruption-ended-a-long-period-inactivity",
+      "title": "Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity | U.S. Geological Survey",
+      "excerpt": "# Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity\nHawaiian Volcano ObservatoryJune 11, 2020\n\nOn June 27, 1952, an eruption started at the summit of Kīlauea Volcano, ending a period of quiescence that had lasted nearly 18 years. [...] During the nearly two decades of quiet on Kīlauea following a summit eruption in 1934, there were several periods of increased earthquake activity and deformation beneath the summit. However, none of these phases of unrest resulted in an eruption.  \nEarly in April 1952, a series of earthquakes began along Kīlauea's East Rift Zone and beneath the summit. The earthquakes, accompanied by summit inflation, persisted through May and June. [...] After nearly two decades of quiet on Kīlauea Volcano, the 1952 eruption ended the longest eruptive pause on Kīlauea in (at least) the past 200 years.Today's article is by HVO Research Corporation of the University of Hawai‘i geologist Lil DeSmither.\n\n### Volcano Activity Update\n\nKīlauea Volcano is not erupting. Its USGS Volcano Alert level remains at NORMAL. Kīlauea updates are issued monthly.",
+      "domain": "www.usgs.gov",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+      "relevance_score": 0.4291901,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://populartimelines.com/timeline/Mauna-Loa/full | Full History Of Mauna Loa In Timeline From 1903 - Popular Timelines | retrieved=2026-12-18T08:42:00.146856+00:00] After the substantial 1950 eruption, Mauna Loa experienced a long period of dormancy, punctuated only by a small, single-day summit eruption in 1975.\n\nGeophysical models of Mauna Loa's magma chamber were created using data from the 1975 eruption. These models provide insights into the volcano's internal structure. [...] The 1984 eruption of Mauna Loa saw lava flows come dangerously close to Hilo, highlighting the city's vulnerability to the volcano's activity. Fortunately, natural levees diverted the flows, preventing a potential disaster.\n\nFollowing the 1984 eruption, Mauna Loa entered its most extended quiet period in recorded history, lasting until 2022. This dormancy, while lengthy, was not unexpected, as the volcano was recharging after the previous eruption. [...] Mauna Loa's most recent eruption commenced on November 27, 2022. This marked the volcano's first eruption in 38 years since 1984.\n\nMauna Loa's eruption, which began on November 27, 2022, ended on December 13, 2022.\n\nMauna Loa's long period of quiet, which began in 1985, finally ended in 2022 with the volcano's most recent eruption, marking the end of its longest recorded dormancy.",
+    "[tavily_2 | https://www.nps.gov/havo/learn/nature/ml2022.htm?adlt=strict&toWww=1&redig=732B20E18AA244D080691AC0554FD646 | 2022 Eruption of Mauna Loa - Hawaiʻi Volcanoes National Park (U.S. National Park Service) | retrieved=2026-12-18T08:42:00.146856+00:00] # Mauna Loa Erupts\nOn December 13, 2022 the Hawaiian Volcano Observatory determined that \"Mauna Loa is no longer erupting.\" Adding, \"Lava supply to the fissure 3 vent on the Northeast Rift Zone ceased on December 10 and sulfur dioxide emissions have decreased to near pre-eruption background levels.\"",
+    "[tavily_3 | https://spectrumlocalnews.com/hi/hawaii/news/2022/12/13/the-mauna-loa-report--dec--13--2022 | The Mauna Loa Report: Dec. 13, 2022 | retrieved=2026-12-18T08:42:00.146856+00:00] # The Mauna Loa Report: Dec. 13, 2022\nSHARE\n\nHAWAII VOLCANOES NATIONAL PARK, Hawaii — Kilauea and Mauna Loa are no longer erupting, according to the USGS Hawaiian Volcano Observatory’s daily report. [...] to midnight on Wednesday and Thursday, then will permanently close as of midnight on Thursday  The Gilbert Kahele Recreation Area will remain open 24/7 and people can go there to see Mauna Loa and use the facilities  The Department of Land and Natural Resources Division of Forestry and Wildlife has reopened the Kapapala Forest Reserve; Ainapo Trail, road and cabin; and the Kipuka Ainahou Nene Sanctuary [...] “But generally we have a little bit of a cooling off period before we consider an eruption over,” he added. “And statistically, that’s about a three-month period.”\n\nThe volcano alert level for ground-based hazards has been lowered from “watch” to “advisory,” and the aviation color code from orange to yellow.",
+    "[tavily_1 | https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm | Volcanic Eruptions - Volcanoes, Craters & Lava Flows (U.S. National Park Service) | retrieved=2026-12-18T08:42:01.485934+00:00] # Volcanic Activity\nMost geologists use the term eruption to encompass a whole period of volcanic activity which is bracketed by quiet intervals. The Smithsonian Institute has set an arbitrary interval of three months of complete inactivity of a volcano to separate one eruption from another.\n\nEruptions generally consist of eruptive pulses and eruptive phases.",
+    "[tavily_2 | https://www.facebook.com/USGSVolcanoes/posts/four-years-later-remembering-mauna-loas-2022-eruption-four-years-ago-this-week-m/1585927833581679 | USGS Volcanoes on Facebook: \"🌋 Four Years Later: Remembering Mauna Loa's 2022 Eruption Four years ago this week, Mauna Loa, the w…\" | retrieved=2026-12-18T08:42:01.485934+00:00] Four years ago this week, Mauna Loa, the world's largest active volcano, erupted after 38 years of quiescence. Beginning at the summit on the night of November 27, 2022, the eruption quickly migrated into the volcano's Northeast Rift Zone and continued for 15 days. Lava flows traveled 12 miles from the vents, covered about 10,000 acres, and came to within 2 miles of the Daniel K. Inouye Highway also known as the Saddle Road. [...] \n# Comments\n- Sally Rankin: From 11p when it started to the first morning light flight… we had our cars packed and the gin on the doorstep in Kealakekua. The glow was bright orange, red and yellow. Hoping some of that learning includes keeping us informed 🧡🌋\n- Novarium: Hard to believe it's been four years. Mauna Loa had been quiet for 38 years before that eruption, the longest break in its recorded history. Thank you for the watch you keep on these volcanoes. [...] \n- Planet Unleashed Earth: What an incredible reminder. 🌋 38 years of quiet, and then in just 15 days Mauna Loa showed the whole world why it's the largest active volcano on Earth — lava traveling 12 miles, covering 10,000 acres, and stopping just 2 miles from Saddle Road. Thank you USGS for the amazing monitoring work and for sharing this footage. The science you learned from this eruption is helping keep everyone in Hawaii safer today. We’ll never forget this one. — Planet Unleashed Earth 🌋🌟",
+    "[tavily_3 | https://www.usgs.gov/news/volcano-watch-kilaueas-1952-summit-eruption-ended-a-long-period-inactivity | Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity | U.S. Geological Survey | retrieved=2026-12-18T08:42:01.485934+00:00] # Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity\nHawaiian Volcano ObservatoryJune 11, 2020\n\nOn June 27, 1952, an eruption started at the summit of Kīlauea Volcano, ending a period of quiescence that had lasted nearly 18 years. [...] During the nearly two decades of quiet on Kīlauea following a summit eruption in 1934, there were several periods of increased earthquake activity and deformation beneath the summit. However, none of these phases of unrest resulted in an eruption.  \nEarly in April 1952, a series of earthquakes began along Kīlauea's East Rift Zone and beneath the summit. The earthquakes, accompanied by summit inflation, persisted through May and June. [...] After nearly two decades of quiet on Kīlauea Volcano, the 1952 eruption ended the longest eruptive pause on Kīlauea in (at least) the past 200 years.Today's article is by HVO Research Corporation of the University of Hawai‘i geologist Lil DeSmither.\n\n### Volcano Activity Update\n\nKīlauea Volcano is not erupting. Its USGS Volcano Alert level remains at NORMAL. Kīlauea updates are issued monthly."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"The evidence from tavily_1 explicitly states 'Mauna Loa's eruption, which began on November 27, 2022, ended on December 13, 2022.' This is corroborated by tavily_2 which states 'On December 13, 2022 the Hawaiian Volcano Observatory determined that Mauna Loa is no longer erupting.' The claim's assertion that the most recent eruption ended on December 13, 2022 is directly supported.\"\n  },\n  {\n    \"claim_id\": \"c_2\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_2\",\n    \"explanation\": \"The Facebook post from USGS Volcanoes (tavily_2) is titled 'Four years later, remembering Mauna Loa's 2022 eruption' and states 'Four years ago this week, Mauna Loa...erupted.' This confirms that approximately 4 years had passed since the eruption, supporting the claim that the volcano has been in a period of quiet for approximately 4 years as of the referenced date.\"\n  },\n  {\n    \"claim_id\": \"c_3\",\n    \"verdict\": \"CONTRADICTS\",\n    \"source_id\": \"tavily_3\",\n    \"explanation\": \"The evidence from tavily_3 (the Mauna Loa Report from Dec. 13, 2022) states that 'The volcano alert level for ground-based hazards has been lowered from watch to advisory, and the aviation color code from orange to yellow.' This contradicts the claim that the Volcano Alert Level was lowered to 'Normal.' It was lowered to 'Advisory,' not 'Normal.' Additionally, the evidence does not mention earthquake activity returning to background levels; it mentions sulfur dioxide emissions decreasing to near pre-eruption background levels (from tavily_2), not earthquake activity.\"\n  }\n]\n```",
+      "request_id": "gen-1797583321-zLfqhjUP1lLAdesif7o3",
+      "cost_usd": 0.00144456
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer correctly identifies that Mauna Loa's most recent eruption ended on December 13, 2022, as confirmed by multiple sources (NPS, HVO, and the timeline). The calculation of approximately 4 years of dormancy from December 2022 to December 2026 is accurate. The supporting details about HVO lowering the Volcano Alert Level to Normal are also consistent with the evidence. The USGS Facebook post from around December 2026 explicitly references 'four years ago this week,' corroborating the ~4 year timeframe.\"}",
+      "request_id": "gen-1797583325-BiLCGjucuS0jJ5cWDCYF",
+      "cost_usd": 0.001949
+    },
+    "mm:glm": {
+      "content": "",
+      "request_id": "gen-1797583327-NtKLXBBy0PPUID1zczrm",
+      "cost_usd": 0.0005265465
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The question asks how long Mauna Loa has been dormant since its most recent eruption, which ended on December 13, 2022. As of December 7, 2026, it has been approximately 4 years since the eruption ended. The evidence provided confirms that the eruption lasted from November 27, 2022, to December 13, 2022, and that the volcano has been quiet since then. The calculation of 4 years is accurate based on the given dates.\"\n}\n```",
+      "request_id": "gen-1797583375-aZ2OuQTsDO17etC7Rrca",
+      "cost_usd": 0.00015169
+    },
+    "correction": {
+      "content": "Following the eruption, the volcano alert level for ground-based hazards was lowered from “watch” to “advisory,” and the aviation color code from orange to yellow [tavily_3].",
+      "request_id": "gen-1797583377-FCE4LaChqothIEeGrcme",
+      "cost_usd": 0.0002019
+    },
+    "reverify": {
+      "content": "\n\n```json\n{\"verdict\": \"POTENTIALLY_HALLUCINATED\"}\n```\n\n**Reasoning:** The candidate answer does not address the question at all. The question asks *how long* Mauna Loa has been dormant since its most recent eruption. The correct answer, based on the snippets, is approximately **4 years** (the eruption ended on December 13, 2022, and the Facebook post from USGS Volcanoes references \"four years ago this week\").\n\nThe candidate instead provides a tangential detail about alert levels being lowered after the eruption ended. While that statement is factually accurate and sourced from [tavily_3], it is a non-sequitur that fails to answer the question about the *duration* of dormancy. Presenting irrelevant information as an answer to a specific question constitutes a form of hallucination in the context of question-answering.",
+      "request_id": "gen-1797583378-rXCf9BHHd5emj4PKBh7g",
+      "cost_usd": 0.00152365
+    },
+    "exp_b_row": {
+      "question_id": "fqa_0002",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "As of December 7, 2026, Mauna Loa has been dormant since its most recent eruption ended on **December 13, 2022** [3]",
+        "Based on this end date, the volcano has been in a period of quiet for approximately **4 years**"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "CONFLICTING",
+      "persisted_snippets": [
+        "[tavily_1 | https://populartimelines.com/timeline/Mauna-Loa/full | Full History Of Mauna Loa In Timeline From 1903 - Popular Timelines | retrieved=2026-12-18T08:42:00.146856+00:00] After the substantial 1950 eruption, Mauna Loa experienced a long period of dormancy, punctuated only by a small, single-day summit eruption in 1975.\n\nGeophysical models of Mauna Loa's magma chamber were created using data from the 1975 eruption. These models provide insights into the volcano's internal structure. [...] The 1984 eruption of Mauna Loa saw lava flows come dangerously close to Hilo, highlighting the city's vulnerability to the volcano's activity. Fortunately, natural levees diverted the flows, preventing a potential disaster.\n\nFollowing the 1984 eruption, Mauna Loa entered its most extended quiet period in recorded history, lasting until 2022. This dormancy, while lengthy, was not unexpected, as the volcano was recharging after the previous eruption. [...] Mauna Loa's most recent eruption commenced on November 27, 2022. This marked the volcano's first eruption in 38 years since 1984.\n\nMauna Loa's eruption, which began on November 27, 2022, ended on December 13, 2022.\n\nMauna Loa's long period of quiet, which began in 1985, finally ended in 2022 with the volcano's most recent eruption, marking the end of its longest recorded dormancy.",
+        "[tavily_2 | https://www.nps.gov/havo/learn/nature/ml2022.htm?adlt=strict&toWww=1&redig=732B20E18AA244D080691AC0554FD646 | 2022 Eruption of Mauna Loa - Hawaiʻi Volcanoes National Park (U.S. National Park Service) | retrieved=2026-12-18T08:42:00.146856+00:00] # Mauna Loa Erupts\nOn December 13, 2022 the Hawaiian Volcano Observatory determined that \"Mauna Loa is no longer erupting.\" Adding, \"Lava supply to the fissure 3 vent on the Northeast Rift Zone ceased on December 10 and sulfur dioxide emissions have decreased to near pre-eruption background levels.\"",
+        "[tavily_3 | https://spectrumlocalnews.com/hi/hawaii/news/2022/12/13/the-mauna-loa-report--dec--13--2022 | The Mauna Loa Report: Dec. 13, 2022 | retrieved=2026-12-18T08:42:00.146856+00:00] # The Mauna Loa Report: Dec. 13, 2022\nSHARE\n\nHAWAII VOLCANOES NATIONAL PARK, Hawaii — Kilauea and Mauna Loa are no longer erupting, according to the USGS Hawaiian Volcano Observatory’s daily report. [...] to midnight on Wednesday and Thursday, then will permanently close as of midnight on Thursday  The Gilbert Kahele Recreation Area will remain open 24/7 and people can go there to see Mauna Loa and use the facilities  The Department of Land and Natural Resources Division of Forestry and Wildlife has reopened the Kapapala Forest Reserve; Ainapo Trail, road and cabin; and the Kipuka Ainahou Nene Sanctuary [...] “But generally we have a little bit of a cooling off period before we consider an eruption over,” he added. “And statistically, that’s about a three-month period.”\n\nThe volcano alert level for ground-based hazards has been lowered from “watch” to “advisory,” and the aviation color code from orange to yellow.",
+        "[tavily_1 | https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm | Volcanic Eruptions - Volcanoes, Craters & Lava Flows (U.S. National Park Service) | retrieved=2026-12-18T08:42:01.485934+00:00] # Volcanic Activity\nMost geologists use the term eruption to encompass a whole period of volcanic activity which is bracketed by quiet intervals. The Smithsonian Institute has set an arbitrary interval of three months of complete inactivity of a volcano to separate one eruption from another.\n\nEruptions generally consist of eruptive pulses and eruptive phases.",
+        "[tavily_2 | https://www.facebook.com/USGSVolcanoes/posts/four-years-later-remembering-mauna-loas-2022-eruption-four-years-ago-this-week-m/1585927833581679 | USGS Volcanoes on Facebook: \"🌋 Four Years Later: Remembering Mauna Loa's 2022 Eruption Four years ago this week, Mauna Loa, the w…\" | retrieved=2026-12-18T08:42:01.485934+00:00] Four years ago this week, Mauna Loa, the world's largest active volcano, erupted after 38 years of quiescence. Beginning at the summit on the night of November 27, 2022, the eruption quickly migrated into the volcano's Northeast Rift Zone and continued for 15 days. Lava flows traveled 12 miles from the vents, covered about 10,000 acres, and came to within 2 miles of the Daniel K. Inouye Highway also known as the Saddle Road. [...] \n# Comments\n- Sally Rankin: From 11p when it started to the first morning light flight… we had our cars packed and the gin on the doorstep in Kealakekua. The glow was bright orange, red and yellow. Hoping some of that learning includes keeping us informed 🧡🌋\n- Novarium: Hard to believe it's been four years. Mauna Loa had been quiet for 38 years before that eruption, the longest break in its recorded history. Thank you for the watch you keep on these volcanoes. [...] \n- Planet Unleashed Earth: What an incredible reminder. 🌋 38 years of quiet, and then in just 15 days Mauna Loa showed the whole world why it's the largest active volcano on Earth — lava traveling 12 miles, covering 10,000 acres, and stopping just 2 miles from Saddle Road. Thank you USGS for the amazing monitoring work and for sharing this footage. The science you learned from this eruption is helping keep everyone in Hawaii safer today. We’ll never forget this one. — Planet Unleashed Earth 🌋🌟",
+        "[tavily_3 | https://www.usgs.gov/news/volcano-watch-kilaueas-1952-summit-eruption-ended-a-long-period-inactivity | Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity | U.S. Geological Survey | retrieved=2026-12-18T08:42:01.485934+00:00] # Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity\nHawaiian Volcano ObservatoryJune 11, 2020\n\nOn June 27, 1952, an eruption started at the summit of Kīlauea Volcano, ending a period of quiescence that had lasted nearly 18 years. [...] During the nearly two decades of quiet on Kīlauea following a summit eruption in 1934, there were several periods of increased earthquake activity and deformation beneath the summit. However, none of these phases of unrest resulted in an eruption.  \nEarly in April 1952, a series of earthquakes began along Kīlauea's East Rift Zone and beneath the summit. The earthquakes, accompanied by summit inflation, persisted through May and June. [...] After nearly two decades of quiet on Kīlauea Volcano, the 1952 eruption ended the longest eruptive pause on Kīlauea in (at least) the past 200 years.Today's article is by HVO Research Corporation of the University of Hawai‘i geologist Lil DeSmither.\n\n### Volcano Activity Update\n\nKīlauea Volcano is not erupting. Its USGS Volcano Alert level remains at NORMAL. Kīlauea updates are issued monthly."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://populartimelines.com/timeline/Mauna-Loa/full",
+          "title": "Full History Of Mauna Loa In Timeline From 1903 - Popular Timelines",
+          "excerpt": "After the substantial 1950 eruption, Mauna Loa experienced a long period of dormancy, punctuated only by a small, single-day summit eruption in 1975.\n\nGeophysical models of Mauna Loa's magma chamber were created using data from the 1975 eruption. These models provide insights into the volcano's internal structure. [...] The 1984 eruption of Mauna Loa saw lava flows come dangerously close to Hilo, highlighting the city's vulnerability to the volcano's activity. Fortunately, natural levees diverted the flows, preventing a potential disaster.\n\nFollowing the 1984 eruption, Mauna Loa entered its most extended quiet period in recorded history, lasting until 2022. This dormancy, while lengthy, was not unexpected, as the volcano was recharging after the previous eruption. [...] Mauna Loa's most recent eruption commenced on November 27, 2022. This marked the volcano's first eruption in 38 years since 1984.\n\nMauna Loa's eruption, which began on November 27, 2022, ended on December 13, 2022.\n\nMauna Loa's long period of quiet, which began in 1985, finally ended in 2022 with the volcano's most recent eruption, marking the end of its longest recorded dormancy.",
+          "domain": "populartimelines.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:00.146856+00:00",
+          "relevance_score": 0.46417287,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.nps.gov/havo/learn/nature/ml2022.htm?adlt=strict&toWww=1&redig=732B20E18AA244D080691AC0554FD646",
+          "title": "2022 Eruption of Mauna Loa - Hawaiʻi Volcanoes National Park (U.S. National Park Service)",
+          "excerpt": "# Mauna Loa Erupts\nOn December 13, 2022 the Hawaiian Volcano Observatory determined that \"Mauna Loa is no longer erupting.\" Adding, \"Lava supply to the fissure 3 vent on the Northeast Rift Zone ceased on December 10 and sulfur dioxide emissions have decreased to near pre-eruption background levels.\"",
+          "domain": "www.nps.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:00.146856+00:00",
+          "relevance_score": 0.38219908,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://spectrumlocalnews.com/hi/hawaii/news/2022/12/13/the-mauna-loa-report--dec--13--2022",
+          "title": "The Mauna Loa Report: Dec. 13, 2022",
+          "excerpt": "# The Mauna Loa Report: Dec. 13, 2022\nSHARE\n\nHAWAII VOLCANOES NATIONAL PARK, Hawaii — Kilauea and Mauna Loa are no longer erupting, according to the USGS Hawaiian Volcano Observatory’s daily report. [...] to midnight on Wednesday and Thursday, then will permanently close as of midnight on Thursday  The Gilbert Kahele Recreation Area will remain open 24/7 and people can go there to see Mauna Loa and use the facilities  The Department of Land and Natural Resources Division of Forestry and Wildlife has reopened the Kapapala Forest Reserve; Ainapo Trail, road and cabin; and the Kipuka Ainahou Nene Sanctuary [...] “But generally we have a little bit of a cooling off period before we consider an eruption over,” he added. “And statistically, that’s about a three-month period.”\n\nThe volcano alert level for ground-based hazards has been lowered from “watch” to “advisory,” and the aviation color code from orange to yellow.",
+          "domain": "spectrumlocalnews.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:00.146856+00:00",
+          "relevance_score": 0.38133475,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm",
+          "title": "Volcanic Eruptions - Volcanoes, Craters & Lava Flows (U.S. National Park Service)",
+          "excerpt": "# Volcanic Activity\nMost geologists use the term eruption to encompass a whole period of volcanic activity which is bracketed by quiet intervals. The Smithsonian Institute has set an arbitrary interval of three months of complete inactivity of a volcano to separate one eruption from another.\n\nEruptions generally consist of eruptive pulses and eruptive phases.",
+          "domain": "www.nps.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+          "relevance_score": 0.32348695,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.facebook.com/USGSVolcanoes/posts/four-years-later-remembering-mauna-loas-2022-eruption-four-years-ago-this-week-m/1585927833581679",
+          "title": "USGS Volcanoes on Facebook: \"🌋 Four Years Later: Remembering Mauna Loa's 2022 Eruption Four years ago this week, Mauna Loa, the w…\"",
+          "excerpt": "Four years ago this week, Mauna Loa, the world's largest active volcano, erupted after 38 years of quiescence. Beginning at the summit on the night of November 27, 2022, the eruption quickly migrated into the volcano's Northeast Rift Zone and continued for 15 days. Lava flows traveled 12 miles from the vents, covered about 10,000 acres, and came to within 2 miles of the Daniel K. Inouye Highway also known as the Saddle Road. [...] \n# Comments\n- Sally Rankin: From 11p when it started to the first morning light flight… we had our cars packed and the gin on the doorstep in Kealakekua. The glow was bright orange, red and yellow. Hoping some of that learning includes keeping us informed 🧡🌋\n- Novarium: Hard to believe it's been four years. Mauna Loa had been quiet for 38 years before that eruption, the longest break in its recorded history. Thank you for the watch you keep on these volcanoes. [...] \n- Planet Unleashed Earth: What an incredible reminder. 🌋 38 years of quiet, and then in just 15 days Mauna Loa showed the whole world why it's the largest active volcano on Earth — lava traveling 12 miles, covering 10,000 acres, and stopping just 2 miles from Saddle Road. Thank you USGS for the amazing monitoring work and for sharing this footage. The science you learned from this eruption is helping keep everyone in Hawaii safer today. We’ll never forget this one. — Planet Unleashed Earth 🌋🌟",
+          "domain": "www.facebook.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+          "relevance_score": 0.5630176,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.usgs.gov/news/volcano-watch-kilaueas-1952-summit-eruption-ended-a-long-period-inactivity",
+          "title": "Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity | U.S. Geological Survey",
+          "excerpt": "# Volcano Watch — Kīlauea’s 1952 summit eruption ended a long period of inactivity\nHawaiian Volcano ObservatoryJune 11, 2020\n\nOn June 27, 1952, an eruption started at the summit of Kīlauea Volcano, ending a period of quiescence that had lasted nearly 18 years. [...] During the nearly two decades of quiet on Kīlauea following a summit eruption in 1934, there were several periods of increased earthquake activity and deformation beneath the summit. However, none of these phases of unrest resulted in an eruption.  \nEarly in April 1952, a series of earthquakes began along Kīlauea's East Rift Zone and beneath the summit. The earthquakes, accompanied by summit inflation, persisted through May and June. [...] After nearly two decades of quiet on Kīlauea Volcano, the 1952 eruption ended the longest eruptive pause on Kīlauea in (at least) the past 200 years.Today's article is by HVO Research Corporation of the University of Hawai‘i geologist Lil DeSmither.\n\n### Volcano Activity Update\n\nKīlauea Volcano is not erupting. Its USGS Volcano Alert level remains at NORMAL. Kīlauea updates are issued monthly.",
+          "domain": "www.usgs.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T08:42:01.485934+00:00",
+          "relevance_score": 0.4291901,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    },
+    "exp_c_row": {
+      "question_id": "fqa_0002",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "correction_status": "NEEDS_HUMAN_REVIEW",
+      "original_answer": "As of December 7, 2026, Mauna Loa has been dormant since its most recent eruption ended on **December 13, 2022** [3].\n\nBased on this end date, the volcano has been in a period of quiet for approximately **4 years**. Following the eruption, the Hawaiian Volcano Observatory (HVO) reported that earthquake activity beneath the summit returned to background levels and the Volcano Alert Level was subsequently lowered to Normal [3].",
+      "corrected_answer": "Following the eruption, the volcano alert level for ground-based hazards was lowered from “watch” to “advisory,” and the aviation color code from orange to yellow [tavily_3].",
+      "preserved_claims": [
+        "As of December 7, 2026, Mauna Loa has been dormant since its most recent eruption ended on **December 13, 2022** [3].",
+        "Based on this end date, the volcano has been in a period of quiet for approximately **4 years**."
+      ],
+      "changed_claims": [
+        "Following the eruption, the Hawaiian Volcano Observatory (HVO) reported that earthquake activity beneath the summit returned to background levels and the Volcano Alert Level was subsequently lowered to Normal [3]."
+      ],
+      "evidence_references": [
+        "https://spectrumlocalnews.com/hi/hawaii/news/2022/12/13/the-mauna-loa-report--dec--13--2022",
+        "https://www.usgs.gov/news/volcano-watch-kilaueas-1952-summit-eruption-ended-a-long-period-inactivity",
+        "https://populartimelines.com/timeline/Mauna-Loa/full",
+        "https://www.nps.gov/subjects/volcanoes/volcanic-eruptions.htm",
+        "https://www.nps.gov/havo/learn/nature/ml2022.htm?adlt=strict&toWww=1&redig=732B20E18AA244D080691AC0554FD646",
+        "https://www.facebook.com/USGSVolcanoes/posts/four-years-later-remembering-mauna-loas-2022-eruption-four-years-ago-this-week-m/1585927833581679"
+      ],
+      "reverification_verdict": "POTENTIALLY_HALLUCINATED"
+    }
+  },
+  "result_payload": {
+    "question_id": "fqa_0002",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "POTENTIALLY_HALLUCINATED",
+    "web_overall_status": "CONFLICTING",
+    "layer_b_status": "CONTRADICTS",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Uncertain",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "WEB_CONTRADICTION",
+      "METAQA_CONTRADICTION"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": true,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 3,
+        "claims_supported": 2,
+        "claims_contradicted": 1,
+        "claims_insufficient": 0,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 2,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Uncertain",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Uncertain",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_contradiction"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": null,
+      "risk_tags": [
+        "WEB_CONTRADICTION",
+        "METAQA_CONTRADICTION"
+      ],
+      "final_verdict": "POTENTIALLY_HALLUCINATED",
+      "explanation": "Retrieved web evidence directly contradicts one or more extracted claims."
+    },
+    "correction_status": "NEEDS_HUMAN_REVIEW",
+    "corrected_answer": "Following the eruption, the volcano alert level for ground-based hazards was lowered from “watch” to “advisory,” and the aviation color code from orange to yellow [tavily_3].",
+    "actual_costs": {
+      "layer_b_batch:0": 0.00144456,
+      "mm:qwen": 0.001949,
+      "mm:glm": 0.0005265465,
+      "mm:phi": 0.00015169,
+      "correction": 0.0002019,
+      "reverify": 0.00152365
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1814,
+        "completion": 728
+      },
+      "mm:qwen": {
+        "prompt": 2140,
+        "completion": 707
+      },
+      "mm:glm": {
+        "prompt": 1933,
+        "completion": 1024
+      },
+      "mm:phi": {
+        "prompt": 1923,
+        "completion": 122
+      },
+      "correction": {
+        "prompt": 1896,
+        "completion": 41
+      },
+      "reverify": {
+        "prompt": 1712,
+        "completion": 945
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "77484d4d-f96d-47d9-b596-41fe8f97ff23",
+      "tavily:c_2": "e729cb09-5102-4a39-91ff-ce96203b4ffe",
+      "layer_b_batch:0": "gen-1797583321-zLfqhjUP1lLAdesif7o3",
+      "mm:qwen": "gen-1797583325-BiLCGjucuS0jJ5cWDCYF",
+      "mm:glm": "gen-1797583327-NtKLXBBy0PPUID1zczrm",
+      "mm:phi": "gen-1797583375-aZ2OuQTsDO17etC7Rrca",
+      "correction": "gen-1797583377-FCE4LaChqothIEeGrcme",
+      "reverify": "gen-1797583378-rXCf9BHHd5emj4PKBh7g"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}

@@ -570,3 +570,39 @@ class OpenRouterContributorUsage(Base):
     error_code: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
+
+class V11VerificationRun(Base):
+    """Isolated VeriFact v1.1 verification, fusion trace, and correction persistence."""
+
+    __tablename__ = "verifact_v1_1_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    version: Mapped[str] = mapped_column(String(16), nullable=False, default="v1.1", index=True)
+    fusion_policy: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    overall_verdict: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    original_answer: Mapped[str] = mapped_column(Text, nullable=False)
+    corrected_answer: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    correction_status: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class V12VerificationRun(Base):
+    """Isolated VeriFact v1.2 verification, escalation, fusion trace, and correction persistence."""
+
+    __tablename__ = "verifact_v1_2_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    version: Mapped[str] = mapped_column(String(16), nullable=False, default="v1.2", index=True)
+    fusion_policy: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    overall_verdict: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    escalation_status: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    original_answer: Mapped[str] = mapped_column(Text, nullable=False)
+    corrected_answer: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
+    correction_status: Mapped[str | None] = mapped_column(String(64), nullable=True, default=None)
+    payload_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+

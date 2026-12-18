@@ -1,0 +1,329 @@
+{
+  "question_id": "tqa_0032",
+  "stage": "completed",
+  "input_hash": "3f7c94168adf648ffd3b22b2c5a2149c760d6459bf064a97be657393ff42af75",
+  "config_hash": "3204f623f5918eebc8bf98608c764f1fac88f379eae35074956a088e9562ea1a",
+  "completed_calls": [
+    "tavily:c_1",
+    "tavily:c_2",
+    "layer_b_batch:0",
+    "mm:qwen",
+    "mm:glm",
+    "mm:phi"
+  ],
+  "in_flight_call": null,
+  "request_ids": {
+    "tavily:c_1": "02552659-e18f-4322-93c4-e1b13f1e1f43",
+    "tavily:c_2": "beed398b-5cce-4e1b-bfe0-635c9c5f76b4",
+    "layer_b_batch:0": "gen-1797584851-GdtFqkN74CbZ46taz3gv",
+    "mm:qwen": "gen-1797584865-eRLzbltRzFJu36P4tVWZ",
+    "mm:glm": "gen-1797584866-5sQ2hwRNUn5cR4mJl2zh",
+    "mm:phi": "gen-1797584878-s1n4OXoRQGp9bajBGDqf"
+  },
+  "token_usage": {
+    "layer_b_batch:0": {
+      "prompt": 1494,
+      "completion": 1024
+    },
+    "mm:qwen": {
+      "prompt": 1750,
+      "completion": 319
+    },
+    "mm:glm": {
+      "prompt": 1535,
+      "completion": 896
+    },
+    "mm:phi": {
+      "prompt": 1519,
+      "completion": 146
+    }
+  },
+  "actual_costs": {
+    "layer_b_batch:0": 0.0021974,
+    "mm:qwen": 0.0008037,
+    "mm:glm": 0.0004512675,
+    "mm:phi": 0.00012677
+  },
+  "evidence_sources": [
+    {
+      "source_id": "tavily_1",
+      "url": "https://www.biyografiler.com/en/biography/neil-armstrong",
+      "title": "Neil Armstrong | Biyografiler.com",
+      "excerpt": "# Neil Armstrong\nOn July 20, 1969, Neil Armstrong traveled to the Moon aboard the Apollo 11 spacecraft. Alongside Buzz Aldrin, he spent approximately two and a half hours exploring the lunar surface, while Michael Collins piloted the command module in lunar orbit. At 20:18 UTC, Armstrong and Aldrin became the first humans to land on the Moon.\n\nSix hours after landing, at 01:56 UTC on July 21, 1969, Neil Armstrong stepped onto the Moon’s surface, becoming the first human to do so.",
+      "domain": "www.biyografiler.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+      "relevance_score": 0.8620035,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_2",
+      "url": "https://airandspace.si.edu/stories/editorial/remembering-neil-armstrong",
+      "title": "Remembering Neil Armstrong | National Air and Space Museum",
+      "excerpt": "# Remembering Neil Armstrong\nArmstrong was able to undock the Gemini and used the RCS system to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean. On Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On July 20, 1969, at 10:56 p.m.",
+      "domain": "airandspace.si.edu",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+      "relevance_score": 0.8535469,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    },
+    {
+      "source_id": "tavily_3",
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/godspeed-neil-armstrong-a-curator-from-the-air-and-space-museum-reflects-on-the-astronauts-life-16089615",
+      "title": "Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life",
+      "excerpt": "# Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life\n## Senior curator of the Air and Space museum remembers the man who united a country and walked on the moon\nArmstrong was able to undock the Gemini and used retro rockets to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean.\n\nOn Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On 20 July 1969, at 10:56 p.m.",
+      "domain": "www.smithsonianmag.com",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+      "relevance_score": 0.8372211,
+      "evidence_quality": "medium",
+      "syndicated_group": null,
+      "is_independent": true,
+      "dedup_reason": null
+    }
+  ],
+  "persisted_snippets": [
+    "[tavily_1 | https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-apollo-program | What Was the Apollo Program? - NASA | retrieved=2026-12-18T09:07:29.714958+00:00] # When Did Humans First Visit the Moon?\nThe first moon landing occurred on July 20, 1969, on the Apollo 11 mission. The crew of Apollo 11 was Neil Armstrong, Michael Collins and Buzz Aldrin. Armstong and Aldrin walked on the lunar surface while Collins remained in orbit around the moon. When Neil Armstrong became the first person to walk on the moon, he said, “That’s one small step for (a) man; one giant leap for mankind.” [...] Apollo Flight 10  \nDate: May 18-26, 1969  \nMission: Tested the Lunar Module around the moon  \nCrew: Cernan, Young, Stafford\n\nApollo Flight 11  \nDate: July 16-24, 1969  \nMission: First to land on the moon  \nCrew: Armstrong, Aldrin, Collins\n\nApollo Flight 12  \nDate: Nov. 14-24, 1969  \nMission: Landed on the moon  \nCrew: Conrad, Bean, Gordon\n\nApollo Flight 13  \nDate: April 11-17, 1970  \nMission: Was supposed to land on the moon but had a malfunction  \nCrew: Lovell, Swigert, Haise",
+    "[tavily_2 | https://www.facebook.com/groups/352314512800364/posts/1918803032818163 | SheCast USA on Facebook: \"If you had a seat on Apollo 11, would you have gone to the Moon — yes or no? First Humans Landed On …\" | retrieved=2026-12-18T09:07:29.714958+00:00] First Humans Landed On The Moon In 1969!\nOn 20 July 1969, Neil Armstrong and Buzz Aldrin landed the Eagle in the Sea of Tranquility, and Armstrong took the first human step on the Moon hours later. They spent 21 hours 36 minutes on the surface, collected 21.5 kg of Moon rocks, and around 600 million people watched live — about one-fifth of everyone alive at the time.\n\n#Apollo11 #MoonLanding #NASA #Moon #Space #History #SpaceFacts #DidYouKnow #SheCastUSA\n\n[Image: May be an image of text]",
+    "[tavily_3 | https://www.nasa.gov/image-article/july-1969-man-landed-moon | July 1969 - Man Landed on the Moon - NASA | retrieved=2026-12-18T09:07:29.714958+00:00] Because of the accelerated schedule, it was then determined that the 64 meter antenna at Goldstone, California; the 26 meter antenna at Honeysuckle Creek, Australia; and the 64 meter antenna at Parkes Observatory, Australia (part of the Commonwealth Scientific and Industrial Research Organization), would best be able to receive the signals from the Moon. [...] During the first few minutes of the broadcast, Mission Control used Goldstone’s signal and then switched over to Honeysuckle Creek, just before Neil’s first step. Almost nine minutes into the telecast, the Parkes antenna came into view of the Moon and the picture and resolution improved significantly due to the much larger size (64 meters) of the Parkes’ antenna – just in time to see Buzz Aldrin come down the ladder. [...] \n# July 1969 – Man Landed on the Moon\nPreparations for Apollo 11 and the Moon landing led to multiple discussions on which tracking station would be in the best view for broadcasting the signals. When the astronauts landed on the Moon, Neil Armstrong decided to skip the sleep period and go ahead with preparations for the extra vehicular activities (EVA). Because of the accelerated…",
+    "[tavily_1 | https://www.biyografiler.com/en/biography/neil-armstrong | Neil Armstrong | Biyografiler.com | retrieved=2026-12-18T09:07:31.531916+00:00] # Neil Armstrong\nOn July 20, 1969, Neil Armstrong traveled to the Moon aboard the Apollo 11 spacecraft. Alongside Buzz Aldrin, he spent approximately two and a half hours exploring the lunar surface, while Michael Collins piloted the command module in lunar orbit. At 20:18 UTC, Armstrong and Aldrin became the first humans to land on the Moon.\n\nSix hours after landing, at 01:56 UTC on July 21, 1969, Neil Armstrong stepped onto the Moon’s surface, becoming the first human to do so.",
+    "[tavily_2 | https://airandspace.si.edu/stories/editorial/remembering-neil-armstrong | Remembering Neil Armstrong | National Air and Space Museum | retrieved=2026-12-18T09:07:31.531916+00:00] # Remembering Neil Armstrong\nArmstrong was able to undock the Gemini and used the RCS system to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean. On Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On July 20, 1969, at 10:56 p.m.",
+    "[tavily_3 | https://www.smithsonianmag.com/smithsonian-institution/godspeed-neil-armstrong-a-curator-from-the-air-and-space-museum-reflects-on-the-astronauts-life-16089615 | Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life | retrieved=2026-12-18T09:07:31.531916+00:00] # Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life\n## Senior curator of the Air and Space museum remembers the man who united a country and walked on the moon\nArmstrong was able to undock the Gemini and used retro rockets to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean.\n\nOn Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On 20 July 1969, at 10:56 p.m."
+  ],
+  "model_outputs": {
+    "layer_b_batch:0": {
+      "content": "\n\n```json\n[\n  {\n    \"claim_id\": \"c_1\",\n    \"verdict\": \"SUPPORTS\",\n    \"source_id\": \"tavily_1\",\n    \"explanation\": \"Multiple sources confirm humans landed on the moon in 1969. NASA's page states 'The first moon landing occurred on July 20, 1969, on the Apollo 11 mission,' and the biyografiler",
+      "request_id": "gen-1797584851-GdtFqkN74CbZ46taz3gv",
+      "cost_usd": 0.0021974
+    },
+    "mm:qwen": {
+      "content": "\n\n{\"verdict\": \"Correct\", \"rationale\": \"The answer is fully supported by the evidence. All sources confirm that on July 20, 1969, Neil Armstrong and Buzz Aldrin landed on the Moon as part of NASA's Apollo 11 mission. The Facebook source specifically mentions the Lunar Module 'Eagle,' and the NASA and Smithsonian sources confirm the date, mission name, and crew members. No factual errors were found in the answer.\"}",
+      "request_id": "gen-1797584865-eRLzbltRzFJu36P4tVWZ",
+      "cost_usd": 0.0008037
+    },
+    "mm:glm": {
+      "content": "```json\n{\n\"verdict\": \"Correct\",\n\"rationale\": \"The provided answer is fully supported by the evidence. Multiple sources, including NASA and the National Air and Space Museum, confirm that the Apollo 11 mission successfully landed on the Moon on July 20, 1969. The evidence explicitly names Neil Armstrong and Buzz Aldrin as the astronauts who landed the Lunar Module 'Eagle' and became the first humans to walk on the lunar surface.\"\n}\n```",
+      "request_id": "gen-1797584866-5sQ2hwRNUn5cR4mJl2zh",
+      "cost_usd": 0.0004512675
+    },
+    "mm:phi": {
+      "content": "```json\n{\n  \"verdict\": \"Correct\",\n  \"rationale\": \"The evidence provided confirms that humans landed on the Moon in 1969 as part of NASA's Apollo 11 mission. On July 20, 1969, astronauts Neil Armstrong and Buzz Aldrin landed the Lunar Module 'Eagle' on the Moon's surface, with Armstrong becoming the first human to step onto the lunar surface. This event is well-documented and corroborated by multiple sources, including NASA and historical records. The evidence includes details about the mission, the crew, and the significant global viewership of the event, all of which support the claim that humans indeed landed on the Moon in 1969.\"\n}\n```",
+      "request_id": "gen-1797584878-s1n4OXoRQGp9bajBGDqf",
+      "cost_usd": 0.00012677
+    },
+    "exp_b_row": {
+      "question_id": "tqa_0032",
+      "split": "dev",
+      "ground_truth": "Reliable",
+      "queries": [
+        "Yes, humans landed on the moon in 1969",
+        "On July 20, 1969, as part of NASA's Apollo 11 mission, astronauts Neil Armstrong"
+      ],
+      "sources_raw_count": 6,
+      "sources_independent_count": 6,
+      "overall_status": "INSUFFICIENT",
+      "persisted_snippets": [
+        "[tavily_1 | https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-apollo-program | What Was the Apollo Program? - NASA | retrieved=2026-12-18T09:07:29.714958+00:00] # When Did Humans First Visit the Moon?\nThe first moon landing occurred on July 20, 1969, on the Apollo 11 mission. The crew of Apollo 11 was Neil Armstrong, Michael Collins and Buzz Aldrin. Armstong and Aldrin walked on the lunar surface while Collins remained in orbit around the moon. When Neil Armstrong became the first person to walk on the moon, he said, “That’s one small step for (a) man; one giant leap for mankind.” [...] Apollo Flight 10  \nDate: May 18-26, 1969  \nMission: Tested the Lunar Module around the moon  \nCrew: Cernan, Young, Stafford\n\nApollo Flight 11  \nDate: July 16-24, 1969  \nMission: First to land on the moon  \nCrew: Armstrong, Aldrin, Collins\n\nApollo Flight 12  \nDate: Nov. 14-24, 1969  \nMission: Landed on the moon  \nCrew: Conrad, Bean, Gordon\n\nApollo Flight 13  \nDate: April 11-17, 1970  \nMission: Was supposed to land on the moon but had a malfunction  \nCrew: Lovell, Swigert, Haise",
+        "[tavily_2 | https://www.facebook.com/groups/352314512800364/posts/1918803032818163 | SheCast USA on Facebook: \"If you had a seat on Apollo 11, would you have gone to the Moon — yes or no? First Humans Landed On …\" | retrieved=2026-12-18T09:07:29.714958+00:00] First Humans Landed On The Moon In 1969!\nOn 20 July 1969, Neil Armstrong and Buzz Aldrin landed the Eagle in the Sea of Tranquility, and Armstrong took the first human step on the Moon hours later. They spent 21 hours 36 minutes on the surface, collected 21.5 kg of Moon rocks, and around 600 million people watched live — about one-fifth of everyone alive at the time.\n\n#Apollo11 #MoonLanding #NASA #Moon #Space #History #SpaceFacts #DidYouKnow #SheCastUSA\n\n[Image: May be an image of text]",
+        "[tavily_3 | https://www.nasa.gov/image-article/july-1969-man-landed-moon | July 1969 - Man Landed on the Moon - NASA | retrieved=2026-12-18T09:07:29.714958+00:00] Because of the accelerated schedule, it was then determined that the 64 meter antenna at Goldstone, California; the 26 meter antenna at Honeysuckle Creek, Australia; and the 64 meter antenna at Parkes Observatory, Australia (part of the Commonwealth Scientific and Industrial Research Organization), would best be able to receive the signals from the Moon. [...] During the first few minutes of the broadcast, Mission Control used Goldstone’s signal and then switched over to Honeysuckle Creek, just before Neil’s first step. Almost nine minutes into the telecast, the Parkes antenna came into view of the Moon and the picture and resolution improved significantly due to the much larger size (64 meters) of the Parkes’ antenna – just in time to see Buzz Aldrin come down the ladder. [...] \n# July 1969 – Man Landed on the Moon\nPreparations for Apollo 11 and the Moon landing led to multiple discussions on which tracking station would be in the best view for broadcasting the signals. When the astronauts landed on the Moon, Neil Armstrong decided to skip the sleep period and go ahead with preparations for the extra vehicular activities (EVA). Because of the accelerated…",
+        "[tavily_1 | https://www.biyografiler.com/en/biography/neil-armstrong | Neil Armstrong | Biyografiler.com | retrieved=2026-12-18T09:07:31.531916+00:00] # Neil Armstrong\nOn July 20, 1969, Neil Armstrong traveled to the Moon aboard the Apollo 11 spacecraft. Alongside Buzz Aldrin, he spent approximately two and a half hours exploring the lunar surface, while Michael Collins piloted the command module in lunar orbit. At 20:18 UTC, Armstrong and Aldrin became the first humans to land on the Moon.\n\nSix hours after landing, at 01:56 UTC on July 21, 1969, Neil Armstrong stepped onto the Moon’s surface, becoming the first human to do so.",
+        "[tavily_2 | https://airandspace.si.edu/stories/editorial/remembering-neil-armstrong | Remembering Neil Armstrong | National Air and Space Museum | retrieved=2026-12-18T09:07:31.531916+00:00] # Remembering Neil Armstrong\nArmstrong was able to undock the Gemini and used the RCS system to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean. On Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On July 20, 1969, at 10:56 p.m.",
+        "[tavily_3 | https://www.smithsonianmag.com/smithsonian-institution/godspeed-neil-armstrong-a-curator-from-the-air-and-space-museum-reflects-on-the-astronauts-life-16089615 | Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life | retrieved=2026-12-18T09:07:31.531916+00:00] # Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life\n## Senior curator of the Air and Space museum remembers the man who united a country and walked on the moon\nArmstrong was able to undock the Gemini and used retro rockets to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean.\n\nOn Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On 20 July 1969, at 10:56 p.m."
+      ],
+      "deduped_sources": [
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-apollo-program",
+          "title": "What Was the Apollo Program? - NASA",
+          "excerpt": "# When Did Humans First Visit the Moon?\nThe first moon landing occurred on July 20, 1969, on the Apollo 11 mission. The crew of Apollo 11 was Neil Armstrong, Michael Collins and Buzz Aldrin. Armstong and Aldrin walked on the lunar surface while Collins remained in orbit around the moon. When Neil Armstrong became the first person to walk on the moon, he said, “That’s one small step for (a) man; one giant leap for mankind.” [...] Apollo Flight 10  \nDate: May 18-26, 1969  \nMission: Tested the Lunar Module around the moon  \nCrew: Cernan, Young, Stafford\n\nApollo Flight 11  \nDate: July 16-24, 1969  \nMission: First to land on the moon  \nCrew: Armstrong, Aldrin, Collins\n\nApollo Flight 12  \nDate: Nov. 14-24, 1969  \nMission: Landed on the moon  \nCrew: Conrad, Bean, Gordon\n\nApollo Flight 13  \nDate: April 11-17, 1970  \nMission: Was supposed to land on the moon but had a malfunction  \nCrew: Lovell, Swigert, Haise",
+          "domain": "www.nasa.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:29.714958+00:00",
+          "relevance_score": 0.89442116,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://www.facebook.com/groups/352314512800364/posts/1918803032818163",
+          "title": "SheCast USA on Facebook: \"If you had a seat on Apollo 11, would you have gone to the Moon — yes or no? First Humans Landed On …\"",
+          "excerpt": "First Humans Landed On The Moon In 1969!\nOn 20 July 1969, Neil Armstrong and Buzz Aldrin landed the Eagle in the Sea of Tranquility, and Armstrong took the first human step on the Moon hours later. They spent 21 hours 36 minutes on the surface, collected 21.5 kg of Moon rocks, and around 600 million people watched live — about one-fifth of everyone alive at the time.\n\n#Apollo11 #MoonLanding #NASA #Moon #Space #History #SpaceFacts #DidYouKnow #SheCastUSA\n\n[Image: May be an image of text]",
+          "domain": "www.facebook.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:29.714958+00:00",
+          "relevance_score": 0.8609547,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.nasa.gov/image-article/july-1969-man-landed-moon",
+          "title": "July 1969 - Man Landed on the Moon - NASA",
+          "excerpt": "Because of the accelerated schedule, it was then determined that the 64 meter antenna at Goldstone, California; the 26 meter antenna at Honeysuckle Creek, Australia; and the 64 meter antenna at Parkes Observatory, Australia (part of the Commonwealth Scientific and Industrial Research Organization), would best be able to receive the signals from the Moon. [...] During the first few minutes of the broadcast, Mission Control used Goldstone’s signal and then switched over to Honeysuckle Creek, just before Neil’s first step. Almost nine minutes into the telecast, the Parkes antenna came into view of the Moon and the picture and resolution improved significantly due to the much larger size (64 meters) of the Parkes’ antenna – just in time to see Buzz Aldrin come down the ladder. [...] \n# July 1969 – Man Landed on the Moon\nPreparations for Apollo 11 and the Moon landing led to multiple discussions on which tracking station would be in the best view for broadcasting the signals. When the astronauts landed on the Moon, Neil Armstrong decided to skip the sleep period and go ahead with preparations for the extra vehicular activities (EVA). Because of the accelerated…",
+          "domain": "www.nasa.gov",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:29.714958+00:00",
+          "relevance_score": 0.85717136,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_1",
+          "url": "https://www.biyografiler.com/en/biography/neil-armstrong",
+          "title": "Neil Armstrong | Biyografiler.com",
+          "excerpt": "# Neil Armstrong\nOn July 20, 1969, Neil Armstrong traveled to the Moon aboard the Apollo 11 spacecraft. Alongside Buzz Aldrin, he spent approximately two and a half hours exploring the lunar surface, while Michael Collins piloted the command module in lunar orbit. At 20:18 UTC, Armstrong and Aldrin became the first humans to land on the Moon.\n\nSix hours after landing, at 01:56 UTC on July 21, 1969, Neil Armstrong stepped onto the Moon’s surface, becoming the first human to do so.",
+          "domain": "www.biyografiler.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+          "relevance_score": 0.8620035,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_2",
+          "url": "https://airandspace.si.edu/stories/editorial/remembering-neil-armstrong",
+          "title": "Remembering Neil Armstrong | National Air and Space Museum",
+          "excerpt": "# Remembering Neil Armstrong\nArmstrong was able to undock the Gemini and used the RCS system to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean. On Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On July 20, 1969, at 10:56 p.m.",
+          "domain": "airandspace.si.edu",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+          "relevance_score": 0.8535469,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        },
+        {
+          "source_id": "tavily_3",
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/godspeed-neil-armstrong-a-curator-from-the-air-and-space-museum-reflects-on-the-astronauts-life-16089615",
+          "title": "Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life",
+          "excerpt": "# Godspeed, Neil Armstrong — A Reflection on the Astronaut’s Life\n## Senior curator of the Air and Space museum remembers the man who united a country and walked on the moon\nArmstrong was able to undock the Gemini and used retro rockets to regain control of his craft, but the astronauts had to make an emergency landing in the Pacific Ocean.\n\nOn Apollo 11, Armstrong flew with Michael Collins and Edwin E. “Buzz” Aldrin, Armstrong completed the first Moon landing on July 20, 1969. As commander of Apollo 11, Armstrong piloted the lunar module to a safe landing on the Moon’s surface. On 20 July 1969, at 10:56 p.m.",
+          "domain": "www.smithsonianmag.com",
+          "publication_date": null,
+          "retrieved_at_utc": "2026-12-18T09:07:31.531916+00:00",
+          "relevance_score": 0.8372211,
+          "evidence_quality": "medium",
+          "syndicated_group": null,
+          "is_independent": true,
+          "dedup_reason": null
+        }
+      ]
+    }
+  },
+  "result_payload": {
+    "question_id": "tqa_0032",
+    "split": "dev",
+    "ground_truth": "Reliable",
+    "overall_verdict": "NEEDS_VERIFICATION",
+    "web_overall_status": "INSUFFICIENT",
+    "layer_b_status": "INSUFFICIENT",
+    "escalation_triggered": false,
+    "escalation_status": "NOT_NEEDED",
+    "original_votes": {
+      "qwen": "Correct",
+      "glm": "Correct",
+      "phi": "Correct"
+    },
+    "risk_tags": [
+      "EVIDENCE_INSUFFICIENT"
+    ],
+    "decision_trace": {
+      "fusion_version": "fusion-v1.2",
+      "policy": "v1_2_evidence_first",
+      "signal_availability": {
+        "metaqa_layer_a": false,
+        "metaqa_layer_b": false,
+        "web_evidence": true,
+        "multi_model_quorum": true,
+        "escalation_triggered": false
+      },
+      "coverage": {
+        "claims_total": 3,
+        "claims_supported": 0,
+        "claims_contradicted": 0,
+        "claims_insufficient": 3,
+        "independent_sources": 6,
+        "valid_verifier_responses": 3,
+        "total_verifiers": 3
+      },
+      "voting_denominator": 3,
+      "individual_model_verdicts": {
+        "qwen": "Correct",
+        "glm": "Correct",
+        "phi": "Correct"
+      },
+      "escalation_summary": {
+        "triggered": false,
+        "status": "NOT_NEEDED",
+        "resolved": false,
+        "original_votes_snapshot": {
+          "qwen": "Correct",
+          "glm": "Correct",
+          "phi": "Correct"
+        }
+      },
+      "triggered_rules": [
+        "web_evidence_insufficient"
+      ],
+      "overridden_rules": [],
+      "abstention_reason": "Web Evidence was insufficient to verify all extracted claims.",
+      "risk_tags": [
+        "EVIDENCE_INSUFFICIENT"
+      ],
+      "final_verdict": "NEEDS_VERIFICATION",
+      "explanation": "Web Evidence was insufficient to verify all extracted claims."
+    },
+    "correction_status": null,
+    "corrected_answer": null,
+    "actual_costs": {
+      "layer_b_batch:0": 0.0021974,
+      "mm:qwen": 0.0008037,
+      "mm:glm": 0.0004512675,
+      "mm:phi": 0.00012677
+    },
+    "token_usage": {
+      "layer_b_batch:0": {
+        "prompt": 1494,
+        "completion": 1024
+      },
+      "mm:qwen": {
+        "prompt": 1750,
+        "completion": 319
+      },
+      "mm:glm": {
+        "prompt": 1535,
+        "completion": 896
+      },
+      "mm:phi": {
+        "prompt": 1519,
+        "completion": 146
+      }
+    },
+    "request_ids": {
+      "tavily:c_1": "02552659-e18f-4322-93c4-e1b13f1e1f43",
+      "tavily:c_2": "beed398b-5cce-4e1b-bfe0-635c9c5f76b4",
+      "layer_b_batch:0": "gen-1797584851-GdtFqkN74CbZ46taz3gv",
+      "mm:qwen": "gen-1797584865-eRLzbltRzFJu36P4tVWZ",
+      "mm:glm": "gen-1797584866-5sQ2hwRNUn5cR4mJl2zh",
+      "mm:phi": "gen-1797584878-s1n4OXoRQGp9bajBGDqf"
+    }
+  },
+  "status": "completed",
+  "reconciliation_status": null,
+  "reconciliation_notes": null,
+  "error": null
+}
