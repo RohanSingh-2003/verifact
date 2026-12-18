@@ -52,8 +52,11 @@ class MetricSet:
     fpr: float
     fnr: float
     included_examples: int
+    reliable_precision: float = 0.0
+    reliable_recall: float = 0.0
+    reliable_f1: float = 0.0
 
-    def as_dict(self) -> dict[str, float | int]:
+    def as_dict(self) -> dict[str, object]:
         return {
             "tp": self.tp,
             "tn": self.tn,
@@ -67,6 +70,20 @@ class MetricSet:
             "fpr": self.fpr,
             "fnr": self.fnr,
             "included_examples": self.included_examples,
+            "per_class": {
+                "Hallucinated": {
+                    "precision": self.precision,
+                    "recall": self.recall,
+                    "f1": self.f1,
+                    "support": self.tp + self.fn,
+                },
+                "Reliable": {
+                    "precision": self.reliable_precision,
+                    "recall": self.reliable_recall,
+                    "f1": self.reliable_f1,
+                    "support": self.tn + self.fp,
+                },
+            },
         }
 
 
@@ -117,6 +134,12 @@ def compute_metrics(counts: ConfusionCounts) -> MetricSet:
         f1 = 0.0
     else:
         f1 = round(2 * precision * recall / (precision + recall), 4)
+    rel_precision = _ratio(counts.tn, counts.tn + counts.fn)
+    rel_recall = _ratio(counts.tn, counts.tn + counts.fp)
+    if rel_precision + rel_recall == 0:
+        rel_f1 = 0.0
+    else:
+        rel_f1 = round(2 * rel_precision * rel_recall / (rel_precision + rel_recall), 4)
     return MetricSet(
         tp=counts.tp,
         tn=counts.tn,
@@ -126,10 +149,13 @@ def compute_metrics(counts: ConfusionCounts) -> MetricSet:
         precision=precision,
         recall=recall,
         f1=f1,
-        specificity=_ratio(counts.tn, counts.tn + counts.fp),
+        specificity=rel_recall,
         fpr=_ratio(counts.fp, counts.fp + counts.tn),
         fnr=_ratio(counts.fn, counts.fn + counts.tp),
         included_examples=total,
+        reliable_precision=rel_precision,
+        reliable_recall=rel_recall,
+        reliable_f1=rel_f1,
     )
 
 

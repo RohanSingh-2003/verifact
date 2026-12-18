@@ -222,6 +222,22 @@ def _row_to_scored_dict(r: EvaluationResult) -> dict[str, Any]:
     multi_pred = _parse_classification(r.multi_model_prediction)
     combined_pred = _parse_classification(r.combined_prediction)
 
+    metaqa_calls_completed = 0
+    metaqa_calls_expected = 0
+    metaqa_not_sure_rate = float(getattr(r, "not_sure_rate", None) or 0.0)
+    metaqa_partial = False
+    if getattr(r, "component_details_json", None):
+        try:
+            details = json.loads(r.component_details_json)
+            mq = details.get("metaqa") or {}
+            metaqa_calls_completed = int(mq.get("verifier_calls_completed") or 0)
+            metaqa_calls_expected = int(mq.get("verifier_calls_expected") or 0)
+            if mq.get("not_sure_rate") is not None:
+                metaqa_not_sure_rate = float(mq["not_sure_rate"])
+            metaqa_partial = bool(mq.get("partial_coverage") or mq.get("completion") == "partial")
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("Failed to parse component_details_json for row %s: %s", r.id, exc)
+
     return {
         "actual": actual_enum,
         "score": r.metaqa_score if r.metaqa_score is not None else r.hallucination_score,
@@ -237,6 +253,10 @@ def _row_to_scored_dict(r: EvaluationResult) -> dict[str, Any]:
         "combined_outcome": r.combined_outcome,
         "ground_truth_source": r.ground_truth_source,
         "judge_verdict": None,
+        "metaqa_calls_completed": metaqa_calls_completed,
+        "metaqa_calls_expected": metaqa_calls_expected,
+        "not_sure_rate": metaqa_not_sure_rate,
+        "metaqa_partial": metaqa_partial,
     }
 
 
@@ -1418,10 +1438,17 @@ async def run_evaluation(
                     claim_texts = [c.text for c in web_result.claims] if web_result and web_result.claims else None
 
                     evidence_snippet = None
+                    evidence_sources: list[dict[str, Any]] = []
+                    as_of_date = getattr(example, "snapshot_date", None)
 
                     if web_result and web_result.claims:
 
-                        snippets = [s.snippet for c in web_result.claims for s in c.sources if s.snippet]
+                        for c in web_result.claims:
+                            for s in c.sources:
+                                if s.snippet:
+                                    evidence_sources.append(s.model_dump() if hasattr(s, "model_dump") else dict(s))
+
+                        snippets = [s["snippet"] for s in evidence_sources if s.get("snippet")]
 
                         if snippets:
 
@@ -1475,6 +1502,8 @@ async def run_evaluation(
                         claims=claim_texts,
 
                         web_evidence=evidence_snippet,
+                        evidence_sources=evidence_sources or None,
+                        as_of_date=as_of_date,
 
                         trace_collector=multi_live_traces if settings.llm_mode != "mock" else None,
 
@@ -1603,40 +1632,30 @@ async def run_evaluation(
             # ── Component D: Combined Assessment ─────────────────────────────
 
             from app.services.verification_summary import (
-
                 OverallVerdict,
-
-                compute_overall_assessment,
-
-                metaqa_signal_from_run,
-
-                web_signal_from_evidence,
-
+                build_verification_summary,
             )
 
-            metaqa_sig = metaqa_signal_from_run(
-
+            metaqa_coverage_info = {
+                "verified_mutations": detection.verified_count,
+                "expected_mutations": detection.expected_count,
+                "verifier_calls_completed": detection.verifier_calls_completed,
+                "verifier_calls_expected": detection.verifier_calls_expected,
+                "is_partial": detection.metaqa_completion == "partial",
+            }
+            summary_dict = build_verification_summary(
                 status=RunStatus.COMPLETED,
-
                 classification=metaqa_pred,
-
                 score=metaqa_score,
-
-            )
-
-            web_sig = web_signal_from_evidence(web_result)
-
-            overall_verdict, _, _, _, combined_risk, _web_risk = compute_overall_assessment(
-
-                metaqa_signal=metaqa_sig,
-
-                metaqa_score=metaqa_score,
-
-                web_signal=web_sig,
-
+                threshold=chosen_threshold,
                 web_evidence=web_result,
-
+                multi_model_summary=multi_summary,
+                metaqa_coverage=metaqa_coverage_info,
             )
+            overall_verdict = OverallVerdict(summary_dict["overall_verdict"])
+            combined_risk = summary_dict["combined_risk_score"]
+            metaqa_signal_str = summary_dict["metaqa_signal"]
+            web_signal_str = summary_dict["web_signal"]
 
             combined_pred = None
 
@@ -1718,6 +1737,16 @@ async def run_evaluation(
 
                     "expected_count": detection.expected_count,
 
+                    "verifier_calls_completed": detection.verifier_calls_completed,
+
+                    "verifier_calls_expected": detection.verifier_calls_expected,
+
+                    "verifier_calls_failed": max(
+                        0, detection.verifier_calls_expected - detection.verifier_calls_completed
+                    ),
+
+                    "partial_coverage": detection.metaqa_completion == "partial",
+
                     "not_sure_rate": detection.not_sure_rate,
 
                     "completion": detection.metaqa_completion,
@@ -1786,9 +1815,9 @@ async def run_evaluation(
 
                     "overall_verdict": overall_verdict.value,
 
-                    "metaqa_signal": metaqa_sig.value,
+                    "metaqa_signal": metaqa_signal_str,
 
-                    "web_signal": web_sig.value,
+                    "web_signal": web_signal_str,
 
                 },
 
@@ -2007,6 +2036,10 @@ async def run_evaluation(
                 "combined_outcome": combined_outcome,
                 "ground_truth_source": decision.source.value,
                 "judge_verdict": judge_verdict,
+                "metaqa_calls_completed": detection.verifier_calls_completed,
+                "metaqa_calls_expected": detection.verifier_calls_expected,
+                "not_sure_rate": detection.not_sure_rate,
+                "metaqa_partial": detection.metaqa_completion == "partial",
             }
             run.completed_examples = len(completed_positions)
             if run.worker_id:
@@ -2199,6 +2232,27 @@ async def run_evaluation(
 
         combined_coverage = round(len(combined_eval_items) / total_labeled_count, 4) if total_labeled_count > 0 else 0.0
 
+        total_metaqa_calls_completed = sum(int(item.get("metaqa_calls_completed") or 0) for item in scored_rows)
+        total_metaqa_calls_expected = sum(int(item.get("metaqa_calls_expected") or 0) for item in scored_rows)
+        total_metaqa_calls_failed = max(0, total_metaqa_calls_expected - total_metaqa_calls_completed)
+        metaqa_partial_runs = sum(1 for item in scored_rows if item.get("metaqa_partial"))
+        metaqa_coverage = (
+            round(total_metaqa_calls_completed / total_metaqa_calls_expected, 4)
+            if total_metaqa_calls_expected > 0
+            else (1.0 if total_labeled_count > 0 else 0.0)
+        )
+        mean_not_sure_rate = (
+            round(sum(float(item.get("not_sure_rate") or 0.0) for item in scored_rows) / len(scored_rows), 4)
+            if scored_rows
+            else 0.0
+        )
+        metaqa_abstained = total_labeled_count - len([item for item in labeled if item["predicted"] is not None])
+        excluded_unlabeled = total_eval_examples - total_labeled_count
+        raw_call_stats = eval_llm.stats()
+        total_provider_calls = int(raw_call_stats.get("total") or raw_call_stats.get("calls") or 0)
+        failed_provider_calls = int(raw_call_stats.get("failed") or 0)
+        failed_call_rate = round(failed_provider_calls / total_provider_calls, 4) if total_provider_calls > 0 else 0.0
+
         # Assemble summary metrics dictionary
 
         component_metrics_summary = {
@@ -2209,9 +2263,29 @@ async def run_evaluation(
 
                 "total_examples": total_eval_examples,
 
-                "coverage": 1.0,
+                "excluded_unlabeled_examples": excluded_unlabeled,
 
-                "abstained_examples": 0,
+                "coverage": metaqa_coverage,
+
+                "verifier_calls_expected": total_metaqa_calls_expected,
+
+                "verifier_calls_completed": total_metaqa_calls_completed,
+
+                "verifier_calls_failed": total_metaqa_calls_failed,
+
+                "partial_runs": metaqa_partial_runs,
+
+                "not_sure_rate": mean_not_sure_rate,
+
+                "abstained_examples": metaqa_abstained,
+
+            },
+
+            "call_stats": {
+
+                **raw_call_stats,
+
+                "failed_call_rate": failed_call_rate,
 
             },
 

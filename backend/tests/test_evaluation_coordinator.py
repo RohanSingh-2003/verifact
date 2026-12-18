@@ -1108,14 +1108,14 @@ def test_error_messages_returned_by_apis_are_sanitized() -> None:
     assert "[REDACTED_API_KEY]" in sanitized_google
 
     # Path redacted
-    with_path = r"Error reading configuration file at C:\Users\Rohan\Desktop\secret\config.json"
+    with_path = r"Error reading configuration file at C:\Users\example_user\Desktop\secret\config.json"
     sanitized_path = sanitize_evaluation_error(with_path)
-    assert r"C:\Users\Rohan" not in sanitized_path
+    assert r"C:\Users\example_user" not in sanitized_path
     assert "[REDACTED_PATH]" in sanitized_path
 
     # Traceback condensed and sanitized
     tb = """Traceback (most recent call last):
-  File "C:\\Users\\Rohan\\app\\main.py", line 42, in run
+  File "C:\\Users\\example_user\\app\\main.py", line 42, in run
     raise ValueError("Internal token: gsk_1234567890abcdef12345")
 ValueError: Internal token: gsk_1234567890abcdef12345"""
     sanitized_tb = sanitize_evaluation_error(tb)
