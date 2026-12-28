@@ -1,0 +1,21 @@
+{
+  "source_file": "docs\\research\\gate4\\raw_outputs\\scope_bc_dev_results.jsonl",
+  "total_dev_completed": 440,
+  "searches_executed_gt_0_and_sources_eq_0": 98,
+  "verdicts_among_98": {
+    "NO_CLAIMS": 98
+  },
+  "claims_count_dist_among_98": {
+    "0": 98
+  },
+  "searches_executed_dist_among_98": {
+    "3": 44,
+    "2": 54
+  },
+  "web_error_non_null_among_98": 0,
+  "reused_pre_grounded_among_98": 0,
+  "classification": {
+    "genuine_empty_claim_extraction": "RULED OUT (searches_executed > 0 requires extract_web_claims() to return >= 1 claim; see pipeline.py:540-550).",
+    "search_api_failure_vs_relevance_filter_removal": "UNVERIFIED (run_gate4_scope_bc.py did not persist web_result.error, raw Tavily responses, or pre-filter hit counts; claims=[] was hardcoded at run_gate4_scope_bc.py:281)."
+  }
+}
