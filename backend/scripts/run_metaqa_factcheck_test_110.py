@@ -245,9 +245,7 @@ def _load_attempt_state(path: Path) -> tuple[set[str], dict[str, int]]:
             continue
         attempts[qid] = max(attempts.get(qid, 0) + 1, int(obj.get("attempt_number") or 0))
         status = obj.get("record_status")
-        if status in ("completed", "needs_review_failed"):
-            finalized.add(qid)
-        elif status == "incomplete" and attempts[qid] >= 2:
+        if status in ("completed", "needs_review_failed") or (status == "incomplete" and attempts[qid] >= 2):
             finalized.add(qid)
     return finalized, attempts
 
@@ -442,6 +440,7 @@ async def run_record_live(
     try:
         muts = await generate_mutations(
             eval_llm,
+            model=CORRECTION_GENERATOR_MODEL,
             question=q_text,
             answer=base_answer.text,
             synonym_count=3,
@@ -766,6 +765,8 @@ async def main_async(args: argparse.Namespace) -> int:
     if not args.dry_run:
         from app.llm.providers import ModelClientLLMAdapter
 
+        # Ensure relative SQLite URL (`sqlite:///./data/verifact.db`) resolves to backend/data/verifact.db
+        os.chdir(BACKEND_DIR)
         settings = get_settings()
         if settings.llm_mode != "live":
             raise RuntimeError(f"Expected LLM_MODE=live, got {settings.llm_mode!r}")
