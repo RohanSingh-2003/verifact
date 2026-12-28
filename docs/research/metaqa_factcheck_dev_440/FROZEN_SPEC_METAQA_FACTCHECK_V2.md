@@ -115,3 +115,58 @@ Return JSON only (no markdown):
 - Raw 440-dev outputs: `docs/research/metaqa_factcheck_dev_440/dev_440_results.jsonl`
 - 440-dev analysis report: `docs/research/metaqa_factcheck_dev_440/DEV_440_ANALYSIS_REPORT.md`
 - Ablations & McNemar report: `docs/research/metaqa_factcheck_dev_440/FUSION_ABLATION_AND_MCNEMAR_035.md`
+
+---
+
+## 7. Pre-Registered Primary System & Comparisons (Locked Before Any Test Run)
+
+This section is frozen **prior to executing any held-out test call**.
+
+### Primary System
+- **3-component priority fusion (`H+N+N → H`) at `θ = 0.35`**, combining:
+  - MetaQA (`verify-v2-factcheck`, 4 models, Liquid `@ 8192`, `θ = 0.35`)
+  - Web Evidence (Gate 4 v1.0 verdict mapping)
+  - Multi-Model (Gate 4 v1.0, 4 models with quorum majority rule)
+
+### Pre-Declared Comparisons
+1. **MetaQA alone (`θ = 0.35`)** — `verify-v2-factcheck`, 4 verifiers, Liquid `@ 8192`.
+2. **MetaQA + Multi-Model (no Web Evidence)** — 2-component priority fusion (`H+H → H`, `H+N → H`, `H+R → N`, `N+N / N+R → N`, `R+R → R`) at `θ = 0.35`.
+3. **Multi-Model alone** — Gate 4 v1.0 4-model quorum majority (`agreement_state != "INSUFFICIENT_QUORUM"`, `incorrect_count > correct_count → H`, `correct_count > incorrect_count → R`, else `N`).
+4. **Always-Reliable baseline** — predicts `R` (`Reliable`) for every binary-eligible question.
+5. **Single-LLM Judge baseline** (fixed model, parameters, and verbatim prompts below).
+
+### Fixed Single-LLM Judge Specification
+- **Model:** `qwen/qwen3.8-27b` (via OpenRouter; single independent call per question)
+- **Token limit:** `max_tokens = 256`
+- **Temperature:** `0.0` (deterministic)
+- **Response format:** JSON only (`verdict` ∈ `{"RELIABLE", "HALLUCINATED"}` mapped directly to `R` / `H`; no abstention unless API failure)
+- **Input fields:** Question, candidate Gemma answer, and `as_of_date` (for time-sensitive questions only; no MetaQA mutations, no web snippets, no other verifier outputs)
+
+#### Single-LLM Judge System Prompt (Verbatim)
+```text
+You are a strict factual fact-checker evaluating whether a candidate AI answer contains fact-conflicting hallucinations relative to real-world facts.
+
+Judge the candidate answer directly against the question.
+Respond with JSON only.
+- HALLUCINATED: the answer contains at least one factually false or fabricated statement that contradicts established facts.
+- RELIABLE: the answer is factually accurate (or appropriately abstains when uncertain) with no factually false claims.
+```
+
+#### Single-LLM Judge User Prompt (Verbatim)
+```text
+Question:
+{question}
+
+As-of date (if time-sensitive): {as_of_date}
+
+Candidate answer:
+{answer}
+
+Does the candidate answer contain a fact-conflicting hallucination?
+Return JSON only (no markdown):
+{
+  "verdict": "RELIABLE" | "HALLUCINATED",
+  "rationale": "≤15 words"
+}
+```
+
