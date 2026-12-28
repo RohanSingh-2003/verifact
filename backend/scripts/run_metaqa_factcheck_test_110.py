@@ -33,6 +33,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
+if "--dry-run" not in sys.argv:
+    # Must happen BEFORE importing `app.*` so relative SQLite URL resolves to backend/data/verifact.db.
+    os.chdir(BACKEND_DIR)
 
 from app.config import get_settings
 from app.llm.prompts import VERIFY_PROMPT_VERSION
@@ -765,11 +768,11 @@ async def main_async(args: argparse.Namespace) -> int:
     if not args.dry_run:
         from app.llm.providers import ModelClientLLMAdapter
 
-        # Ensure relative SQLite URL (`sqlite:///./data/verifact.db`) resolves to backend/data/verifact.db
         os.chdir(BACKEND_DIR)
         settings = get_settings()
         if settings.llm_mode != "live":
             raise RuntimeError(f"Expected LLM_MODE=live, got {settings.llm_mode!r}")
+        print(f"[runner] db_path={DB_PATH} initial_or_cost=${_db_openrouter_cost():.6f}", flush=True)
         eval_llm = ModelClientLLMAdapter(get_model_client(DEFAULT_MODEL_ID, settings), settings=settings)
         search_client = build_web_search_client(settings)
 
