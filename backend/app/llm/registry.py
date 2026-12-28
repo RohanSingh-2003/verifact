@@ -83,6 +83,7 @@ VERIFIER_MAX_TOKENS_BY_MODEL: dict[str, int] = {
 VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH: dict[tuple[str, str], int] = {
     ("z-ai/glm-4.7-flash", "independent"): 4096,
     ("qwen/qwen3.8-27b", "independent"): 4096,
+    ("liquid/lfm-2.5-24b-a2b", "metaqa"): 8192,
     ("liquid/lfm-2.5-24b-a2b", "independent"): 8192,
     ("microsoft/phi-4", "independent"): 2048,
 }
