@@ -84,7 +84,6 @@ async def verify_mutation(
             system_prompt=VERIFY_SYSTEM,
             user_prompt=VERIFY_USER.format(
                 question=question,
-                answer=answer,
                 statement=statement,
             ),
             max_tokens=max_tokens,

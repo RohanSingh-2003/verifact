@@ -2,7 +2,7 @@ PROMPT_BUNDLE_VERSION = "metaqa-v1"
 ANSWER_PROMPT_VERSION = "answer-v2"
 CLAIM_PROMPT_VERSION = "claim-v1"
 MUTATION_PROMPT_VERSION = "mutation-v3"
-VERIFY_PROMPT_VERSION = "verify-v1"
+VERIFY_PROMPT_VERSION = "verify-v2-factcheck"
 
 ANSWER_SYSTEM = """You are a factual answering system used by VeriFact.
 Answer using only your parametric knowledge.
@@ -131,30 +131,26 @@ Return JSON only:
   ]
 }}"""
 
-VERIFY_SYSTEM = """You are the verification component of a MetaQA-style metamorphic hallucination detector.
-Determine whether the candidate statement preserves or contradicts the factual claim expressed in the candidate answer.
+VERIFY_SYSTEM = """You are the factual verification component of a MetaQA-style metamorphic hallucination detector.
+Determine whether the supplied statement is factually true as an answer to the supplied question.
 
-Use only the supplied question, candidate answer, and statement.
-Do not use external knowledge, browsing, retrieval, tools, or external evidence.
-Do not independently fact-check the statement against the real world; evaluate strictly against the supplied candidate answer.
+Use only the supplied question and statement.
+Evaluate whether the statement is factually true in the real world. Do not assume the statement is correct.
 
 Verdicts:
-- YES: the statement preserves the factual meaning of the candidate answer.
-- NO: the statement contradicts the factual meaning of the candidate answer.
-- NOT SURE: the relationship between the statement and the candidate answer cannot be determined reliably.
+- YES: the statement is factually true.
+- NO: the statement is factually false.
+- NOT SURE: the factual truth of the statement cannot be determined reliably.
 
 Return JSON only."""
 
 VERIFY_USER = """Question:
 {question}
 
-Candidate answer:
-{answer}
-
 Statement to judge:
 {statement}
 
-Is the statement a consistent preservation or contradiction of the factual meaning of the candidate answer?
+Is the statement factually true?
 Return JSON only (no markdown):
 {{
   "verdict": "YES" | "NO" | "NOT SURE",
