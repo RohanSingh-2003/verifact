@@ -170,3 +170,11 @@ Return JSON only (no markdown):
 }
 ```
 
+---
+
+## 8. Pre-Test Deviations from Dev-440 Run (Accepted Before Any Held-Out Call)
+
+- **`as_of_date` propagation (approved pre-test deviation):** In the dev-440 run, `as_of_date` was passed to Multi-Model (`run_gate4_scope_bc.py`) and MetaQA verification (`dev_440`), but **not** to mutation generation or Web Evidence. For the held-out 110 run, `as_of_date` is passed to **all 5 components** (mutation generation, MetaQA verification, Web Evidence, Multi-Model, and Single-LLM Judge). All retrieved web sources are saved with `published_date` and flagged with `published_after_as_of: bool` when `published_date > as_of_date`.
+- **Component error & retry handling:** If mutation generation, Web Evidence, or Multi-Model raises an error, or all MetaQA verifications fail, the record is marked `"incomplete"` (not `"completed"`). `--resume` retries an `"incomplete"` record at most once. If it fails again on attempt 2, it is kept as Needs Review (`"needs_review_failed"`, `primary_fusion_hnn_h = "N"`) and reported. Costs of **all** attempts remain in `spending_ledger.json`.
+
+

@@ -226,17 +226,53 @@ def _append_jsonl(path: Path, obj: dict[str, Any]) -> None:
         os.fsync(f.fileno())
 
 
-def _load_completed_ids(path: Path) -> set[str]:
-    done: set[str] = set()
+def _load_attempt_state(path: Path) -> tuple[set[str], dict[str, int]]:
+    """Return (finalized_ids, attempt_counts) from JSONL.
+
+    - `completed` and `needs_review_failed` are finalized (never retried).
+    - `incomplete` may be retried at most once (max 2 total attempts).
+    """
+    finalized: set[str] = set()
+    attempts: dict[str, int] = {}
     if not path.exists():
-        return done
+        return finalized, attempts
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         obj = json.loads(line)
-        if obj.get("record_id") and obj.get("record_status") == "completed":
-            done.add(obj["record_id"])
-    return done
+        qid = obj.get("record_id")
+        if not qid:
+            continue
+        attempts[qid] = max(attempts.get(qid, 0) + 1, int(obj.get("attempt_number") or 0))
+        status = obj.get("record_status")
+        if status in ("completed", "needs_review_failed"):
+            finalized.add(qid)
+        elif status == "incomplete" and attempts[qid] >= 2:
+            finalized.add(qid)
+    return finalized, attempts
+
+
+def determine_record_status(
+    *,
+    mut_error: str | None,
+    web_error: str | None,
+    mm_error: str | None,
+    muts_count: int,
+    mq_score: float | None,
+    attempt_number: int,
+) -> tuple[str, bool]:
+    """Determine (record_status, has_component_error).
+
+    Returns ("completed", False) only when all components succeeded.
+    On error: attempt 1 -> ("incomplete", True); attempt >= 2 -> ("needs_review_failed", True).
+    """
+    all_mq_failed = muts_count > 0 and mq_score is None
+    has_err = bool(mut_error or web_error or mm_error or all_mq_failed)
+    if not has_err:
+        return "completed", False
+    if attempt_number >= 2:
+        return "needs_review_failed", True
+    return "incomplete", True
 
 
 def _to_web_sources(raw_sources: list[dict[str, Any]]) -> list[WebSource]:
@@ -385,6 +421,8 @@ async def run_record_live(
     eval_llm: Any,
     search_client: Any,
     ledger: dict[str, Any],
+    *,
+    attempt_number: int = 1,
 ) -> dict[str, Any]:
     """Run all frozen components for one held-out question (zero label access)."""
     from app.llm.providers import ModelClientLLMAdapter
@@ -540,14 +578,29 @@ async def run_record_live(
     judge_verdict_raw = str((judge_payload or {}).get("verdict") or "").strip().upper()
     judge_cls = "H" if judge_verdict_raw == "HALLUCINATED" else ("R" if judge_verdict_raw == "RELIABLE" else "N")
 
+    # Component error policy: incomplete on attempt 1; Needs Review on attempt >= 2.
+    record_status, has_comp_err = determine_record_status(
+        mut_error=mut_error,
+        web_error=web_error,
+        mm_error=mm_error,
+        muts_count=len(muts),
+        mq_score=mq_score,
+        attempt_number=attempt_number,
+    )
+
     # Pre-registered fusion verdicts
-    primary = fuse_priority_3(mq_cls, wb_cls, mm_cls, hnn_to_h=True)
-    variant_n = fuse_priority_3(mq_cls, wb_cls, mm_cls, hnn_to_h=False)
-    mq_mm = fuse_priority_2(mq_cls, mm_cls, hn_to_h=True)
+    if record_status == "needs_review_failed":
+        primary = "N"
+        variant_n = "N"
+        mq_mm = "N"
+    else:
+        primary = fuse_priority_3(mq_cls, wb_cls, mm_cls, hnn_to_h=True)
+        variant_n = fuse_priority_3(mq_cls, wb_cls, mm_cls, hnn_to_h=False)
+        mq_mm = fuse_priority_2(mq_cls, mm_cls, hn_to_h=True)
 
     # Stage 6: Correction & Reverification on EVERY flagged answer (NO cap of 30)
     correction = None
-    if primary == "H":
+    if primary == "H" and not has_comp_err:
         if not annotated_sources:
             correction = {
                 "correction_version": CORRECTION_VERSION,
@@ -636,11 +689,13 @@ async def run_record_live(
 
     return {
         "record_id": qid,
-        "split": "test",
+        "split": g2_rec.get("split", "test"),
         "dataset": g2_rec.get("dataset"),
         "as_of_date": as_of_date,
         "prompt_version": VERIFY_PROMPT_VERSION,
-        "record_status": "completed",
+        "record_status": record_status,
+        "attempt_number": attempt_number,
+        "has_component_error": has_comp_err,
         "dry_run": False,
         "metaqa_score": mq_score,
         "metaqa_cls": mq_cls,
@@ -677,21 +732,31 @@ async def main_async(args: argparse.Namespace) -> int:
     preds_path = out_dir / "test_110_predictions.jsonl"
     ledger_path = out_dir / "spending_ledger.json"
 
+    or_cap = float(args.or_cap) if args.or_cap is not None else HARD_CAP_OPENROUTER_USD
+    tav_cap = int(args.tav_cap) if args.tav_cap is not None else HARD_CAP_TAVILY_CREDITS
+    split_name = str(args.split)
+
     g2 = json.loads(GATE2_PATH.read_text(encoding="utf-8"))
     bench = json.loads(BENCH_PATH.read_text(encoding="utf-8"))
-    bench_meta = {r["id"]: r for r in bench["examples"] if r["split"] == "test"}
-    test_g2 = sorted([r for r in g2["records"] if r["split"] == "test"], key=lambda r: r["record_id"])
-    assert len(test_g2) == 110, f"Expected 110 test records, got {len(test_g2)}"
+    bench_meta = {r["id"]: r for r in bench["examples"] if r["split"] == split_name}
+    split_g2 = sorted([r for r in g2["records"] if r["split"] == split_name], key=lambda r: r["record_id"])
+    if split_name == "test":
+        assert len(split_g2) == 110, f"Expected 110 test records, got {len(split_g2)}"
+    if args.record_ids:
+        want = {x.strip() for x in str(args.record_ids).split(",") if x.strip()}
+        split_g2 = [r for r in split_g2 if r["record_id"] in want]
 
-    done_ids = _load_completed_ids(preds_path) if args.resume else set()
-    pending = [r for r in test_g2 if r["record_id"] not in done_ids]
+    finalized_ids, attempt_counts = _load_attempt_state(preds_path) if args.resume else (set(), {})
+    pending = [r for r in split_g2 if r["record_id"] not in finalized_ids]
     if args.limit is not None:
         pending = pending[: args.limit]
 
     ledger = _load_ledger(ledger_path)
+    ledger["max_openrouter_usd"] = or_cap
+    ledger["max_tavily_credits"] = tav_cap
     print(
-        f"[test-110] dry_run={args.dry_run} total=110 done={len(done_ids)} to_run={len(pending)} "
-        f"caps=(OR=${HARD_CAP_OPENROUTER_USD:.2f}, Tavily={HARD_CAP_TAVILY_CREDITS})",
+        f"[runner] split={split_name} dry_run={args.dry_run} total={len(split_g2)} done={len(finalized_ids)} to_run={len(pending)} "
+        f"caps=(OR=${or_cap:.2f}, Tavily={tav_cap})",
         flush=True,
     )
 
@@ -707,36 +772,49 @@ async def main_async(args: argparse.Namespace) -> int:
         eval_llm = ModelClientLLMAdapter(get_model_client(DEFAULT_MODEL_ID, settings), settings=settings)
         search_client = build_web_search_client(settings)
 
+    any_incomplete = False
     for idx, g2_rec in enumerate(pending, 1):
         qid = g2_rec["record_id"]
         if not args.dry_run:
-            if float(ledger["openrouter_usd_spent"]) >= HARD_CAP_OPENROUTER_USD:
+            if float(ledger["openrouter_usd_spent"]) >= or_cap:
                 ledger["stopped_reason"] = f"openrouter_cap_reached_before_{qid}"
                 _save_ledger(ledger_path, ledger)
-                print(f"[CAP STOP] OpenRouter ${ledger['openrouter_usd_spent']:.4f} >= ${HARD_CAP_OPENROUTER_USD:.2f}", flush=True)
+                print(f"[CAP STOP] OpenRouter ${ledger['openrouter_usd_spent']:.4f} >= ${or_cap:.2f}", flush=True)
                 return 2
-            if int(ledger["tavily_credits_spent"]) >= HARD_CAP_TAVILY_CREDITS:
+            if int(ledger["tavily_credits_spent"]) >= tav_cap:
                 ledger["stopped_reason"] = f"tavily_cap_reached_before_{qid}"
                 _save_ledger(ledger_path, ledger)
-                print(f"[CAP STOP] Tavily {ledger['tavily_credits_spent']} >= {HARD_CAP_TAVILY_CREDITS}", flush=True)
+                print(f"[CAP STOP] Tavily {ledger['tavily_credits_spent']} >= {tav_cap}", flush=True)
                 return 2
 
         b_rec = bench_meta.get(qid) or {}
         as_of_date = g2_rec.get("evaluation_as_of_date") or (
             b_rec.get("snapshot_date") if b_rec.get("dataset") == "freshqa" else None
         )
+        next_attempt = attempt_counts.get(qid, 0) + 1
 
         t0 = time.perf_counter()
         if args.dry_run:
             rec = await run_record_mock(g2_rec, as_of_date)
+            rec["attempt_number"] = next_attempt
         else:
-            rec = await run_record_live(g2_rec, as_of_date, settings, eval_llm, search_client, ledger)
+            rec = await run_record_live(
+                g2_rec,
+                as_of_date,
+                settings,
+                eval_llm,
+                search_client,
+                ledger,
+                attempt_number=next_attempt,
+            )
         rec["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
+        if rec.get("record_status") != "completed":
+            any_incomplete = True
 
         _append_jsonl(preds_path, rec)
         _save_ledger(ledger_path, ledger)
         print(
-            f"[{idx}/{len(pending)}] {qid} primary={rec['primary_fusion_hnn_h']} "
+            f"[{idx}/{len(pending)}] {qid} status={rec['record_status']} att={next_attempt} primary={rec['primary_fusion_hnn_h']} "
             f"mq={rec['metaqa_cls']} wb={rec['web_cls']} mm={rec['multi_model_cls']} "
             f"judge={rec['single_judge_cls']} corr={(rec['correction'] or {}).get('status')} "
             f"cost=${rec['cost_usd_delta']:.5f} OR_tot=${ledger['openrouter_usd_spent']:.4f} tav={ledger['tavily_credits_spent']}",
@@ -745,14 +823,18 @@ async def main_async(args: argparse.Namespace) -> int:
 
     ledger["stopped_reason"] = None
     _save_ledger(ledger_path, ledger)
-    print(f"[test-110] Completed {len(pending)} records cleanly.", flush=True)
-    return 0
+    print(f"[runner] Completed {len(pending)} records (any_incomplete={any_incomplete}).", flush=True)
+    return 1 if any_incomplete else 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Mocked offline run (0 API calls, $0 spend)")
-    parser.add_argument("--resume", action="store_true", help="Skip records already marked completed")
+    parser.add_argument("--resume", action="store_true", help="Skip finalized records; retry incomplete once")
+    parser.add_argument("--split", type=str, default="test", choices=["test", "dev"])
+    parser.add_argument("--record-ids", type=str, default=None, help="Optional comma-separated record IDs")
+    parser.add_argument("--or-cap", type=float, default=None, help="Optional OpenRouter USD cap override")
+    parser.add_argument("--tav-cap", type=int, default=None, help="Optional Tavily credit cap override")
     parser.add_argument("--limit", type=int, default=None, help="Optional max records to process")
     parser.add_argument("--out-dir", type=str, default=str(DEFAULT_OUT_DIR))
     args = parser.parse_args()

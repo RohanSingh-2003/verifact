@@ -42,7 +42,16 @@ def test_mocked_dry_run_110_and_corrections(tmp_path: Path) -> None:
     import argparse
 
     out_dir = tmp_path / "dry_110"
-    args = argparse.Namespace(dry_run=True, resume=False, limit=None, out_dir=str(out_dir))
+    args = argparse.Namespace(
+        dry_run=True,
+        resume=False,
+        split="test",
+        record_ids=None,
+        or_cap=None,
+        tav_cap=None,
+        limit=None,
+        out_dir=str(out_dir),
+    )
     rc = asyncio.run(runner.main_async(args))
     assert rc == 0
 
@@ -60,3 +69,33 @@ def test_mocked_dry_run_110_and_corrections(tmp_path: Path) -> None:
     # No labels accessed or written
     assert all("ground_truth" not in r for r in rows)
     assert all("final_adjudicated_label" not in r for r in rows)
+
+
+def test_incomplete_retry_once_then_needs_review(tmp_path: Path) -> None:
+    status1, err1 = runner.determine_record_status(
+        mut_error="boom", web_error=None, mm_error=None, muts_count=0, mq_score=None, attempt_number=1
+    )
+    assert (status1, err1) == ("incomplete", True)
+
+    status2, err2 = runner.determine_record_status(
+        mut_error=None, web_error=None, mm_error=None, muts_count=6, mq_score=None, attempt_number=2
+    )
+    assert (status2, err2) == ("needs_review_failed", True)
+
+    status_ok, err_ok = runner.determine_record_status(
+        mut_error=None, web_error=None, mm_error=None, muts_count=6, mq_score=0.2, attempt_number=1
+    )
+    assert (status_ok, err_ok) == ("completed", False)
+
+    p = tmp_path / "preds.jsonl"
+    p.write_text(
+        json.dumps({"record_id": "q1", "record_status": "incomplete", "attempt_number": 1}) + "\n"
+        + json.dumps({"record_id": "q2", "record_status": "completed", "attempt_number": 1}) + "\n"
+        + json.dumps({"record_id": "q3", "record_status": "incomplete", "attempt_number": 1}) + "\n"
+        + json.dumps({"record_id": "q3", "record_status": "needs_review_failed", "attempt_number": 2}) + "\n",
+        encoding="utf-8",
+    )
+    finalized, attempts = runner._load_attempt_state(p)
+    assert "q1" not in finalized and attempts["q1"] == 1
+    assert "q2" in finalized and attempts["q2"] == 1
+    assert "q3" in finalized and attempts["q3"] == 2
