@@ -322,6 +322,7 @@ async def _search_claims_concurrent(
             accumulated_hits = list(pass1_hits)
             last_query = query
             candidates = [q for q in alt_queries if q.strip().casefold() != query.strip().casefold()] or [query]
+            last_search_err: Exception | None = None
 
             for alt_q in candidates:
                 last_query = alt_q
@@ -349,8 +350,8 @@ async def _search_claims_concurrent(
                                 return ("ok", claim, alt_q, accumulated_hits, countries, None)
                     except WebSearchAuthError as exc:
                         return ("auth", claim, alt_q, accumulated_hits, countries, exc)
-                    except WebSearchError:
-                        pass
+                    except WebSearchError as exc:
+                        last_search_err = exc
 
                 try:
                     hits_gen = await _search_once(
@@ -375,9 +376,11 @@ async def _search_claims_concurrent(
                             return ("ok", claim, alt_q, accumulated_hits, countries, None)
                 except WebSearchAuthError as exc:
                     return ("auth", claim, alt_q, accumulated_hits, countries, exc)
-                except WebSearchError:
-                    pass
+                except WebSearchError as exc:
+                    last_search_err = exc
 
+            if last_search_err is not None and not accumulated_hits:
+                return ("err", claim, last_query, accumulated_hits, countries, last_search_err)
             return ("ok", claim, last_query, accumulated_hits, countries, None)
 
         fb_results = await asyncio.gather(
@@ -772,7 +775,19 @@ async def run_web_evidence(
 
 
 def _finalize(result: WebEvidenceResult) -> WebEvidenceResult:
-    """Attach consistency score without touching MetaQA."""
+    """Attach consistency score without touching MetaQA.
+
+    Never label FAILED or UNAVAILABLE web retrieval as NO_CLAIMS.
+    """
+    if result.status in (WebEvidenceStatus.FAILED, WebEvidenceStatus.UNAVAILABLE):
+        result.consistency_score = None
+        result.consistency_verdict = None
+        result.consistency_verdict_label = (
+            "Web evidence retrieval failed"
+            if result.status is WebEvidenceStatus.FAILED
+            else "Web evidence unavailable"
+        )
+        return result
     result.finalize_score()
     return result
 
