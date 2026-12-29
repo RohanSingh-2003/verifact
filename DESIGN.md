@@ -38,7 +38,7 @@ flowchart LR
 - **Routes & Pages**:
   - `/` -> `DetectPage.tsx` (question submission, `useVerificationPolling`, `AnswerCard`, `AnalysisProgress`, `MutationTabs`, `IndependentVerdictsCard`, `WebEvidencePanel`, `VerificationSummaryPanel`).
   - `/history` -> `HistoryPage.tsx` (`HistoryTable.tsx` audit log).
-  - `/evaluations` -> `EvaluationsPage.tsx` (benchmark runs, JSON archive download, and `components/research/OfflineReviewPanel.tsx`).
+  - `/evaluations` — **Removed from user-facing UI** (`EvaluationsPage.tsx`, sidebar link, `Adjudicator Token` control, and `OfflineReviewPanel.tsx` removed; unknown routes redirect to `/`). Backend `/api/evaluations/*` and `/api/review/offline/*` APIs remain retained.
   - `/metaqa` -> `MetaQAPage.tsx`, `/web-analysis` -> `WebAnalysisPage.tsx`, `/settings` -> `SettingsPage.tsx`.
 - **State & API Layer**: `frontend/src/services/api.ts` and `frontend/src/types/index.ts` mirror backend Pydantic schemas.
 
@@ -169,7 +169,7 @@ sequenceDiagram
 
 1. **Export**: `GET /api/review/offline/export/{evaluation_run_id}` builds a blinded `.docx` packet (`services/offline_review_docx.py`) for Reviewer 1 or Reviewer 2, embedding stable question IDs, run ID, dataset version, and schema version while hiding peer judgments and final adjudicated labels.
 2. **Validate & Import**: `POST /api/review/offline/validate` verifies integrity without DB writes; `POST /api/review/offline/import` atomically stores annotations and flags disagreements.
-3. **Adjudicate**: Researcher resolves disagreements in `OfflineReviewPanel.tsx` via `POST /api/review/adjudicate/{annotation_id}` with audit logging (`annotation_audit_logs`).
+3. **Adjudicate**: Researcher resolves disagreements via backend API `POST /api/review/adjudicate/{annotation_id}` with audit logging (`annotation_audit_logs`). *(The `OfflineReviewPanel.tsx` UI was removed.)*
 
 ---
 
@@ -183,7 +183,7 @@ sequenceDiagram
 ## 18. Security Considerations
 
 - Credentials stored solely in gitignored `.env` files; `routes_settings.py` and `export/json` return masked/redacted values only.
-- `OfflineReviewPanel` and `routes_review.py` enforce blinded isolation prior to adjudication.
+- Backend `routes_review.py` enforces blinded isolation prior to adjudication.
 - SQLite triggers (`immutability.py`) prevent silent tampering with persisted research evidence.
 
 ---
@@ -191,5 +191,5 @@ sequenceDiagram
 ## 19. Testing Strategy
 
 - **Backend (`backend/tests/`)**: Offline deterministic `pytest` suite (`LLM_MODE=mock`, in-memory SQLite) + `ruff check .`. Covers MetaQA scoring, Web Evidence filtering, OpenRouter key-pool rotation, token-budget resolution, empty-completion handling, incremental traces, SQLite triggers, and offline `.docx` round-trips.
-- **Frontend (`frontend/src/**/*.test.tsx`)**: Vitest + Testing Library covering `DetectPage` components, `EvaluationsPage` JSON export, `OfflineReviewPanel`, formatting helpers, and layout behavior, plus `tsc -b && vite build`.
+- **Frontend (`frontend/src/**/*.test.tsx`)**: Vitest + Testing Library covering `DetectPage` components, formatting helpers, and layout behavior (`32` passing tests after removing the `EvaluationsPage` and `OfflineReviewPanel` UI tests), plus `tsc -b && vite build`.
 - **CI (`.github/workflows/ci.yml`)**: Runs backend (`ruff check .`, `pytest`) and frontend (`npm ci`, `npm run build`) on pushes and pull requests to `main`/`master`.

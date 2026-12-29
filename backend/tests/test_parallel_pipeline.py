@@ -435,7 +435,7 @@ async def test_partial_metaqa_when_one_mutation_times_out() -> None:
 
     async def flake_complete_json(*args, **kwargs):
         user_prompt = kwargs.get("user_prompt", "")
-        if "Is the statement a consistent" in user_prompt:
+        if "Is the statement factually true?" in user_prompt:
             call_count["verify"] += 1
             if call_count["verify"] == 2:
                 raise LLMTimeoutError("Simulated timeout on mutation 2")

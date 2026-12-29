@@ -42,8 +42,8 @@ LLMs produce fluent, authoritative responses that frequently contain fabricated 
 | **UC-01** | Submit a factual question on `/` (`DetectPage`) and inspect progressive MetaQA, Peer Review, and Web Evidence results | **Implemented** |
 | **UC-02** | Browse, search, and filter past interactive runs on `/history` (`HistoryPage`) | **Implemented** |
 | **UC-03** | Inspect backend health, active OpenRouter models, and theme settings on `/settings` (`SettingsPage`) | **Implemented** |
-| **UC-04** | Launch, pause, resume, inspect, and export CSV/JSON archives of benchmark evaluations on `/evaluations` (`EvaluationsPage`) | **Implemented** |
-| **UC-05** | Export blinded `.docx` review packets, validate/import completed `.docx` files, and adjudicate disagreements via `OfflineReviewPanel` | **Implemented** |
+| **UC-04** | Launch, pause, resume, inspect, and export CSV/JSON archives of benchmark evaluations via backend API/CLI (`/api/evaluations/*`) | **Implemented (Backend/CLI only; `/evaluations` UI removed)** |
+| **UC-05** | Export blinded `.docx` review packets, validate/import completed `.docx` files, and adjudicate disagreements via backend `/api/review/offline/*` APIs | **Implemented (Backend API only; `OfflineReviewPanel` UI removed)** |
 | **UC-06** | Execute formal benchmark evaluation on `hallucination_benchmark_frozen.json` (`test` split) after human adjudication | **Pending Research Task** |
 
 ---
@@ -79,7 +79,7 @@ LLMs produce fluent, authoritative responses that frequently contain fabricated 
 ## 9. User Workflows
 
 1. **Interactive Detection (`/`)**: Submit question -> `POST /api/detect` returns `DetectResponse` (`status="answer_ready"`, `overall_status="running"`) -> frontend polls `GET /api/runs/{run_id}` until terminal completion -> inspect MetaQA mutations, Peer Verdicts, Web Evidence, and Verification Summary.
-2. **Research Benchmark & Offline Review (`/evaluations`)**: Run or resume evaluation -> download JSON archive (`GET /api/evaluations/{id}/export/json`) -> export blinded `.docx` packets (`GET /api/review/offline/export/{evaluation_run_id}`) -> reviewers annotate offline -> validate (`POST /api/review/offline/validate`) -> import (`POST /api/review/offline/import`) -> adjudicate disagreements (`POST /api/review/adjudicate/{annotation_id}`).
+2. **Research Benchmark & Offline Review (Backend API / CLI)**: Run or resume evaluation via `POST /api/evaluations/run` -> download JSON archive (`GET /api/evaluations/{id}/export/json`) -> export blinded `.docx` packets (`GET /api/review/offline/export/{evaluation_run_id}`) -> reviewers annotate offline -> validate (`POST /api/review/offline/validate`) -> import (`POST /api/review/offline/import`) -> adjudicate disagreements (`POST /api/review/adjudicate/{annotation_id}`). *(The user-facing `/evaluations` frontend page was removed; backend routes remain active.)*
 
 ---
 

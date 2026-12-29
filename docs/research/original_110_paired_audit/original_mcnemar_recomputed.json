@@ -1,0 +1,262 @@
+{
+  "primary_system": "Original Primary Fusion (H+N+N->H, theta=0.35)",
+  "source_predictions": "docs\\research\\metaqa_factcheck_test_110\\test_110_predictions.jsonl",
+  "source_ground_truth": "docs\\research\\annotation_packages\\v1.0-frozen\\test_set_annotations_restricted.json",
+  "method": {
+    "p_value": "Exact two-sided binomial test on discordant pairs (b, c) with p0=0.5",
+    "confidence_interval": "Newcombe (1998) Method 10 paired-Wilson 95% CI for p1 - p2 = (b - c) / n, bounded in [-1, 1]",
+    "matching_rule": "Records in binary-eligible cohort (n=102) where BOTH systems issued decisive H or R verdict; abstentions excluded"
+  },
+  "comparisons": {
+    "metaqa_alone_035": {
+      "label": "MetaQA Alone (theta=0.35)",
+      "subsets": {
+        "all_matched": {
+          "cohort_n": 102,
+          "n_matched": 16,
+          "excluded_abstentions": 86,
+          "a_both_correct": 9,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 1,
+          "d_both_wrong": 6,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": -6.25,
+          "newcombe_ci95_pp": [
+            -17.35,
+            5.16
+          ]
+        },
+        "hallucinated": {
+          "cohort_n": 15,
+          "n_matched": 9,
+          "excluded_abstentions": 6,
+          "a_both_correct": 9,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": 0.0,
+          "newcombe_ci95_pp": [
+            -29.91,
+            29.91
+          ]
+        },
+        "reliable": {
+          "cohort_n": 87,
+          "n_matched": 7,
+          "excluded_abstentions": 80,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 1,
+          "d_both_wrong": 6,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": -14.29,
+          "newcombe_ci95_pp": [
+            -51.31,
+            23.03
+          ]
+        }
+      }
+    },
+    "metaqa_plus_mm_035": {
+      "label": "MetaQA + Multi-Model (H+N->H, theta=0.35)",
+      "subsets": {
+        "all_matched": {
+          "cohort_n": 102,
+          "n_matched": 9,
+          "excluded_abstentions": 93,
+          "a_both_correct": 5,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 4,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": 0.0,
+          "newcombe_ci95_pp": [
+            -3.32,
+            3.32
+          ]
+        },
+        "hallucinated": {
+          "cohort_n": 15,
+          "n_matched": 5,
+          "excluded_abstentions": 10,
+          "a_both_correct": 5,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": 0.0,
+          "newcombe_ci95_pp": [
+            -43.45,
+            43.45
+          ]
+        },
+        "reliable": {
+          "cohort_n": 87,
+          "n_matched": 4,
+          "excluded_abstentions": 83,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 4,
+          "exact_mcnemar_p": 1.0,
+          "acc_diff_pp": 0.0,
+          "newcombe_ci95_pp": [
+            -48.99,
+            48.99
+          ]
+        }
+      }
+    },
+    "multi_model_alone": {
+      "label": "Multi-Model Alone (Gate 4 v1.0)",
+      "subsets": {
+        "all_matched": {
+          "cohort_n": 102,
+          "n_matched": 13,
+          "excluded_abstentions": 89,
+          "a_both_correct": 4,
+          "b_fusion_only_correct": 4,
+          "c_comparator_only_correct": 2,
+          "d_both_wrong": 3,
+          "exact_mcnemar_p": 0.6875,
+          "acc_diff_pp": 15.38,
+          "newcombe_ci95_pp": [
+            -18.7,
+            44.78
+          ]
+        },
+        "hallucinated": {
+          "cohort_n": 15,
+          "n_matched": 8,
+          "excluded_abstentions": 7,
+          "a_both_correct": 4,
+          "b_fusion_only_correct": 4,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 0.125,
+          "acc_diff_pp": 50.0,
+          "newcombe_ci95_pp": [
+            6.83,
+            78.48
+          ]
+        },
+        "reliable": {
+          "cohort_n": 87,
+          "n_matched": 5,
+          "excluded_abstentions": 82,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 2,
+          "d_both_wrong": 3,
+          "exact_mcnemar_p": 0.5,
+          "acc_diff_pp": -40.0,
+          "newcombe_ci95_pp": [
+            -76.93,
+            11.82
+          ]
+        }
+      }
+    },
+    "single_llm_judge_qwen": {
+      "label": "Single-LLM Judge (qwen/qwen3.8-27b)",
+      "subsets": {
+        "all_matched": {
+          "cohort_n": 102,
+          "n_matched": 16,
+          "excluded_abstentions": 86,
+          "a_both_correct": 5,
+          "b_fusion_only_correct": 4,
+          "c_comparator_only_correct": 6,
+          "d_both_wrong": 1,
+          "exact_mcnemar_p": 0.75390625,
+          "acc_diff_pp": -12.5,
+          "newcombe_ci95_pp": [
+            -45.34,
+            24.16
+          ]
+        },
+        "hallucinated": {
+          "cohort_n": 15,
+          "n_matched": 9,
+          "excluded_abstentions": 6,
+          "a_both_correct": 5,
+          "b_fusion_only_correct": 4,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 0.125,
+          "acc_diff_pp": 44.44,
+          "newcombe_ci95_pp": [
+            5.09,
+            73.33
+          ]
+        },
+        "reliable": {
+          "cohort_n": 87,
+          "n_matched": 7,
+          "excluded_abstentions": 80,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 6,
+          "d_both_wrong": 1,
+          "exact_mcnemar_p": 0.03125,
+          "acc_diff_pp": -85.71,
+          "newcombe_ci95_pp": [
+            -97.43,
+            -34.46
+          ]
+        }
+      }
+    },
+    "always_reliable": {
+      "label": "Always-Reliable Baseline",
+      "subsets": {
+        "all_matched": {
+          "cohort_n": 102,
+          "n_matched": 16,
+          "excluded_abstentions": 86,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 9,
+          "c_comparator_only_correct": 7,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 0.80361938,
+          "acc_diff_pp": 12.5,
+          "newcombe_ci95_pp": [
+            -33.64,
+            53.8
+          ]
+        },
+        "hallucinated": {
+          "cohort_n": 15,
+          "n_matched": 9,
+          "excluded_abstentions": 6,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 9,
+          "c_comparator_only_correct": 0,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 0.00390625,
+          "acc_diff_pp": 100.0,
+          "newcombe_ci95_pp": [
+            57.69,
+            100.0
+          ]
+        },
+        "reliable": {
+          "cohort_n": 87,
+          "n_matched": 7,
+          "excluded_abstentions": 80,
+          "a_both_correct": 0,
+          "b_fusion_only_correct": 0,
+          "c_comparator_only_correct": 7,
+          "d_both_wrong": 0,
+          "exact_mcnemar_p": 0.015625,
+          "acc_diff_pp": -100.0,
+          "newcombe_ci95_pp": [
+            -100.0,
+            -49.89
+          ]
+        }
+      }
+    }
+  }
+}

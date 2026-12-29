@@ -33,7 +33,8 @@ from app.schemas.detect import ModelVerifierVerdict
 logger = logging.getLogger("verifact.metaqa.multi_verifier")
 
 LIQUID_METAQA_VERIFY_SYSTEM = (
-    "You are an independent statement verifier. Judge ONLY against the supplied question and candidate answer. "
+    "You are an independent factual verifier. Determine whether the supplied statement is factually true "
+    "for the supplied question. Judge factual truth (YES = factually true, NO = factually false, NOT SURE = uncertain). "
     "Respond directly with valid JSON and a concise rationale (under 20 words): "
     '{"verdict": "YES" | "NO" | "NOT SURE", "rationale": "..."}.'
 )
@@ -85,10 +86,9 @@ async def evaluate_mutation_for_model(
             contribution=None,
         )
 
-    # Prompt does NOT reveal the expected verdict or mutation type!
+    # Prompt does NOT reveal the expected verdict, mutation type, or candidate answer!
     user_prompt = VERIFY_USER.format(
         question=question,
-        answer=answer,
         statement=mutation.mutated_text,
     )
 

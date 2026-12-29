@@ -156,7 +156,7 @@ def test_verifier_prompt_does_not_leak_metaqa_internals() -> None:
         assert leaked not in combined
     assert "statement to judge:" in VERIFY_USER.lower()
     assert "{question}" in VERIFY_USER
-    assert "{answer}" in VERIFY_USER
+    assert "{answer}" not in VERIFY_USER
     assert "{statement}" in VERIFY_USER
 
 

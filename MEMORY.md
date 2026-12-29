@@ -17,13 +17,13 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 
 ## 2. Active Model Roles & Architecture Contract
 
-| Model Key | Display Name | Provider | Real Model Identifier | MetaQA / Indep. Tokens | Role |
+| Model Key | Display Name | Provider | Real Model Identifier | MetaQA / Indep. Tokens (`registry.py`) | Role |
 |---|---|---|---|---|---|
-| `gemma` | **Gemma 4:26B** | OpenRouter | `google/gemma-4-26b-a4b-it` | `350` ans / `300` mut | **Answer Generator**: Generates primary answers, mutations, claims. **STRICTLY EXCLUDED FROM VERIFYING.** |
-| `glm` | **GLM-4.7-Flash** | OpenRouter | `z-ai/glm-4.7-flash` | `800` / `800` | **Verifier**: High-speed semantic consistency and direct review. |
-| `qwen` | **Qwen 3.8 27B** | OpenRouter | `qwen/qwen3.8-27b` | `256` / `256` | **Verifier**: Independent judgment and consensus analysis. |
-| `openrouter` | **Liquid AI LFM2.5-24B-A2B** | OpenRouter | `liquid/lfm-2.5-24b-a2b` | `800` / `1200` | **Verifier**: Non-transformer hybrid architecture validation. |
-| `phi` | **Phi-4** | OpenRouter | `microsoft/phi-4` | `256` / `256` | **Verifier**: MetaQA reasoning, direct review, Web NLI. *(Codebase retirement notice: `2026-12-31`, not re-verified live.)* |
+| `gemma` | **Gemma 4:26B** | OpenRouter | `google/gemma-4-26b-a4b-it` | — (generator) | **Answer Generator**: Generates primary answers, mutations, claims. **STRICTLY EXCLUDED FROM VERIFYING.** |
+| `glm` | **GLM-4.7-Flash** | OpenRouter | `z-ai/glm-4.7-flash` | `2048` / `4096` | **Verifier**: Semantic consistency and direct review. |
+| `qwen` | **Qwen 3.8 27B** | OpenRouter | `qwen/qwen3.8-27b` | `2048` / `4096` | **Verifier**: Independent judgment and single-LLM judge baseline. |
+| `openrouter` | **Liquid AI LFM2.5-24B-A2B** | OpenRouter | `liquid/lfm-2.5-24b-a2b` | `8192` / `8192` | **Verifier**: Hybrid architecture validation (set to OpenRouter ceiling `8192`). |
+| `phi` | **Phi-4** | OpenRouter | `microsoft/phi-4` | `1024` / `2048` | **Verifier**: MetaQA reasoning, direct review, Web NLI. *(Codebase retirement notice: `2026-12-31`, not re-verified live.)* |
 | *N/A* | **Tavily Search** | Tavily | API Client | N/A | **Grounding Engine**: External web retrieval across 6 authority tiers. |
 
 ### OpenRouter Key Pool & Deployment Rules
@@ -55,10 +55,10 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 | **Model Registry & Key Pool** | `backend/app/llm/registry.py`, `providers.py`, `openrouter_pool.py`, `config.py` |
 | **Evaluation, Cache & Checkpoints** | `backend/app/evaluation/coordinator.py`, `gemma_cache.py`, `trace_checkpoint.py` |
 | **Database & Immutability** | `backend/app/database/models.py`, `db.py`, `immutability.py` |
-| **Offline DOCX Review** | `backend/app/services/offline_review_docx.py`, `frontend/src/components/research/OfflineReviewPanel.tsx` |
+| **Offline DOCX Review (Backend)** | `backend/app/services/offline_review_docx.py`, `backend/app/api/routes_review.py` (`OfflineReviewPanel` UI removed) |
 | **MetaQA Logic & Scoring** | `backend/app/metaqa/detector.py`, `mutation.py`, `scoring.py` |
 | **Web Evidence Pipeline** | `backend/app/web_evidence/pipeline.py`, `authority.py`, `verifier.py` |
-| **Frontend Pages & Contracts** | `frontend/src/pages/DetectPage.tsx`, `EvaluationsPage.tsx`, `services/api.ts`, `types/index.ts` |
+| **Frontend Pages & Contracts** | `frontend/src/pages/DetectPage.tsx`, `HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx`, `services/api.ts`, `types/index.ts` (`/evaluations` UI removed) |
 
 ---
 
@@ -87,6 +87,23 @@ npm run build          # Compile TypeScript (tsc -b) & Vite bundle
   - **Gate 5 Held-Out (`110` test / `102` binary-eligible, `8` Needs Review excluded):** `77.78%` prec/rec/F1, `85.19%` Macro F1, `92.59%` specificity, `88.89%` classified accuracy, `46.67%` (`7/15`) detection, `35.29%` coverage, `76.92%` (`10/13`) correction acceptance.
 - Final Manuscript: [`docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx`](docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx) (protected).
 - Historical Synthetic Validation (Tasks 56–57, archived): [`docs/research/archive/synthetic_live_validation_task56_57.md`](docs/research/archive/synthetic_live_validation_task56_57.md).
+
+### Current Research Branch State (`feat/metaqa-fact-checking-prompt`, HEAD `9087fc6`)
+- **Active MetaQA Prompt Bundle:** `VERIFY_PROMPT_VERSION = "verify-v2-factcheck"` (`VERIFY_SYSTEM` + `LIQUID_METAQA_VERIFY_SYSTEM` in `backend/app/llm/prompts.py` & `backend/app/metaqa/multi_verifier.py`). Note: frozen v1.0 baseline used `θ = 0.50`; `verify-v2-factcheck` pre-registered `θ = 0.35` from dev-440 5-fold CV (`0.30–0.35`, pooled OOF `F1 = 62.59%`, `ROC-AUC = 0.8589`).
+- **Web Evidence Error-Handling Fix (`87451ba`):** Pass 2 `WebSearchError` propagates cleanly; `_finalize()` never maps `FAILED`/`UNAVAILABLE` to `NO_CLAIMS`.
+- **Completed Pre-Registered & Post-Hoc Artifacts (never pool cohorts):**
+  - Dev-440 `verify-v2-factcheck` (`6366b09`): `docs/research/metaqa_factcheck_dev_440/DEV_440_ANALYSIS_REPORT.md`
+  - Frozen Spec (`55ce107` / `e0e789d`): `docs/research/metaqa_factcheck_dev_440/FROZEN_SPEC_METAQA_FACTCHECK_V2.md`
+  - Original Held-Out 110 Run (`942ae5a`): `docs/research/metaqa_factcheck_test_110/TEST_110_FINAL_REPORT.md` (`16` decisive, `86` abstentions, `104 NO_CLAIMS`)
+  - Original Held-Out 110 Paired McNemar Audit (`9087fc6`): `docs/research/original_110_paired_audit/ORIGINAL_110_PAIRED_AUDIT.md`
+  - Post-Hoc Held-Out 110 Web Evidence Rerun (`8e38491`): `docs/research/metaqa_factcheck_test_110_web_rerun/TEST_110_WEB_RERUN_REPORT.md` (`TP=9, TN=58, FP=5, FN=0`, `Cov=70.59%`, `394/394` undated sources)
+  - Independent Rerun Audit (`e172407`): `docs/research/metaqa_factcheck_test_110_web_rerun_audit/INDEPENDENT_RERUN_AUDIT.md`
+  - Blinded Human Review Package (`6a82ddc`): `docs/research/correction_blinded_human_review/` (**`Deferred / Not Conducted`** — preserved for possible future research; not part of current paper completion scope)
+  - Case Studies (`19fcc9a`): `docs/research/CASE_STUDY_ANALYSIS.md`
+  - Results & Analysis Section v3 (`a0d1fab`): `docs/research/VERIFACT_RESULTS_ANALYSIS_V3.md`
+  - Reproducible IEEE Figures (`b2a1097`): `docs/research/figures/FIGURE_PROVENANCE.md`
+  - Web Evidence v2 Research Spec (`4b921dc`): `docs/research/web_evidence_v2/WEB_EVIDENCE_V2_RESEARCH_SPEC.md` (design only; not implemented)
+- **Known Key Limitations:** All `394/394` rerun sources are undated; `98/440` dev Web Evidence records have unresolved zero-source provenance; independent human correction validation is **Deferred / Not Conducted** (*"Correction accuracy was not assessed by human reviewers and is therefore not reported."* — the 13 automatically accepted corrections are NOT human-verified); no overall statistically significant superiority over MetaQA alone (`p=1.0`), Multi-Model (`p=0.375`), or Single-LLM Judge (`p=1.0`).
 
 ### Benchmark Status & Known Limitations
 - `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical.

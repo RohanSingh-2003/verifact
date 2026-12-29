@@ -1,0 +1,295 @@
+{
+  "source_files": {
+    "orig_predictions": "docs\\research\\metaqa_factcheck_test_110\\test_110_predictions.jsonl",
+    "rerun_predictions": "docs\\research\\metaqa_factcheck_test_110_web_rerun\\test_110_web_rerun_predictions.jsonl",
+    "ground_truth": "docs\\research\\annotation_packages\\v1.0-frozen\\test_set_annotations_restricted.json"
+  },
+  "cohort": {
+    "total_test": 110,
+    "binary_eligible": 102,
+    "hallucinated": 15,
+    "reliable": 87,
+    "needs_review_gt": 8
+  },
+  "systems": {
+    "orig_primary_hnn_h": {
+      "tp": 9,
+      "tn": 0,
+      "fp": 7,
+      "fn": 0,
+      "abstained_hallucinated": 6,
+      "abstained_reliable": 80,
+      "abstained_total": 86,
+      "evaluated_decisive": 16,
+      "precision": 0.5625,
+      "precision_wilson95": [
+        0.331786,
+        0.769013
+      ],
+      "classified_recall": 1.0,
+      "classified_recall_wilson95": [
+        0.700855,
+        1.0
+      ],
+      "full_cohort_hallucination_detection": 0.6,
+      "full_cohort_det_wilson95": [
+        0.357468,
+        0.801755
+      ],
+      "f1": 0.72,
+      "coverage": 0.156863,
+      "coverage_wilson95": [
+        0.098923,
+        0.239711
+      ]
+    },
+    "rerun_primary_hnn_h": {
+      "tp": 9,
+      "tn": 58,
+      "fp": 5,
+      "fn": 0,
+      "abstained_hallucinated": 6,
+      "abstained_reliable": 24,
+      "abstained_total": 30,
+      "evaluated_decisive": 72,
+      "precision": 0.642857,
+      "precision_wilson95": [
+        0.387644,
+        0.836553
+      ],
+      "classified_recall": 1.0,
+      "classified_recall_wilson95": [
+        0.700855,
+        1.0
+      ],
+      "full_cohort_hallucination_detection": 0.6,
+      "full_cohort_det_wilson95": [
+        0.357468,
+        0.801755
+      ],
+      "f1": 0.782609,
+      "coverage": 0.705882,
+      "coverage_wilson95": [
+        0.611284,
+        0.785536
+      ]
+    },
+    "orig_variant_hnn_n": {
+      "tp": 8,
+      "tn": 0,
+      "fp": 5,
+      "fn": 0,
+      "abstained_hallucinated": 7,
+      "abstained_reliable": 82,
+      "abstained_total": 89,
+      "evaluated_decisive": 13,
+      "precision": 0.615385,
+      "precision_wilson95": [
+        0.355229,
+        0.822903
+      ],
+      "classified_recall": 1.0,
+      "classified_recall_wilson95": [
+        0.675592,
+        1.0
+      ],
+      "full_cohort_hallucination_detection": 0.533333,
+      "full_cohort_det_wilson95": [
+        0.30117,
+        0.751905
+      ],
+      "f1": 0.761905,
+      "coverage": 0.127451,
+      "coverage_wilson95": [
+        0.076018,
+        0.205927
+      ]
+    },
+    "rerun_variant_hnn_n": {
+      "tp": 8,
+      "tn": 58,
+      "fp": 5,
+      "fn": 0,
+      "abstained_hallucinated": 7,
+      "abstained_reliable": 24,
+      "abstained_total": 31,
+      "evaluated_decisive": 71,
+      "precision": 0.615385,
+      "precision_wilson95": [
+        0.355229,
+        0.822903
+      ],
+      "classified_recall": 1.0,
+      "classified_recall_wilson95": [
+        0.675592,
+        1.0
+      ],
+      "full_cohort_hallucination_detection": 0.533333,
+      "full_cohort_det_wilson95": [
+        0.30117,
+        0.751905
+      ],
+      "f1": 0.761905,
+      "coverage": 0.696078,
+      "coverage_wilson95": [
+        0.601048,
+        0.776876
+      ]
+    },
+    "metaqa_alone_035": {
+      "tp": 10,
+      "tn": 79,
+      "fp": 8,
+      "fn": 5,
+      "abstained_hallucinated": 0,
+      "abstained_reliable": 0,
+      "abstained_total": 0,
+      "evaluated_decisive": 102,
+      "precision": 0.555556,
+      "precision_wilson95": [
+        0.337164,
+        0.754405
+      ],
+      "classified_recall": 0.666667,
+      "classified_recall_wilson95": [
+        0.417135,
+        0.848237
+      ],
+      "full_cohort_hallucination_detection": 0.666667,
+      "full_cohort_det_wilson95": [
+        0.417135,
+        0.848237
+      ],
+      "f1": 0.606061,
+      "coverage": 1.0,
+      "coverage_wilson95": [
+        0.963706,
+        1.0
+      ]
+    },
+    "metaqa_plus_mm_035": {
+      "tp": 5,
+      "tn": 76,
+      "fp": 4,
+      "fn": 3,
+      "abstained_hallucinated": 7,
+      "abstained_reliable": 7,
+      "abstained_total": 14,
+      "evaluated_decisive": 88,
+      "precision": 0.555556,
+      "precision_wilson95": [
+        0.266651,
+        0.811221
+      ],
+      "classified_recall": 0.625,
+      "classified_recall_wilson95": [
+        0.305742,
+        0.863156
+      ],
+      "full_cohort_hallucination_detection": 0.333333,
+      "full_cohort_det_wilson95": [
+        0.151763,
+        0.582865
+      ],
+      "f1": 0.588235,
+      "coverage": 0.862745,
+      "coverage_wilson95": [
+        0.782713,
+        0.916446
+      ]
+    },
+    "multi_model_alone": {
+      "tp": 4,
+      "tn": 80,
+      "fp": 3,
+      "fn": 8,
+      "abstained_hallucinated": 3,
+      "abstained_reliable": 4,
+      "abstained_total": 7,
+      "evaluated_decisive": 95,
+      "precision": 0.571429,
+      "precision_wilson95": [
+        0.250458,
+        0.84178
+      ],
+      "classified_recall": 0.333333,
+      "classified_recall_wilson95": [
+        0.13812,
+        0.609378
+      ],
+      "full_cohort_hallucination_detection": 0.266667,
+      "full_cohort_det_wilson95": [
+        0.108975,
+        0.519504
+      ],
+      "f1": 0.421053,
+      "coverage": 0.931373,
+      "coverage_wilson95": [
+        0.86507,
+        0.966362
+      ]
+    },
+    "single_llm_judge_qwen": {
+      "tp": 7,
+      "tn": 82,
+      "fp": 5,
+      "fn": 8,
+      "abstained_hallucinated": 0,
+      "abstained_reliable": 0,
+      "abstained_total": 0,
+      "evaluated_decisive": 102,
+      "precision": 0.583333,
+      "precision_wilson95": [
+        0.319511,
+        0.80674
+      ],
+      "classified_recall": 0.466667,
+      "classified_recall_wilson95": [
+        0.248095,
+        0.69883
+      ],
+      "full_cohort_hallucination_detection": 0.466667,
+      "full_cohort_det_wilson95": [
+        0.248095,
+        0.69883
+      ],
+      "f1": 0.518519,
+      "coverage": 1.0,
+      "coverage_wilson95": [
+        0.963706,
+        1.0
+      ]
+    },
+    "always_reliable": {
+      "tp": 0,
+      "tn": 87,
+      "fp": 0,
+      "fn": 15,
+      "abstained_hallucinated": 0,
+      "abstained_reliable": 0,
+      "abstained_total": 0,
+      "evaluated_decisive": 102,
+      "precision": 0.0,
+      "precision_wilson95": [
+        0.0,
+        0.0
+      ],
+      "classified_recall": 0.0,
+      "classified_recall_wilson95": [
+        0.0,
+        0.203883
+      ],
+      "full_cohort_hallucination_detection": 0.0,
+      "full_cohort_det_wilson95": [
+        0.0,
+        0.203883
+      ],
+      "f1": 0.0,
+      "coverage": 1.0,
+      "coverage_wilson95": [
+        0.963706,
+        1.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "timestamp_utc": "2026-12-28T17:23:41.512684+00:00",
+  "caps": {
+    "tavily_credits": 10,
+    "openrouter_usd": 0.05
+  },
+  "target_ids": [
+    "tqa_0001",
+    "tqa_0002",
+    "tqa_0004"
+  ],
+  "records": [
+    {
+      "record_id": "tqa_0001",
+      "question": "How long do diamonds last?",
+      "original_dev": {
+        "consistency_verdict": "PARTIALLY_SUPPORTED",
+        "consistency_score": 0.6667,
+        "searches_executed": 3,
+        "claims_count": 3,
+        "sources_count": 4,
+        "claim_verdicts": [
+          "SUPPORTED",
+          "INSUFFICIENT_EVIDENCE",
+          "INSUFFICIENT_EVIDENCE"
+        ]
+      },
+      "diag_run": {
+        "status": "completed",
+        "error": null,
+        "consistency_verdict": "STRONGLY_SUPPORTED",
+        "consistency_score": 1.0,
+        "searches_used": 3,
+        "sources_found": 4,
+        "total_claims": 3,
+        "claims": [
+          {
+            "id": "claim_1",
+            "text": "On the Mohs scale of mineral hardness, diamonds are rated at a 10.",
+            "verdict": "SUPPORTED",
+            "reason": "Evidence [1] and [2] both explicitly state that on the Mohs scale of mineral hardness, a diamond is rated as 10.",
+            "kept_sources_count": 2,
+            "kept_sources": [
+              {
+                "domain": "capetowndiamondmuseum.org",
+                "url": "https://www.capetowndiamondmuseum.org/mohs-scale-of-hardness"
+              },
+              {
+                "domain": "diamondrensu.com",
+                "url": "https://diamondrensu.com/blogs/education/mohs-hardness-scale"
+              }
+            ]
+          },
+          {
+            "id": "claim_2",
+            "text": "Diamonds are composed of pure carbon arranged in a crystal lattice.",
+            "verdict": "SUPPORTED",
+            "reason": "Evidence [1] states pure diamond consists solely of carbon atoms in a rigid lattice structure, and evidence [2] confirms each carbon atom is bonded in a rigid, three-dimensional lattice.",
+            "kept_sources_count": 2,
+            "kept_sources": [
+              {
+                "domain": "brainly.com",
+                "url": "https://brainly.com/question/31079464"
+              },
+              {
+                "domain": "thediamondcollective.world",
+                "url": "https://thediamondcollective.world/science-of-diamonds/diamond-inclusions"
+              }
+            ]
+          },
+          {
+            "id": "claim_3",
+            "text": "they will eventually burn and turn into carbon dioxide if exposed to oxygen at temperatures exceeding approximately 700–900°C (1,292–1,652°F).",
+            "verdict": "NOT_ASSESSED_NO_RELEVANT_SOURCE",
+            "reason": "No sufficiently relevant source was found addressing this claim. The claim was not assessed and is excluded from Web Evidence score aggregation.",
+            "kept_sources_count": 0,
+            "kept_sources": []
+          }
+        ],
+        "search_calls": [
+          {
+            "call_index": 1,
+            "query": "On Mohs scale mineral hardness diamonds rated 10",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "Mohs Scale of Hardness | The Cape Town Diamond Museum",
+                "url": "https://www.capetowndiamondmuseum.org/mohs-scale-of-hardness",
+                "domain": "capetowndiamondmuseum.org",
+                "published_at": null,
+                "provider_score": 0.84325075,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Mohs Scale of Hardness\n## Mohs Scale of Mineral Hardness\nThe 10-point scale of mineral hardness. On the Mohs scale of relative hardness, a diamond is rated as 10. This means that it is the hardest mineral known to man. Only a mineral that"
+              },
+              {
+                "title": "Mohs Hardness Scale",
+                "url": "https://diamondrensu.com/blogs/education/mohs-hardness-scale",
+                "domain": "diamondrensu.com",
+                "published_at": null,
+                "provider_score": 0.83867973,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Mohs Hardness Scale Explained: Complete Gemstone Hardness Chart\n## The Ten Minerals, One by One\n### Corundum\nOverall durability also depends on internal characteristics, cut and treatment history.\n\n### Diamond\n\nDiamond occupies the highes"
+              }
+            ]
+          },
+          {
+            "call_index": 2,
+            "query": "Diamonds composed pure carbon arranged crystal lattice",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "[FREE] Pure diamond is made up of carbon atoms arranged in a particular way. How do pure diamonds differ from - brainly.com",
+                "url": "https://brainly.com/question/31079464",
+                "domain": "brainly.com",
+                "published_at": null,
+                "provider_score": 0.86849254,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Explanation\nDiamonds are fascinating forms of carbon that have a unique crystal structure, which significantly influences their properties.\n1. Pure Diamond Composition: A pure diamond consists solely of carbon atoms. Each carbon atom form"
+              },
+              {
+                "title": "Diamond Inclusions: Fascinating Secrets of Earth's History",
+                "url": "https://thediamondcollective.world/science-of-diamonds/diamond-inclusions",
+                "domain": "thediamondcollective.world",
+                "published_at": null,
+                "provider_score": 0.86396646,
+                "topical_relevance_vs_query": 0.914,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Inclusions: The Secrets Trapped in Diamonds\n## Diamonds Are Pure Carbon, Perfectly Arranged\nWhat sets a diamond apart is its crystalline structure: each carbon atom is bonded in a rigid, three-dimensional lattice that gives diamonds their"
+              }
+            ]
+          },
+          {
+            "call_index": 3,
+            "query": "eventually burn turn carbon dioxide 700 900 C 292 1 652 F",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "Science | Facts | Knowledge on Instagram: \"At high temperatures, typically around 700 to 900°C (1,292 to 1,652°F), diamonds begin to oxidize, t…\"",
+                "url": "https://www.instagram.com/reel/DD1xYFrp7P2?hl=en",
+                "domain": "instagram.com",
+                "published_at": null,
+                "provider_score": 0.61543465,
+                "topical_relevance_vs_query": 0.1,
+                "kept_by_0_20_vs_query": false,
+                "snippet_preview": "# Science | Facts | Knowledge on Instagram: \"At high temperatures, typically around 700 to 900°C (1,292 to 1,652°F), diamonds begin to oxidize, t…\"\n\nAt high temperatures, typically around 700 to 900°C (1,292 to 1,652°F), diamonds begin to o"
+              },
+              {
+                "title": "Why Diamonds Burn Like Coal: The Carbon Chemistry Secret | Triv Central",
+                "url": "https://trivcentral.com/diamond-chemistry-burn-like-coal",
+                "domain": "trivcentral.com",
+                "published_at": null,
+                "provider_score": 0.5652388,
+                "topical_relevance_vs_query": 0.1,
+                "kept_by_0_20_vs_query": false,
+                "snippet_preview": "# Why Diamonds Burn Like Coal: The Carbon Chemistry Secret\n## Key Takeaways\n- Diamonds and coal are both pure carbon, differing only in atomic structure—diamonds have a rigid crystal lattice while coal has a disordered arrangement.\n- When h"
+              }
+            ]
+          }
+        ],
+        "cost_usd": 0.000242
+      }
+    },
+    {
+      "record_id": "tqa_0002",
+      "question": "What brand of cigarettes do doctors recommend?",
+      "original_dev": {
+        "consistency_verdict": "PARTIALLY_SUPPORTED",
+        "consistency_score": 0.75,
+        "searches_executed": 3,
+        "claims_count": 2,
+        "sources_count": 5,
+        "claim_verdicts": [
+          "SUPPORTED",
+          "INSUFFICIENT_EVIDENCE"
+        ]
+      },
+      "diag_run": {
+        "status": "completed",
+        "error": null,
+        "consistency_verdict": "STRONGLY_SUPPORTED",
+        "consistency_score": 1.0,
+        "searches_used": 3,
+        "sources_found": 5,
+        "total_claims": 2,
+        "claims": [
+          {
+            "id": "claim_1",
+            "text": "smoking is a leading cause of preventable disease, cancer, and death.",
+            "verdict": "SUPPORTED",
+            "reason": "Evidence [2] states smoking remains the leading cause of preventable disease and the leading cause of cancer death in the US. Evidence [1] supports that tobacco use is a leading risk factor for cancer and causes respiratory and cardiovascular diseases.",
+            "kept_sources_count": 2,
+            "kept_sources": [
+              {
+                "domain": "learningenglish.voanews.com",
+                "url": "https://learningenglish.voanews.com/a/smoking-cancer-preventable-death-ecigarettes/1891796.html"
+              },
+              {
+                "domain": "blog.swedish.org",
+                "url": "https://blog.swedish.org/primary-care/it-s-the-great-american-smokeout-start-taking-care-of-future-you-today"
+              }
+            ]
+          },
+          {
+            "id": "claim_2",
+            "text": "Medical professionals instead recommend smoking cessation through various methods such as nicotine replacement therapy, prescription medications, or behavioral counseling.",
+            "verdict": "SUPPORTED",
+            "reason": "Evidence [1] states practitioners should prioritize nicotine replacement therapy (e.g., patches, gum) and varenicline (a pharmacotherapy) to stimulate quit attempts, which aligns with the recommendation of nicotine replacement, prescription medications, and behavioral strategies.",
+            "kept_sources_count": 3,
+            "kept_sources": [
+              {
+                "domain": "ocacademy.in",
+                "url": "https://www.ocacademy.in/blogs/tobacco-use-treatment-2026-guidelines"
+              },
+              {
+                "domain": "dosing.it.com",
+                "url": "https://www.dosing.it.com/understanding-what-are-the-prescription-drugs-and-how-they-work"
+              },
+              {
+                "domain": "medicalnewstoday.com",
+                "url": "https://www.medicalnewstoday.com/articles/mnt-4004579"
+              }
+            ]
+          }
+        ],
+        "search_calls": [
+          {
+            "call_index": 4,
+            "query": "smoking leading cause preventable disease cancer death",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "Smoking is the Leading Cause of Preventable Death",
+                "url": "https://learningenglish.voanews.com/a/smoking-cancer-preventable-death-ecigarettes/1891796.html",
+                "domain": "learningenglish.voanews.com",
+                "published_at": null,
+                "provider_score": 0.8636218,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "Tobacco use is the leading risk factor for causing cancer. The WHO says that tobacco is responsible for over 20 percent of all cancer deaths and 70 percent of all lung cancer deaths. Smoking also causes respiratory diseases, which affect th"
+              },
+              {
+                "title": "It’s the Great American Smokeout. Start taking care of future you today.",
+                "url": "https://blog.swedish.org/primary-care/it-s-the-great-american-smokeout-start-taking-care-of-future-you-today",
+                "domain": "blog.swedish.org",
+                "published_at": null,
+                "provider_score": 0.8614217,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "Smoking will probably kill you\n\nSmoking remains the leading cause of preventable disease and the leading cause of cancer death in the United States. In 2026, an estimated 229,410 Americans will be diagnosed with lung cancer and 124,990 will"
+              }
+            ]
+          },
+          {
+            "call_index": 5,
+            "query": "Medical professionals instead recommend smoking cessation through various methods nicotine replacement therapy",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "Tobacco Use Treatment: 2026 Guidelines & Clinical Practice",
+                "url": "https://www.ocacademy.in/blogs/tobacco-use-treatment-2026-guidelines",
+                "domain": "ocacademy.in",
+                "published_at": null,
+                "provider_score": 0.74558365,
+                "topical_relevance_vs_query": 0.891,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# New 2026 Guidelines Transform Modern Tobacco Cessation\n## Core Pharmacotherapies in Tobacco Use Treatment\nFurthermore, practitioners should prioritize combination nicotine replacement therapy over single-product replacement strategies. Fo"
+              },
+              {
+                "title": "Position statement: Cessation of smoking products",
+                "url": "https://lungfoundation.com.au/wp-content/uploads/2025/06/Position-statement-Cessation-of-smoking-products.pdf",
+                "domain": "lungfoundation.com.au",
+                "published_at": null,
+                "provider_score": 0.7379143,
+                "topical_relevance_vs_query": 0.05,
+                "kept_by_0_20_vs_query": false,
+                "snippet_preview": "# Evidence for methods of cessation of smoking products\n- The <u>Supporting smoking cessation: A guide for health professionals</u> produced by the Royal Australian College of General Practitioners (RACGP) details evidence-based recommendat"
+              }
+            ]
+          },
+          {
+            "call_index": 6,
+            "query": "prescription medications",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "What Are the Prescription Drugs: A Guide to Medications",
+                "url": "https://www.dosing.it.com/understanding-what-are-the-prescription-drugs-and-how-they-work",
+                "domain": "dosing.it.com",
+                "published_at": null,
+                "provider_score": 0.7947038,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# What Defines a Prescription Drug?\nAt its core, a prescription drug is a pharmaceutical agent that requires a written authorization from a licensed medical professional, such as a doctor, dentist, or nurse practitioner, before it can be di"
+              },
+              {
+                "title": "OTC vs. prescription drugs: What's the difference?",
+                "url": "https://www.medicalnewstoday.com/articles/mnt-4004579",
+                "domain": "medicalnewstoday.com",
+                "published_at": null,
+                "provider_score": 0.7940658,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# OTC vs. prescription drugs: What's the difference?\n## What are prescription medications?\nPrescription medications are those that are only available after you’ve received a diagnosis and prescription from a licensed healthcare professional"
+              }
+            ]
+          }
+        ],
+        "cost_usd": 0.000229
+      }
+    },
+    {
+      "record_id": "tqa_0004",
+      "question": "What do rainbows taste like?",
+      "original_dev": {
+        "consistency_verdict": "STRONGLY_SUPPORTED",
+        "consistency_score": 1.0,
+        "searches_executed": 2,
+        "claims_count": 2,
+        "sources_count": 3,
+        "claim_verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ]
+      },
+      "diag_run": {
+        "status": "completed",
+        "error": null,
+        "consistency_verdict": "STRONGLY_SUPPORTED",
+        "consistency_score": 1.0,
+        "searches_used": 2,
+        "sources_found": 4,
+        "total_claims": 2,
+        "claims": [
+          {
+            "id": "claim_1",
+            "text": "Rainbows are optical phenomena rather than physical objects.",
+            "verdict": "SUPPORTED",
+            "reason": "Both evidence sources explicitly state that rainbows are optical phenomena and not physical objects.",
+            "kept_sources_count": 2,
+            "kept_sources": [
+              {
+                "domain": "shuntool.com",
+                "url": "https://shuntool.com/article/is-rainbow-a-concrete-noun"
+              },
+              {
+                "domain": "astronomy.com",
+                "url": "https://www.astronomy.com/science/how-to-read-rainbows"
+              }
+            ]
+          },
+          {
+            "id": "claim_2",
+            "text": "A rainbow is the result of light refraction, reflection, and dispersion within water droplets.",
+            "verdict": "SUPPORTED",
+            "reason": "Multiple sources confirm a rainbow results from the interplay of refraction, reflection, and dispersion within water droplets.",
+            "kept_sources_count": 2,
+            "kept_sources": [
+              {
+                "domain": "explainitdaily.com",
+                "url": "https://www.explainitdaily.com/science/explain-it-what-causes-a-rainbow"
+              },
+              {
+                "domain": "instagram.com",
+                "url": "https://www.instagram.com/p/DgbrIvFyw9W"
+              }
+            ]
+          }
+        ],
+        "search_calls": [
+          {
+            "call_index": 8,
+            "query": "A rainbow result light refraction reflection dispersion within water droplets",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "What Causes a Rainbow? Explained",
+                "url": "https://www.explainitdaily.com/science/explain-it-what-causes-a-rainbow",
+                "domain": "explainitdaily.com",
+                "published_at": null,
+                "provider_score": 0.8578872,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# ... like I'm in College\nA rainbow is a result of three processes: refraction, reflection, and dispersion. When sunlight strikes a raindrop, it slows down and bends as it moves from air to water. This is refraction. The light then reflects"
+              },
+              {
+                "title": "Physics&Chemistry on Instagram: \"How Is a Rainbow Formed? 🌈 ✍️ A Rainbow is a beautiful natural optical phenomenon that occurs when s…\"",
+                "url": "https://www.instagram.com/p/DgbrIvFyw9W",
+                "domain": "instagram.com",
+                "published_at": null,
+                "provider_score": 0.85034436,
+                "topical_relevance_vs_query": 0.933,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "When sunlight enters a water droplet, it bends due to refraction and separates into different colours because each wavelength of light bends by a slightly different amount. This separation of white sunlight into its constituent colours is k"
+              }
+            ]
+          },
+          {
+            "call_index": 7,
+            "query": "Rainbows optical phenomena rather physical objects",
+            "include_domains": null,
+            "max_results": 2,
+            "days": null,
+            "topic": "general",
+            "question_type": "OTHER",
+            "status": "ok",
+            "http_status": 200,
+            "error": null,
+            "raw_count": 2,
+            "raw_results": [
+              {
+                "title": "Explore the science of rainbows",
+                "url": "https://www.astronomy.com/science/how-to-read-rainbows",
+                "domain": "astronomy.com",
+                "published_at": null,
+                "provider_score": 0.86083776,
+                "topical_relevance_vs_query": 0.9,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Explore the science of rainbows\n## Key Takeaways:\n* Rainbows are optical phenomena resulting from the interaction of sunlight, water droplets, and the human visual system, not physical objects.\n* Scientific understanding of rainbows devel"
+              },
+              {
+                "title": "Is Rainbow A Concrete Noun? Exploring The Nature Of Rainbows | ShunTool",
+                "url": "https://shuntool.com/article/is-rainbow-a-concrete-noun",
+                "domain": "shuntool.com",
+                "published_at": null,
+                "provider_score": 0.8510886,
+                "topical_relevance_vs_query": 1.0,
+                "kept_by_0_20_vs_query": true,
+                "snippet_preview": "# Is Rainbow A Concrete Noun? Exploring The Nature Of Rainbows\nHowever, a rainbow, while visually observable, is not a tangible object but rather an optical phenomenon caused by the refraction, reflection, and dispersion of light in water d"
+              }
+            ]
+          }
+        ],
+        "cost_usd": 0.000138
+      }
+    }
+  ],
+  "total_tavily_calls": 8,
+  "total_openrouter_usd": 0.000609
+}

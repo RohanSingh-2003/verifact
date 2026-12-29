@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | **T-FE-01** | Interactive Detect dashboard, polling hook, and result cards | **Completed** | `frontend/src/pages/DetectPage.tsx`, `frontend/src/components/detect/*` | T-BE-01 |
 | **T-FE-02** | History, MetaQA, Web Analysis, and Settings pages | **Completed** | `frontend/src/pages/HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx` | T-FE-01 |
-| **T-FE-03** | Evaluations page, JSON archive export, and Offline Review UI | **Completed** | `frontend/src/pages/EvaluationsPage.tsx`, `frontend/src/components/research/OfflineReviewPanel.tsx` | T-EVAL-02, T-REV-01 |
+| **T-FE-03** | Remove user-facing Evaluations page (`/evaluations`), sidebar item, `Adjudicator Token` control, and `OfflineReviewPanel` UI (backend APIs/scripts retained) | **Completed Locally (Awaiting Commit Approval)** | `frontend/src/App.tsx`, `frontend/src/components/layout/Layout.tsx` | T-EVAL-02, T-REV-01 |
 | **T-FE-04** | Remove dead `AnswerModelSelector.tsx` component | **Completed** | Removed in Phase 2B cleanup | T-FE-01 |
 
 ## 4. MetaQA Implementation
@@ -101,6 +101,13 @@
 | **T-PAP-01** | Compute precision, recall, F1, confusion matrices, Wilson 95% CIs, and threshold analysis from human ground truth | **Completed** | `backend/app/evaluation/metrics.py`, `docs/research/gate4/`, `docs/research/gate5/` | T-RES-04 |
 | **T-PAP-02** | Independent audits of v1.2 (`143` scored) and Gate 5 (`110/102` held-out) | **Completed** | `docs/research/verifact_v1_2_final_audit/`, `docs/research/gate5/final_independent_audit/` | T-RES-04 |
 | **T-PAP-03** | Consolidate Results and Analysis manuscript across all four non-pooled cohorts | **Completed** | `docs/research/final_paper/VeriFact_Final_Results_and_Analysis.docx` | T-PAP-01, T-PAP-02 |
+| **T-MQA-04** | Switch MetaQA verifier prompt to `verify-v2-factcheck`, set Liquid MetaQA `max_tokens=8192`, run full 440-dev (`ROC-AUC=0.8589`, 5-fold CV OOF `F1=62.59%`) | **Completed** | `backend/app/llm/prompts.py`, `backend/app/llm/registry.py`, `docs/research/metaqa_factcheck_dev_440/` | T-MQA-03 |
+| **T-RES-06** | Pre-register frozen spec (`θ=0.35`, `H+N+N→H`, Single-LLM Judge) and execute original held-out 110 run (`942ae5a`) + paired McNemar audit (`9087fc6`) | **Completed** | `docs/research/metaqa_factcheck_test_110/`, `docs/research/original_110_paired_audit/` | T-MQA-04 |
+| **T-WEB-03** | Fix Pass 2 `WebSearchError` swallowing & `FAILED → NO_CLAIMS` masking (`87451ba`); execute post-hoc held-out 110 Web Evidence rerun (`8e38491`) + independent audit (`e172407`) | **Completed** | `backend/app/web_evidence/pipeline.py`, `docs/research/metaqa_factcheck_test_110_web_rerun/`, `docs/research/metaqa_factcheck_test_110_web_rerun_audit/` | T-RES-06 |
+| **T-REV-02** | Independent two-reviewer blinded human review of the 14 rerun correction outputs (`6a82ddc`) — *Correction accuracy was not assessed by human reviewers and is therefore not reported.* | **Deferred / Not Conducted** | `docs/research/correction_blinded_human_review/` (preserved for future research) | T-WEB-03 |
+| **T-PAP-04** | Representative case studies (`19fcc9a`), Results & Analysis v3 (`a0d1fab`), and reproducible IEEE figures (`b2a1097`) | **Completed** | `docs/research/CASE_STUDY_ANALYSIS.md`, `docs/research/VERIFACT_RESULTS_ANALYSIS_V3.md`, `docs/research/figures/` | T-WEB-03 |
+| **T-WEB-04** | Web Evidence v2 research specification, temporal provenance design, protocol, schema, and budget plan (`4b921dc`) | **Completed (Design Only)** | `docs/research/web_evidence_v2/` | T-PAP-04 |
+| **T-WEB-05** | Implement & validate Web Evidence v2 (`E1–E10`) on new independent cohort `test_v2` | **Pending Approval** | `docs/research/web_evidence_v2/OPEN_RESEARCH_DECISIONS.md` | T-WEB-04 |
 
 ## 15. Future Improvements
 | Task ID | Description | Status | Relevant Files / Modules | Dependencies |

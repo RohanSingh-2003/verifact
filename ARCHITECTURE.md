@@ -154,7 +154,7 @@ frontend/src/
 │   │   └── ScrollToTop.tsx            # Route change scroll reset handler
 │   ├── research/              # Research evaluation & offline review components
 │   │   ├── MutationCard.tsx           # Evaluation mutation inspector
-│   │   ├── OfflineReviewPanel.tsx     # Blinded DOCX export, validation, import & adjudication
+│   │   ├── (OfflineReviewPanel removed; backend /api/review/offline/* retained)
 │   │   └── ResearchComparisonTable.tsx# Comparative evaluation table
 │   └── ui/                    # Base primitives
 │       ├── PageHeader.tsx             # Page title and subtitle component
@@ -165,7 +165,7 @@ frontend/src/
 ├── pages/                     # Top-level routes
 │   ├── DetectPage.tsx                 # Route `/`: Main interactive detection studio
 │   ├── HistoryPage.tsx                # Route `/history`: Persisted run list & viewer
-│   ├── EvaluationsPage.tsx            # Route `/evaluations`: Benchmark runs, JSON export & offline review
+│   ├── (EvaluationsPage & /evaluations route removed; backend /api/evaluations/* retained)
 │   ├── MetaQAPage.tsx                 # Route `/metaqa`: Metamorphic testing theory & Eq. 5
 │   ├── SettingsPage.tsx               # Route `/settings`: Provider status & appearance
 │   └── WebAnalysisPage.tsx            # Route `/web-analysis`: 6-tier web grounding theory
