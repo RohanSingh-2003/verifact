@@ -873,7 +873,7 @@ For detailed architecture specifications, setup guides, and methodology referenc
 - **[RULES.md](RULES.md)**: Engineering rules, research invariants, and key-pool operational constraints.
 - **[MEMORY.md](MEMORY.md)**: Concise project continuity and operational reference.
 - **[backend/README.md](backend/README.md)**: Backend FastAPI architecture, OpenRouter key pool, SQLite immutability, offline DOCX review, and pytest/Ruff guide.
-- **[frontend/README.md](frontend/README.md)**: React/Vite UI architecture, `/evaluations` & `OfflineReviewPanel`, Vitest, and production build guide.
+- **[frontend/README.md](frontend/README.md)**: React/Vite UI architecture (`Detect`, `History`, `MetaQA`, `Web Analysis`, `Settings`), Vitest, and production build guide. *(Note: the `/evaluations` user-facing UI page and `OfflineReviewPanel` were removed; backend `/api/evaluations/*` and CLI research scripts remain retained.)*
 - **[backend/data/datasets/README.md](backend/data/datasets/README.md)**: Benchmark dataset composition, `dev`/`test` stratification, SHA-256 manifests, and FreshQA policy.
 - **[docs/README.md](docs/README.md)**: Complete technical documentation index.
 - **[docs/architecture.md](docs/architecture.md)**: Software architecture, component topology, and background execution.

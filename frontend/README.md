@@ -102,7 +102,7 @@ frontend/
 │   │   │   ├── WebEvidencePanel.tsx    # Extracted claims & verified sources
 │   │   │   └── OverallResultCard.tsx   # Combined risk & executive verdict
 │   │   ├── research/                   # Research evaluation & offline review UI
-│   │   │   └── OfflineReviewPanel.tsx  # Blinded DOCX export, validation, import & adjudication
+│   │   │   └── (OfflineReviewPanel.tsx removed; backend /api/review/offline/* retained)
 │   │   ├── history/                    # History view components
 │   │   │   ├── HistoryTable.tsx        # Paginated audit log table
 │   │   │   └── HistoryFilters.tsx      # Search bar & status filters
@@ -120,7 +120,7 @@ frontend/
 │   ├── pages/                          # Primary view routes
 │   │   ├── DetectPage.tsx              # Interactive detection interface (/)
 │   │   ├── HistoryPage.tsx             # Audit log of previous runs (/history)
-│   │   ├── EvaluationsPage.tsx         # Research evaluations, JSON export & offline review (/evaluations)
+│   │   ├── (EvaluationsPage.tsx & /evaluations route removed; backend /api/evaluations/* retained)
 │   │   ├── MetaQAPage.tsx              # Educational guide to MetaQA (/metaqa)
 │   │   ├── WebAnalysisPage.tsx         # Educational guide to Web Evidence (/web-analysis)
 │   │   └── SettingsPage.tsx            # Model provider config & theme (/settings)
@@ -157,10 +157,11 @@ The primary interactive interface:
 - Search by question text, filter by status (`COMPLETED`, `RUNNING`, `FAILED`).
 - Inspect individual runs or trigger CSV exports.
 
-### 3. Research Evaluations & Offline Review (`/evaluations`)
+### 3. Research Evaluations & Offline Review (Backend/CLI Only — UI Removed)
+The user-facing `/evaluations` page, sidebar item, `Adjudicator Token` control, and `OfflineReviewPanel` were removed from the frontend UI (unmatched routes redirect to `/`). The underlying backend APIs and CLI scripts remain active:
 - View benchmark evaluation runs, split isolation (`dev` vs. `test`), and metrics.
 - Download full research JSON archives (`GET /api/evaluations/{id}/export/json`) preserving incremental checkpoints, stage traces, and secret redaction.
-- Export blinded `.docx` review packets for Reviewer 1 and Reviewer 2, validate/import completed `.docx` files, and adjudicate disagreements via `OfflineReviewPanel`.
+- Export blinded `.docx` review packets for Reviewer 1 and Reviewer 2, validate/import completed `.docx` files, and adjudicate disagreements via backend `/api/review/offline/*` endpoints.
 
 ### 4. MetaQA Educational Guide (`/metaqa`)
 - Educational documentation explaining metamorphic relations, synonym and antonym perturbations, prompt blindness, and Equation 5 penalty mathematics.

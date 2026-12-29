@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | **T-FE-01** | Interactive Detect dashboard, polling hook, and result cards | **Completed** | `frontend/src/pages/DetectPage.tsx`, `frontend/src/components/detect/*` | T-BE-01 |
 | **T-FE-02** | History, MetaQA, Web Analysis, and Settings pages | **Completed** | `frontend/src/pages/HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx` | T-FE-01 |
-| **T-FE-03** | Evaluations page, JSON archive export, and Offline Review UI | **Completed** | `frontend/src/pages/EvaluationsPage.tsx`, `frontend/src/components/research/OfflineReviewPanel.tsx` | T-EVAL-02, T-REV-01 |
+| **T-FE-03** | Remove user-facing Evaluations page (`/evaluations`), sidebar item, `Adjudicator Token` control, and `OfflineReviewPanel` UI (backend APIs/scripts retained) | **Completed Locally (Awaiting Commit Approval)** | `frontend/src/App.tsx`, `frontend/src/components/layout/Layout.tsx` | T-EVAL-02, T-REV-01 |
 | **T-FE-04** | Remove dead `AnswerModelSelector.tsx` component | **Completed** | Removed in Phase 2B cleanup | T-FE-01 |
 
 ## 4. MetaQA Implementation

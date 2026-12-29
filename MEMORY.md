@@ -55,10 +55,10 @@ VeriFact is a dual-pipeline, explainable AI hallucination detection system. It a
 | **Model Registry & Key Pool** | `backend/app/llm/registry.py`, `providers.py`, `openrouter_pool.py`, `config.py` |
 | **Evaluation, Cache & Checkpoints** | `backend/app/evaluation/coordinator.py`, `gemma_cache.py`, `trace_checkpoint.py` |
 | **Database & Immutability** | `backend/app/database/models.py`, `db.py`, `immutability.py` |
-| **Offline DOCX Review** | `backend/app/services/offline_review_docx.py`, `frontend/src/components/research/OfflineReviewPanel.tsx` |
+| **Offline DOCX Review (Backend)** | `backend/app/services/offline_review_docx.py`, `backend/app/api/routes_review.py` (`OfflineReviewPanel` UI removed) |
 | **MetaQA Logic & Scoring** | `backend/app/metaqa/detector.py`, `mutation.py`, `scoring.py` |
 | **Web Evidence Pipeline** | `backend/app/web_evidence/pipeline.py`, `authority.py`, `verifier.py` |
-| **Frontend Pages & Contracts** | `frontend/src/pages/DetectPage.tsx`, `EvaluationsPage.tsx`, `services/api.ts`, `types/index.ts` |
+| **Frontend Pages & Contracts** | `frontend/src/pages/DetectPage.tsx`, `HistoryPage.tsx`, `MetaQAPage.tsx`, `WebAnalysisPage.tsx`, `SettingsPage.tsx`, `services/api.ts`, `types/index.ts` (`/evaluations` UI removed) |
 
 ---
 
