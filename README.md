@@ -849,6 +849,19 @@ When `LLM_MODE=mock` is set in `backend/.env` (or test fixtures), all external A
 
 ---
 
+## Current Research Track (`feat/metaqa-fact-checking-prompt`)
+
+Recent evidence-locked research updates (do not pool with prior Gate 4/v1.1/v1.2/Gate 5 cohorts):
+- **MetaQA Factual-Truth Prompt (`verify-v2-factcheck`):** Development-440 run (`ROC-AUC = 0.8589`, 5-fold CV `θ = 0.30–0.35`, pooled OOF `F1 = 62.59%`) — [DEV_440_ANALYSIS_REPORT.md](docs/research/metaqa_factcheck_dev_440/DEV_440_ANALYSIS_REPORT.md)
+- **Original Held-Out 110 Run & Paired Audit:** [TEST_110_FINAL_REPORT.md](docs/research/metaqa_factcheck_test_110/TEST_110_FINAL_REPORT.md) · [ORIGINAL_110_PAIRED_AUDIT.md](docs/research/original_110_paired_audit/ORIGINAL_110_PAIRED_AUDIT.md)
+- **Post-Hoc Web Evidence Rerun & Independent Audit:** [TEST_110_WEB_RERUN_REPORT.md](docs/research/metaqa_factcheck_test_110_web_rerun/TEST_110_WEB_RERUN_REPORT.md) · [INDEPENDENT_RERUN_AUDIT.md](docs/research/metaqa_factcheck_test_110_web_rerun_audit/INDEPENDENT_RERUN_AUDIT.md) *(394/394 retrieved sources undated; not an independent external test cohort)*
+- **Results & Analysis Section v3:** [VERIFACT_RESULTS_ANALYSIS_V3.md](docs/research/VERIFACT_RESULTS_ANALYSIS_V3.md) · [CASE_STUDY_ANALYSIS.md](docs/research/CASE_STUDY_ANALYSIS.md) · [Figure Provenance](docs/research/figures/FIGURE_PROVENANCE.md)
+- **Blinded Human Correction Review:** [docs/research/correction_blinded_human_review/](docs/research/correction_blinded_human_review/review_rubric.md) *(Status: `AWAITING HUMAN REVIEW`)*
+- **Web Evidence v2 Research Specification (Design Only):** [WEB_EVIDENCE_V2_RESEARCH_SPEC.md](docs/research/web_evidence_v2/WEB_EVIDENCE_V2_RESEARCH_SPEC.md)
+- **Repository Sync Audit:** [REPO_SYNC_AUDIT_2026_12_29.md](docs/REPO_SYNC_AUDIT_2026_12_29.md)
+
+---
+
 ## P. Documentation Navigation
 
 For detailed architecture specifications, setup guides, and methodology references, consult:
