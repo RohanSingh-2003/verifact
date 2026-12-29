@@ -46,12 +46,13 @@ class TestTargetedLiquidBudget:
         assert VERIFIER_MAX_TOKENS_BY_MODEL_AND_PATH == {
             ("z-ai/glm-4.7-flash", "independent"): 4096,
             ("qwen/qwen3.8-27b", "independent"): 4096,
+            ("liquid/lfm-2.5-24b-a2b", "metaqa"): 8192,
             ("liquid/lfm-2.5-24b-a2b", "independent"): 8192,
             ("microsoft/phi-4", "independent"): 2048,
         }
 
         with caplog.at_level(logging.INFO, logger="verifact.llm.registry"):
-            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 4096
+            assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 8192
             assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 8192
             assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="metaqa") == 2048
             assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="independent") == 4096
@@ -62,7 +63,7 @@ class TestTargetedLiquidBudget:
             assert resolve_verifier_max_tokens("unknown/model", settings, execution_path="independent") == 192
 
         assert "execution_path=independent max_tokens=8192 source=model_and_path_specific" in caplog.text
-        assert "execution_path=metaqa max_tokens=4096 source=model_specific" in caplog.text
+        assert "execution_path=metaqa max_tokens=8192 source=model_and_path_specific" in caplog.text
 
     def test_generator_budgets_unchanged(self):
         settings = Settings(
@@ -138,7 +139,7 @@ class TestTargetedLiquidBudget:
             )
         await client.aclose()
         assert mq_res.status == "completed"
-        assert metaqa_payloads[0]["max_tokens"] == 4096
+        assert metaqa_payloads[0]["max_tokens"] == 8192
         assert metaqa_payloads[0]["reasoning"] == {"exclude": True}
 
     @pytest.mark.asyncio

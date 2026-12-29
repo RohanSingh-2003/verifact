@@ -31,7 +31,7 @@ from app.config import get_settings
 from app.llm.prompts import VERIFY_PROMPT_VERSION
 from app.metaqa.multi_verifier import evaluate_mutation_for_model
 from app.metaqa.mutation import GeneratedMutation, MutationType
-from app.metaqa.scoring import Verdict, aggregate_score, classify, contribution_score
+from app.metaqa.scoring import aggregate_score, classify
 
 OUT_DIR = REPO_ROOT / "docs" / "research" / "metaqa_factcheck_pilot_40"
 SELECTION_PATH = OUT_DIR / "pilot_40_selection.json"

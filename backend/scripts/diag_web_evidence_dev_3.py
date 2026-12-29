@@ -130,7 +130,7 @@ class LoggingSearchWrapper:
             entry["raw_results"] = raw_list
             self.logs.append(entry)
             return hits
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             msg = str(exc)
             m = _HTTP_RE.search(msg)
             entry["status"] = "exception"

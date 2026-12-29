@@ -45,7 +45,7 @@ class TestModelSpecificTokenBudgets:
             "microsoft/phi-4": 1024,
         }
         assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings) == 2048
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 4096
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings) == 8192
         assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", settings) == 2048
         assert resolve_verifier_max_tokens("microsoft/phi-4", settings) == 1024
         # Unknown model falls back to global settings.llm_verify_max_tokens
@@ -69,7 +69,7 @@ class TestModelSpecificTokenBudgets:
         ("role", "model_id", "expected_indep_budget", "expected_metaqa_budget"),
         [
             ("glm", "z-ai/glm-4.7-flash", 4096, 2048),
-            ("openrouter", "liquid/lfm-2.5-24b-a2b", 8192, 4096),
+            ("openrouter", "liquid/lfm-2.5-24b-a2b", 8192, 8192),
             ("qwen", "qwen/qwen3.8-27b", 4096, 2048),
             ("phi", "microsoft/phi-4", 2048, 1024),
         ],

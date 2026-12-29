@@ -392,7 +392,7 @@ class TestMetaqaPartialCoverageAndConsensus:
         assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", s, execution_path="independent") == 4096
         assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", s, execution_path="metaqa") == 2048
         assert resolve_verifier_max_tokens("qwen/qwen3.8-27b", s, execution_path="independent") == 4096
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", s, execution_path="metaqa") == 4096
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", s, execution_path="metaqa") == 8192
         assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", s, execution_path="independent") == 8192
         assert resolve_verifier_max_tokens("microsoft/phi-4", s, execution_path="metaqa") == 1024
         assert resolve_verifier_max_tokens("microsoft/phi-4", s, execution_path="independent") == 2048

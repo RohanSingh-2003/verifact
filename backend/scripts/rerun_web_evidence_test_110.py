@@ -408,7 +408,7 @@ async def main() -> int:
                             "reverification_votes": rev_votes,
                             "evidence_urls": [s["url"] for s in sources_out],
                         }
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     correction = {
                         "correction_version": CORRECTION_VERSION,
                         "status": "FAILED",

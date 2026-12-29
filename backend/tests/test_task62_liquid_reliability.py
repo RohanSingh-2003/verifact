@@ -26,7 +26,7 @@ class TestLiquidVerifierConfigurationAndTelemetry:
     def test_liquid_and_other_verifier_token_budgets(self):
         settings = Settings(_env_file=None, llm_verify_max_tokens=256)
         assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="independent") == 8192
-        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 4096
+        assert resolve_verifier_max_tokens("liquid/lfm-2.5-24b-a2b", settings, execution_path="metaqa") == 8192
         # Other verifier models use their Task 68 budgets
         assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="independent") == 4096
         assert resolve_verifier_max_tokens("z-ai/glm-4.7-flash", settings, execution_path="metaqa") == 2048

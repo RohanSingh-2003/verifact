@@ -53,7 +53,7 @@ class TestTask68VerifierBudgetsAndReasoning:
         [
             ("glm", "z-ai/glm-4.7-flash", 2048, 4096, {"enabled": False, "exclude": True}),
             ("qwen", "qwen/qwen3.8-27b", 2048, 4096, {"effort": "none", "exclude": True}),
-            ("openrouter", "liquid/lfm-2.5-24b-a2b", 4096, 8192, {"exclude": True}),
+            ("openrouter", "liquid/lfm-2.5-24b-a2b", 8192, 8192, {"exclude": True}),
             ("phi", "microsoft/phi-4", 1024, 2048, None),
         ],
     )
