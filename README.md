@@ -856,7 +856,7 @@ Recent evidence-locked research updates (do not pool with prior Gate 4/v1.1/v1.2
 - **Original Held-Out 110 Run & Paired Audit:** [TEST_110_FINAL_REPORT.md](docs/research/metaqa_factcheck_test_110/TEST_110_FINAL_REPORT.md) · [ORIGINAL_110_PAIRED_AUDIT.md](docs/research/original_110_paired_audit/ORIGINAL_110_PAIRED_AUDIT.md)
 - **Post-Hoc Web Evidence Rerun & Independent Audit:** [TEST_110_WEB_RERUN_REPORT.md](docs/research/metaqa_factcheck_test_110_web_rerun/TEST_110_WEB_RERUN_REPORT.md) · [INDEPENDENT_RERUN_AUDIT.md](docs/research/metaqa_factcheck_test_110_web_rerun_audit/INDEPENDENT_RERUN_AUDIT.md) *(394/394 retrieved sources undated; not an independent external test cohort)*
 - **Results & Analysis Section v3:** [VERIFACT_RESULTS_ANALYSIS_V3.md](docs/research/VERIFACT_RESULTS_ANALYSIS_V3.md) · [CASE_STUDY_ANALYSIS.md](docs/research/CASE_STUDY_ANALYSIS.md) · [Figure Provenance](docs/research/figures/FIGURE_PROVENANCE.md)
-- **Blinded Human Correction Review:** [docs/research/correction_blinded_human_review/](docs/research/correction_blinded_human_review/review_rubric.md) *(Status: `AWAITING HUMAN REVIEW`)*
+- **Blinded Human Correction Review:** [docs/research/correction_blinded_human_review/](docs/research/correction_blinded_human_review/review_rubric.md) *(Status: **`Deferred / Not Conducted`** — preserved for future research. Correction accuracy was not assessed by human reviewers and is therefore not reported; automated acceptances are not human-verified.)*
 - **Web Evidence v2 Research Specification (Design Only):** [WEB_EVIDENCE_V2_RESEARCH_SPEC.md](docs/research/web_evidence_v2/WEB_EVIDENCE_V2_RESEARCH_SPEC.md)
 - **Repository Sync Audit:** [REPO_SYNC_AUDIT_2026_12_29.md](docs/REPO_SYNC_AUDIT_2026_12_29.md)
 

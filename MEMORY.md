@@ -98,12 +98,12 @@ npm run build          # Compile TypeScript (tsc -b) & Vite bundle
   - Original Held-Out 110 Paired McNemar Audit (`9087fc6`): `docs/research/original_110_paired_audit/ORIGINAL_110_PAIRED_AUDIT.md`
   - Post-Hoc Held-Out 110 Web Evidence Rerun (`8e38491`): `docs/research/metaqa_factcheck_test_110_web_rerun/TEST_110_WEB_RERUN_REPORT.md` (`TP=9, TN=58, FP=5, FN=0`, `Cov=70.59%`, `394/394` undated sources)
   - Independent Rerun Audit (`e172407`): `docs/research/metaqa_factcheck_test_110_web_rerun_audit/INDEPENDENT_RERUN_AUDIT.md`
-  - Blinded Human Review Package (`6a82ddc`): `docs/research/correction_blinded_human_review/` (**`AWAITING HUMAN REVIEW`**)
+  - Blinded Human Review Package (`6a82ddc`): `docs/research/correction_blinded_human_review/` (**`Deferred / Not Conducted`** — preserved for possible future research; not part of current paper completion scope)
   - Case Studies (`19fcc9a`): `docs/research/CASE_STUDY_ANALYSIS.md`
   - Results & Analysis Section v3 (`a0d1fab`): `docs/research/VERIFACT_RESULTS_ANALYSIS_V3.md`
   - Reproducible IEEE Figures (`b2a1097`): `docs/research/figures/FIGURE_PROVENANCE.md`
   - Web Evidence v2 Research Spec (`4b921dc`): `docs/research/web_evidence_v2/WEB_EVIDENCE_V2_RESEARCH_SPEC.md` (design only; not implemented)
-- **Known Key Limitations:** All `394/394` rerun sources are undated; `98/440` dev Web Evidence records have unresolved zero-source provenance; human correction review is pending; no overall statistically significant superiority over MetaQA alone (`p=1.0`), Multi-Model (`p=0.375`), or Single-LLM Judge (`p=1.0`).
+- **Known Key Limitations:** All `394/394` rerun sources are undated; `98/440` dev Web Evidence records have unresolved zero-source provenance; independent human correction validation is **Deferred / Not Conducted** (*"Correction accuracy was not assessed by human reviewers and is therefore not reported."* — the 13 automatically accepted corrections are NOT human-verified); no overall statistically significant superiority over MetaQA alone (`p=1.0`), Multi-Model (`p=0.375`), or Single-LLM Judge (`p=1.0`).
 
 ### Benchmark Status & Known Limitations
 - `hallucination_benchmark_frozen.json` (`v1.0-frozen`, 550 items: 440 `dev` / 110 `test`) is canonical.
